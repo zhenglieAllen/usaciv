@@ -159,7 +159,7 @@ python3 -m pipeline package
 
 ## 许可与出处
 
-- 代码沿用 Karpathy USACiv 的架构与视觉风格，Apache-2.0（见 `LICENSE`）。
+- 代码沿用 Karpathy USACiv 的架构与视觉风格，MIT 许可（见 `LICENSE`，版权归 Andrej Karpathy）。
 - 行政区划边界：阿里云 DataV.GeoAtlas 行政区划边界服务（公开可访问）。
 - 高程与自然地理：NASA Terrarium / SRTM、Natural Earth（均公开可用）。
 - 统计数据：各省市《国民经济和社会发展统计公报》，逐条记录在

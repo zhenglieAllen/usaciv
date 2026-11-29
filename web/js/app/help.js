@@ -40,7 +40,7 @@ export function initHelp() {
       </section>`).join("")}</div>
     <p class="help-foot">每一个数字都可追溯到公开数据：打开<b>年鉴</b>查看来源。
       地址栏中的链接会精确还原当前视图。
-      源代码：<a href="usaciv-source.zip" download>usaciv-source.zip</a>（MIT 许可）。</p>`;
+      源代码：<a href="chinaciv-source.zip" download>chinaciv-source.zip</a>（MIT 许可）。</p>`;
 
   const close = () => {
     if (modal.hidden) return;
