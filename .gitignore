@@ -6,6 +6,7 @@ __pycache__/
 *.part
 .DS_Store
 .claude/
+.spec-workflow/
 out/
 dist/
 usaciv.zip
