@@ -1,0 +1,267 @@
+"""The shape of a statistics value, and how values are aggregated.
+
+A statistic is never a bare number. It is a record:
+
+    {"value": 21843.0, "unit": "亿元", "year": 2024,
+     "source": "北京市统计局《2024年北京市国民经济和社会发展统计公报》",
+     "url": "https://...", "verified": true}
+
+`value` may be `null`, which means "not obtained". That `null` travels through the
+whole pipeline unchanged: it is never rounded to 0, never averaged away, and the
+UI renders it as "未获取". A missing statistic and a statistic that happens to be
+zero are different facts and must stay different all the way to the screen.
+
+The same rule applies to the statistical year: two figures of the same metric from
+different years are not added together. `sum_metric` refuses to sum across years
+and returns `None` instead, so a national total can never silently mix 2023 and
+2024 figures.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .paths import CONFIG
+
+# Every metric the pipeline knows how to carry. The keys match the `metric`
+# fields of pipeline/config/civ_mapping.json.
+METRICS = (
+    "population",
+    "gdp",
+    "gdp_per_capita",
+    "gdp_primary",
+    "gdp_secondary",
+    "gdp_tertiary",
+    "gdp_tertiary_culture",
+    "patents",
+    "rnd_spend",
+    "universities",
+    "university_students",
+    "grain_output",
+    "electricity",
+    "mineral_output",
+    "tourism_revenue",
+    "port_throughput",
+    "airport_passengers",
+    "railway_km",
+    "hsr_km",
+    "road_km",
+    "forest_cover",
+    "water_resources",
+    "urbanization_rate",
+    "per_capita_income",
+    "hospital_beds",
+    # 目前只有全国口径拿到的两个指标（各省公报的口径不统一，先按未获取记 null）。
+    "employed",
+    "unemployment",
+)
+
+
+def record(
+    value,
+    *,
+    unit: str | None = None,
+    year: int | None = None,
+    source: str | None = None,
+    url: str | None = None,
+    verified: bool = False,
+    note: str | None = None,
+) -> dict:
+    """One statistics record. `value` may be None ("not obtained")."""
+    rec = {
+        "value": value,
+        "unit": unit,
+        "year": year,
+        "source": source,
+        "url": url,
+        "verified": bool(verified),
+    }
+    if note:
+        rec["note"] = note
+    return rec
+
+
+def load_config(name: str) -> dict:
+    """Read a hand-checked statistics file from pipeline/config/ (missing → {})."""
+    path = CONFIG / f"{name}.json"
+    if not path.exists():
+        return {}
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def metric(rec: dict, key: str) -> dict | None:
+    """The statistics record for `key` in `rec`, or None when the row has no entry."""
+    if not isinstance(rec, dict):
+        return None
+    v = rec.get(key)
+    return v if isinstance(v, dict) else None
+
+
+def value(rec: dict, key: str) -> float | None:
+    """The number for `key`, or None when it was not obtained."""
+    m = metric(rec, key)
+    if m is None:
+        return None
+    v = m.get("value")
+    return None if v is None else float(v)
+
+
+def year(rec: dict, key: str) -> int | None:
+    m = metric(rec, key)
+    return None if m is None else m.get("year")
+
+
+def unit(rec: dict, key: str) -> str | None:
+    m = metric(rec, key)
+    return None if m is None else m.get("unit")
+
+
+def sum_metric(rows: list[dict], key: str) -> tuple[float | None, str | None, int | None]:
+    """Sum one metric over rows.
+
+    Returns (total, unit, year). `total` is None when no row carries the metric,
+    and also when the rows disagree about the statistical year — a total that
+    mixed two years would be a number nobody could cite.
+    """
+    total = 0.0
+    u = None
+    y = None
+    seen = False
+    for r in rows:
+        m = metric(r, key)
+        if m is None or m.get("value") is None:
+            continue
+        if not seen:
+            u = m.get("unit")
+            y = m.get("year")
+            seen = True
+        elif m.get("year") != y:
+            return None, u, None
+        total += float(m["value"])
+    return (total if seen else None), u, y
+
+
+def coverage(rows: list[dict], key: str) -> tuple[int, int]:
+    """(how many rows carry the metric, how many rows there are)."""
+    have = sum(1 for r in rows if value(r, key) is not None)
+    return have, len(rows)
+
+
+def sum_canonical(rows: list[dict], key: str, require_all: bool = False) -> tuple[float | None, str | None, int | None]:
+    """Sum one metric over rows, converting every row into the canonical unit first.
+
+    `sum_metric` adds the published numbers as they are; this one converts them
+    first, so a province that published its population in 人 and a province that
+    published it in 万人 still add up. The same rule applies: rows that disagree
+    about the statistical year are not summed at all.
+
+    `require_all` refuses the total unless every row carries the metric: a figure
+    that silently covers part of the country is not a national figure.
+    """
+    total = 0.0
+    unit = CANONICAL_UNITS.get(key)
+    y = None
+    seen = False
+    missing = False
+    for r in rows:
+        m = metric(r, key)
+        if m is None or m.get("value") is None:
+            missing = True
+            continue
+        v, _u = canonical(r, key)
+        if v is None:
+            missing = True
+            continue
+        if not seen:
+            y = m.get("year")
+            seen = True
+        elif m.get("year") != y:
+            return None, unit, None
+        total += v
+    if require_all and missing:
+        return None, unit, None
+    return (total if seen else None), unit, y
+
+
+# --- units ------------------------------------------------------------------
+#
+# Chinese statistical bulletins state the same fact in different units: a
+# prefecture writes 常住人口 in 万人, a municipality in 人; GDP may be in 元,
+# 万元, 亿元 or 万亿元. Every metric therefore has one canonical unit, and
+# every other unit is converted into it. Without this, a ranking over 20 cities
+# would silently compare 2184 (万人) against 21,843,000 (人).
+
+CANONICAL_UNITS = {
+    "population": "万人",
+    "gdp": "亿元",
+    "gdp_per_capita": "元/人",
+    "gdp_primary": "亿元",
+    "gdp_secondary": "亿元",
+    "gdp_tertiary": "亿元",
+    "gdp_tertiary_culture": "亿元",
+    "patents": "件",
+    "rnd_spend": "亿元",
+    "universities": "所",
+    "university_students": "万人",
+    "grain_output": "万吨",
+    "electricity": "亿千瓦时",
+    "mineral_output": "万吨",
+    "tourism_revenue": "亿元",
+    "port_throughput": "万吨",
+    "airport_passengers": "万人次",
+    "railway_km": "公里",
+    "hsr_km": "公里",
+    "road_km": "公里",
+    "forest_cover": "%",
+    "water_resources": "亿立方米",
+    "urbanization_rate": "%",
+    "per_capita_income": "元/人",
+    "hospital_beds": "张",
+    # 只在全国层面出现的两个指标（各省公报的口径不统一），同样定死单位。
+    "employed": "万人",
+    "unemployment": "%",
+}
+
+# unit → multiplier into the canonical unit
+UNIT_SCALE = {
+    "population": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
+    "gdp": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "gdp_primary": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "gdp_secondary": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "gdp_tertiary": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "gdp_tertiary_culture": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "tourism_revenue": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "rnd_spend": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
+}
+
+
+def canonical(rec: dict, key: str) -> tuple[float | None, str | None]:
+    """(value in the canonical unit, canonical unit) for `key`, or (None, unit).
+
+    A record whose unit is not convertible is reported as `None` rather than
+    passed through with the wrong scale.
+    """
+    m = metric(rec, key)
+    if m is None or m.get("value") is None:
+        return None, CANONICAL_UNITS.get(key)
+    raw_unit = (m.get("unit") or CANONICAL_UNITS.get(key) or "").strip()
+    canon = CANONICAL_UNITS.get(key)
+    if raw_unit == canon or not canon:
+        return float(m["value"]), raw_unit or canon
+    scale = UNIT_SCALE.get(key, {}).get(raw_unit)
+    if scale is None:
+        return None, raw_unit
+    return float(m["value"]) * scale, canon
+
+
+def canonical_record(rec: dict, key: str) -> dict | None:
+    """The record for `key` with its value converted into the canonical unit."""
+    m = metric(rec, key)
+    if m is None:
+        return None
+    val, unit = canonical(rec, key)
+    if unit != m.get("unit"):
+        m = dict(m, unit=unit, converted_from=m.get("unit"))
+    return dict(m, value=val)

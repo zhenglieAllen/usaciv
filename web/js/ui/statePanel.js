@@ -15,7 +15,7 @@ export function openStatePanel(idx, ctx) {
   let st = ctx.states?.[idx];
   if (st && geo.fips && st.fips && st.fips !== geo.fips) st = ctx.states.find((s) => s.fips === geo.fips);
   st = st || { ...geo };
-  const name = st.name || geo.name || "State";
+  const name = st.name || geo.name || "省级行政区";
   const abbr = st.abbr || geo.abbr || "";
   const count = ctx.states?.length || w.raw.states.length;
 
@@ -26,26 +26,26 @@ export function openStatePanel(idx, ctx) {
           const multi = (c.states || []).length > 1 ? `<span class="muted"> · ${esc(c.states.join("–"))}</span>` : "";
           return `<button class="city-row" data-city="${esc(c.id)}" title="${esc(c.full || c.name)}">
             <span class="cr-name">${isCapital(c) ? "★ " : ""}${esc(c.name)}${multi}</span>
-            <span class="cr-pop">${popShort(c.population)}</span><span class="cr-go" aria-hidden="true">›</span></button>`;
+            <span class="cr-pop">${c.population == null ? "未获取" : `${popShort(c.population)} ${esc(c.population_unit || "万人")}`}</span><span class="cr-go" aria-hidden="true">›</span></button>`;
         })
         .join("")}</div>`
-    : `<p class="muted">No metro or micro areas in this state's data.</p>`;
+    : `<p class="muted">本省暂无纳入统计的城市数据。</p>`;
 
   const hasEcon = st.population != null || st.yields;
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
     title: name,
-    sub: `${esc(abbr)}${geo.fips ? ` · FIPS ${esc(geo.fips)}` : ""}`,
+    sub: `${esc(abbr)}${geo.fips ? ` · 行政区划代码 ${esc(geo.fips)}` : ""}`,
     headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
     sections: [
-      st.yields && { title: "Yields · rank among states", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "Amenities &amp; Housing", html: amenities(st, n) + gdpRow(st) },
-      st.jobs && { title: "Top industries · where people work", html: industries(st, nation, 8) },
-      { title: "Biggest cities", html: cityRows },
-      !hasEcon && { title: "Data", html: `<p class="muted">State statistics are not in this data build (states.json is missing).</p>` },
+      st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) },
+      st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
+      { title: "主要城市", html: cityRows },
+      !hasEcon && { title: "数据", html: `<p class="muted">本次数据构建尚未包含省级统计数据（provinces.json 缺失）。</p>` },
     ],
-    foot: `Source: ${esc(nation.vintage)}${nation.gdp_vintage ? `; GDP: ${esc(nation.gdp_vintage)}` : ""}. Ranks are among the ${count} mapped states + DC (1 = largest).`,
+    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在 ${count} 个已绘制的省级行政区之间比较（1 为最大）。`,
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

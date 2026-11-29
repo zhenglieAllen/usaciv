@@ -1,0 +1,127 @@
+"""手写统计数据文件（pipeline/config/*.json）的完整性检查。
+
+这一组测试守的是用户提���的几条硬规矩：
+  * 缺失数据必须是 null，不能是 0，也不能是模型编出来的数；
+  * 每个数字都要带单位、统计年份和来源，来源要能点开；
+  * 城市与省份的结构必须统一——21 个城市有完全一样的指标字段；
+  * 单位必须是规范单位，不能一个城市用「人」另一个用「万人」。
+"""
+
+import json
+import unittest
+
+from pipeline.core.paths import CONFIG
+from pipeline.core.stats import CANONICAL_UNITS, METRICS, UNIT_SCALE
+
+THIS_YEAR = 2026
+
+
+def load(name):
+    return json.loads((CONFIG / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class RecordTest(unittest.TestCase):
+    """每个统计记录的形状。"""
+
+    def _check_record(self, where, key, rec):
+        self.assertIsInstance(rec, dict, f"{where}.{key} 不是记录")
+        for field in ("value", "unit", "year", "source", "url", "verified"):
+            self.assertIn(field, rec, f"{where}.{key} 缺少字段 {field}")
+        value = rec["value"]
+        if value is None:
+            return  # 未获取：不是缺陷
+        self.assertIsInstance(value, (int, float), f"{where}.{key} 的值不是数字")
+        self.assertNotEqual(value, 0, f"{where}.{key} 缺数据时应该记 null，而不是 0")
+        # 公报里的原始单位可以不是规范单位（人 / 万元 / 元……），但必须能换算成
+        # 规范单位——换算不过去的单位说明写错了。
+        canon = CANONICAL_UNITS[key]
+        self.assertTrue(rec["unit"], f"{where}.{key} 没有单位")
+        if rec["unit"] != canon:
+            self.assertIn(rec["unit"], UNIT_SCALE.get(key, {}), f"{where}.{key} 的单位 {rec['unit']} 无法换算成 {canon}")
+        self.assertIsInstance(rec["year"], int, f"{where}.{key} 没有统计年份")
+        self.assertGreaterEqual(rec["year"], 2000)
+        self.assertLessEqual(rec["year"], THIS_YEAR)
+        self.assertTrue(rec["source"].strip(), f"{where}.{key} 没有写来源")
+        self.assertTrue(rec["url"].startswith("http"), f"{where}.{key} 的来源没有可访问的链接")
+        self.assertIsInstance(rec["verified"], bool)
+
+    def test_city_records_are_complete(self):
+        for code, row in load("cities").items():
+            for key, rec in row.items():
+                self.assertIn(key, METRICS, f"{code} 里有未知指标 {key}")
+                if rec is None:
+                    continue
+                self._check_record(f"城市 {code}", key, rec)
+
+    def test_province_records_are_complete(self):
+        for code, row in load("provinces").items():
+            for key, rec in row.items():
+                self.assertIn(key, METRICS, f"{code} 里有未知指标 {key}")
+                if rec is None:
+                    continue
+                self._check_record(f"省份 {code}", key, rec)
+
+    def test_national_records_are_complete(self):
+        for key, rec in load("nation").items():
+            if rec is None:
+                continue
+            self._check_record("全国", key, rec)
+
+
+class StructureTest(unittest.TestCase):
+    """城市与省份的结构必须一致。"""
+
+    def test_every_city_has_the_same_metric_fields(self):
+        cities = load("cities")
+        keysets = {code: tuple(row.keys()) for code, row in cities.items()}
+        distinct = set(keysets.values())
+        self.assertEqual(len(distinct), 1, f"城市的指标字段不统一：{distinct}")
+
+    def test_every_province_has_the_same_metric_fields(self):
+        provinces = load("provinces")
+        distinct = {tuple(row.keys()) for row in provinces.values()}
+        self.assertEqual(len(distinct), 1, "省份的指标字段不统一")
+
+    def test_city_codes_are_adcodes(self):
+        for code in load("cities"):
+            self.assertRegex(code, r"^\d{6}$", f"{code} 不是 GB/T 2260 行政区划代码")
+
+    def test_first_batch_has_the_required_cities(self):
+        roster = load("city_roster")["cities"]
+        names = {c["name"] for c in roster}
+        required = {
+            "北京", "上海", "深圳", "广州", "杭州", "成都", "重庆", "武汉", "南京", "苏州",
+            "西安", "天津", "郑州", "青岛", "宁波", "厦门", "长沙", "合肥", "济南", "昆明", "哈尔滨",
+        }
+        self.assertTrue(required.issubset(names), f"首批城市缺：{sorted(required - names)}")
+        self.assertGreaterEqual(len(roster), 20)
+        self.assertEqual(len(load("cities")), len(roster), "城市数据与名单一一对应")
+
+    def test_there_are_thirty_one_provinces(self):
+        self.assertEqual(len(load("provinces")), 31)
+
+    def test_population_and_gdp_are_present_for_every_city(self):
+        for code, row in load("cities").items():
+            for key in ("population", "gdp"):
+                rec = row.get(key)
+                self.assertIsNotNone(rec, f"{code} 缺少 {key}")
+                self.assertIsNotNone(rec["value"], f"{code} 的 {key} 是未获取")
+
+    def test_population_and_gdp_are_present_for_every_province(self):
+        for code, row in load("provinces").items():
+            for key in ("population", "gdp"):
+                rec = row.get(key)
+                self.assertIsNotNone(rec, f"{code} 缺少 {key}")
+                self.assertIsNotNone(rec["value"], f"{code} 的 {key} 是未获取")
+
+    def test_statistical_years_are_explicit(self):
+        """每个城市的统计年份都要写出来，并且落在最近几年里。"""
+        for code, row in load("cities").items():
+            for key, rec in row.items():
+                if rec is None or rec["value"] is None:
+                    continue
+                self.assertGreaterEqual(rec["year"], 2020, f"{code}.{key} 的统计年份太旧")
+
+
+if __name__ == "__main__":
+    unittest.main()

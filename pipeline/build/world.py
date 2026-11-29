@@ -1,7 +1,22 @@
-"""The map itself: hex grid, land/water, relief, land cover, states, counties, rivers.
+"""The map itself: hex grid, land/water, relief, province and prefecture ownership, rivers.
 
-Also saves interim "_world" (grid + projection + per-cell state/county/water/cover)
+Saves interim "_world" (grid + projection + per-cell province/prefecture/water/relief)
 so the other builders can drop their data onto the same hexes.
+
+The ownership layer is the administrative boundary data, not the elevation: a hex
+belongs to the province (and prefecture) that holds most of its seven sample
+points.  China is drawn from the DataV administrative polygons, whose coastline
+follows the real one, so the sea is whatever is outside every province — no
+raster needed for the outline.
+
+A note on the two levels:
+
+* **province** — always known for every Chinese hex (Inner Mongolia's own
+  polygon is unusable in the source, so its outline is the union of its
+  prefectures, which tile it exactly).
+* **prefecture** — known for every hex inside a prefecture polygon.  The four
+  municipalities are one prefecture each (市辖区, e.g. 110100), so their hexes
+  carry that code; the same holds for the 省直辖县级行政区划 (419000, 469000).
 """
 
 from __future__ import annotations
@@ -9,88 +24,50 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from ..core.geo import AlbersEllipsoid, MapProjection, Shape, ShapeIndex
-from ..core.hexgrid import SQRT3, HexGrid
+from ..core import config
+from ..core.geo import MapProjection, Shape, ShapeIndex
+from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
 
-REQUIRES = ["census_boundaries", "natural_earth", "etopo", "nlcd"]
+REQUIRES = ["china_admin", "natural_earth", "elevation"]
 PRODUCES = ["_world", "world.json"]
 
-HEX_RADIUS_KM = 25.0
-MARGIN_KM = 200.0
-CONUS_EXCLUDE = {"02", "15", "60", "66", "69", "72", "78"}  # AK, HI, territories
+HEX_RADIUS_KM = config.HEX_RADIUS_KM
+MARGIN_KM = config.MARGIN_KM
 
-# Cell owner codes (besides state index >= 0)
+# Cell owner codes (besides a province index >= 0)
 WATER, FOREIGN = -1, -2
 
-# --- tables (written to world.json so the frontend and Almanac read one definition) ---------
+# --- tables (written to world.json so the frontend and the Almanac read one definition) ---------
 
 LAND, OCEAN, COAST, LAKE = range(4)
-TIDAL_SEA_SHARE = 0.5  # share of ETOPO samples below 0 m that keeps a sea-centred hex as water
+TIDAL_SEA_SHARE = 0.5  # share of elevation samples below 0 m that keeps a sea-centred hex as water
 COAST_DEPTH_M = -200
 WATER_TABLE = [
-    {"id": LAND, "name": "Land", "rule": "At least 4 of the hex's 7 sample points (centre + 6) fall on Census state or Natural Earth country outlines, unless the centre is sea and the ETOPO1 mean is at or below sea level, or at least half its ETOPO1 samples are (tidal bays such as the Chesapeake stay water)."},
-    {"id": OCEAN, "name": "Ocean", "color": "#1b4266", "rule": "Sea deeper than 200 m and not next to land."},
-    {"id": COAST, "name": "Coast", "color": "#2d6d97", "rule": "Sea next to a land hex, or shallower than 200 m (ETOPO1 mean)."},
-    {"id": LAKE, "name": "Lake", "color": "#3a80b0", "rule": "Water hex (most of its 7 sample points off land) with Natural Earth 1:50m lake points that outnumber sea points, or above sea level."},
+    {"id": LAND, "name": "陆地", "rule": "中心点加六个采样点中，至少四个落在省界或邻国界之内。"},
+    {"id": OCEAN, "name": "远海", "color": "#1b4266", "rule": "深于 200 m 且不邻接陆地的海域。"},
+    {"id": COAST, "name": "近海", "color": "#2d6d97", "rule": "邻接陆地的海域，或浅于 200 m。"},
+    {"id": LAKE, "name": "湖泊", "color": "#3a80b0", "rule": "以湖泊为主的水域方格。"},
 ]
-
 WATER_NOTE = (
-    "Census 1:20M state outlines and Natural Earth 1:50m country and lake outlines don't meet exactly. A sea hex whose "
-    "ETOPO1 mean is above sea level (and under half of its samples below it) becomes land when at least 4 of its 6 neighbours are land, or when it touches both "
-    "US and foreign land; it takes the neighbours' majority owner. Narrow reservoirs that cover less than half a hex "
-    "are land, and their river is drawn through them. Tidal bays stay water when the hex centre is sea and its "
-    "ETOPO1 mean is at or below sea level or at least half of its ETOPO1 samples are. A sea hex's "
-    "elevation is the mean of its ETOPO1 samples below sea level (its water depth)."
+    "省界与邻国界来自 DataV.GeoAtlas，湖泊来自 Natural Earth 1:50m。两者不同源，岸线不会完全重合："
+    "落在界外但平均高程为正、且四邻以上为陆地的海域方格会被判回陆地（沿江狭长地带）。"
+    "潮汐海湾（杭州湾、辽东湾等）若中心为海且平均高程不高于海平面，则保留为水域。"
+    "海域方格的高程取水下样本的均值，即平均水深。"
 )
 
 FLAT, HILLS, MOUNTAINS, PEAKS = range(4)
-LAND_MIN_ALT_M = -100  # ETOPO samples below this inside a land hex are treated as sea floor
+LAND_MIN_ALT_M = -100  # samples below this inside a land hex are treated as sea floor
 RELIEF_TABLE = [
-    {"id": FLAT, "name": "Flat", "rule": "Elevation standard deviation inside the hex under 85 m."},
-    {"id": HILLS, "name": "Hills", "rule": "Elevation standard deviation ≥ 85 m."},
-    {"id": MOUNTAINS, "name": "Mountains", "rule": "Elevation standard deviation ≥ 260 m, or mean elevation ≥ 2,300 m."},
-    {"id": PEAKS, "name": "Peaks", "rule": "Mean elevation ≥ 2,700 m (alpine)."},
+    {"id": FLAT, "name": "平原", "rule": "方格内高程标准差小于 85 m。"},
+    {"id": HILLS, "name": "丘陵", "rule": "高程标准差 ≥ 85 m。"},
+    {"id": MOUNTAINS, "name": "山地", "rule": "高程标准差 ≥ 260 m，或平均高程 ≥ 2,300 m。"},
+    {"id": PEAKS, "name": "高峰", "rule": "平均高程 ≥ 2,700 m（高山带）。"},
 ]
 RELIEF_NOTE = (
-    "From ETOPO1 samples (~9 km apart, about 20 per hex) with altitude ≥ -100 m, so bays and sea floor don't "
-    "count; all samples are used if none qualify. Water hexes are always flat."
+    "来自 terrarium 地形高程瓦片（zoom 6，约 2.4 km/像素），重采样到 0.05° 网格（约 5.5 km 一格），"
+    "每个 20 km 方格约 13 个采样点；只取高于 −100 m 的样本，湾与海底不计入。"
 )
-
-URBAN_MIN_PCT = 30
-# id, key, name, colour, NLCD codes, rule. Ids are fixed by docs/DATA_CONTRACTS.md.
-COVER = [
-    (1, "forest_deciduous", "Deciduous forest", "#4f7a35", [41], "Forest (41+42+43) is the largest group and deciduous (41) the largest forest type."),
-    (2, "forest_evergreen", "Conifer forest", "#2f5a3a", [42], "Forest is the largest group and evergreen (42) the largest forest type."),
-    (3, "forest_mixed", "Mixed forest", "#43703f", [43], "Forest is the largest group and mixed (43) the largest forest type."),
-    (4, "scrub", "Scrub & desert", "#c9b07a", [52], "Shrub/scrub (52) is the largest group: deserts, chaparral, sagebrush."),
-    (5, "grassland", "Grassland", "#a9b35a", [71, 21], "Grassland/herbaceous (71) plus developed open space (21: lawns, parks) is the largest group."),
-    (6, "pasture", "Pasture", "#8fb04e", [81], "Pasture/hay (81) is the largest group."),
-    (7, "cropland", "Cropland", "#c2b84e", [82], "Cultivated crops (82) is the largest group."),
-    (8, "wetland", "Wetland", "#4f8a6e", [90, 95], "Woody (90) plus emergent herbaceous (95) wetlands is the largest group."),
-    (9, "urban", "Urban", "#8a8378", [22, 23, 24], f"Developed low/medium/high intensity (22+23+24) is ≥ {URBAN_MIN_PCT}% of the hex's land, whatever else is there."),
-    (10, "barren", "Barren", "#bfae95", [31], "Barren land (31: rock, sand, playa) is the largest group."),
-    (11, "ice", "Ice & snow", "#e8eef2", [12], "Perennial ice/snow (12) is the largest group."),
-]
-COVER_NOTE = (
-    "From NLCD 2021 (~2 km pixels), sampled on a 2 km lattice inside each US hex (about 400 points). Open water (11) "
-    "and no-data pixels are ignored; shares are of the remaining land points, rounded to whole percent, and the urban "
-    "threshold is applied to the rounded developed share. NLCD covers only the lower 48, so foreign hexes (Canada, "
-    "Mexico, the Caribbean) have cover 0 (none)."
-)
-# Groups competing for the dominant cover (urban is decided by its threshold first).
-GROUPS = {
-    "forest": (41, 42, 43), "scrub": (52,), "grassland": (71, 21), "pasture": (81,), "cropland": (82,),
-    "wetland": (90, 95), "barren": (31,), "ice": (12,),
-}
-FOREST_ID = {41: 1, 42: 2, 43: 3}
-GROUP_ID = {"scrub": 4, "grassland": 5, "pasture": 6, "cropland": 7, "wetland": 8, "barren": 10, "ice": 11}
-URBAN_ID = 9
-PCT = {
-    "forest": (41, 42, 43), "crop": (82,), "pasture": (81,), "grass": (71, 21), "shrub": (52,),
-    "wetland": (90, 95), "developed": (22, 23, 24),
-}
-NLCD_STEP_KM = 2.0
 
 
 def classify_relief(mean: float, std: float) -> int:
@@ -111,24 +88,6 @@ def is_valley_floor(samples: list) -> bool:
     v = sorted(samples)
     lo = v[: max(3, int(len(v) * 0.6))]
     return lo[-1] < 400 and lo[-1] - lo[0] < 60
-
-
-def dominant_cover(counts: Counter, land: int) -> int:
-    """Cover id for a hex from its NLCD class counts (land = points that are not water or no-data)."""
-    if not land:
-        return 0
-    if round(100 * sum(counts[c] for c in (22, 23, 24)) / land) >= URBAN_MIN_PCT:  # same rounding as pct.developed
-        return URBAN_ID
-    best, best_n = None, 0
-    for g, codes in GROUPS.items():  # dict order breaks ties
-        n = sum(counts[c] for c in codes)
-        if n > best_n:
-            best, best_n = g, n
-    if best is None:
-        return 0  # only developed land below the urban threshold
-    if best == "forest":
-        return FOREST_ID[max((41, 42, 43), key=lambda c: counts[c])]
-    return GROUP_ID[best]
 
 
 def simplify(points: list[tuple[float, float]], min_km: float) -> list[tuple[float, float]]:
@@ -225,19 +184,6 @@ def join_lines(lines: list[list[tuple[float, float]]], tol: float = 0.5) -> list
     return lines
 
 
-def hex_lattice(radius: float, step: float) -> list[tuple[float, float]]:
-    """Offsets of a square lattice (spacing `step`) that fall inside a pointy-top hex."""
-    half_w = SQRT3 / 2 * radius
-    n = int(radius // step) + 1
-    out = []
-    for iy in range(-n, n + 1):
-        for ix in range(-n, n + 1):
-            x, y = (ix + 0.5) * step, (iy + 0.5) * step
-            if abs(x) <= half_w and abs(y) <= radius - abs(x) / SQRT3:
-                out.append((x, y))
-    return out
-
-
 def majority(values: list, centre) -> object:
     """Most common value; ties go to `centre` if it is among the tied, else to the first seen."""
     counts = Counter(values)
@@ -247,23 +193,25 @@ def majority(values: list, centre) -> object:
 
 
 def build() -> None:
-    bounds = load_interim("census_boundaries")
+    admin = load_interim("china_admin")
     ne = load_interim("natural_earth")
-    etopo = load_interim("etopo")
-    nlcd = load_interim("nlcd")
+    elev_src = load_interim("elevation")
 
-    states = [s for s in bounds["states"] if s["fips"] not in CONUS_EXCLUDE]
-    states.sort(key=lambda s: s["name"])
-    counties = [c for c in bounds["counties"] if c["state_fips"] not in CONUS_EXCLUDE]
-    counties.sort(key=lambda c: c["geoid"])
+    regions = admin["regions"]
+    provinces = sorted([r for r in regions if r["level"] == "province"], key=lambda r: r["code"])
+    prefectures = sorted([r for r in regions if r["level"] == "prefecture"], key=lambda r: r["code"])
+    prov_index = {r["code"]: i for i, r in enumerate(provinces)}
+    pref_index = {r["code"]: i for i, r in enumerate(prefectures)}
+    # The virtual prefecture of a province (市辖区 / 省直辖县级行政区划), if it has one.
+    virtual_of = {r["parent"]: r["code"] for r in prefectures if r.get("virtual")}
 
-    # Projection: fit the lower-48 with a margin.
+    # Projection: fit China with a margin.
     probe = MapProjection(0, 0, 0)
     xs, ys = [], []
-    for s in states:
-        for ring in s["rings"]:
+    for r in provinces:
+        for ring in r["rings"]:
             for lon, lat in ring:
-                x, y = probe._albers(lon, lat)
+                x, y = probe.raw(lon, lat)
                 xs.append(x)
                 ys.append(y)
     proj = MapProjection(min(xs), max(ys), MARGIN_KM)
@@ -275,8 +223,12 @@ def build() -> None:
     def shape(rings):
         return Shape([[proj(lon, lat) for lon, lat in r] for r in rings])
 
-    state_idx = ShapeIndex([shape(s["rings"]) for s in states])
-    county_idx = ShapeIndex([shape(c["rings"]) for c in counties], cell_km=60)
+    prov_list = [p for p in provinces if p["rings"]]
+    prov_idx = ShapeIndex([shape(p["rings"]) for p in prov_list], cell_km=120)
+    prov_shape_to_index = {k: prov_index[p["code"]] for k, p in enumerate(prov_list)}
+    real_prefs = [p for p in prefectures if p["rings"]]
+    pref_idx = ShapeIndex([shape(p["rings"]) for p in real_prefs], cell_km=60)
+    pref_shape_to_index = {k: pref_index[p["code"]] for k, p in enumerate(real_prefs)}
     foreign_idx = ShapeIndex([shape(c["rings"]) for c in ne["countries"]], cell_km=200)
     lake_idx = ShapeIndex([shape(l["rings"]) for l in ne["lakes"]])
 
@@ -284,24 +236,28 @@ def build() -> None:
     stats_all = [[0, 0.0, 0.0] for _ in range(grid.size)]
     stats_land = [[0, 0.0, 0.0] for _ in range(grid.size)]
     samples_land = [[] for _ in range(grid.size)]  # land altitudes, for the peak height and the valley-floor test
-    below_sea = [0] * grid.size  # ETOPO samples below 0 m ...
+    below_sea = [0] * grid.size  # samples below 0 m ...
     below_sum = [0.0] * grid.size  # ... and their altitude sum
-    for lat, lon, alt in zip(etopo["lat"], etopo["lon"], etopo["alt"]):
-        i = grid.cell_at(*proj(lon, lat))
-        if i < 0:
-            continue
-        if alt < 0:
-            below_sea[i] += 1
-            below_sum[i] += alt
-        for st in (stats_all[i], stats_land[i]) if alt >= LAND_MIN_ALT_M else (stats_all[i],):
-            st[0] += 1
-            st[1] += alt
-            st[2] += alt * alt
-        if alt >= LAND_MIN_ALT_M:
-            samples_land[i].append(alt)
-
-    def sea_share(i):
-        return below_sea[i] / stats_all[i][0] if stats_all[i][0] else 0.0
+    e_lon, e_lat, e_step, e_cols = elev_src["lon_min"], elev_src["lat_min"], elev_src["step"], elev_src["cols"]
+    e_rows = elev_src["rows"]
+    e_values = elev_src["values"]
+    for r in range(e_rows):
+        lat = e_lat + r * e_step
+        row = r * e_cols
+        for c in range(e_cols):
+            alt = e_values[row + c]
+            i = grid.cell_at(*proj(e_lon + c * e_step, lat))
+            if i < 0:
+                continue
+            if alt < 0:
+                below_sea[i] += 1
+                below_sum[i] += alt
+            for st in (stats_all[i], stats_land[i]) if alt >= LAND_MIN_ALT_M else (stats_all[i],):
+                st[0] += 1
+                st[1] += alt
+                st[2] += alt * alt
+            if alt >= LAND_MIN_ALT_M:
+                samples_land[i].append(alt)
 
     def mean_std(st):
         n, s1, s2 = st
@@ -310,10 +266,17 @@ def build() -> None:
         m = s1 / n
         return m, math.sqrt(max(0.0, s2 / n - m * m))
 
+    def elev_at(lon: float, lat: float) -> float | None:
+        """The elevation (m) of the nearest elevation-grid node, or None outside the window."""
+        c = int(round((lon - e_lon) / e_step))
+        r = int(round((lat - e_lat) / e_step))
+        if c < 0 or c >= e_cols or r < 0 or r >= e_rows:
+            return None
+        return e_values[r * e_cols + c]
+
     # --- ownership: majority of 7 sample points --------------------------------------------------
-    # The centre plus six points 60% of the way to each corner. Each point is lake, a state, foreign
-    # land or other water; the majority decides (the centre breaks ties). All seven also give an
-    # area-weighted county mix for lenses.
+    # The centre plus six points 60% of the way to each corner. Each point is a lake, a province,
+    # foreign land or open sea; the majority decides (the centre breaks ties).
     offsets = [(0.0, 0.0)] + [
         (0.6 * HEX_RADIUS_KM * math.cos(math.radians(60 * k - 30)), 0.6 * HEX_RADIUS_KM * math.sin(math.radians(60 * k - 30)))
         for k in range(6)
@@ -327,37 +290,44 @@ def build() -> None:
             x, y = cx + dx, cy + dy
             if lake_idx.locate(x, y) >= 0:
                 kinds.append("lake")
-            elif (s := state_idx.locate(x, y)) >= 0:
-                kinds.append(s)
+            elif (s := prov_idx.locate(x, y)) >= 0:
+                # Administrative polygons are cut along the coast, but they still carry a
+                # little water with them; where the ground is below sea level it is sea.
+                alt = elev_at(*proj.inverse(x, y))
+                kinds.append(prov_shape_to_index[s] if alt is None or alt >= 0 else "sea")
             elif foreign_idx.locate(x, y) >= 0:
-                kinds.append(FOREIGN)
+                # A neighbouring country's polygon may claim water — Natural Earth's Hong
+                # Kong polygon, for instance, runs straight across Shenzhen Bay. Only
+                # count it as foreign land where the ground is above sea level.
+                alt = elev_at(*proj.inverse(x, y))
+                kinds.append(FOREIGN if alt is None or alt >= 0 else "sea")
             else:
                 kinds.append("sea")
         land = [k for k in kinds if not isinstance(k, str)]
         m_all, _ = mean_std(stats_all[i])
-        # Tidal bays (Chesapeake, Mobile, Biscayne, Puget Sound) are narrower than half a hex; keep them
-        # water when the centre is sea and the hex is mostly at or below sea level in ETOPO1.
-        tidal = kinds[0] == "sea" and m_all is not None and (m_all <= 0 or sea_share(i) >= TIDAL_SEA_SHARE)
+        # Tidal bays and estuaries are narrower than half a hex; keep them water when the centre is
+        # sea and the hex is mostly at or below sea level.
+        tidal = (
+            kinds[0] == "sea" and m_all is not None
+            and (m_all <= 0 or below_sea[i] / max(1, stats_all[i][0]) >= TIDAL_SEA_SHARE)
+        )
         if len(land) * 2 > len(kinds) and not tidal:
-            us = [k for k in land if k >= 0]
-            n_foreign = len(land) - len(us)
-            if len(us) > n_foreign or (len(us) == n_foreign and kinds[0] != FOREIGN):
-                owner[i] = majority(us, kinds[0])
+            cn = [k for k in land if k >= 0]
+            n_foreign = len(land) - len(cn)
+            if len(cn) > n_foreign or (len(cn) == n_foreign and kinds[0] != FOREIGN):
+                owner[i] = majority(cn, kinds[0])
             else:
                 owner[i] = FOREIGN
             water[i] = LAND
         else:
             wet = [k for k in kinds if isinstance(k, str)]
-            # Points in neither the lake nor the land outlines are usually sea, but next to a lake they are
-            # mostly gaps between the two datasets' shorelines, so a lake hex needs only to be above sea level.
             above_sea = m_all is not None and m_all > 0
             lakeish = "lake" in wet and (above_sea or majority(wet, kinds[0] if kinds[0] in wet else "lake") == "lake")
             water[i] = LAKE if lakeish else OCEAN
 
-    # Sliver fix: Census (1:20M) and Natural Earth (1:50m) outlines don't meet exactly, leaving water hexes
-    # on land along the 49th parallel and the Rio Grande. A non-lake water hex whose ETOPO mean is above sea
-    # level becomes land if at least 4 of its neighbours are land, or if it touches both US and foreign land.
-    # It takes its land neighbours' majority owner.
+    # Sliver fix: the boundary data and the elevation grid don't meet exactly, leaving water hexes on
+    # land along the coast. A non-lake water hex whose mean elevation is above sea level becomes land
+    # if at least 4 of its neighbours are land, or if it touches both Chinese and foreign land.
     slivers = []
     for i in range(grid.size):
         if water[i] != OCEAN:
@@ -365,48 +335,70 @@ def build() -> None:
         m, _ = mean_std(stats_all[i])
         land_nb = [owner[j] for j in grid.neighbours(i) if water[j] == LAND]
         border = FOREIGN in land_nb and any(o >= 0 for o in land_nb)
-        if m is not None and m > 0 and sea_share(i) < TIDAL_SEA_SHARE and (len(land_nb) >= 4 or border):
+        if m is not None and m > 0 and below_sea[i] < TIDAL_SEA_SHARE * max(1, stats_all[i][0]) and (len(land_nb) >= 4 or border):
             slivers.append((i, Counter(land_nb).most_common(1)[0][0]))
     for i, o in slivers:
         owner[i], water[i] = o, LAND
-    print(f"    {len(slivers)} sliver water hexes turned into land: {[i for i, _ in slivers]}")
+    print(f"    {len(slivers)} sliver water hexes turned into land")
 
-    # --- counties for US cells -------------------------------------------------------------------
-    county = [-1] * grid.size
-    county_samples: list[list[int]] = [[] for _ in range(grid.size)]
+    # --- prefectures for Chinese cells ------------------------------------------------------------
+    prefecture = [-1] * grid.size
+    pref_samples: list[list[int]] = [[] for _ in range(grid.size)]
     for i in range(grid.size):
-        if owner[i] >= 0:
-            cx, cy = grid.center(*grid.col_row(i))
-            county_samples[i] = [county_idx.locate(cx + dx, cy + dy) for dx, dy in offsets]
-    # Hexes whose seven points all miss the county polygons (e.g. reclaimed slivers) borrow the most
-    # common county of their same-state neighbours for the centre sample.
-    borrowed = 0
-    for i in range(grid.size):
-        smp = county_samples[i]
-        if smp and max(smp) < 0:
-            nb = [k for j in grid.neighbours(i) if owner[j] == owner[i] for k in county_samples[j] if k >= 0]
-            if nb:
-                smp[0] = Counter(nb).most_common(1)[0][0]
-                borrowed += 1
-    # The hex's county must lie in its owner state (majority ownership can differ from the centre point):
-    # the centre if it does, else the most common in-state sample, else any sample. county_samples keep
-    # every point, so lenses still area-weight across state lines.
-    county_state = [c["state_fips"] for c in counties]
-    off_state = 0
-    for i, smp in enumerate(county_samples):
-        valid = [k for k in smp if k >= 0]
-        if not valid:
+        if owner[i] < 0:
             continue
-        same = [k for k in valid if county_state[k] == states[owner[i]]["fips"]]
-        pool = same or valid
-        county[i] = smp[0] if smp[0] in pool else Counter(pool).most_common(1)[0][0]
-        off_state += not same
-    print(f"    {borrowed} US hexes borrowed a neighbour's county; {off_state} have no county in their own state")
+        cx, cy = grid.center(*grid.col_row(i))
+        samples = []
+        for dx, dy in offsets:
+            k = pref_idx.locate(cx + dx, cy + dy)
+            samples.append(pref_shape_to_index[k] if k >= 0 else -1)
+        pref_samples[i] = samples
+    # A hex's prefecture must belong to the hex's own province, so the samples are
+    # filtered by province first and the centre wins whenever it is still a candidate.
+    pref_parent = [p["parent"] for p in prefectures]
+    borrowed = 0
+    off_province = 0
+    for i in range(grid.size):
+        if owner[i] < 0:
+            continue
+        prov_code = provinces[owner[i]]["code"]
+        smp = pref_samples[i]
+        same = [k for k in smp if k >= 0 and pref_parent[k] == prov_code]
+        if same:
+            prefecture[i] = smp[0] if smp[0] in same else Counter(same).most_common(1)[0][0]
+            continue
+        # None of the seven points fell in this hex's own province: a coastal sliver, or a
+        # municipality whose districts are county-level. Such a hex borrows the most common
+        # prefecture of its same-province neighbours.
+        nb = [
+            k
+            for j in grid.neighbours(i)
+            if owner[j] == owner[i]
+            for k in pref_samples[j]
+            if k >= 0 and pref_parent[k] == prov_code
+        ]
+        if nb:
+            prefecture[i] = Counter(nb).most_common(1)[0][0]
+            borrowed += 1
+            continue
+        valid = [k for k in smp if k >= 0]
+        if valid:
+            off_province += 1
+            prefecture[i] = Counter(valid).most_common(1)[0][0]
+            continue
+        # The province has no prefecture of its own: it takes the province's virtual one.
+        vcode = virtual_of.get(prov_code)
+        prefecture[i] = pref_index[vcode] if vcode else -1
+    missing_pref = sum(1 for i in range(grid.size) if owner[i] >= 0 and prefecture[i] < 0)
+    print(
+        f"    {borrowed} hexes borrowed a neighbour's prefecture; {off_province} hexes took a prefecture "
+        f"of another province; {missing_pref} Chinese hexes without a prefecture"
+    )
 
     # --- elevation, water depth classes and relief -------------------------------------------------
     elev = [0] * grid.size
     relief = [FLAT] * grid.size
-    elev_max = [0] * grid.size  # highest land sample (m): snow on high ranges whose mean is held down by valleys
+    elev_max = [0] * grid.size
     valley_floor = 0
     no_elev = 0
     for i in range(grid.size):
@@ -421,7 +413,7 @@ def build() -> None:
             elev[i] = round(m)
             relief[i] = classify_relief(max(m, 0.0), sd)
             if relief[i] in (HILLS, MOUNTAINS) and is_valley_floor(samples_land[i]):
-                relief[i] -= 1  # mostly flat lowland with a range at one edge (the Central Valley's rim)
+                relief[i] -= 1  # mostly flat lowland with a range at one edge
                 valley_floor += 1
             if samples_land[i]:
                 elev_max[i] = max(0, round(max(samples_land[i])))
@@ -439,38 +431,7 @@ def build() -> None:
                 water[i] = COAST if near_land or elev[i] > COAST_DEPTH_M else OCEAN
     print(f"    {no_elev} hexes without elevation samples; {valley_floor} valley-floor hexes eased one relief class")
 
-    # --- land cover from NLCD --------------------------------------------------------------------
-    albers = AlbersEllipsoid()  # NLCD is in EPSG:5070
-    rows, legend = nlcd["rows"], nlcd["legend"]
-    x0, dx, y0, dy = nlcd["x0"], nlcd["dx"], nlcd["y0"], nlcd["dy"]
-    ncols, nrows = nlcd["cols"], len(rows)
-    lattice = hex_lattice(HEX_RADIUS_KM, NLCD_STEP_KM)
-    cover = [0] * grid.size
-    pct = {k: [0] * grid.size for k in PCT}
-    no_cover = 0
-    for i in range(grid.size):
-        if owner[i] < 0:
-            continue
-        cx, cy = grid.center(*grid.col_row(i))
-        counts: Counter = Counter()
-        for ox, oy in lattice:
-            ex, ey = albers(*proj.inverse(cx + ox, cy + oy))
-            c, r = round((ex - x0) / dx), round((ey - y0) / dy)
-            if 0 <= c < ncols and 0 <= r < nrows:
-                counts[rows[r][c]] += 1
-        counts = Counter({legend[ch]: n for ch, n in counts.items()})
-        land = sum(n for code, n in counts.items() if code not in (0, 11))
-        cover[i] = dominant_cover(counts, land)
-        if not land:
-            no_cover += 1
-            continue
-        for k, codes in PCT.items():
-            pct[k][i] = round(100 * sum(counts[c] for c in codes) / land)
-    print(f"    {len(lattice)} NLCD points per hex; {no_cover} US hexes without land-cover samples")
-
     # --- rivers ----------------------------------------------------------------------------------
-    # Lake centerlines are kept only where they cross land hexes (reservoirs narrower than half a hex,
-    # e.g. Lake Sakakawea or Lake Mead), so rivers don't stop in the middle of land; over water hexes they go.
     def on_land(pt):
         c = grid.cell_at(*pt)
         return c >= 0 and water[c] == LAND
@@ -494,17 +455,21 @@ def build() -> None:
             if len(pts) >= 2:
                 rivers.append({"name": name, "rank": rank, "pts": [round(v, 1) for p in pts for v in p]})
 
-    cover_table = [{"id": 0, "key": "none", "name": "None", "rule": "Water, foreign land, or no NLCD land pixels."}] + [
-        {"id": cid, "key": key, "name": name, "color": color, "nlcd": codes, "rule": rule}
-        for cid, key, name, color, codes, rule in COVER
-    ]
     tables = {
         "water": WATER_TABLE,
         "relief": RELIEF_TABLE,
-        "cover": cover_table,
-        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE, "cover": COVER_NOTE},
+        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE},
     }
-    states_out = [{"fips": s["fips"], "abbr": s["abbr"], "name": s["name"]} for s in states]
+    provinces_out = [
+        {"code": p["code"], "fips": p["code"], "abbr": p.get("abbr"), "name": p["name"],
+         "short": p.get("short"), "en": p.get("en"),
+         "center": p.get("center"), "centroid": p.get("centroid"), "rings_source": p.get("rings_source")}
+        for p in provinces
+    ]
+    prefectures_out = [
+        {"code": p["code"], "name": p["name"], "province": p["parent"], "virtual": bool(p.get("virtual"))}
+        for p in prefectures
+    ]
     write_web(
         "world.json",
         {
@@ -513,17 +478,20 @@ def build() -> None:
             "width": round(width, 1),
             "height": round(height, 1),
             "margin": MARGIN_KM,
+            "projection": proj.to_dict(),
             "owner": owner,
-            "county": county,
+            "prefecture": prefecture,
             "elev": elev,
             "elev_max": elev_max,
             "water": water,
             "relief": relief,
-            "cover": cover,
-            "pct": pct,
             "tables": tables,
-            "states": states_out,
-            "counties": [{"geoid": c["geoid"], "name": c["name"]} for c in counties],
+            "provinces": provinces_out,
+            # The browser's data model still calls the top-level divisions "states";
+            # for ChinaCiv that array holds the 31 mainland provinces. Both keys
+            # carry the same records so either name can be used.
+            "states": provinces_out,
+            "prefectures": prefectures_out,
             "rivers": rivers,
         },
     )
@@ -533,12 +501,12 @@ def build() -> None:
             "grid": grid.to_dict(),
             "projection": proj.to_dict(),
             "owner": owner,
-            "county": county,
-            "county_samples": county_samples,
-            "states": [s["fips"] for s in states],
-            "counties": [c["geoid"] for c in counties],
+            "prefecture": prefecture,
+            "pref_samples": pref_samples,
+            "provinces": [p["code"] for p in provinces],
+            "prefectures": [p["code"] for p in prefectures],
             "water": water,
-            "cover": cover,
-            "pct": pct,
+            "relief": relief,
+            "elev": elev,
         },
     )

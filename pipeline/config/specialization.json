@@ -1,0 +1,344 @@
+{
+  "version": "1.0",
+  "note": "城市与省份的特色标签，由真实统计数据按这里的规则算出。规则只做判定，不产出数字：每个标签都带着它成立时用的那些数（证据），界面上可以逐条查看来源与统计年份。缺数据的指标一律不参与判定——没有数据不等于达标。percentile_min 是在同一类地区之间比较（城市之间比城市，省份之间比省份）。单位约定：人口的规范单位是「万人」，所以 ratio_of=population 时 scale 取 1（专利 ÷ 人口 = 每万人专利数）。",
+  "rules": [
+    {
+      "id": "manufacturing",
+      "scope": "city",
+      "label": "制造业中心",
+      "emoji": "⚙️",
+      "civ": "Production",
+      "priority": 90,
+      "description": "第二产业增加值占地区生产总值的 40% 以上",
+      "conditions": [
+        {"metric": "gdp_secondary", "ratio_of": "gdp", "min": 0.4}
+      ],
+      "evidence": ["gdp_secondary", "gdp"]
+    },
+    {
+      "id": "manufacturing_province",
+      "scope": "province",
+      "label": "工业大省",
+      "emoji": "⚙️",
+      "civ": "Production",
+      "priority": 90,
+      "description": "第二产业增加值占地区生产总值的 45% 以上",
+      "conditions": [
+        {"metric": "gdp_secondary", "ratio_of": "gdp", "min": 0.45}
+      ],
+      "evidence": ["gdp_secondary", "gdp"]
+    },
+    {
+      "id": "service_hub",
+      "scope": "city",
+      "label": "服务业中心",
+      "emoji": "🏙️",
+      "civ": "Gold",
+      "priority": 60,
+      "description": "第三产业增加值占地区生产总值的 60% 以上",
+      "conditions": [
+        {"metric": "gdp_tertiary", "ratio_of": "gdp", "min": 0.6}
+      ],
+      "evidence": ["gdp_tertiary", "gdp"]
+    },
+    {
+      "id": "port_trade",
+      "scope": "city",
+      "label": "港口贸易城市",
+      "emoji": "⚓",
+      "civ": "Trade",
+      "priority": 95,
+      "description": "港口货物吞吐量排在首批 21 个城市的前 20%",
+      "conditions": [
+        {"metric": "port_throughput", "percentile_min": 0.8}
+      ],
+      "evidence": ["port_throughput"]
+    },
+    {
+      "id": "port_province",
+      "scope": "province",
+      "label": "港口大省",
+      "emoji": "⚓",
+      "civ": "Trade",
+      "priority": 95,
+      "description": "港口货物吞吐量排在 31 个省级行政区的前 20%",
+      "conditions": [
+        {"metric": "port_throughput", "percentile_min": 0.8}
+      ],
+      "evidence": ["port_throughput"]
+    },
+    {
+      "id": "aviation_hub",
+      "scope": "city",
+      "label": "航空枢纽",
+      "emoji": "✈️",
+      "civ": "Connectivity",
+      "priority": 85,
+      "description": "机场旅客吞吐量排在首批 21 个城市的前 20%",
+      "conditions": [
+        {"metric": "airport_passengers", "percentile_min": 0.8}
+      ],
+      "evidence": ["airport_passengers"]
+    },
+    {
+      "id": "rail_hub",
+      "scope": "city",
+      "label": "铁路枢纽",
+      "emoji": "🚄",
+      "civ": "Connectivity",
+      "priority": 80,
+      "description": "铁路营业里程排在首批 21 个城市的前 25%",
+      "conditions": [
+        {"metric": "railway_km", "percentile_min": 0.75}
+      ],
+      "evidence": ["railway_km"]
+    },
+    {
+      "id": "rail_province",
+      "scope": "province",
+      "label": "铁路枢纽省",
+      "emoji": "🚄",
+      "civ": "Connectivity",
+      "priority": 80,
+      "description": "铁路营业里程排在 31 个省级行政区的前 25%",
+      "conditions": [
+        {"metric": "railway_km", "percentile_min": 0.75}
+      ],
+      "evidence": ["railway_km"]
+    },
+    {
+      "id": "tech_innovation",
+      "scope": "city",
+      "label": "科技创新中心",
+      "emoji": "🔬",
+      "civ": "Science",
+      "priority": 88,
+      "description": "每万人拥有有效发明专利 30 件以上",
+      "conditions": [
+        {"metric": "patents", "ratio_of": "population", "scale": 1, "min": 30}
+      ],
+      "evidence": ["patents", "population"]
+    },
+    {
+      "id": "tech_province",
+      "scope": "province",
+      "label": "科技创新大省",
+      "emoji": "🔬",
+      "civ": "Science",
+      "priority": 88,
+      "description": "每万人拥有有效发明专利 20 件以上",
+      "conditions": [
+        {"metric": "patents", "ratio_of": "population", "scale": 1, "min": 20}
+      ],
+      "evidence": ["patents", "population"]
+    },
+    {
+      "id": "university_city",
+      "scope": "city",
+      "label": "高校之城",
+      "emoji": "🎓",
+      "civ": "Campus",
+      "priority": 84,
+      "description": "普通高等学校数排在首批 21 个城市的前 25%",
+      "conditions": [
+        {"metric": "universities", "percentile_min": 0.75}
+      ],
+      "evidence": ["universities"]
+    },
+    {
+      "id": "university_province",
+      "scope": "province",
+      "label": "高等教育大省",
+      "emoji": "🎓",
+      "civ": "Campus",
+      "priority": 84,
+      "description": "普通高等学校数排在 31 个省级行政区的前 25%",
+      "conditions": [
+        {"metric": "universities", "percentile_min": 0.75}
+      ],
+      "evidence": ["universities"]
+    },
+    {
+      "id": "tourism_city",
+      "scope": "city",
+      "label": "文旅城市",
+      "emoji": "🧳",
+      "civ": "Tourism",
+      "priority": 75,
+      "description": "旅游总收入占地区生产总值的 5% 以上",
+      "conditions": [
+        {"metric": "tourism_revenue", "ratio_of": "gdp", "min": 0.05}
+      ],
+      "evidence": ["tourism_revenue", "gdp"]
+    },
+    {
+      "id": "tourism_province",
+      "scope": "province",
+      "label": "旅游大省",
+      "emoji": "🧳",
+      "civ": "Tourism",
+      "priority": 75,
+      "description": "旅游总收入占地区生产总值的 5% 以上",
+      "conditions": [
+        {"metric": "tourism_revenue", "ratio_of": "gdp", "min": 0.05}
+      ],
+      "evidence": ["tourism_revenue", "gdp"]
+    },
+    {
+      "id": "grain_base",
+      "scope": "city",
+      "label": "粮食生产基地",
+      "emoji": "🌾",
+      "civ": "Food",
+      "priority": 78,
+      "description": "粮食产量排在首批 21 个城市的前 20%",
+      "conditions": [
+        {"metric": "grain_output", "percentile_min": 0.8}
+      ],
+      "evidence": ["grain_output"]
+    },
+    {
+      "id": "grain_province",
+      "scope": "province",
+      "label": "粮食主产区",
+      "emoji": "🌾",
+      "civ": "Food",
+      "priority": 78,
+      "description": "粮食产量排在 31 个省级行政区的前 20%",
+      "conditions": [
+        {"metric": "grain_output", "percentile_min": 0.8}
+      ],
+      "evidence": ["grain_output"]
+    },
+    {
+      "id": "energy_base",
+      "scope": "city",
+      "label": "能源基地",
+      "emoji": "⚡",
+      "civ": "Energy",
+      "priority": 82,
+      "description": "发电量排在首批 21 个城市的前 15%",
+      "conditions": [
+        {"metric": "electricity", "percentile_min": 0.85}
+      ],
+      "evidence": ["electricity"]
+    },
+    {
+      "id": "energy_province",
+      "scope": "province",
+      "label": "能源大省",
+      "emoji": "⚡",
+      "civ": "Energy",
+      "priority": 82,
+      "description": "发电量排在 31 个省级行政区的前 15%",
+      "conditions": [
+        {"metric": "electricity", "percentile_min": 0.85}
+      ],
+      "evidence": ["electricity"]
+    },
+    {
+      "id": "ecology_city",
+      "scope": "city",
+      "label": "生态之城",
+      "emoji": "🌲",
+      "civ": "Ecology",
+      "priority": 70,
+      "description": "森林覆盖率 45% 以上",
+      "conditions": [
+        {"metric": "forest_cover", "min": 45}
+      ],
+      "evidence": ["forest_cover"]
+    },
+    {
+      "id": "ecology_province",
+      "scope": "province",
+      "label": "生态大省",
+      "emoji": "🌲",
+      "civ": "Ecology",
+      "priority": 70,
+      "description": "森林覆盖率 45% 以上",
+      "conditions": [
+        {"metric": "forest_cover", "min": 45}
+      ],
+      "evidence": ["forest_cover"]
+    },
+    {
+      "id": "megacity",
+      "scope": "city",
+      "label": "人口中心",
+      "emoji": "👥",
+      "civ": "Population",
+      "priority": 50,
+      "description": "常住人口排在首批 21 个城市的前 15%",
+      "conditions": [
+        {"metric": "population", "percentile_min": 0.85}
+      ],
+      "evidence": ["population"]
+    },
+    {
+      "id": "affluent",
+      "scope": "city",
+      "label": "高收入城市",
+      "emoji": "💰",
+      "civ": "Wellbeing",
+      "priority": 65,
+      "description": "人均地区生产总值 15 万元以上",
+      "conditions": [
+        {"metric": "gdp_per_capita", "min": 150000}
+      ],
+      "evidence": ["gdp_per_capita"]
+    },
+    {
+      "id": "healthcare",
+      "scope": "city",
+      "label": "医疗中心",
+      "emoji": "🏥",
+      "civ": "Wellbeing",
+      "priority": 68,
+      "description": "每万人拥有医疗卫生机构床位 60 张以上",
+      "conditions": [
+        {"metric": "hospital_beds", "ratio_of": "population", "scale": 1, "min": 60}
+      ],
+      "evidence": ["hospital_beds", "population"]
+    },
+    {
+      "id": "culture_city",
+      "scope": "city",
+      "label": "文化产业中心",
+      "emoji": "🎭",
+      "civ": "Culture",
+      "priority": 72,
+      "description": "文化旅游相关产业增加值占地区生产总值的 3% 以上",
+      "conditions": [
+        {"metric": "gdp_tertiary_culture", "ratio_of": "gdp", "min": 0.03}
+      ],
+      "evidence": ["gdp_tertiary_culture", "gdp"]
+    },
+    {
+      "id": "water_city",
+      "scope": "city",
+      "label": "水资源丰富",
+      "emoji": "💧",
+      "civ": "Ecology",
+      "priority": 55,
+      "description": "水资源总量排在首批 21 个城市的前 20%",
+      "conditions": [
+        {"metric": "water_resources", "percentile_min": 0.8}
+      ],
+      "evidence": ["water_resources"]
+    },
+    {
+      "id": "agriculture_province",
+      "scope": "province",
+      "label": "农业大省",
+      "emoji": "🚜",
+      "civ": "Food",
+      "priority": 76,
+      "description": "第一产业增加值占地区生产总值的 10% 以上",
+      "conditions": [
+        {"metric": "gdp_primary", "ratio_of": "gdp", "min": 0.1}
+      ],
+      "evidence": ["gdp_primary", "gdp"]
+    }
+  ]
+}

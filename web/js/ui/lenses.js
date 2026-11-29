@@ -1,6 +1,6 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
-import { compact, esc } from "../format.js";
+import { esc, int } from "../format.js";
 import { lensScale } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
@@ -8,23 +8,25 @@ import { icon, glyph } from "./icon.js";
 export { glyph };
 
 // Whole numbers read as integers, but a real fractional value under 10 keeps 1–2 significant digits so a sparse
-// cell (0.34 people/km²) never shows as "0".
+// cell (0.34 %) never shows as "0".
 const intish = (v) =>
-  Number.isInteger(v) || Math.abs(v) >= 10 ? compact(v) : Math.abs(v) < 1 ? String(+v.toPrecision(1)) : v.toFixed(1);
+  Number.isInteger(v) ? int(v) : Math.abs(v) < 10 ? String(+v.toPrecision(3)) : int(v);
 
+// 图层数值已经是规范单位（万人、亿元、%…），所以只排版，不做「万/亿」缩写：
+// 缩写会二次缩放，12706 万人会变成「1.27万」。
 export function formatLensValue(lens, v) {
-  if (v == null || !Number.isFinite(v)) return "no data";
+  if (v == null || !Number.isFinite(v)) return "无数据";
+  const unit = lens.unit ? " " + lens.unit : "";
   switch (lens.format) {
-    case "category": return lens.categories?.[Math.round(v)]?.name ?? "no data";
-    case "usd": return "$" + compact(v);
-    case "pct": return (v * 100).toFixed(v < 0.1 ? 1 : 0) + "%";
-    case "int": return intish(v) + (lens.unit?.startsWith("people") ? " /km²" : lens.unit ? " " + lens.unit : "");
-    case "minutes": return v.toFixed(0) + " min";
-    case "years": return v.toFixed(1) + " yrs";
-    case "float": return (v < 10 ? v.toFixed(1) : compact(v)) + (lens.unit ? " " + lens.unit : "");
+    case "category": return lens.categories?.[Math.round(v)]?.name ?? "无数据";
+    case "usd": return int(v);
+    case "pct": return intish(v) + "%"; // 存的已经是百分数，不再乘 100
+    case "int": return intish(v) + unit;
+    case "minutes": return v.toFixed(0) + " 分钟";
+    case "years": return v.toFixed(1) + " 年";
+    case "float": return (v < 10 ? v.toFixed(1) : int(v)) + unit;
   }
-  if (lens.unit?.includes("$")) return "$" + compact(v);
-  return (v < 10 ? v.toFixed(1) : compact(v)) + (lens.unit?.startsWith("people") ? " /km²" : "");
+  return (v < 10 ? v.toFixed(1) : int(v)) + unit;
 }
 
 // A legend tick: the number alone (a long unit such as "adherents per 100 residents" is printed once on the legend's
@@ -50,7 +52,7 @@ export function lensValueAt(lens, t) {
   return d0 + t * (d1 - d0);
 }
 
-const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "Terrain" };
+const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "地形" };
 const RECENT_KEY = "civusa.recentLenses";
 const DEFAULT_RECENT = ["density", "income", "bachelors"];
 const BINS = 40;
@@ -97,22 +99,22 @@ export function initLensDock(opts) {
   const isActive = (l) => (l.id ?? null) === (active?.id ?? null);
   const quickBtn = (l) =>
     `<button class="lens-btn ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-      title="${esc(l.name)}${l.id ? " lens" : " (no lens)"}">${glyph(l, 15)}<span>${esc(l.name)}</span></button>`;
+      title="${esc(l.name)}${l.id ? " 图层" : "（未选择图层）"}">${glyph(l, 15)}<span>${esc(l.name)}</span></button>`;
 
   function renderQuick() {
     const row = [TERRAIN, ...recent.map((id) => byId.get(id)).filter(Boolean)];
     quick.innerHTML = row.map(quickBtn).join("");
     const inRow = !active || recent.includes(active.id);
     moreBtn.classList.toggle("active", !inRow);
-    moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? "Lenses" : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
-    moreBtn.title = "All lenses (L cycles)";
+    moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? "图层" : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
+    moreBtn.title = "全部图层（L 键循环切换）";
     moreBtn.hidden = !lenses.length;
   }
 
   function renderPicker() {
     const groups = [...(lensFile?.groups || [])];
     const known = new Set(groups.map((g) => g.id));
-    if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "Other" });
+    if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "其他" });
     const tile = (l) => `<button class="lp-tile ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
         title="${esc(l.description || l.name)}">
         <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
@@ -120,9 +122,9 @@ export function initLensDock(opts) {
       </button>`;
     const sec = (g, items) => !items.length ? "" : `<section class="lp-group"><h4>${icon(g.icon || `g-${g.id}`, "", { size: 14 })}${esc(g.name)}</h4>
         <div class="lp-tiles">${items.map(tile).join("")}</div></section>`;
-    picker.innerHTML = `<div class="lp-head"><span>Choose a lens</span><button class="icon-btn lp-close" aria-label="Close lens picker">${icon("close", "✕", { size: 12 })}</button></div>
+    picker.innerHTML = `<div class="lp-head"><span>选择数据图层</span><button class="icon-btn lp-close" aria-label="关闭图层选择">${icon("close", "✕", { size: 12 })}</button></div>
       <div class="lp-body">
-      ${sec({ id: "base", name: "Base map", icon: "terrain" }, [TERRAIN])}
+      ${sec({ id: "base", name: "底图", icon: "terrain" }, [TERRAIN])}
       ${groups.map((g) => sec(g, lenses.filter((l) => (g.id === "__other" ? !known.has(l.group) : l.group === g.id)))).join("")}
       </div>`;
   }
@@ -239,8 +241,8 @@ export function initLensDock(opts) {
     legend.hidden = false;
     legend.innerHTML = `
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Show the full legend" title="Details">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Turn the lens off (back to terrain)" title="Back to terrain">${icon("close", "✕", { size: 11 })}</button></div>
+        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
+        <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="${esc(l.name)} categories: click one to show only it">${sw}</div>
@@ -294,11 +296,11 @@ export function initLensDock(opts) {
     legend.hidden = false;
     legend.innerHTML = `
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Show the full legend" title="Details">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Turn the lens off (back to terrain)" title="Back to terrain">${icon("close", "✕", { size: 11 })}</button></div>
+        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
+        <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
-      <div class="lg-scale" role="slider" tabindex="0" aria-label="Highlight a range of ${esc(l.name)} values. Hover or drag; arrow keys move the highlight, Escape clears it."
+      <div class="lg-scale" role="slider" tabindex="0" aria-label="高亮 ${esc(l.name)} 的某个数值区间。悬停或拖动；方向键移动高亮区间，Esc 清除。"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <canvas class="lg-hist" aria-hidden="true"></canvas>
         <div class="ramp" style="background:linear-gradient(90deg, ${l.ramp.map(esc).join(",")})"><div class="band-mark" hidden></div></div>
@@ -354,7 +356,7 @@ export function initLensDock(opts) {
     if (!mark || !active) return;
     if (!band) {
       mark.hidden = true;
-      hint.textContent = "Hover or drag the scale to show only that range";
+      hint.textContent = "悬停或拖动色阶，只看某个区间";
       hint.classList.remove("on");
     } else {
       const a = Math.max(0, band[0]), b = Math.min(1, band[1]);

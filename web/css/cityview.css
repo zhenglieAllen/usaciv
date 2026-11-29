@@ -428,3 +428,21 @@ button.cv-cmp-n:hover { color: #fff3cf; text-decoration-color: var(--gold); }
   .cv-tabs button { flex: 1 1 auto; padding: 5px 4px; }
   .cv-tabs button:not(.on) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* ---------- China: the specialisation cards and the wider comparison table ---------- */
+.cv-specs { display: flex; flex-direction: column; gap: 8px; }
+.cv-spec { padding: 8px 10px; border: 1px solid rgba(201,164,92,.22); border-radius: 6px; background: rgba(201,164,92,.06); }
+.cv-spec.primary { border-color: rgba(201,164,92,.55); background: rgba(201,164,92,.13); }
+.cv-spec-h { display: flex; align-items: baseline; gap: 7px; }
+.cv-spec-h b { font: 14px var(--serif); color: var(--gold-bright, #f3dc9c); }
+.cv-spec-e { font-size: 15px; line-height: 1; }
+.cv-spec-civ { margin-left: auto; font-size: 10px; color: var(--ink-dim, #b9ab8a); white-space: nowrap; }
+.cv-spec-d { margin: 3px 0 0; font-size: 11px; color: var(--ink-dim, #b9ab8a); }
+.cv-spec-ev { margin: 6px 0 0; padding-left: 16px; font-size: 11.5px; line-height: 1.5; }
+.cv-spec-ev li { margin: 2px 0; }
+.cv-spec-src { color: var(--ink-dim, #b9ab8a); font-size: 10.5px; }
+
+.cv-cmp-scroll { overflow-x: auto; }
+.cv-cmp.cn { min-width: 580px; }
+.cv-cmp.cn .cv-cmp-r { grid-template-columns: minmax(0, 1.1fr) repeat(9, minmax(0, 1fr)); }
+.cv-rank.txt .cv-medal { border-radius: 8px; min-width: 0; height: 30px; padding: 0 9px; font-size: 12px; background: linear-gradient(180deg, #f6dc96, #b4872f); }

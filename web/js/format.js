@@ -1,27 +1,63 @@
 export function compact(n) {
   if (n == null || Number.isNaN(n)) return "–";
   const a = Math.abs(n);
-  if (a >= 1e12) return (n / 1e12).toFixed(a >= 1e13 ? 1 : 2) + "T";
-  if (a >= 1e9) return (n / 1e9).toFixed(a >= 1e11 ? 0 : 1) + "B";
-  if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e8 ? 0 : 1) + "M";
-  if (a >= 1e3) return (n / 1e3).toFixed(a >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "K";
+  // Chinese scale: 亿 / 万. Below 万 the plain number is the clearest.
+  if (a >= 1e8) return trim(n / 1e8) + "亿";
+  if (a >= 1e4) return trim(n / 1e4) + "万";
   return String(Math.round(n));
 }
 
-export const money = (n) => (n == null ? "–" : "$" + compact(n));
-export const dollars = (n) => (n == null ? "–" : "$" + Math.round(n).toLocaleString("en-US"));
-export const int = (n) => (n == null ? "–" : Math.round(n).toLocaleString("en-US"));
+const trim = (x) => String(Math.round(x * 100) / 100);
+
+export const money = (n) => (n == null ? "–" : int(n));
+export const dollars = (n) => (n == null ? "–" : int(n));
+export const int = (n) => (n == null ? "–" : Math.round(n).toLocaleString("zh-CN"));
 export const pct = (x, d = 1) => (x == null ? "–" : (x * 100).toFixed(d) + "%");
 
 export function yieldValue(y, v) {
-  return y.unit === "usd" ? money(v) : compact(v);
+  // 未获取 ≠ 0：没有统计到的指标显示「未获取」，不显示一个看起来像 0 的数字。
+  // 数值已经是规范单位（万人、亿元…），所以这里只排版，不再做「万/亿」缩写——
+  // 缩写会二次缩放：12706 万人会被写成「1.27万」。
+  if (v == null) return "未获取";
+  return int(v);
 }
 
+// 人口已经是「万人」，同样只排版不缩写；单位由调用方补上。
 export function popShort(n) {
-  if (n >= 1e7) return Math.round(n / 1e6) + "M";
-  if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
-  return Math.round(n / 1e3) + "K";
+  if (n == null || Number.isNaN(n)) return "未获取";
+  return int(n);
 }
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/**
+ * 一个已经换算成规范单位的数值，排版成中文习惯的「万 / 亿 + 单位」。
+ *
+ * 规范单位里的值已经带了一次缩放，再缩写一次就是二次缩放（140629.52 万人写成
+ * 「14.06万」会读成 14.06 万万人）。所以这里换算回基数单位，再按中文习惯选一档：
+ * 140629.52 万人 → 「14.06 亿人」，1340312.93 亿元 → 「134.03 万亿元」。
+ *
+ * @param {number|null} v 规范单位下的数值
+ * @param {string} unit 单位标签，如「万人」「亿元」「件」「所」「公里」「%」
+ */
+export function cnValue(v, unit) {
+  if (v == null || Number.isNaN(v)) return "–";
+  if (!unit) return int(v);
+  if (unit === "%") return trim2(v) + "%";
+  // 「万人」→ 基数 人、缩放 万；「亿千瓦时」→ 基数 千瓦时、缩放 亿；「元/人」没有前缀。
+  const prefix = /^[万亿]/.test(unit) ? unit[0] : "";
+  const base = prefix ? unit.slice(1) : unit;
+  const factor = prefix === "亿" ? 1e8 : prefix === "万" ? 1e4 : 1;
+  const inBase = v * factor;
+  const a = Math.abs(inBase);
+  if (a >= 1e12) return trim2(inBase / 1e12) + " 万亿" + base;
+  if (a >= 1e8) return trim2(inBase / 1e8) + " 亿" + base;
+  if (a >= 1e4) return trim2(inBase / 1e4) + " 万" + base;
+  return trim2(inBase) + " " + base;
+}
+
+const trim2 = (x) => {
+  const r = Math.round(x * 100) / 100;
+  return Number.isInteger(r) ? String(r) : r.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+};

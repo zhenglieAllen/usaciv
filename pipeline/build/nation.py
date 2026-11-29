@@ -1,0 +1,225 @@
+"""nation.json — the national yield board, built from the Civilization mapping.
+
+The mapping itself lives in `pipeline/config/civ_mapping.json`, a hand-edited data
+file: which Chinese statistic becomes which Civilization attribute. Nothing about
+the mapping is written into the rendering code — the browser reads the yields
+array that this builder produces, so changing the mapping is a one-file change.
+
+Where a national figure comes from, in order of preference:
+
+1. **the published national figure** — `pipeline/config/nation.json` holds what
+   《中华人民共和国国民经济和社会发展统计公报》 and the ministries published for
+   the country as a whole, each with its unit, statistical year and source;
+2. **the sum of the provinces** — and only when every one of the 31 provinces
+   carries the metric. A "national" total that silently covers half the country
+   is not a national figure, so it stays `null` instead.
+
+Two more rules apply:
+
+* a metric that nobody published stays `null` — "not measured" is not zero;
+* a metric whose provinces disagree about the statistical year is not summed at
+  all (see `stats.sum_canonical`), because a total nobody could cite is worse
+  than no total.
+"""
+
+from __future__ import annotations
+
+import json
+
+from ..core.paths import CONFIG
+from ..core.stats import canonical_record, load_config, sum_canonical
+from ..core.store import load_interim, write_web
+
+REQUIRES = ["_world"]
+PRODUCES = ["nation.json", "civ_mapping.json"]
+
+#: The metrics the national board shows as a number of their own.
+NATIONAL_METRICS = (
+    "population",
+    "gdp",
+    "gdp_per_capita",
+    "gdp_primary",
+    "gdp_secondary",
+    "gdp_tertiary",
+    "grain_output",
+    "electricity",
+    "patents",
+    "rnd_spend",
+    "universities",
+    "university_students",
+    "tourism_revenue",
+    "port_throughput",
+    "airport_passengers",
+    "railway_km",
+    "hsr_km",
+    "road_km",
+    "forest_cover",
+    "urbanization_rate",
+    "per_capita_income",
+    "water_resources",
+    "employed",
+    "unemployment",
+)
+
+
+def load_mapping() -> dict:
+    """The hand-written Civilization mapping (pipeline/config/civ_mapping.json)."""
+    return json.loads((CONFIG / "civ_mapping.json").read_text(encoding="utf-8"))
+
+
+def build() -> None:
+    mapping = load_mapping()
+    world = load_interim("_world")
+    stat = load_config("provinces")  # {"<adcode>": {metric: record}}
+    nat_stat = load_config("nation")  # {metric: record} — the published national figures
+    rows = [stat.get(code, {}) for code in world["provinces"]]
+
+    def published(metric: str) -> dict | None:
+        """The national figure for a metric, from the national source, or None."""
+        rec = nat_stat.get(metric)
+        if not isinstance(rec, dict) or rec.get("value") is None:
+            return None
+        return rec
+
+    def summed(metric: str) -> dict | None:
+        """The national figure for a metric, as the sum of the provinces — only when
+        every province carries it, and only when the metric can be added up at all."""
+        total, unit, y = sum_canonical(rows, metric, require_all=True)
+        if total is None:
+            return None
+        return {
+            "value": total,
+            "unit": unit,
+            "year": y,
+            "source": "各省市《国民经济和社会发展统计公报》合计",
+            "url": "",
+            "verified": False,
+            "note": "由 31 个省级单位的同口径数字相加得到",
+        }
+
+    def national(metric: str) -> dict | None:
+        """The national record for a metric: the published one, else the province sum."""
+        rec = published(metric)
+        if rec is not None:
+            return canonical_record(rec, metric) or rec
+        return summed(metric)
+
+    # The national totals and their units, years and sources.
+    nation = {}
+    years = set()
+    records = {}
+    for key in NATIONAL_METRICS:
+        rec = national(key)
+        records[key] = rec
+        nation[key] = rec["value"] if rec else None
+        nation[f"{key}_unit"] = rec.get("unit") if rec else None
+        nation[f"{key}_year"] = rec.get("year") if rec else None
+        if rec and rec.get("year"):
+            years.add(rec["year"])
+
+    # The national per-capita figure: the published one, or the national GDP divided
+    # by the national population — the two totals must be of the same year to be
+    # divided at all.
+    if nation["gdp_per_capita"] is None and nation["gdp"] is not None and nation["population"]:
+        if nation["gdp_year"] == nation["population_year"]:
+            nation["gdp_per_capita"] = round(nation["gdp"] / nation["population"] * 1e4, 1)
+            nation["gdp_per_capita_unit"] = "元/人"
+            nation["gdp_per_capita_year"] = nation["gdp_year"]
+
+    # The three sectors of the national economy.
+    by_industry = {}
+    for key in ("gdp_primary", "gdp_secondary", "gdp_tertiary"):
+        rec = national(key)
+        by_industry[key] = {
+            "value": rec["value"] if rec else None,
+            "unit": rec.get("unit") if rec else None,
+            "year": rec.get("year") if rec else None,
+        }
+
+    # The national Civilization attributes. A yield whose metric can be summed takes
+    # the national total; a yield that only exists as a published percentage (the
+    # forest cover) takes the published national figure; a yield that is a composite
+    # of city attributes (民生, 城市特色) has no national value at all.
+    nat_yields = {}
+    for y in mapping["yields"]:
+        metric = y.get("metric")
+        if not y.get("national") or not metric:
+            nat_yields[y["key"]] = None
+            continue
+        if y.get("summable"):
+            rec = national(metric)
+            nat_yields[y["key"]] = rec["value"] if rec else None
+        else:
+            rec = published(metric)
+            nat_yields[y["key"]] = rec["value"] if rec else None
+
+    nat_year = sorted(years)[-1] if years else None
+    nation_doc = {
+        "population": nation["population"],
+        "population_unit": nation["population_unit"],
+        "population_year": nation["population_year"],
+        "gdp": nation["gdp"],
+        "gdp_unit": nation["gdp_unit"],
+        "gdp_year": nation["gdp_year"],
+        "gdp_per_capita": nation["gdp_per_capita"],
+        "gdp_per_capita_unit": nation["gdp_per_capita_unit"],
+        "gdp_per_capita_year": nation["gdp_per_capita_year"],
+        "growth": None,
+        "growth_years": None,
+        "unemployment": nation["unemployment"],
+        "employed": nation["employed"],
+        "jobs": {},
+        "yields": nat_yields,
+        "gdp_by_industry": {k: v["value"] for k, v in by_industry.items()},
+        "gdp_industry_units": {k: v["unit"] for k, v in by_industry.items()},
+        # Every national figure with its unit, statistical year and source, so that
+        # the panel can show where a number came from.
+        "records": {k: v for k, v in records.items() if v},
+    }
+
+    yields = []
+    for y in mapping["yields"]:
+        yields.append(
+            {
+                "key": y["key"],
+                "icon": y["icon"],
+                "emoji": y.get("emoji"),
+                "label": y["label"],
+                "color": y["color"],
+                "unit": y["unit"],
+                "unit_label": y.get("unit_label"),
+                "civ": y["civ"],
+                "metric": y["metric"],
+                "national": bool(y.get("national")),
+                "description": y["description"],
+            }
+        )
+
+    industries = {k: v["label"] for k, v in mapping.get("industries", {}).items()}
+    gdp_industries = dict(industries)
+
+    doc = {
+        "vintage": str(nat_year) if nat_year else None,
+        "year": nat_year,
+        "gdp_vintage": str(nation["gdp_year"]) if nation["gdp_year"] else None,
+        "name": mapping.get("nation", {}).get("name", "中国"),
+        "en": mapping.get("nation", {}).get("en", "China"),
+        "nation": nation_doc,
+        "yields": yields,
+        "industries": industries,
+        "gdp_industries": gdp_industries,
+        "mapping_version": mapping.get("version"),
+    }
+    write_web("nation.json", doc)
+    write_web("civ_mapping.json", mapping)
+
+    missing = [k for k in ("population", "gdp") if nation_doc[k] is None]
+    have = sum(1 for v in nat_yields.values() if v is not None)
+    print(
+        f"    national year {nat_year}; {have}/{len(nat_yields)} Civilization attributes with a value"
+        + (f"; still missing: {', '.join(missing)}" if missing else "")
+    )
+
+
+if __name__ == "__main__":
+    build()

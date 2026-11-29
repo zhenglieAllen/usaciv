@@ -23,19 +23,19 @@
 //   1. Texture: one world-anchored repeating pattern per texture family (grass strokes, canopy dapples, sand
 //      ripples, rock speckle, marsh streaks, snow), filled through one Path2D of hexes per family.
 //   2. Fields: cropland is one world-anchored patchwork pattern (big fields, furrows, windbreaks), so fields run on
-//      across neighbouring hexes. Its orientation follows the survey grid: west of ~82.5°W the fields are squared
-//      to the meridians (the township-and-range grid), rotated per 3° band by the projection's convergence; in the
-//      East each ~280 km region gets its own irregular direction.
+//      across neighbouring hexes. Its orientation follows the survey grid: in the north-east plains and in Xinjiang
+//      the fields are squared to the meridians (the 垄作 grid), rotated per 3° band by the projection's convergence;
+//      elsewhere each ~280 km region gets its own irregular direction.
 //   3. Stamps: every piece of art is a sprite (render/art/sprites.js) painted once per (kind, variant, zoom
 //      bucket) in "R units" (1 unit = the hex radius) and blitted with drawImage. Ground-level stamps (pastures,
 //      marsh pools, centre pivots) go first; upright stamps (trees, hills, mountains, houses) are then sorted by
 //      their base line so nearer things overlap farther ones, also across cells.
 //   Relief is composed per cell, not stamped once: 1–3 jittered, rescaled massifs or mounds, plus "bridge"
 //   stamps on the edges shared with neighbours of the same relief so ranges run on across hexes. Wooded hills
-//   are earthy mounds strung along the local ridge direction (Appalachian Valley-and-Ridge) with single trees on
-//   their crests and flanks; desert ranges are grey-brown fault-block mountains, lined up north–south and broken
-//   by sage basins in the Great Basin; snow follows the highest sample (elev_max); mesas and buttes only appear on
-//   the Colorado Plateau between 1,400 and 2,400 m.
+//   are earthy mounds strung along the local ridge direction with single trees on their crests and flanks;
+//   desert ranges are grey-brown fault-block mountains, lined up north–south and broken by sage basins in the
+//      interior basins (塔里木 / 柴达木 / 准噶尔); snow follows the highest sample (elev_max); mesas and buttes only
+//      appear on the 黄土高原 between 700 and 1,900 m.
 //   Sprites are never mirrored: the light always comes from the upper left, so variety comes from variants,
 //   jitter, scale and composition instead.
 //   LOD: far = texture, fields, mountains, hills and one clump per forest; mid = + marsh, suburbs, sparse scrub;
@@ -43,8 +43,8 @@
 //   windows, cattails) also scales with the sprite's pixel size.
 //   Everything is deterministic per cell (hash01(cell, salt)), so tiles never shimmer between renders.
 //
-// Geography: lon/lat come from the world projection (world.json `projection` {min_x, max_y, margin} when present,
-// else the constants of the shipped grid). Worlds without one (the dev gallery) fall back to hash-based choices.
+// Geography: lon/lat come from the world projection (world.json `projection`: min_x, max_y, margin and the Albers
+// parameters lat1/lat2/lat0/lon0). Worlds without one (the dev gallery) fall back to hash-based choices.
 import { hash01 } from "../../hex.js";
 import { COVER } from "../../terrain.js";
 import { FOREIGN } from "../../world.js";
@@ -371,23 +371,34 @@ function speckle(g, S, r, n, dark, light) {
 // --- geography (lon/lat of a cell) ---------------------------------------------------------------------------------
 
 // Albers equal-area conic of the pipeline (pipeline/core/geo.py Albers + MapProjection); keep in sync.
+// The parameters come from world.json `projection` (China: CGCS2000 — standard parallels 25°N/47°N,
+// latitude of origin 35°N, central meridian 105°E), so the browser and the pipeline always agree.
 const RAD = Math.PI / 180;
-const ALBERS = (() => {
-  const RE = 6371.0088, p1 = 29.5 * RAD, p2 = 45.5 * RAD, p0 = 37.5 * RAD;
+const RE_EARTH = 6371.0088;
+const ALBERS_DEFAULT = { lat1: 25, lat2: 47, lat0: 35, lon0: 105 };
+const albersCache = new WeakMap();
+
+/** The Albers constants of a world, built from its projection parameters (or the Chinese defaults). */
+function albersFor(w) {
+  const p = (w.raw && w.raw.projection) || ALBERS_DEFAULT;
+  let a = albersCache.get(w);
+  if (a) return a;
+  const p1 = (p.lat1 ?? ALBERS_DEFAULT.lat1) * RAD;
+  const p2 = (p.lat2 ?? ALBERS_DEFAULT.lat2) * RAD;
+  const p0 = (p.lat0 ?? ALBERS_DEFAULT.lat0) * RAD;
   const n = (Math.sin(p1) + Math.sin(p2)) / 2;
   const c = Math.cos(p1) ** 2 + 2 * n * Math.sin(p1);
-  return { RE, n, c, rho0: (RE * Math.sqrt(c - 2 * n * Math.sin(p0))) / n, lon0: -96 };
-})();
-// The shipped grid's projection (data/interim/_world.json), used when world.json does not carry `projection`.
-const SHIPPED_PROJ = { min_x: -2350.109311515341, max_y: 1559.2228881834299, margin: 200, grid: [25, 117, 90] };
+  a = { RE: RE_EARTH, n, c, rho0: (RE_EARTH * Math.sqrt(c - 2 * n * Math.sin(p0))) / n, lon0: p.lon0 ?? ALBERS_DEFAULT.lon0 };
+  albersCache.set(w, a);
+  return a;
+}
 const geoTables = new WeakMap();
 
 function geoTable(w) {
   let t = geoTables.get(w);
   if (t === undefined) {
-    const raw = w.raw, g = w.grid, sp = SHIPPED_PROJ;
-    const p = raw.projection
-      || (raw.margin === sp.margin && g.R === sp.grid[0] && g.cols === sp.grid[1] && g.rows === sp.grid[2] ? sp : null);
+    const g = w.grid;
+    const p = (w.raw && w.raw.projection) || null;
     t = p ? { p, lon: new Float32Array(g.size).fill(NaN), lat: new Float32Array(g.size) } : null;
     geoTables.set(w, t);
   }
@@ -398,7 +409,7 @@ function geoTable(w) {
 function geo(w, i) {
   const t = geoTable(w);
   if (t && Number.isNaN(t.lon[i])) {
-    const { RE, n, c, rho0, lon0 } = ALBERS;
+    const { RE, n, c, rho0, lon0 } = albersFor(w);
     const X = w.grid.cx(i) + t.p.min_x - t.p.margin, Y = t.p.max_y + t.p.margin - w.grid.cy(i);
     const dy = rho0 - Y, rho = Math.hypot(X, dy);
     const s = (c - ((rho * n) / RE) ** 2) / (2 * n);
@@ -408,28 +419,36 @@ function geo(w, i) {
   return t;
 }
 
-/** Colorado Plateau (canyon country): the only place mesas and buttes are drawn. */
+/** 黄土高原 (the Loess Plateau): tableland country — the only place mesas and buttes are drawn. */
 function onPlateau(w, i) {
   const e = w.raw.elev[i];
-  if (e < 1400 || e > 2400) return false; // tablelands, not the high ranges or the low desert
+  if (e < 700 || e > 1900) return false; // tablelands, not the high ranges or the low desert
   const t = geo(w, i);
   if (!t) return hash01(i, 97) < 0.5; // synthetic worlds (the dev gallery): some high desert
   const lon = t.lon[i], lat = t.lat[i];
-  return lat > 35.8 && lat < 38.6 && lon > -112.6 && lon < -107.8;
+  return lat > 33.5 && lat < 41.0 && lon > 100.0 && lon < 113.5;
 }
 
-/** The Great Basin (Nevada, western Utah, eastern Oregon and California): basin-and-range country. */
+/** The interior basins (塔里木 / 柴达木 / 准噶尔): basin-and-range country. */
 function inGreatBasin(w, i) {
   const t = geo(w, i);
   if (!t) return false;
   const lon = t.lon[i], lat = t.lat[i];
-  return lat > 36.2 && lat < 43.6 && lon > -120.3 && lon < -111.8;
+  // 塔里木盆地
+  if (lon > 75.0 && lon < 91.0 && lat > 36.0 && lat < 42.5) return true;
+  // 柴达木盆地
+  if (lon > 92.5 && lon < 99.5 && lat > 35.0 && lat < 39.0) return true;
+  // 准噶尔盆地
+  if (lon > 81.0 && lon < 89.0 && lat > 44.0 && lat < 47.5) return true;
+  return false;
 }
 
-/** Centre-pivot irrigation belongs to the dry High Plains and the West (west of ~98°W). */
+/** Centre-pivot irrigation belongs to the dry West (Xinjiang) and the north-east plains. */
 function pivotCountry(w, i) {
   const t = geo(w, i);
-  return !t || t.lon[i] < -98;
+  if (!t) return true;
+  const lon = t.lon[i], lat = t.lat[i];
+  return lon < 100.0 || (lon > 127.0 && lat > 43.0);
 }
 
 // --- 2. cropland patchwork ----------------------------------------------------------------------------------------
@@ -448,12 +467,13 @@ function isFieldCell(w, i, Rpx) {
 /** Field orientation region of a cell: {key, ang (rad), ox, oy (km pattern offset)}. */
 function fieldRegion(w, i) {
   const t = geo(w, i);
-  if (t && t.lon[i] < -82.5) {
-    // Township-and-range country: fields squared to the meridians. Rotating north by the Albers convergence
-    // n·(lon − lon0) per 3° band keeps them aligned with the real section lines.
-    const band = Math.floor((t.lon[i] + 130) / 3);
-    const lonMid = band * 3 - 130 + 1.5;
-    return { key: `p${band}`, ang: -ALBERS.n * (lonMid - ALBERS.lon0) * RAD, ox: band * 37.3, oy: band * 23.9 };
+  // 垄作 country: the north-east plains and Xinjiang — fields squared to the meridians. Rotating north by the
+  // Albers convergence n·(lon − lon0) per 3° band keeps them aligned with the real field grid.
+  if (t && ((t.lon[i] > 121.5 && t.lat[i] > 40.0) || t.lon[i] < 90.0)) {
+    const band = Math.floor((t.lon[i] + 180) / 3);
+    const lonMid = band * 3 - 180 + 1.5;
+    const a = albersFor(w);
+    return { key: `p${band}`, ang: -a.n * (lonMid - a.lon0) * RAD, ox: band * 37.3, oy: band * 23.9 };
   }
   // Metes-and-bounds country (or no projection): an irregular direction per ~280 km region.
   const bx = Math.floor(w.grid.cx(i) / 280), by = Math.floor(w.grid.cy(i) / 280);
@@ -645,7 +665,7 @@ const NV_MTN = 12, NV_HILL = 12, NV_RIDGE = 4, NV_MESA = 6;
 
 // Ridge directions on screen (rad; 0 = east, negative = rising to the north-east), already foreshortened.
 const RIDGE_ANG = [-0.9, -0.72, -0.54, -0.37, -0.2, -0.04, 0.12];
-const RIDGE_BIAS = -0.45; // SW–NE, the trend of the Appalachians, used where the terrain gives no clear direction
+const RIDGE_BIAS = -0.45; // SW–NE, the trend of the north-east ranges, used where the terrain gives no clear direction
 
 function planCell(env, i) {
   const { w, R, lod } = env;
@@ -680,7 +700,7 @@ function planCell(env, i) {
   const near = atLeast(lod, "near"), mid = atLeast(lod, "mid"), close = lod === "close";
   const c = { w, i, h, vary, up, rel, cv, elev, alpine, isForest, forestPct, desert, snowy, near, lod, city, bridges: env.bridges };
 
-  // Basin and range: in the Great Basin about a third of the "mountain" hexes are drawn as the basin between two
+  // Basin and range: in the interior basins about a third of the "mountain" hexes are drawn as the basin between two
   // ranges (sage flats and a dry lake), so the ranges read as separate north–south ridges, not a carpet of peaks.
   if (rel >= 2 && desert && !snowy && !city && inGreatBasin(w, i) && h(61) < 0.32) {
     flat("cracks", "", vary(62, 6), (h(63) - 0.5) * 0.3, (h(64) - 0.5) * 0.3, 0.7 + h(65) * 0.3);
@@ -828,7 +848,7 @@ function planMountains(c) {
     const style = mtnStyle(c, plateau);
     const basin = desert && !snowy && inGreatBasin(w, i);
     const jx = (h(1) - 0.5) * 0.5, jy = (h(2) - 0.5) * 0.22;
-    // Great Basin ranges vary more in size and line up north–south; elsewhere massifs cluster side by side.
+    // Interior-basin ranges vary more in size and line up north–south; elsewhere massifs cluster side by side.
     const f0 = basin ? 0.6 + h(5) * 0.55 : 0.8 + h(5) * 0.3;
     up("mtn", style, vary(4, NV_MTN), jx * (basin ? 0.5 : 1), (basin ? 0.02 : 0.26) + jy, f0 * hf);
     const extra = lod === "far" ? 0 : h(8) < 0.3 ? 0 : h(8) < 0.78 ? 1 : 2;
@@ -1248,8 +1268,8 @@ function paintTree(g, upx, v, kind) {
 
 // --- mountains ---------------------------------------------------------------------------------------------------
 
-// Rock palettes. arid = Great Basin fault-block ranges (grey-brown, sage on the lower slopes, no snow);
-// desert = the red rock of the Colorado Plateau (faint bedding only, so nothing reads as a striped pyramid).
+// Rock palettes. arid = interior-basin fault-block ranges (grey-brown, sage on the lower slopes, no snow);
+// desert = the red rock of the loess tablelands (faint bedding only, so nothing reads as a striped pyramid).
 const MTN = {
   rock: { lit: "#b9a990", lit2: "#8d7d68", sh: "#5f5246", sh2: "#43392f", line: "#2a2119", snow: 0, h: 0.95 },
   rocksnow: { lit: "#aea89f", lit2: "#837c72", sh: "#5b5752", sh2: "#3d3a37", line: "#24211e", snow: 0.42, h: 1.02 },
@@ -1416,7 +1436,7 @@ function drawPeak(g, p, S, r, px) {
 }
 
 /**
- * Colorado Plateau tablelands. "mesa": a broad table (sometimes with a butte standing off it); "butte": a narrow
+ * Loess tablelands. "mesa": a broad table (sometimes with a butte standing off it); "butte": a narrow
  * tower. Both: a flat caprock top, sheer cliffs (lit front face, shaded side face, vertical fluting, a dark caprock
  * lip) standing on a concave talus skirt that fans out onto the ground.
  */

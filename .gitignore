@@ -10,3 +10,11 @@ __pycache__/
 out/
 dist/
 usaciv.zip
+
+# 转换 USACiv 时隔离起来的美国专属源码；上游版本仍在 main 分支里，不入库
+.us-quarantine/
+# 本地调试产物
+.playwright-mcp/
+.ruff_cache/
+# 抓取统计公报时留下的文本草稿
+hefei_text.json

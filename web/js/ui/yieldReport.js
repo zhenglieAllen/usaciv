@@ -3,96 +3,123 @@
 //
 // The first half is pure data (statDefs, buildReport): plain objects from nation.json, states.json, cities.json and
 // lenses.json, no DOM, so it is easy to check from the console (`window.__app.reports`). The second half renders.
-import { compact, dollars, esc, int, money, pct } from "../format.js";
-import { hasIcon } from "../icons.js";
+import { cnValue, esc, int, pct } from "../format.js";
 import { icon, glyph } from "./icon.js";
-import { DISTRICT_ICON } from "./infoPanel.js";
 
-export const METRO_MIN = 250000; // metros in growth / specialisation / per-person rankings
-export const BIG_METRO_MIN = 500000; // metros in the unemployment rankings
 const TOP = 8;
 const GDP_ROWS = 8; // industries shown before "Show all"
 // A related map lens for some reports (shown only when lenses.json has it). These are related measures, not the
-// report's own total, and the button says so.
-const LENS_FOR = { population: "density", gold: "income", food: "farmland", unemployment: "poverty" };
+// report's own total, and the button says so. The lens ids are the ones pipeline/config/civ_mapping.json defines.
+const LENS_FOR = {
+  population: "population",
+  gold: "gdp",
+  production: "industry",
+  science: "science",
+  campus: "universities",
+  culture: "culture",
+  tourism: "tourism",
+  food: "agriculture",
+  energy: "energy",
+  trade: "ports",
+  connectivity: "railway",
+  ecology: "forest",
+  unemployment: "urbanization",
+};
 // The advisor dashboard (ext/advisors) that explores each report further; `industry` preselects the Economy
 // advisor's specialisation ranking. Buttons show only when the advisors extension is installed.
 const ADVISOR_FOR = {
-  population: [{ id: "people", label: "People" }],
-  gold: [{ id: "economy", label: "Economy" }],
-  food: [{ id: "land", label: "Land" }, { id: "economy", label: "Economy (farming)", industry: "agriculture" }],
-  production: [{ id: "economy", label: "Economy (manufacturing)", industry: "manufacturing" }, { id: "energy", label: "Energy & Resources" }],
-  science: [{ id: "knowledge", label: "Knowledge" }],
-  culture: [{ id: "economy", label: "Economy (arts)", industry: "arts" }],
-  unemployment: [{ id: "prosperity", label: "Prosperity" }],
+  population: [{ id: "people", label: "人口顾问" }],
+  gold: [{ id: "economy", label: "经济顾问" }],
+  food: [{ id: "land", label: "土地顾问" }, { id: "economy", label: "经济顾问（农业）", industry: "agriculture" }],
+  production: [{ id: "economy", label: "经济顾问（工业）", industry: "manufacturing" }, { id: "energy", label: "能源顾问" }],
+  science: [{ id: "knowledge", label: "科技顾问" }],
+  culture: [{ id: "economy", label: "经济顾问（文旅）", industry: "arts" }],
+  energy: [{ id: "energy", label: "能源顾问" }],
+  tourism: [{ id: "culture", label: "文旅顾问" }],
+  trade: [{ id: "commerce", label: "商贸顾问" }],
+  connectivity: [{ id: "commerce", label: "商贸顾问" }],
+  campus: [{ id: "knowledge", label: "科技顾问" }],
+  unemployment: [{ id: "prosperity", label: "民生顾问" }],
 };
 const advisorApp = () => (typeof window !== "undefined" && window.__app?.hasMode?.("advisor") ? window.__app : null);
 
 const fin = Number.isFinite;
 const ratio = (a, b) => (fin(a) && fin(b) && b > 0 ? a / b : null);
-export const signedPct = (g, d = 1) => (fin(g) ? `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(d)}%` : "–");
 
 // Counts to three significant figures (leaderboards: 1.12M vs 1.11M rather than 1.1M twice).
 export function count3(n) {
   if (!fin(n)) return "–";
   const a = Math.abs(n);
   const sig = (d, unit) => (n / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2) + unit;
-  if (a >= 1e12) return sig(1e12, "T");
-  if (a >= 1e9) return sig(1e9, "B");
-  if (a >= 1e6) return sig(1e6, "M");
-  if (a >= 1e4) return sig(1e3, "K");
+  if (a >= 1e12) return sig(1e12, "亿亿");
+  if (a >= 1e9) return sig(1e9, "亿");
+  if (a >= 1e6) return sig(1e6, "万");
+  if (a >= 1e4) return sig(1e3, "万");
   return int(n);
 }
 
-// Formats a value of a stat ("usd" → $, "rate" → %, anything else → compact count).
+// Formats a value of a stat. The Chinese figures are already in their canonical unit
+// (万人, 亿元, …), so they are only laid out — never abbreviated a second time.
 export function fmtStat(def, v) {
   if (!fin(v)) return "–";
-  if (def.unit === "usd") return money(v);
-  if (def.unit === "rate") return pct(v);
-  return compact(v);
+  return cnValue(v, def.unitLabel || def.unit);
 }
 
 // Every top-bar stat in display order: population, the yields from nation.json, unemployment.
 export function statDefs(nation) {
   const n = nation?.nation || {};
-  const yields = (nation?.yields || []).map((y) => ({
+  // Only the attributes that exist at the national level (民生, 城市特色 are city
+  // attributes), and not the population — it is already the first stat of the bar.
+  const yields = (nation?.yields || []).filter((y) => y.national !== false && y.key !== "population").map((y) => ({
     key: y.key,
     label: y.label,
-    name: y.key === "gold" ? `${y.label} (GDP)` : y.label,
+    name: y.key === "gold" ? "地区生产总值（GDP）" : y.label,
     color: y.color,
     yield: y,
     unit: y.unit,
+    unitLabel: y.unit_label,
     description: y.description || "",
-    source: y.key === "gold" ? nation.gdp_vintage || nation.vintage || "" : nation.vintage || "",
+    // 来源写真实的出处：全国统计公报或部委公报的那一句说明（没有记录时才退回年份）。
+    source: n.records?.[y.metric]?.source || nation.vintage || "",
     value: y.key === "gold" ? n.gdp ?? n.yields?.gold ?? null : n.yields?.[y.key] ?? null,
   }));
   return [
     {
-      key: "population", label: "Population", name: "Population", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people",
-      description: "Residents (ACS B01003).", source: nation?.vintage || "", value: n.population ?? null,
+      key: "population", label: "人口", name: "人口", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "万人",
+      unitLabel: "万人",
+      description: "常住人口（统计公报）。", source: n.records?.population?.source || nation?.vintage || "", value: n.population ?? null,
     },
     ...yields,
     {
-      key: "unemployment", label: "Unemployment", name: "Unemployment rate", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", description: "Unemployed ÷ civilian labour force (ACS B23025).", source: nation?.vintage || "", value: n.unemployment ?? null,
+      key: "unemployment", label: "失业率", name: "城镇调查失业率", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
+      unit: "%", unitLabel: "%",
+      description: "城镇调查失业率（统计公报）。", source: n.records?.unemployment?.source || nation?.vintage || "", value: n.unemployment ?? null,
     },
   ];
 }
 
 const industryLabel = (nation, k, gdp = false) => {
-  const full = (gdp ? nation.gdp_industries?.[k] : null) || nation.industries?.[k] || (k === "government" ? "Government" : k);
+  const full = (gdp ? nation.gdp_industries?.[k] : null) || nation.industries?.[k] || k;
   return { label: full.replace(/\s*\(.*\)\s*$/, ""), full };
 };
-const industryIcon = (k) => (hasIcon(`i-${k}`) ? `i-${k}` : k === "government" && hasIcon("i-public_admin") ? "i-public_admin" : null);
 
-// Areas the leaderboards rank: states (index into states.json = world.json states) and metro areas.
+// Areas the leaderboards rank: the provinces (index into states.json = world.json states) and the cities.
 function areas(states, cities) {
   const st = (Array.isArray(states) ? states : [])
     .map((o, i) => (o ? { kind: "state", ref: i, name: o.name || o.abbr || "?", sub: o.abbr || "", o } : null))
     .filter(Boolean);
+  const provName = new Map(st.map((r) => [String(r.o.code ?? r.o.fips ?? ""), r.o.name]));
+  // 中国的首批城市都是地级及以上的行政区，没有美国「都市区 / 非都市区」之分，
+  // 所以每个城市都进入排行榜；副标题是它所属的省级行政区。
   const metros = (Array.isArray(cities) ? cities : [])
-    .filter((c) => c && c.metro !== false)
-    .map((c) => ({ kind: "city", ref: c.id, name: c.name, sub: (c.states || []).join("–"), o: c }));
+    .filter((c) => c && c.id != null)
+    .map((c) => ({
+      kind: "city",
+      ref: c.id,
+      name: c.name,
+      sub: provName.get(String(c.province ?? "")) || (c.states || []).join("–"),
+      o: c,
+    }));
   return { st, metros };
 }
 
@@ -108,21 +135,22 @@ function rank(list, valueOf, { asc = false, min = 0, fmt = count3, exact = int, 
     .map(({ r, v }, i) => ({ rank: i + 1, kind: r.kind, ref: r.ref, name: r.name, sub: subOf ? subOf(r.o) : r.sub, value: v, text: fmt(v), exact: exact ? exact(v) : "" }));
 }
 
-// Which states the "States" rankings cover. states.json holds the states drawn on the map; when the U.S. total
-// includes people outside them (Alaska and Hawaii are not on the map), say so rather than imply all 50 are ranked.
+// What the provincial rankings cover. states.json holds the 31 mainland provinces and municipalities the map
+// draws. The national figure comes from the national statistical bulletin, whose caliber is not exactly the sum
+// of the 31 (it also counts the active armed forces), so the gap is stated rather than hidden.
 function stateScope(n, st) {
-  const abbrs = new Set(st.map((r) => r.o.abbr).filter(Boolean));
-  const hasDC = abbrs.has("DC");
+  const label = "省级行政区";
+  if (!st.length) return { label, note: "", popNote: "" };
   const sum = st.reduce((a, r) => a + (fin(r.o.population) ? r.o.population : 0), 0);
   const gap = fin(n.population) && n.population > 0 ? (n.population - sum) / n.population : 0;
-  const label = hasDC ? "States & DC" : "States";
-  if (!st.length || gap < 0.001) return { label, note: "" };
-  const missing = [["AK", "Alaska"], ["HI", "Hawaii"]].filter(([a]) => !abbrs.has(a)).map(([, name]) => name);
-  const outside = missing.length ? missing.join(" and ") : `${compact(n.population - sum)} residents`;
-  const what = `${st.length - (hasDC ? 1 : 0)} states on the map${hasDC ? " + DC" : ""}`;
+  const scopeNote = `排名覆盖地图上绘制的 ${st.length} 个省级行政区。`;
+  if (Math.abs(gap) < 0.0005) return { label, note: scopeNote, popNote: "" };
+  const sign = gap > 0 ? "多" : "少";
   return {
-    label, inMap: `${hasDC ? "Map states & DC" : "Map states"}`,
-    note: `Ranks the ${what}; ${outside} ${missing.length > 1 ? "are" : "is"} in the U.S. total but not ranked.`,
+    label,
+    inMap: "已绘制的省级行政区",
+    note: scopeNote,
+    popNote: `它们的常住人口合计与全国公报相差 ${pct(Math.abs(gap), 2)}（全国公报口径${sign}了非省级单位）。`,
   };
 }
 
@@ -161,146 +189,179 @@ export function buildReport(key, { nation, states, cities, lenses, lensVintage }
     rep.lens = { id: lens.id, name: lens.name || lens.id, unit: lens.unit || "", vintage };
   }
 
+  // 来源写真实的出处：全国统计公报或部委公报的出处（nation.json 的 records 里逐条记着）。
+  const rec = natRecord(n, key === "population" ? "population" : def.yield?.metric || key);
+  if (rec?.source) rep.source = rec.source;
+
   if (key === "population") reportPopulation(rep, n, st, metros);
   else if (key === "unemployment") reportUnemployment(rep, n, st, metros);
-  else if (def.unit === "usd") reportGold(rep, nation, n, st, metros);
-  else reportJobs(rep, def, nation, n, st, metros);
+  else if (key === "gold") reportGold(rep, nation, n, st, metros);
+  else reportMetric(rep, def, nation, n, st, metros);
   return rep;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// 中国的报告：人口、地区生产总值、城镇调查失业率，以及任何一个 Civilization 属性的通用报告。
+//
+// 中国的 Civilization 属性是「产量」（亿元、件、万吨、公里…），不是美国的「就业人数」，
+// 所以排行榜一律按属性本身排，而不是按从业人口排。
+
+// 属性值的排版。规范单位（亿元、万人…）已经缩放过一次，这里只排版，不再缩写。
+function fmtMetric(unit, v) {
+  if (!fin(v)) return "–";
+  if (unit === "%") return `${Math.round(v * 100) / 100}%`;
+  if (unit === "元/人") return `${int(v)} 元/人`;
+  return cnValue(v, unit);
+}
+
+// 已经是百分数的指标（中国的失业率、城镇化率就是 5.1、67.0 这种写法）不能再乘 100。
+const pctRaw = (x, d = 1) => (fin(x) ? `${Number(x.toFixed(d))}%` : "–");
+
+// 全国合计里某个统计指标的记录（值、单位、年份、来源）。
+const natRecord = (n, key) => (n.records && n.records[key]) || null;
+
+// 省级单位或城市在某项 Civilization 属性上的数值。
+const yieldOf = (key) => (o) => o?.yields?.[key] ?? null;
+
+// 三次产业的中文名。
+const INDUSTRY_CN = { gdp_primary: "第一产业", gdp_secondary: "第二产业", gdp_tertiary: "第三产业" };
+
 function reportPopulation(rep, n, st, metros) {
-  const yrs = Array.isArray(n.growth_years) && n.growth_years.length === 2 ? n.growth_years : null;
-  const since = yrs ? ` since ${yrs[0]}` : "";
-  if (fin(n.growth)) rep.context.push(`${signedPct(n.growth)}${since} (Census population estimates)`);
-  const emp = ratio(n.employed, n.population);
-  if (emp != null) rep.context.push(`${compact(n.employed)} employed, ${pct(emp)} of residents`);
+  const rec = natRecord(n, "population");
+  const unit = rec?.unit || "万人";
+  const year = rec?.year ?? null;
+  rep.context.push(`全国常住人口 ${fmtMetric(unit, n.population)}${year ? `（${year} 年）` : ""}`);
+  const urb = natRecord(n, "urbanization_rate");
+  if (urb?.value != null) rep.context.push(`常住人口城镇化率 ${pctRaw(urb.value, 2)}`);
+  if (fin(n.employed)) rep.context.push(`全国就业人员 ${fmtMetric("万人", n.employed)}`);
+  if (rep.scope.popNote) rep.context.push(rep.scope.popNote);
 
-  const g = (o) => o.growth;
-  const row = (x, prefix = "") => ({
-    label: `${prefix}${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: signedPct(x.v), tone: x.v >= 0 ? "good" : "bad",
+  const pop = (o) => o.population ?? null;
+  const fmt = (v) => fmtMetric(unit, v);
+  const rows = sorted(st, pop).slice(0, GDP_ROWS).map((x) => {
+    const s = ratio(x.v, n.population);
+    return { label: x.r.name, value: x.v, text: fmt(x.v), sub: s != null ? `占全国 ${pct(s)}` : "" };
   });
-  const groups = [];
-  if (fin(n.growth)) groups.push({ rows: [{ label: "United States", value: n.growth, text: signedPct(n.growth), tone: n.growth >= 0 ? "good" : "bad", strong: true }] });
-  const extremes = (list, what) => {
-    if (list.length < 2) return;
-    const k = Math.min(3, Math.floor(list.length / 2));
-    const top = list.slice(0, k), bottom = list.slice(-k).reverse();
-    groups.push({ title: `Fastest-growing ${what}`, rows: top.map((x) => row(x)) });
-    groups.push({ title: bottom.every((x) => x.v < 0) ? `Shrinking ${what}` : `Slowest-growing ${what}`, rows: bottom.map((x) => row(x)) });
-  };
-  extremes(sorted(st, g), "states");
-  extremes(sorted(metros, g, METRO_MIN), `metros (${compact(METRO_MIN)}+)`);
-  if (groups.length) rep.breakdown = { title: yrs ? `Population change ${yrs[0]}–${yrs[1]}` : "Population change", note: rep.scope.note, groups };
+  if (rows.length) rep.breakdown = { title: "人口最多的省级行政区", note: rep.scope.note, groups: [{ rows }] };
 
+  const share = (o) => ratio(pop(o), n.population);
   rep.boards.modes = [
-    { id: "abs", label: "Largest", states: rank(st, (o) => o.population), metros: rank(metros, (o) => o.population) },
+    { id: "abs", label: "总量最大", states: rank(st, pop, { fmt, exact: fmt }), metros: rank(metros, pop, { fmt, exact: fmt }) },
     {
-      id: "rel", label: "Fastest growing", hint: `Population change${since}; metros of ${compact(METRO_MIN)}+ people.`,
-      states: rank(st, g, { fmt: signedPct, exact: (v) => signedPct(v, 2) }), metros: rank(metros, g, { fmt: signedPct, exact: (v) => signedPct(v, 2), min: METRO_MIN }),
+      id: "rel", label: "占全国比重", hint: "该省级行政区（城市）人口占全国人口的比重。",
+      states: rank(st, share, { fmt: (v) => pct(v), exact: (v) => pct(v, 2) }),
+      metros: rank(metros, share, { fmt: (v) => pct(v), exact: (v) => pct(v, 2) }),
     },
   ];
 }
 
 function reportUnemployment(rep, n, st, metros) {
+  const rec = natRecord(n, "unemployment");
+  if (rec?.value != null) rep.context.push(`全国城镇调查失业率 ${pctRaw(rec.value, 2)}${rec.year ? `（${rec.year} 年）` : ""}`);
   const u = (o) => o.unemployment;
-  if (fin(n.unemployment) && n.unemployment > 0) rep.context.push(`About 1 in ${Math.round(1 / n.unemployment)} people in the labour force is out of work`);
   const ss = sorted(st, u);
-  if (ss.length >= 2) rep.context.push(`${rep.scope.note ? rep.scope.inMap : rep.scope.label} range from ${pct(ss.at(-1).v)} to ${pct(ss[0].v)}`);
+  if (!ss.length) {
+    // 没有分省数据就不排：空排行榜比编一个数字诚实。
+    rep.context.push("尚未获取分省城镇调查失业率数据，暂无省级排行榜。");
+    rep.boards.modes = [];
+    return;
+  }
+  if (ss.length >= 2) rep.context.push(`${rep.scope.inMap || rep.scope.label}的失业率从 ${pctRaw(ss.at(-1).v, 2)} 到 ${pctRaw(ss[0].v, 2)}`);
 
   const tone = (v) => (!fin(n.unemployment) || Math.abs(v / n.unemployment - 1) < 0.03 ? null : v > n.unemployment ? "bad" : "good");
-  const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
-  const spread = (list) => (list.length >= 3 ? [row("Highest", list[0]), row("Median", list[Math.floor(list.length / 2)]), row("Lowest", list.at(-1))] : []);
+  const row = (label, x) => ({ label: `${label}：${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pctRaw(x.v, 2), tone: tone(x.v) });
+  const spread = (list) => (list.length >= 3 ? [row("最高", list[0]), row("中位数", list[Math.floor(list.length / 2)]), row("最低", list.at(-1))] : []);
   const groups = [];
-  if (fin(n.unemployment)) groups.push({ rows: [{ label: "United States", value: n.unemployment, text: pct(n.unemployment), strong: true }] });
-  const sRows = spread(ss), mRows = spread(sorted(metros, u, BIG_METRO_MIN));
+  if (fin(n.unemployment)) groups.push({ rows: [{ label: "全国", value: n.unemployment, text: pctRaw(n.unemployment, 2), strong: true }] });
+  const sRows = spread(ss), mRows = spread(sorted(metros, u));
   if (sRows.length) groups.push({ title: rep.scope.label, rows: sRows });
-  if (mRows.length) groups.push({ title: `Large metros (${compact(BIG_METRO_MIN)}+)`, rows: mRows });
-  if (groups.length) rep.breakdown = { title: "Spread", note: rep.scope.note, groups };
+  if (mRows.length) groups.push({ title: "城市", rows: mRows });
+  if (groups.length) rep.breakdown = { title: "分布", note: rep.scope.note, groups };
 
-  const hint = `Metros of ${compact(BIG_METRO_MIN)}+ people.`;
-  const o = { fmt: pct, exact: (v) => pct(v, 2) };
+  const hint = "城市为首批 21 个城市。";
+  const o = { fmt: (v) => pctRaw(v, 2), exact: (v) => pctRaw(v, 2) };
   rep.boards.modes = [
-    { id: "abs", label: "Highest", hint, states: rank(st, u, o), metros: rank(metros, u, { ...o, min: BIG_METRO_MIN }) },
-    { id: "rel", label: "Lowest", hint, states: rank(st, u, { ...o, asc: true }), metros: rank(metros, u, { ...o, asc: true, min: BIG_METRO_MIN }) },
+    { id: "abs", label: "最高", hint, states: rank(st, u, o), metros: rank(metros, u, o) },
+    { id: "rel", label: "最低", hint, states: rank(st, u, { ...o, asc: true }), metros: rank(metros, u, { ...o, asc: true }) },
   ];
 }
 
 function reportGold(rep, nation, n, st, metros) {
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
-  const pp = ratio(rep.total, n.population);
-  // GDP and population can come from different years (BEA GDP lags the ACS by a year): say which.
-  const popYear = fin(nation.year) ? nation.year : null;
-  const years = n.gdp_year && popYear && n.gdp_year !== popYear ? `${n.gdp_year} GDP ÷ ${popYear} residents` : "GDP ÷ residents";
-  if (pp != null) rep.context.push(`${money(pp)} per person (${years})`);
-  if (n.gdp_year) rep.context.push(`Year ${n.gdp_year}, current dollars`);
+  const perCap = (o) => {
+    if (fin(o.gdp_per_capita)) return o.gdp_per_capita;
+    const g = gdp(o), p = o.population;
+    return fin(g) && fin(p) && p > 0 ? (g / p) * 1e4 : null;
+  };
+  const pp = fin(n.gdp_per_capita) ? n.gdp_per_capita : fin(n.gdp) && fin(n.population) ? (n.gdp / n.population) * 1e4 : null;
+  if (pp != null) rep.context.push(`人均地区生产总值 ${int(pp)} 元/人${n.gdp_year ? `（${n.gdp_year} 年）` : ""}`);
+  rep.context.push("按当年价（现价）计算。");
 
   const rows = Object.entries(n.gdp_by_industry || {})
     .filter(([, v]) => fin(v))
     .sort((a, b) => b[1] - a[1])
     .map(([k, v]) => {
-      const { label, full } = industryLabel(nation, k, true);
+      const label = INDUSTRY_CN[k] || industryLabel(nation, k, true).label;
       const s = ratio(v, rep.total);
-      return { label, full, iconId: industryIcon(k), emoji: DISTRICT_ICON[k] || "•", value: v, text: money(v), sub: s != null ? pct(s) : "" };
+      return { label, full: label, value: v, text: cnValue(v, "亿元"), sub: s != null ? `占 ${pct(s)}` : "" };
     });
-  if (rows.length) rep.breakdown = { title: "GDP by industry", groups: [{ rows }], collapseAfter: GDP_ROWS };
+  if (rows.length) {
+    rep.breakdown = {
+      title: "三次产业增加值",
+      note: `单位：亿元；占比按全国地区生产总值 ${cnValue(rep.total, "亿元")} 计算。`,
+      groups: [{ rows }],
+    };
+  }
 
-  const perPerson = (o) => ratio(gdp(o), o.population);
+  const fmtGdp = (v) => cnValue(v, "亿元");
+  const fmtCap = (v) => fmtMetric("元/人", v);
   rep.boards.modes = [
-    { id: "abs", label: "Largest GDP", states: rank(st, gdp, { fmt: money, exact: dollars }), metros: rank(metros, gdp, { fmt: money, exact: dollars }) },
+    { id: "abs", label: "总量最大", states: rank(st, gdp, { fmt: fmtGdp, exact: fmtGdp }), metros: rank(metros, gdp, { fmt: fmtGdp, exact: fmtGdp }) },
     {
-      id: "rel", label: "Per person", hint: `${years}; metros of ${compact(METRO_MIN)}+ people.`,
-      states: rank(st, perPerson, { fmt: money, exact: dollars }), metros: rank(metros, perPerson, { fmt: money, exact: dollars, min: METRO_MIN }),
+      id: "rel", label: "人均最高", hint: "地区生产总值 ÷ 常住人口。",
+      states: rank(st, perCap, { fmt: fmtCap, exact: fmtCap }), metros: rank(metros, perCap, { fmt: fmtCap, exact: fmtCap }),
     },
   ];
 }
 
-function reportJobs(rep, def, nation, n, st, metros) {
+/**
+ * 任何一个 Civilization 属性的通用报告：全国合计、各省级行政区与城市的数值和排名。
+ *
+ * 属性之间的单位不同（亿元、件、万吨、公里、%…），所以每个属性用自己的排版方式，
+ * 不共用一套单位；百分数属性（森林覆盖率）没有「占全国比重」可言——一个比例加上另一个
+ * 比例没有意义——这种属性只排总量。
+ */
+function reportMetric(rep, def, nation, n, st, metros) {
   const key = def.key;
-  const nShare = ratio(rep.total, n.employed);
-  if (nShare != null) rep.context.push(`${pct(nShare)} of the ${compact(n.employed)} employed`);
-  const per1k = ratio(rep.total, n.population);
-  if (per1k != null) rep.context.push(`${Math.round(per1k * 1000)} per 1,000 residents`);
+  const unit = def.unitLabel || def.unit || "";
+  const metric = def.yield?.metric || key;
+  const rec = natRecord(n, metric);
+  const total = rec?.value ?? rep.total;
+  const year = rec?.year ?? null;
+  const fmt = (v) => fmtMetric(unit, v);
+  if (fin(total)) rep.context.push(`全国合计 ${fmt(total)}${year ? `（${year} 年）` : ""}`);
+  else rep.context.push("尚未获取全国合计数据；下面列出的是各省级行政区与城市自身的数值。");
 
-  const inds = Array.isArray(def.yield?.industries) ? def.yield.industries : [];
-  const gdpOf = inds.map((k) => n.gdp_by_industry?.[k]);
-  if (inds.length && gdpOf.every(fin) && fin(n.gdp)) {
-    const sum = gdpOf.reduce((a, b) => a + b, 0);
-    rep.context.push(`${inds.length > 1 ? "These industries produce" : "The industry produces"} ${money(sum)} of GDP (${pct(sum / n.gdp)}${n.gdp_year ? `, ${n.gdp_year}` : ""})`);
-  }
-  // Worker counts are ACS (where people live); the GDP figures are BEA (where the work is done): credit both.
-  if (inds.some((k) => fin(n.gdp_by_industry?.[k])) && nation.gdp_vintage && nation.gdp_vintage !== rep.source) {
-    rep.source = `${rep.source ? `${rep.source} (workers); ` : ""}${nation.gdp_vintage} (GDP)`;
-  }
-  const rows = inds
-    .map((k) => {
-      const v = n.jobs?.[k];
-      if (!fin(v)) return null;
-      const { label, full } = industryLabel(nation, k);
-      const s = ratio(v, n.employed);
-      const g = n.gdp_by_industry?.[k];
-      const sub = [s != null ? `${pct(s)} of all jobs` : "", fin(g) ? `GDP ${money(g)}` : ""].filter(Boolean).join(" · ");
-      return { label, full, iconId: industryIcon(k), emoji: DISTRICT_ICON[k] || "•", value: v, text: compact(v), sub };
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.value - a.value);
-  if (rows.length) rep.breakdown = { title: "Workers by industry", note: "Employed residents, where they live.", groups: [{ rows }] };
+  const y = yieldOf(key);
+  const rows = sorted(st, y).slice(0, GDP_ROWS).map((x) => {
+    // 百分比指标没有「占全国多少」这回事：一个比例加另一个比例没有意义。
+    const s = unit === "%" ? null : ratio(x.v, total);
+    return { label: x.r.name, value: x.v, text: fmt(x.v), sub: s != null ? `占全国 ${pct(s)}` : "" };
+  });
+  if (rows.length) rep.breakdown = { title: `${def.label}最高的省级行政区`, note: rep.scope.note, groups: [{ rows }] };
 
-  const y = (o) => o.yields?.[key];
-  const lq = (o) => (nShare ? ratio(ratio(y(o), o.employed), nShare) : null);
-  const shareSub = (o) => {
-    const s = ratio(y(o), o.employed);
-    return s != null ? `${pct(s)} of jobs` : "";
-  };
-  const fmtLq = (v) => `×${v.toFixed(2)}`;
-  const exactLq = (v) => `×${v.toFixed(3)}`;
-  rep.boards.modes = [
-    { id: "abs", label: "Most workers", states: rank(st, y), metros: rank(metros, y) },
-    {
-      id: "rel", label: "Specialisation",
-      hint: `Share of the area's employed in ${def.label.toLowerCase()} jobs ÷ the U.S. share (${pct(nShare)}); metros of ${compact(METRO_MIN)}+ people.`,
-      states: rank(st, lq, { fmt: fmtLq, exact: exactLq, subOf: shareSub }), metros: rank(metros, lq, { fmt: fmtLq, exact: exactLq, subOf: shareSub, min: METRO_MIN }),
-    },
+  const modes = [
+    { id: "abs", label: "总量最大", states: rank(st, y, { fmt, exact: fmt }), metros: rank(metros, y, { fmt, exact: fmt }) },
   ];
+  if (unit !== "%" && fin(total)) {
+    const share = (o) => ratio(y(o), total);
+    modes.push({
+      id: "rel", label: "占全国比重", hint: "该省级行政区（城市）占全国合计的比重。",
+      states: rank(st, share, { fmt: (v) => pct(v), exact: (v) => pct(v, 2) }),
+      metros: rank(metros, share, { fmt: (v) => pct(v), exact: (v) => pct(v, 2) }),
+    });
+  }
+  rep.boards.modes = modes;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -332,17 +393,17 @@ function barsHtml(bd, expanded) {
     })
     .join("");
   const more = bd.collapseAfter && all.length > bd.collapseAfter
-    ? `<button class="yr-more" data-more aria-expanded="${expanded}">${expanded ? "Show fewer" : `Show all ${all.length}`}</button>` : "";
+    ? `<button class="yr-more" data-more aria-expanded="${expanded}">${expanded ? "收起" : `显示全部 ${all.length} 项`}</button>` : "";
   return groups + more;
 }
 
 function boardHtml(rows) {
-  if (!rows?.length) return `<p class="muted yr-empty">No data.</p>`;
+  if (!rows?.length) return `<p class="muted yr-empty">暂无数据。</p>`;
   const max = Math.max(0, ...rows.map((r) => Math.abs(r.value)));
   return `<ol class="yr-list">${rows
     .map((r) => {
       const w = max > 0 ? (Math.abs(r.value) / max) * 100 : 0;
-      const tip = `Open ${r.name}${r.exact && r.exact !== r.text ? ` (${r.exact})` : ""}`;
+      const tip = `打开 ${r.name}${r.exact && r.exact !== r.text ? `（${r.exact}）` : ""}`;
       return `<li><button class="yr-row" data-kind="${r.kind}" data-ref="${esc(r.ref)}" title="${esc(tip)}">
         <span class="yr-rk">${r.rank}</span>
         <span class="yr-nm">${esc(r.name)}${r.sub ? ` <span class="muted">${esc(r.sub)}</span>` : ""}</span>
@@ -402,29 +463,29 @@ export function initYieldReports(opts) {
     pop.innerHTML = `
       <div class="yr-head">
         <span class="yr-ic" style="color:${esc(def.color)}">${defIcon(def, 26)}</span>
-        <div class="yr-titles"><div class="yr-kind">National report</div><h2 id="yr-title">${esc(def.name)}</h2></div>
-        <button class="icon-btn yr-close" aria-label="Close report (Esc)" title="Close (Esc)">${icon("close", "✕", { size: 12 })}</button>
+        <div class="yr-titles"><div class="yr-kind">全国报告</div><h2 id="yr-title">${esc(def.name)}</h2></div>
+        <button class="icon-btn yr-close" aria-label="关闭报告（Esc）" title="关闭（Esc）">${icon("close", "✕", { size: 12 })}</button>
       </div>
       <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b>
         ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div>
       ${rep.definition ? `<p class="yr-def">${esc(rep.definition)}</p>` : ""}
-      ${rep.source ? `<div class="yr-src">Source: ${esc(rep.source)}</div>` : ""}
+      ${rep.source ? `<div class="yr-src">来源：${esc(rep.source)}</div>` : ""}
       ${rep.breakdown ? `<section class="yr-sec"><h3>${esc(rep.breakdown.title)}</h3>
         ${rep.breakdown.note ? `<p class="yr-note">${esc(rep.breakdown.note)}</p>` : ""}
         <div class="yr-bars">${barsHtml(rep.breakdown, expanded)}</div></section>` : ""}
-      ${modes.length ? `<section class="yr-sec"><h3>Leaderboards</h3>
+      ${modes.length ? `<section class="yr-sec"><h3>排行榜</h3>
         <div class="yr-controls">
-          <div class="yr-tabs" role="tablist" aria-label="Areas">
-            <button role="tab" id="yr-tab-states" data-tab="states" aria-controls="yr-board" aria-selected="${tab === "states"}" tabindex="${tab === "states" ? 0 : -1}" ${hasStates ? "" : "disabled"}>States</button>
-            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>Metros</button>
+          <div class="yr-tabs" role="tablist" aria-label="排名范围">
+            <button role="tab" id="yr-tab-states" data-tab="states" aria-controls="yr-board" aria-selected="${tab === "states"}" tabindex="${tab === "states" ? 0 : -1}" ${hasStates ? "" : "disabled"}>省级行政区</button>
+            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>城市</button>
           </div>
-          ${modes.length > 1 ? `<div class="yr-modes" role="group" aria-label="Ranking">${modes
+          ${modes.length > 1 ? `<div class="yr-modes" role="group" aria-label="排名方式">${modes
             .map((x) => `<button data-mode="${x.id}" aria-pressed="${x.id === mode}">${esc(x.label)}</button>`).join("")}</div>` : ""}
         </div>
         <p class="yr-note yr-hint">${esc(hintText(m))}</p>
         <div id="yr-board" role="tabpanel" aria-labelledby="yr-tab-${tab}">${boardHtml(m?.[tab])}</div></section>` : ""}
-      ${rep.lens ? `<div class="yr-foot"><p class="yr-note yr-lens-note">Related measure, not this total: ${esc(rep.lens.unit || rep.lens.name)}${rep.lens.vintage ? ` (${esc(rep.lens.vintage)})` : ""}.</p>
-        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}Related map: ${esc(rep.lens.name)} lens</button></div>` : ""}
+      ${rep.lens ? `<div class="yr-foot"><p class="yr-note yr-lens-note">在地图上按相关指标着色：${esc(rep.lens.name)}${rep.lens.unit ? `（${esc(rep.lens.unit)}）` : ""}${rep.lens.vintage ? `（${esc(rep.lens.vintage)} 年）` : ""}。</p>
+        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}相关地图图层：${esc(rep.lens.name)}</button></div>` : ""}
       ${advisorButtons(rep.key)}`;
   }
 
@@ -433,7 +494,7 @@ export function initYieldReports(opts) {
     const list = advisorApp() ? ADVISOR_FOR[key] || [] : [];
     if (!list.length) return "";
     return `<div class="yr-foot yr-adv">${list.map((a) => `<button class="btn yr-advisor" data-advisor="${esc(a.id)}"${a.industry ? ` data-industry="${esc(a.industry)}"` : ""}
-      title="Open the ${esc(a.label.replace(/ \(.*\)$/, ""))} advisor: charts, tables and the map linked together">${icon("g-people", "👥", { size: 14 })}Open advisor: ${esc(a.label)}</button>`).join("")}</div>`;
+      title="打开「${esc(a.label.replace(/ \(.*\)$/, ""))}」顾问：图表、表格与地图联动">${icon("g-people", "👥", { size: 14 })}打开顾问：${esc(a.label)}</button>`).join("")}</div>`;
   }
 
   // The ranking's hint, plus (on the States tab) which states are ranked.

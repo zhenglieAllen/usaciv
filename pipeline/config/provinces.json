@@ -1,0 +1,4681 @@
+{
+  "110000": {
+    "population": {
+      "value": 2183.2,
+      "unit": "万人",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 49843.1,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 228000,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，全市人均地区生产总值为22.8万元"
+    },
+    "gdp_primary": {
+      "value": 116.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 7226.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 42499.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 663000,
+      "unit": "件",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true,
+      "note": "公报原文：年末拥有有效发明专利66.3万件，增长15.5%"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 63.4,
+      "unit": "万人",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "grain_output": {
+      "value": 57.6,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 6722.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 22559.6,
+      "unit": "公里",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "forest_cover": {
+      "value": 44.95,
+      "unit": "%",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "water_resources": {
+      "value": 52.9,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true
+    },
+    "urbanization_rate": {
+      "value": 88.2,
+      "unit": "%",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true,
+      "note": "公报原文：城镇人口1926.0万人，占常住人口的比重为88.2%"
+    },
+    "per_capita_income": {
+      "value": 85415,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true,
+      "note": "公报原文：全年全市居民人均可支配收入85415元"
+    },
+    "hospital_beds": {
+      "value": 141000,
+      "unit": "张",
+      "year": 2024,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构实有床位14.1万张，增加0.2万张"
+    }
+  },
+  "120000": {
+    "population": {
+      "value": 1364,
+      "unit": "万人",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 18024.32,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 132143,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：全市人均地区生产总值132143元"
+    },
+    "gdp_primary": {
+      "value": 284.28,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 6214.27,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 11525.77,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 72900,
+      "unit": "件",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：年末有效发明专利7.29万件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 56,
+      "unit": "所",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：普通高校56所"
+    },
+    "university_students": {
+      "value": 60.54,
+      "unit": "万人",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：普通高校招生17.50万人，在校生60.54万人"
+    },
+    "grain_output": {
+      "value": 270.6,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量首次突破270万吨，达到270.6万吨"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 2930.98,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true
+    },
+    "port_throughput": {
+      "value": 57900,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：港口货物吞吐量5.79亿吨，增长3.7%"
+    },
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 86.01,
+      "unit": "%",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：城镇化率为86.01%，比上年末提高0.52个百分点"
+    },
+    "per_capita_income": {
+      "value": 53581,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：全年全市居民人均可支配收入53581元，比上年增长4.5%"
+    },
+    "hospital_beds": {
+      "value": 73200,
+      "unit": "张",
+      "year": 2024,
+      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "verified": true,
+      "note": "公报原文：卫生机构床位7.32万张，比上年增长1.0%，其中医院床位6.72万张"
+    }
+  },
+  "130000": {
+    "population": {
+      "value": 7378,
+      "unit": "万人",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 47526.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 64352,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值64352元"
+    },
+    "gdp_primary": {
+      "value": 4522.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 17470.5,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 25534.1,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 75338,
+      "unit": "件",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：截至年末，有效发明专利量75338件，比上年末增长16.6%"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 129,
+      "unit": "所",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：普通高等学校129所"
+    },
+    "university_students": {
+      "value": 190.23,
+      "unit": "万人",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：普通、职业本专科招生59.25万人，增长1.6%；在校生190.23万人"
+    },
+    "grain_output": {
+      "value": 3908.8,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量3908.8万吨"
+    },
+    "electricity": null,
+    "mineral_output": {
+      "value": 49516.3,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "铁矿石原矿产量，矿种：铁。公报原文：表3 2024年规模以上工业主要工业产品产量 铁矿石原矿 49516.3万吨（规模以上工业口径）"
+    },
+    "tourism_revenue": {
+      "value": 11148.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：全年接待国内游客9.37亿人次，实现旅游总花费11148.3亿元"
+    },
+    "port_throughput": {
+      "value": 140000,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：沿海港口货物吞吐量14.0亿吨，增长3.1%"
+    },
+    "airport_passengers": {
+      "value": 1369.5,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：机场旅客吞吐量1369.5万人，增长12.5%"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 63.42,
+      "unit": "%",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为63.42%"
+    },
+    "per_capita_income": {
+      "value": 34665,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：全年居民人均可支配收入34665元，比上年增长5.4%"
+    },
+    "hospital_beds": {
+      "value": 548000,
+      "unit": "张",
+      "year": 2024,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位54.8万张"
+    }
+  },
+  "140000": {
+    "population": {
+      "value": 3445.96,
+      "unit": "万人",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true
+    },
+    "gdp": {
+      "value": 25494.69,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 73769,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值73769元，比上年增长2.8%"
+    },
+    "gdp_primary": {
+      "value": 1392.48,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 11021.46,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 13080.74,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 83,
+      "unit": "所",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：普通、职业高等学校83所"
+    },
+    "university_students": {
+      "value": 96.8,
+      "unit": "万人",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：普通本科在校生55.4万人，职业本专科在校生41.4万人；96.8万人为两者之和（不含研究生，在学研究生6.4万人）"
+    },
+    "grain_output": {
+      "value": 1468.7,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：全年全省粮食产量1468.7万吨"
+    },
+    "electricity": {
+      "value": 4516.1,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：全年全省全社会发电量4516.1亿千瓦时，增长1.2%"
+    },
+    "mineral_output": {
+      "value": 127875.2,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "原煤产量，矿种：煤炭。公报原文：全年全省原煤产量127875.2万吨，比上年下降7.2%"
+    },
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2098.2,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：民航旅客吞吐量2098.2万人次，增长14.7%"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 148000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：年末公路通车里程14.8万公里，其中，高速公路6445.6公里"
+    },
+    "forest_cover": {
+      "value": 22.2,
+      "unit": "%",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：全省森林面积348.1万公顷，森林覆盖率22.2%；公报注释[16]注明森林面积和森林覆盖率为2023年数据（来源2023年林草生态综合监测）"
+    },
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 66.32,
+      "unit": "%",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：城镇常住人口2285.41万人，占常住人口比重为66.32%"
+    },
+    "per_capita_income": {
+      "value": 32441,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：全年全省居民人均可支配收入32441元，比上年增长4.9%"
+    },
+    "hospital_beds": {
+      "value": 230000,
+      "unit": "张",
+      "year": 2024,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "verified": true,
+      "note": "公报原文：年末全省共有医疗卫生机构(含诊所、村卫生室)3.9万个，床位23.0万张"
+    }
+  },
+  "150000": {
+    "population": {
+      "value": 2388,
+      "unit": "万人",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 26314.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 110011,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值110011元，比上年增长6.1%"
+    },
+    "gdp_primary": {
+      "value": 2872.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 11604.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 11837.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 54,
+      "unit": "所",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：普通高校54所"
+    },
+    "university_students": {
+      "value": 55.3,
+      "unit": "万人",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：普通高校54所，招生17.6万人，在校生55.3万人"
+    },
+    "grain_output": {
+      "value": 4100.5,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：粮食产量4100.5万吨，比上年增长3.6%"
+    },
+    "electricity": {
+      "value": 8344.0,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：发电量8344.0亿千瓦时，增长9.4%（注释[12]：发电量为全口径数据）"
+    },
+    "mineral_output": {
+      "value": 129991.1,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "原煤产量，矿种：煤炭。公报原文：全年原煤产量129991.1万吨，比上年增长4.7%（注释[12]：主要工业产品产量中，除原煤产量、发电量为全口径数据，其余为规模以上工业企业口径）"
+    },
+    "tourism_revenue": {
+      "value": 4140,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：实现国内旅游收入4140亿元，增长23.4%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1558.2,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：表7 2024年各种运输方式完成旅客运输量 民航 1558.2万人，增长14.1%（官方页面表格以图片形式发布，表内数值取自该公报转载页 https://tjgb.hongheiku.com/sjtjgb/58092.html）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 70.73,
+      "unit": "%",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：年末常住人口城镇化率为70.73%，比上年末提高1.15个百分点"
+    },
+    "per_capita_income": {
+      "value": 40077,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：全年全体居民人均可支配收入40077元，比上年增长5.1%"
+    },
+    "hospital_beds": {
+      "value": 173628,
+      "unit": "张",
+      "year": 2024,
+      "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位173628张。其中，医院139133张，乡镇卫生院21581张"
+    }
+  },
+  "210000": {
+    "population": {
+      "value": 4155,
+      "unit": "万人",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：根据5‰人口抽样调查推算，年末常住人口4155万人。"
+    },
+    "gdp": {
+      "value": 32612.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：初步核算，全年地区生产总值[2]32612.7亿元，比上年增长5.1%。"
+    },
+    "gdp_per_capita": {
+      "value": 78236,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值78236元，比上年增长5.6%。"
+    },
+    "gdp_primary": {
+      "value": 2565.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：第一产业增加值2565.7亿元，比上年增长4.2%。"
+    },
+    "gdp_secondary": {
+      "value": 11503.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值11503.3亿元，增长5.3%。"
+    },
+    "gdp_tertiary": {
+      "value": 18543.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值18543.7亿元，增长5.0%。"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 85215,
+      "unit": "件",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：年末有效发明专利总量85215件，比上年增长12.8%。"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 118.7,
+      "unit": "万人",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：普通、职业本专科招生35.5万人，在校生118.7万人，毕业生30.8万人。"
+    },
+    "grain_output": {
+      "value": 2500.3,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：全年粮食产量2500.3万吨，比上年减少63.1万吨，减产2.5%。"
+    },
+    "electricity": null,
+    "mineral_output": {
+      "value": 957.2,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "原油产量，矿种：石油。公报原文（表1 2024年规模以上工业主要产品产量）：原油957.2万吨；同表另有原煤3070.5万吨、铁矿石原矿18222.7万吨、天然气8.1亿立方米。"
+    },
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 75000,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：全年港口货物吞吐量7.5亿吨，比上年下降0.2%。"
+    },
+    "airport_passengers": {
+      "value": 1771,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "辽宁省统计局 国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：全年铁路、公路、水路和民航客运量分别完成…；水路客运量455万人次，增长14.1%；民航客运量1771万人次，增长11.7%。民航客运量即民航旅客运输量（机场旅客吞吐量）口径，与广东、四川等省同一口径。"
+    },
+    "railway_km": {
+      "value": 6405,
+      "unit": "公里",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：年末铁路营业里程（不含地方铁路）6405公里，比上年末增加103公里。"
+    },
+    "hsr_km": {
+      "value": 2213,
+      "unit": "公里",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：其中，高速铁路2213公里，与上年末持平。"
+    },
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 74.18,
+      "unit": "%",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：其中，城镇人口3082万人，占常住人口的比重为74.18%。"
+    },
+    "per_capita_income": {
+      "value": 39844,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：全年全体居民人均可支配收入39844元，比上年增长4.9%。"
+    },
+    "hospital_beds": {
+      "value": 338000,
+      "unit": "张",
+      "year": 2024,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "verified": true,
+      "note": "公报原文：年末医疗卫生机构拥有床位33.8万张。"
+    }
+  },
+  "220000": {
+    "population": {
+      "value": 2317.31,
+      "unit": "万人",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：年末全省总人口为2317.31万人，比上年减少22.10万人。"
+    },
+    "gdp": {
+      "value": 14361.22,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：初步核算，全年全省实现地区生产总值[2]14361.22亿元，按可比价格计算，比上年增长4.3%。"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 1589.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：第一产业增加值1589.80亿元，比上年增长4.5%。"
+    },
+    "gdp_secondary": {
+      "value": 4577.64,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值4577.64亿元，增长3.9%。"
+    },
+    "gdp_tertiary": {
+      "value": 8193.79,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值8193.79亿元，增长4.4%。"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 83.71,
+      "unit": "万人",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：普通、职业本专科招生24.51万人，在校生83.71万人，毕业生22.24万人。"
+    },
+    "grain_output": {
+      "value": 4265.97,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量4265.97万吨，比上年增产1.9%。"
+    },
+    "electricity": {
+      "value": 1179.63,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文（表10 2024年主要能源产品产量）：发电量1179.63亿千瓦时，比上年增长1.8%。"
+    },
+    "mineral_output": {
+      "value": 403.0,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "原油产量，矿种：石油。公报原文（表10 2024年主要能源产品产量）：原油403.00万吨，比上年增长-1.2%。"
+    },
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2066.47,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：全年共保障运输起降航班14.44万架次，完成旅客吞吐量2066.47万人次。"
+    },
+    "railway_km": {
+      "value": 5047,
+      "unit": "公里",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：年末全省铁路营业里程为5047公里。"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 111500,
+      "unit": "公里",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：公路总里程11.15万公里，等级公路总里程10.39万公里。"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 65.76,
+      "unit": "%",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：其中城镇常住人口1523.89万人，占总人口比重（常住人口城镇化率）为65.76%。"
+    },
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 177700,
+      "unit": "张",
+      "year": 2024,
+      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构实有床位17.77万张。"
+    }
+  },
+  "230000": {
+    "population": {
+      "value": 3029,
+      "unit": "万人",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：2024年5‰人口变动抽样调查显示，全省年末常住总人口3029万人。"
+    },
+    "gdp": {
+      "value": 16476.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：初步核算，2024年全省实现地区生产总值（GDP）16476.9亿元，按不变价格计算，比上年增长3.2%。"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 3203.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：第一产业增加值3203.3亿元，增长2.9%。"
+    },
+    "gdp_secondary": {
+      "value": 4147.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值4147.3亿元，下降0.2%。"
+    },
+    "gdp_tertiary": {
+      "value": 9126.2,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9126.2亿元，增长4.7%。"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 78,
+      "unit": "所",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：普通高校78所，普通、职业本专科招生27.9万人，在校生94.9万人，毕业生25.7万人。"
+    },
+    "university_students": {
+      "value": 94.9,
+      "unit": "万人",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：普通、职业本专科招生27.9万人，在校生94.9万人，毕业生25.7万人。"
+    },
+    "grain_output": {
+      "value": 8001.7,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：2024年粮食产量8001.7万吨，并连续15年稳居全国各省（自治区、直辖市）首位。"
+    },
+    "electricity": {
+      "value": 1285.9,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文（表3 2024年主要工业产品产量）：发电量（亿千瓦时）1285.9，比上年增长1.3%。"
+    },
+    "mineral_output": {
+      "value": 2971.0,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "原油产量，矿种：石油。公报原文（表3 2024年主要工业产品产量）：原油（万吨）2971.0，持平。"
+    },
+    "tourism_revenue": {
+      "value": 3701.2,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：旅游收入。全年全省共接待游客28239.8万人次，比上年增长29.1%；游客旅游花费3701.2亿元，增长67.1%。"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2872.0,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "黑龙江省统计局 国家统计局黑龙江调查总队《黑龙江省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：全年主要运输方式共完成客运量5.4亿人次…水运278.1万人次，增长19.7%；民航2872.0万人次，增长13.7%。民航客运量即民航旅客运输量（机场旅客吞吐量）口径，与广东、四川等省同一口径。"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 68.05,
+      "unit": "%",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为68.05%，比上年末提高0.94个百分点。"
+    },
+    "per_capita_income": {
+      "value": 31269,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：全省常住居民人均可支配收入31269元，比上年增长5.3%。"
+    },
+    "hospital_beds": {
+      "value": 273100,
+      "unit": "张",
+      "year": 2024,
+      "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位数27.31万张，其中医院、卫生院床位数25.92万张。"
+    }
+  },
+  "310000": {
+    "population": {
+      "value": 2480.26,
+      "unit": "万人",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 53926.71,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 99.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 11637.57,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 42189.44,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 279000,
+      "unit": "件",
+      "year": 2024,
+      "note": "公报原文：有效发明专利27.9万件",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 69,
+      "unit": "所",
+      "year": 2024,
+      "note": "公报原文：普通高等学校69所（2024学年）",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "university_students": {
+      "value": 58.73,
+      "unit": "万人",
+      "year": 2024,
+      "note": "公报原文：普通本专科在校生58.73万人（2024学年）",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "grain_output": {
+      "value": 98.29,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 4972.64,
+      "unit": "亿元",
+      "year": 2024,
+      "note": "公报原文：国内旅游收入4972.64亿元；公报另列国际旅游收入110.92亿美元（未折算为人民币），公报未给出旅游总收入合计数",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "port_throughput": {
+      "value": 86394.75,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "airport_passengers": {
+      "value": 12473.11,
+      "unit": "万人次",
+      "year": 2024,
+      "note": "公报原文：上海浦东、虹桥两大国际机场全年共实现进出港旅客12473.11万人次",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": null,
+    "per_capita_income": {
+      "value": 88366,
+      "unit": "元/人",
+      "year": 2024,
+      "note": "公报原文：全年全市居民人均可支配收入88366元",
+      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "verified": true
+    },
+    "hospital_beds": null
+  },
+  "320000": {
+    "population": {
+      "value": 8526,
+      "unit": "万人",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 137008.0,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 160694,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 5245.2,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 59180.1,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 72582.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 634000,
+      "unit": "件",
+      "year": 2024,
+      "note": "公报原文：年末全省发明专利有效量63.4万件",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 172,
+      "unit": "所",
+      "year": 2024,
+      "note": "公报原文：年末全省共有普通高等学校172所（含独立学院）",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "university_students": {
+      "value": 238.34,
+      "unit": "万人",
+      "year": 2024,
+      "note": "公报原文：普通高等教育本专科在校生数238.34万人（不含研究生）",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "grain_output": {
+      "value": 3810.1,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "公报正文原文：粮食总产量762.02亿斤（按1吨=2000斤折算）；公报表2《2024年主要农产品产量情况》直接给出粮食3810.10万吨",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 13405.0,
+      "unit": "亿元",
+      "year": 2024,
+      "note": "公报原文：实现旅游业总收入13405.0亿元",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "port_throughput": {
+      "value": 361000,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "公报原文：全省港口货物吞吐量36.1亿吨",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "airport_passengers": {
+      "value": 6258.7,
+      "unit": "万人次",
+      "year": 2024,
+      "note": "公报原文：全省机场旅客吞吐量6258.7万人次",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "railway_km": {
+      "value": 4730.7,
+      "unit": "公里",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "hsr_km": {
+      "value": 2593.6,
+      "unit": "公里",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "road_km": {
+      "value": 159000,
+      "unit": "公里",
+      "year": 2024,
+      "note": "公报原文：年末全省公路里程15.9万公里",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 75.5,
+      "unit": "%",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 55415,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 602000,
+      "unit": "张",
+      "year": 2024,
+      "note": "公报原文：各类卫生机构床位数60.2万张",
+      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
+      "verified": true
+    }
+  },
+  "330000": {
+    "population": {
+      "value": 6670,
+      "unit": "万人",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 90131,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 135565,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 2586,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 34783,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 52762,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 109,
+      "unit": "所",
+      "year": 2024,
+      "note": "公报原文：年末共有普通高校109所（含独立学院）",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "university_students": null,
+    "grain_output": {
+      "value": 650,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "electricity": {
+      "value": 4981.1,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "note": "公报表2《2024年主要工业产品产量》发电量行：发电量4981.1亿千瓦时，比上年增长8.8%（规模以上工业主要产品产量口径）",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 210000,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "公报原文：全省港口货物吞吐量21.0亿吨",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "airport_passengers": {
+      "value": 8453,
+      "unit": "万人次",
+      "year": 2024,
+      "note": "公报原文：有民航机场7个，全年旅客吞吐量8453万人",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 122000,
+      "unit": "公里",
+      "year": 2024,
+      "note": "公报原文：年末全省公路总里程12.2万公里",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "forest_cover": {
+      "value": 61.36,
+      "unit": "%",
+      "year": 2024,
+      "note": "公报原文：根据2024年浙江省森林资源年度监测结果，全省森林覆盖率为61.36%（含灌木林）",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "water_resources": {
+      "value": 1209,
+      "unit": "亿立方米",
+      "year": 2024,
+      "note": "公报原文：全省水资源量1209亿立方米",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "urbanization_rate": {
+      "value": 75.5,
+      "unit": "%",
+      "year": 2024,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 67013,
+      "unit": "元/人",
+      "year": 2024,
+      "note": "公报原文：全年全体及城乡居民人均可支配收入分别为67013元、78251元和42786元，取全体居民数",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    },
+    "hospital_beds": {
+      "value": 414000,
+      "unit": "张",
+      "year": 2024,
+      "note": "公报原文：医疗卫生机构床位数41.4万张",
+      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
+      "verified": true
+    }
+  },
+  "340000": {
+    "population": {
+      "value": 6123,
+      "unit": "万人",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 50625,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 82694,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 3566,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 19607,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 27452,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 196000,
+      "unit": "件",
+      "year": 2024,
+      "note": "公报原文：年末全省有效发明专利19.6万件",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 125,
+      "unit": "所",
+      "year": 2024,
+      "note": "公报原文：普通高校（含独立学院）125所",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "university_students": {
+      "value": 156.6,
+      "unit": "万人",
+      "year": 2024,
+      "note": "公报表11：普通本专科在校生数156.6万人（不含研究生）",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "grain_output": {
+      "value": 4184.3,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "electricity": {
+      "value": 3524.1,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "note": "公报表3“2024年全省规模以上工业主要产品产量及增速”：发电量3524.1亿千瓦时",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "mineral_output": {
+      "value": 10559.6,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "原煤产量，矿种：煤炭。公报表3：原煤10559.6万吨",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 69000,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "公报原文：港口货物吞吐量6.9亿吨",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "airport_passengers": {
+      "value": 1591.5,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "railway_km": {
+      "value": 5737,
+      "unit": "公里",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "hsr_km": {
+      "value": 2773,
+      "unit": "公里",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 62.57,
+      "unit": "%",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 36782,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 448000,
+      "unit": "张",
+      "year": 2024,
+      "note": "公报原文：医疗卫生机构床位44.8万张，其中医院34.5万张、基层医疗卫生机构8.9万张",
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
+      "verified": true
+    }
+  },
+  "350000": {
+    "population": {
+      "value": 4193,
+      "unit": "万人",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp": {
+      "value": 57761.02,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 137920,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 3287.67,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 24713.16,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 29760.19,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 106388,
+      "unit": "件",
+      "year": 2024,
+      "note": "公报原文：截至年末，有效发明专利106388件",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 116.89,
+      "unit": "万人",
+      "year": 2024,
+      "note": "公报原文：普通本专科在校生116.89万人（不含研究生）",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "grain_output": {
+      "value": 514.38,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "electricity": {
+      "value": 3585.35,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "note": "公报表3：发电量3585.35亿千瓦时，公报注明“发电量为全社会口径”",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "mineral_output": {
+      "value": 417.68,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "原煤产量，矿种：煤炭。公报表3：原煤417.68万吨",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "tourism_revenue": {
+      "value": 8351.14,
+      "unit": "亿元",
+      "year": 2024,
+      "note": "公报原文：游客旅游总花费8351.14亿元（公报注释[9]说明“旅游总收入”指标表述已调整为“游客旅游总花费”）",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "port_throughput": {
+      "value": 74408.63,
+      "unit": "万吨",
+      "year": 2024,
+      "note": "公报原文：全年沿海港口完成货物吞吐量74408.63万吨",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "airport_passengers": {
+      "value": 3790.61,
+      "unit": "万人次",
+      "year": 2024,
+      "note": "公报表5“2024年各种运输方式完成旅客运输量及其增长速度”：民航3790.61万人次（公报未单列“机场旅客吞吐量”口径）",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "railway_km": {
+      "value": 4568.67,
+      "unit": "公里",
+      "year": 2024,
+      "note": "公报原文：铁路营业里程4568.67公里（为中国铁路南昌局管辖的铁路营业里程）",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 116364.63,
+      "unit": "公里",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "forest_cover": {
+      "value": 65.12,
+      "unit": "%",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "water_resources": {
+      "value": 1350,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "urbanization_rate": {
+      "value": 71.8,
+      "unit": "%",
+      "year": 2024,
+      "note": "公报原文：城镇常住人口3011万人，占总人口比重（常住人口城镇化率）为71.80%",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 47857,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 249800,
+      "unit": "张",
+      "year": 2024,
+      "note": "公报原文：年末共有医疗机构床位24.98万张（其中医院19.80万张、基层医疗卫生机构4.22万张）",
+      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
+      "verified": true
+    }
+  },
+  "360000": {
+    "population": {
+      "value": 4502.01,
+      "unit": "万人",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 34202.5,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 75862,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值75862元，增长5.4%"
+    },
+    "gdp_primary": {
+      "value": 2605.1,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 13688.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 17908.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": {
+      "value": 666.28,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "江西省统计局《2024年全省科技经费投入统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1980084826070781952.html",
+      "verified": true,
+      "note": "公报原文：2024年，全省共投入研究与试验发展（R&D）经费666.28亿元，比上年增长10.3%。统计范围为全社会有R&D活动的企事业单位（全社会口径）"
+    },
+    "universities": {
+      "value": 111,
+      "unit": "所",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：年末共有普通高等学校（含普通、职业本专科）111所"
+    },
+    "university_students": {
+      "value": 162.3,
+      "unit": "万人",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：表9 2024年各类学校招生、在校生和毕业生人数——普通高等教育在校生数162.3万人（研究生教育单列为7.6万人，未计入）"
+    },
+    "grain_output": {
+      "value": 2196.0,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：全年粮食产量2196.0万吨，比上年减产0.1%"
+    },
+    "electricity": {
+      "value": 1717.0,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：全年规模以上工业生产原煤137.5万吨……发电量1717.0亿千瓦时，增长1.1%（规上工业口径）"
+    },
+    "mineral_output": {
+      "value": 137.5,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "原煤产量，矿种：煤炭。公报原文：全年规模以上工业生产原煤137.5万吨，比上年下降4.0%"
+    },
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": {
+      "value": 5023.8,
+      "unit": "公里",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：铁路营业里程5023.8公里（注释11：中国铁路南昌局集团有限公司所管辖全省境内铁路营业里程）"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 209000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：年末公路通车里程20.9万公里（1万公里=10000公里）"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 63.77,
+      "unit": "%",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口2870.93万人，占总人口的比重（常住人口城镇化率）为63.77%"
+    },
+    "per_capita_income": {
+      "value": 36007,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": null
+  },
+  "370000": {
+    "population": {
+      "value": 10080.17,
+      "unit": "万人",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 98565.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 6616.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 39608.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 52340.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 286321,
+      "unit": "件",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文：年末有效发明专利拥有量286321件，比上年末增长19.5%"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": null,
+    "grain_output": {
+      "value": 5710.2,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量5710.2万吨，比上年增加54.9万吨，增长1.0%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 10879.2,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文：全年接待国内游客9.1亿人次，实现国内旅游收入10879.2亿元，按可比口径，比上年分别增长11.3%和12.0%"
+    },
+    "port_throughput": {
+      "value": 207000,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文：沿海港口货物吞吐量20.7亿吨，比上年增长5.1%（1亿吨=10000万吨）"
+    },
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 66.48,
+      "unit": "%",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为66.48%，比上年末提高0.95个百分点"
+    },
+    "per_capita_income": {
+      "value": 42077,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": null
+  },
+  "410000": {
+    "population": {
+      "value": 9785,
+      "unit": "万人",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 63589.99,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 64888,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值64888元，增长5.5%"
+    },
+    "gdp_primary": {
+      "value": 5491.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 24346.17,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 33752.42,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 92949,
+      "unit": "件",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：全年专利授权量达到110742件。截至年末，有效发明专利92949件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 309.64,
+      "unit": "万人",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：普通高等教育招生102.80万人，在校生309.64万人，毕业生87.04万人（研究生教育单列，未计入）"
+    },
+    "grain_output": {
+      "value": 6719.37,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：全年全省粮食产量6719.37万吨，比上年增加95.10万吨，增产1.4%"
+    },
+    "electricity": {
+      "value": 3388.23,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：全年规模以上工业发电量3388.23亿千瓦时，比上年增长5.3%（规上工业口径）"
+    },
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 3106.59,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：机场旅客吞吐量3106.59万人次，增长11.4%"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 59.22,
+      "unit": "%",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为59.22%，比上年末提高1.14个百分点"
+    },
+    "per_capita_income": {
+      "value": 31552,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 762100,
+      "unit": "张",
+      "year": 2024,
+      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位76.21万张，其中医院57.02万张，卫生院13.82万张（1万张=10000张）"
+    }
+  },
+  "420000": {
+    "population": {
+      "value": 5834,
+      "unit": "万人",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true
+    },
+    "gdp": {
+      "value": 60012.97,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 102832,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值为102832元，按可比价格计算，比上年增长5.9%"
+    },
+    "gdp_primary": {
+      "value": 5462.18,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 21573.76,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 32977.03,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 191.52,
+      "unit": "万人",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：全年全省普通高等教育本专科招生60.02万人，在校生191.52万人，毕业生50.96万人（研究生单列，未计入）"
+    },
+    "grain_output": {
+      "value": 2785.34,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食产量2785.34万吨，比上年增长0.3%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 75300,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：港口完成货物吞吐量7.53亿吨，增长8.6%（1亿吨=10000万吨）"
+    },
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 310770,
+      "unit": "公里",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：年末全省公路总里程达310770公里，比上年末增长1.1%"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 66.35,
+      "unit": "%",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：年末全省常住人口5834万人，其中，城镇3871万人，乡村1963万人。城镇化率达到66.35%"
+    },
+    "per_capita_income": {
+      "value": 36947,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 489800,
+      "unit": "张",
+      "year": 2024,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位48.98万张，其中医院床位35.6万张，社区卫生服务机构床位1.91万张，卫生院床位9.36万张（1万张=10000张）"
+    }
+  },
+  "430000": {
+    "population": {
+      "value": 6539,
+      "unit": "万人",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 53231.0,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 81225,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值81225元，增长5.3%"
+    },
+    "gdp_primary": {
+      "value": 4899.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 19534.6,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 28796.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 128,
+      "unit": "所",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：年末有普通高校128所"
+    },
+    "university_students": null,
+    "grain_output": {
+      "value": 3078.1,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：全年粮食产量3078.1万吨，比上年增加10.1万吨，增产0.3%"
+    },
+    "electricity": {
+      "value": 1758.0,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：全年规模以上工业统计的主要产品产量中，……发电量1758.0亿千瓦时，增长2.3%（规上工业口径）"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 10653.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：全年接待国内游客人数73854.9万人次，比上年增长12.5%；接待入境游客人数322.5万人次，增长187.7%。国内外游客总花费10653.8亿元，增长11.4%"
+    },
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": {
+      "value": 6079.0,
+      "unit": "公里",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：铁路营业里程6079.0公里，与上年持平。其中，高速铁路2501.0公里"
+    },
+    "hsr_km": {
+      "value": 2501.0,
+      "unit": "公里",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：铁路营业里程6079.0公里，与上年持平。其中，高速铁路2501.0公里"
+    },
+    "road_km": {
+      "value": 243000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：年末公路通车里程24.3万公里，比上年末增长0.3%（1万公里=10000公里）"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 62.07,
+      "unit": "%",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文：年末全省常住人口6539万人。其中，城镇人口4059万人，城镇化率62.07%，比上年末提高0.91个百分点"
+    },
+    "per_capita_income": {
+      "value": 37679,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": null
+  },
+  "440000": {
+    "population": {
+      "value": 12780,
+      "unit": "万人",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp": {
+      "value": 141633.81,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 111146,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 5837.03,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 54365.47,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 81431.31,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "gdp_tertiary_culture": {
+      "value": 7806,
+      "unit": "亿元",
+      "year": 2023,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：2023年，文化及相关产业增加值7806亿元，占地区生产总值比重5.66%（2024年公报未披露该指标2024年数）"
+    },
+    "patents": {
+      "value": 792300,
+      "unit": "件",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：截至年末，全省发明专利有效量79.23万件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 268.76,
+      "unit": "万人",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：普通、职业本专科在校生268.76万人（研究生教育在校生22.35万人单列，不计入）"
+    },
+    "grain_output": {
+      "value": 1313.43,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "electricity": {
+      "value": 6955.26,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：发电量6955.26亿千瓦小时（规模以上工业口径）"
+    },
+    "mineral_output": {
+      "value": 2068.07,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "天然原油产量，矿种：石油（原油）；公报原文：天然原油 万吨 2068.07"
+    },
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 228300,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：港口货物吞吐量完成22.83亿吨，增长3.1%"
+    },
+    "airport_passengers": {
+      "value": 15138,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：表7 2024年各种运输方式完成旅客运输量 民航 15138万人（民航旅客运输量口径）"
+    },
+    "railway_km": {
+      "value": 5965,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：年末铁路运营里程5965公里"
+    },
+    "hsr_km": {
+      "value": 2960,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：其中200km/h以上标准高快速铁路运营里程2960公里"
+    },
+    "road_km": {
+      "value": 224000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：年末公路通车里程22.4万公里"
+    },
+    "forest_cover": null,
+    "water_resources": {
+      "value": 2300,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：全年水资源总量2300亿立方米"
+    },
+    "urbanization_rate": {
+      "value": 75.91,
+      "unit": "%",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 51474,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 644400,
+      "unit": "张",
+      "year": 2024,
+      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "verified": true,
+      "note": "公报原文：拥有医疗床位64.44万张，其中医院53.3万张"
+    }
+  },
+  "450000": {
+    "population": {
+      "value": 5013,
+      "unit": "万人",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp": {
+      "value": 28649.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 57071,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 4751.54,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 9300.99,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 14596.87,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 151.55,
+      "unit": "万人",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：普通高等教育在校生151.55万人（在校研究生7.24万人单列，不计入）"
+    },
+    "grain_output": {
+      "value": 1403.8,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食产量1403.8万吨（表3列1403.77万吨）"
+    },
+    "electricity": {
+      "value": 2439.2,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：发电量2439.2亿千瓦小时"
+    },
+    "mineral_output": {
+      "value": 275.8,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "原煤产量，矿种：煤炭；公报原文：原煤 万吨 275.8（另载原油42.1万吨）"
+    },
+    "tourism_revenue": {
+      "value": 10300,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：实现旅游总收入（花费）1.03万亿元，增长11.3%"
+    },
+    "port_throughput": {
+      "value": 71100,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：港口完成货物吞吐量7.11亿吨，比上年增长7.3%"
+    },
+    "airport_passengers": null,
+    "railway_km": {
+      "value": 5866,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：年末铁路营业总里程5866公里，比上年末增加193公里"
+    },
+    "hsr_km": {
+      "value": 2406,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：其中，高速铁路营业里程2406公里"
+    },
+    "road_km": {
+      "value": 187000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：年末全区公路总里程18.70万公里"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 57.39,
+      "unit": "%",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 31125,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 377700,
+      "unit": "张",
+      "year": 2024,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位37.77万张，其中医院26.18万张"
+    }
+  },
+  "460000": {
+    "population": {
+      "value": 1048,
+      "unit": "万人",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 7935.69,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 75903,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 1627.63,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 1497.92,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 4810.14,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 26,
+      "unit": "所",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文：年末全省普通高等学校26所，增加4所"
+    },
+    "university_students": {
+      "value": 31.81,
+      "unit": "万人",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文：普通高等学校在校学生31.81万人，增加2.67万人（公报未单列研究生，仅给普通高等学校合计）"
+    },
+    "grain_output": null,
+    "electricity": null,
+    "mineral_output": {
+      "value": 536.51,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "铁矿石（原矿）产量，矿种：铁矿；公报原文：表3 主要工业产品产量 铁矿石（原矿） 万吨 536.51"
+    },
+    "tourism_revenue": {
+      "value": 2040.14,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文：游客总花费2040.14亿元、增长12.5%"
+    },
+    "port_throughput": {
+      "value": 21738.92,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文：表4 主要港口货物吞吐量 万吨 21738.92（正文表述：全年主要港口货物吞吐量2.17亿吨）"
+    },
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 63.08,
+      "unit": "%",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 34829,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 61411,
+      "unit": "张",
+      "year": 2024,
+      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构病床位61411张，其中医院和卫生院56776张"
+    }
+  },
+  "500000": {
+    "population": {
+      "value": 3190.47,
+      "unit": "万人",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 32193.15,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 100889,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 2135.82,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 11690.68,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 18366.65,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": {
+      "value": 1401.3,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：全市旅游及相关产业实现增加值1401.30亿元，较上年增长7.4%"
+    },
+    "patents": {
+      "value": 73200,
+      "unit": "件",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：有效发明专利7.32万件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 73,
+      "unit": "所",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：全市共有普通高等教育学校73所"
+    },
+    "university_students": {
+      "value": 112.79,
+      "unit": "万人",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：表9 普通高校本专科教育在校学生数112.79万人（研究生教育11.75万人单列）"
+    },
+    "grain_output": {
+      "value": 1100.73,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 22980.36,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：全年内河港口货物吞吐量22980.36万吨，增长2.9%"
+    },
+    "airport_passengers": {
+      "value": 4991.86,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：空港旅客吞吐量4991.86万人，增长8.8%"
+    },
+    "railway_km": {
+      "value": 2881,
+      "unit": "公里",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：铁路营业里程2881公里"
+    },
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 55.07,
+      "unit": "%",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：全市森林覆盖率55.07%"
+    },
+    "water_resources": {
+      "value": 469.79,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：全年水资源总量469.79亿立方米"
+    },
+    "urbanization_rate": {
+      "value": 72.14,
+      "unit": "%",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 39713,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 247900,
+      "unit": "张",
+      "year": 2024,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构实有床位数24.79万张，其中医院床位18.51万张"
+    }
+  },
+  "510000": {
+    "population": {
+      "value": 8364,
+      "unit": "万人",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp": {
+      "value": 64697.0,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 77333,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp_primary": {
+      "value": 5619.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 22816.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 36260.2,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 160761,
+      "unit": "件",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：拥有有效发明专利160761件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 139,
+      "unit": "所",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：年末共有普通高校139所"
+    },
+    "university_students": {
+      "value": 226.8,
+      "unit": "万人",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：全年普通本（专）科在校生226.8万人（研究生在校生17.5万人单列）"
+    },
+    "grain_output": {
+      "value": 3633.8,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "electricity": {
+      "value": 5053.5,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：表2 发电量 亿千瓦小时 5053.5"
+    },
+    "mineral_output": {
+      "value": 2161.9,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "原煤产量，矿种：煤炭；公报原文：表2 原煤 万吨 2161.9（另载铁矿石原矿量9568.8万吨、天然气656.6亿立方米）"
+    },
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 4988.1,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：全年港口完成货物吞吐量4988.1万吨，比上年增长11.6%"
+    },
+    "airport_passengers": {
+      "value": 7606.4,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：表4 各运输方式完成旅客运输量 民航 万人次 7606.4"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 60.1,
+      "unit": "%",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true
+    },
+    "per_capita_income": {
+      "value": 34325,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 717000,
+      "unit": "张",
+      "year": 2024,
+      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位71.7万张"
+    }
+  },
+  "520000": {
+    "population": {
+      "value": 3860,
+      "unit": "万人",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 22667.12,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 58685,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值58685元，比上年增长5.2%"
+    },
+    "gdp_primary": {
+      "value": 2971.66,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 7097.58,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 12597.88,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 25103,
+      "unit": "件",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 80,
+      "unit": "所",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "university_students": {
+      "value": 91.12,
+      "unit": "万人",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文：普通高等学校80所，在校生91.12万人（不含研究生4.42万人）"
+    },
+    "grain_output": {
+      "value": 1146.11,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": {
+      "value": 167.83,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "矿种：铝（电解铝）。公报原文：原铝（电解铝）产量167.83万吨，比上年增长21.1%。公报正文未给出原煤、原油、铁矿等矿产品产量（相关表格为图片）"
+    },
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2793.29,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文：民航旅客吞吐量2793.29万人次，比上年增长12.3%"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 220325,
+      "unit": "公里",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 56.65,
+      "unit": "%",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文：城镇常住人口2187万人，占年末常住人口的比重为56.65%"
+    },
+    "per_capita_income": {
+      "value": 28561,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 325700,
+      "unit": "张",
+      "year": 2024,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
+      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位32.57万张，其中医院、卫生院床位30.52万张"
+    }
+  },
+  "530000": {
+    "population": {
+      "value": 4655,
+      "unit": "万人",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 31534.1,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 67612,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：全省人均地区生产总值67612元，增长3.8%"
+    },
+    "gdp_primary": {
+      "value": 4193,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 10330,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 17011,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 31800,
+      "unit": "件",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：截至年末，有效发明专利3.18万件，比上年增长15.2%"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 91,
+      "unit": "所",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：全省共有高等学校92所，其中，普通本科学校33所；高职（专科）学校58所；成人高等学校1所。普通高等学校=33+58=91所（按公报分项加总）"
+    },
+    "university_students": {
+      "value": 114.95,
+      "unit": "万人",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：普通本、专科共招生36.66万人…在校生114.95万人，增长1.1%（不含研究生8.17万人）"
+    },
+    "grain_output": {
+      "value": 1993.46,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "electricity": {
+      "value": 4646.3,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：全年全社会发电量4646.30亿千瓦时，比上年增长11.9%"
+    },
+    "mineral_output": {
+      "value": 6612.18,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "矿种：煤炭。公报原文：规模以上工业原煤产量6612.18万吨，下降11.5%"
+    },
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 7143.98,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：民用航空旅客吞吐量7143.98万人，增长11.6%"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": {
+      "value": 1760.39,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true
+    },
+    "urbanization_rate": {
+      "value": 54.11,
+      "unit": "%",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：年末全省城镇化率54.11%，比上年末提高1.19个百分点"
+    },
+    "per_capita_income": {
+      "value": 29932,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 373900,
+      "unit": "张",
+      "year": 2024,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构拥有床位数37.39万张"
+    }
+  },
+  "540000": {
+    "population": {
+      "value": 370,
+      "unit": "万人",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 2764.94,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 75237,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值75237元，增长5.4%"
+    },
+    "gdp_primary": {
+      "value": 247.52,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 1016.07,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 1501.35,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 43888,
+      "unit": "人",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：普通本专科招生12161人，在校生43888人（不含研究生6898人）"
+    },
+    "grain_output": {
+      "value": 112.9,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true
+    },
+    "electricity": {
+      "value": 144.11,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：规上工业企业发电量144.11亿千瓦时，增长0.8%（规模以上工业口径）"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 745.93,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：实现旅总花费745.93亿元，增长14.5%（其中国内旅游花费735.17亿元）"
+    },
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 39.68,
+      "unit": "%",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：城镇人口147万人，占总人口的39.68%"
+    },
+    "per_capita_income": {
+      "value": 31358,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》",
+      "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
+      "verified": true,
+      "note": "公报原文：全体居民人均可支配收入31358元，比上年增长8.2%"
+    },
+    "hospital_beds": null
+  },
+  "610000": {
+    "population": {
+      "value": 3953,
+      "unit": "万人",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 35538.77,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 89915,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：人均生产总值89915元，比上年增长5.3%"
+    },
+    "gdp_primary": {
+      "value": 2621.96,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 14518.97,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 18397.84,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 118547,
+      "unit": "件",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：截至2024年底，发明专利拥有量118547件，每万人口发明专利拥有量29.97件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 97,
+      "unit": "所",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：全省共有高等学校111所，其中，普通高等学校97所、成人高校14所"
+    },
+    "university_students": {
+      "value": 132.38,
+      "unit": "万人",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：普通本专科招生39.92万人，在校生132.38万人（不含在学研究生22.47万人）"
+    },
+    "grain_output": {
+      "value": 1352.29,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 66.14,
+      "unit": "%",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：城镇人口2615万人，城镇化率达到66.14%"
+    },
+    "per_capita_income": {
+      "value": 33905,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 309700,
+      "unit": "张",
+      "year": 2024,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》",
+      "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
+      "verified": true,
+      "note": "公报原文：全省共有床位30.97万张，其中，医院病床25.53万张，卫生院病床3.84万张"
+    }
+  },
+  "620000": {
+    "population": {
+      "value": 2458.34,
+      "unit": "万人",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "gdp": {
+      "value": 13002.9,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "gdp_per_capita": {
+      "value": 52825,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，全年人均地区生产总值52825元，比上年增长6.5%"
+    },
+    "gdp_primary": {
+      "value": 1621.7,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "gdp_secondary": {
+      "value": 4436.4,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "gdp_tertiary": {
+      "value": 6944.8,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 17866,
+      "unit": "件",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：有效发明专利17866件，每万人口发明专利拥有量7.25件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 36.35,
+      "unit": "万人",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：普通本专科招生10.21万人，在校生36.35万人，毕业生9.41万人（不含在学研究生6.85万人）"
+    },
+    "grain_output": {
+      "value": 1296.1,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 3452,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：全年共接待国内游客4.51亿人次；实现国内旅游综合收入3452亿元，增长25.8%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2073.2,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：甘肃省民航机场集团完成旅客吞吐量2073.2万人次，比上年增长10.7%"
+    },
+    "railway_km": {
+      "value": 5106.6,
+      "unit": "公里",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：年末全省铁路营业里程5106.6公里，增长5.1%"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 159000,
+      "unit": "公里",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：公路里程15.9万公里，增长0.7%，其中等级公路15.7万公里"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 56.83,
+      "unit": "%",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：城镇人口1397.03万人，占常住人口比重（常住人口城镇化率）为56.83%"
+    },
+    "per_capita_income": {
+      "value": 26612,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+    },
+    "hospital_beds": {
+      "value": 207700,
+      "unit": "张",
+      "year": 2024,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位20.77万张。其中，医院15.77万张，卫生院3.32万张"
+    }
+  },
+  "630000": {
+    "population": {
+      "value": 593,
+      "unit": "万人",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：年末常住人口593万人，比上年末减少1万人。"
+    },
+    "gdp": {
+      "value": 3950.79,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：根据地区生产总值统一核算结果，全年全省生产总值3950.79亿元，按不变价格计算，比上年增长2.7%。"
+    },
+    "gdp_per_capita": {
+      "value": 66568,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：人均生产总值为66568元，比上年增长2.8%。"
+    },
+    "gdp_primary": {
+      "value": 359.07,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：第一产业增加值359.07亿元，增长3.4%。"
+    },
+    "gdp_secondary": {
+      "value": 1662.39,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1662.39亿元，增长2.9%。"
+    },
+    "gdp_tertiary": {
+      "value": 1929.33,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：第三产业增加值1929.33亿元，增长2.3%。"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 11.32,
+      "unit": "万人",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：普通高等教育招生3.74万人，在校生11.32万人，毕业生3.01万人。（研究生教育在校生11679人单列，未计入）"
+    },
+    "grain_output": {
+      "value": 118.25,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：全年粮食产量118.25万吨，连续17年超过百万吨，比上年增加2.02万吨。"
+    },
+    "electricity": {
+      "value": 1035.16,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文（表6 2024年规模以上工业主要产品产量）：发电量 1035.16 亿千瓦时，比上年增长12.4%（规模以上工业口径；公报另给全社会用电量1053.51亿千瓦时，为用电量口径，未采用）"
+    },
+    "mineral_output": {
+      "value": 790.36,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文（表6 2024年规模以上工业主要产品产量）：原煤 790.36 万吨，比上年增长2.3%。矿种：煤炭"
+    },
+    "tourism_revenue": {
+      "value": 516.59,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：实现旅游总收入516.59亿元，比上年增长20.0%。"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 801.1,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文（表7 2024年各种运输方式完成客货运输量）：民航 旅客运输量 801.10 万人，比上年增长1.5%（其中出港旅客412.47万人）；公报未单列“机场旅客吞吐量”口径，此处采用民航旅客运输量"
+    },
+    "railway_km": {
+      "value": 2854,
+      "unit": "公里",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：年末铁路营运里程2854公里，其中高速铁路218公里。"
+    },
+    "hsr_km": {
+      "value": 218,
+      "unit": "公里",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：年末铁路营运里程2854公里，其中高速铁路218公里。"
+    },
+    "road_km": {
+      "value": 91200,
+      "unit": "公里",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：公路通车里程9.12万公里，其中高速公路4143公里。（1万公里=10000公里）"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 63.9,
+      "unit": "%",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：城镇人口占常住人口比重（常住人口城镇化率）为63.9%。"
+    },
+    "per_capita_income": {
+      "value": 30117,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：全年全体居民人均可支配收入30117元，比上年增长5.4%。"
+    },
+    "hospital_beds": {
+      "value": 47800,
+      "unit": "张",
+      "year": 2024,
+      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
+      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
+      "verified": true,
+      "note": "公报原文：年末有医疗卫生机构6914个，床位4.78万张。（1万张=10000张）"
+    }
+  },
+  "640000": {
+    "population": {
+      "value": 729,
+      "unit": "万人",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：年末全区常住人口729万人，与上年持平，其中，城镇常住人口497万人。"
+    },
+    "gdp": {
+      "value": 5502.76,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：初步核算，全年全区实现生产总值5502.76亿元，按不变价格计算，比上年增长5.4%。"
+    },
+    "gdp_per_capita": {
+      "value": 75484,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，人均地区生产总值75484元，比上年增长5.3%。"
+    },
+    "gdp_primary": {
+      "value": 451.24,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：第一产业增加值451.24亿元，增长6.2%。"
+    },
+    "gdp_secondary": {
+      "value": 2335.36,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值2335.36亿元，增长7.0%。"
+    },
+    "gdp_tertiary": {
+      "value": 2716.16,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值2716.16亿元，增长3.9%。"
+    },
+    "gdp_tertiary_culture": {
+      "value": 132.02,
+      "unit": "亿元",
+      "year": 2023,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：2023年，全区文化产业增加值132.02亿元，按现价计算，比2022年增长0.9%，占全区生产总值的比重为2.46%。（2024年公报未披露该指标2024年数，故 year 记为2023）"
+    },
+    "patents": {
+      "value": 8003,
+      "unit": "件",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：截至年末，有效专利50609件，其中境内有效发明专利8003件。"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 22,
+      "unit": "所",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文（表9 2024年全区各级教育招生、在校、毕业生人数）：普通高等学校 22 所（另列成人高等学校1所）"
+    },
+    "university_students": {
+      "value": 183376,
+      "unit": "人",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文（表9）：普通高等学校在校学生数197790人，其中#研究生14414人；本科+专科在校生=197790-14414=183376人（不含研究生）"
+    },
+    "grain_output": {
+      "value": 385.92,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：全年全区粮食总产量385.92万吨，比上年增加7.12万吨，增产1.9%。"
+    },
+    "electricity": {
+      "value": 2368.02,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文（表3 2024年全区主要工业产品产量及其增长速度）：发电量 2368.02 亿千瓦时，比上年增长2.3%"
+    },
+    "mineral_output": {
+      "value": 10429.61,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文（表3 2024年全区主要工业产品产量及其增长速度）：原煤 10429.61 万吨，比上年增长5.4%。矿种：煤炭"
+    },
+    "tourism_revenue": {
+      "value": 766.45,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：全年全区接待国内游客8124.96万人次，比上年增长16.0%。旅游花费766.45亿元，增长17.7%。"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 438.2,
+      "unit": "万人次",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文（表4 2024年全区各种运输方式完成运输量及其增长速度）：航空 旅客运输总量 438.2 万人，比上年增长15.5%；公报未单列“机场旅客吞吐量”口径，此处采用航空旅客运输量"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 11.55,
+      "unit": "%",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：森林抚育面积2.1万亩，森林覆盖率为11.55%。"
+    },
+    "water_resources": {
+      "value": 13.0,
+      "unit": "亿立方米",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：全年全区水资源总量13.00亿立方米。"
+    },
+    "urbanization_rate": {
+      "value": 68.22,
+      "unit": "%",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：城镇常住人口497万人，占常住人口比重（常住人口城镇化率）为68.22%。"
+    },
+    "per_capita_income": {
+      "value": 33355,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：全年全区居民人均可支配收入33355元，比上年增长5.5%。"
+    },
+    "hospital_beds": {
+      "value": 44286,
+      "unit": "张",
+      "year": 2024,
+      "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202504/t20250425_4892031.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构实有床位44286张，其中医院37738张，乡镇卫生院3754张。"
+    }
+  },
+  "650000": {
+    "population": {
+      "value": 2622.8,
+      "unit": "万人",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：年末全疆常住人口2622.8万人，比上年末增加24.8万人。"
+    },
+    "gdp": {
+      "value": 20534.08,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：根据地区生产总值统一核算结果，全年新疆地区生产总值20534.08亿元，比上年增长6.1%。"
+    },
+    "gdp_per_capita": {
+      "value": 78660,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值78660元，比上年增长5.4%。"
+    },
+    "gdp_primary": {
+      "value": 2571.98,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：第一产业增加值2571.98亿元，比上年增长6.4%。"
+    },
+    "gdp_secondary": {
+      "value": 8135.87,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值8135.87亿元，增长9.1%。"
+    },
+    "gdp_tertiary": {
+      "value": 9826.23,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9826.23亿元，增长4.1%。"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 10697,
+      "unit": "件",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：年末有效专利95482件，其中有效发明专利10697件。"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 65.63,
+      "unit": "万人",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：普通本专科招生21.57万人，在校生65.63万人，毕业生17.75万人。（研究生教育在学研究生5.02万人单列，未计入）"
+    },
+    "grain_output": {
+      "value": 2330.2,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食产量（含薯类）2330.2万吨，比上年增加211.1万吨，增产10.0%。"
+    },
+    "electricity": {
+      "value": 5313.18,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：规模以上工业原煤产量5.41亿吨，比上年增长17.5%；原油产量3295.80万吨，增长0.8%；发电量5313.18亿千瓦时，增长5.8%（规模以上工业口径）"
+    },
+    "mineral_output": {
+      "value": 54100,
+      "unit": "万吨",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：规模以上工业原煤产量5.41亿吨，比上年增长17.5%。矿种：煤炭。（1亿吨=10000万吨）"
+    },
+    "tourism_revenue": {
+      "value": 3595.42,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全年接待游客30203.53万人次，比上年增长14%，其中：国内游客29688.7万人次，增长13.4%；入境游客514.82万人次，增长46%。游客总花费3595.42亿元，比上年增长21%。"
+    },
+    "port_throughput": null,
+    "airport_passengers": null,
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 5.07,
+      "unit": "%",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全年完成造林面积10.81万公顷。森林覆盖率5.07%。"
+    },
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 60.36,
+      "unit": "%",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全疆常住人口城镇化率为60.36%，比上年末提高1.12个百分点。"
+    },
+    "per_capita_income": {
+      "value": 30899,
+      "unit": "元/人",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：全年全体居民人均可支配收入30899元，比上年增长6.7%。"
+    },
+    "hospital_beds": {
+      "value": 169919,
+      "unit": "张",
+      "year": 2024,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "verified": true,
+      "note": "公报原文：年末全疆共有医疗卫生机构16744个，其中：医院、卫生院1700个……医院、卫生院实有床位169919张。（另：乡镇卫生院实有床位31759张；公报未单列医疗卫生机构床位总数）"
+    }
+  }
+}

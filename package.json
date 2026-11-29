@@ -1,0 +1,9 @@
+{
+  "name": "chinaciv",
+  "private": true,
+  "type": "module",
+  "description": "ChinaCiv 中国数字文明地图 —— 静态站点，没有 npm 依赖；这里只是为了让 node --test 能把 web/ 里的 ES 模块当模块加载。",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js"
+  }
+}

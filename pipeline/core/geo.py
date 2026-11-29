@@ -1,8 +1,15 @@
 """Small, dependency-free geometry helpers.
 
-Everything on the map lives in "map km": an Albers equal-area projection of the
-contiguous US, shifted so the top-left of the map is (0, 0) and y points *down*
-(like screen coordinates). Both the hex grid and the browser use this space.
+Everything on the map lives in "map km": an Albers equal-area projection of
+China (CGCS2000 parameters — standard parallels 25°N/47°N, latitude of origin
+35°N, central meridian 105°E), shifted so the top-left of the map is (0, 0) and
+y points *down* (like screen coordinates). Both the hex grid and the browser use
+this space.
+
+The projection parameters live on `MapProjection` itself so they round trip
+through the `_world` interim: the browser reads them out of world.json rather
+than hard-coding them, which is what keeps the two implementations in
+agreement.
 """
 
 from __future__ import annotations
@@ -14,13 +21,19 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import IO, Iterable, Iterator
 
+from . import config
+
 R_EARTH_KM = 6371.0088
 
 
 class Albers:
-    """Albers equal-area conic, standard USGS parameters for the lower 48."""
+    """Albers equal-area conic (spherical).
 
-    def __init__(self, lat1=29.5, lat2=45.5, lat0=37.5, lon0=-96.0):
+    Defaults are China's national mapping parameters (CGCS2000): standard
+    parallels 25°N and 47°N, latitude of origin 35°N, central meridian 105°E.
+    """
+
+    def __init__(self, lat1=config.LAT1, lat2=config.LAT2, lat0=config.LAT0, lon0=config.LON0):
         p1, p2, p0 = map(math.radians, (lat1, lat2, lat0))
         self.lon0 = math.radians(lon0)
         self.n = (math.sin(p1) + math.sin(p2)) / 2
@@ -44,11 +57,13 @@ class Albers:
 class AlbersEllipsoid:
     """Ellipsoidal Albers equal-area (Snyder 1987, eqs. 14-3..14-6), output in metres.
 
-    Defaults are EPSG:5070 (NAD83 / Conus Albers): GRS80, lat0 23, lon0 -96,
-    standard parallels 29.5 and 45.5. Used to look up rasters such as NLCD.
+    Defaults are CGCS2000 (the Chinese national geodetic datum, GRS80
+    ellipsoid): standard parallels 25° and 47°, latitude of origin 35°,
+    central meridian 105°E. Used to look up rasters that carry a projected CRS.
     """
 
-    def __init__(self, lat1=29.5, lat2=45.5, lat0=23.0, lon0=-96.0, a=6378137.0, inv_f=298.257222101):
+    def __init__(self, lat1=config.LAT1, lat2=config.LAT2, lat0=config.LAT0, lon0=config.LON0,
+                 a=config.EARTH_A, inv_f=config.EARTH_INV_F):
         f = 1 / inv_f
         self.a = a
         self.e2 = f * (2 - f)
@@ -77,25 +92,49 @@ class AlbersEllipsoid:
 
 @dataclass
 class MapProjection:
-    """lon/lat → map km (origin top-left, y down)."""
+    """lon/lat → map km (origin top-left, y down).
+
+    The projection parameters are fields, not module constants, so that
+    `MapProjection(**world["projection"])` rebuilds the exact projection the
+    grid was built with — in Python and, via the same dict, in the browser.
+    """
 
     min_x: float
     max_y: float
     margin: float
+    lat1: float = config.LAT1
+    lat2: float = config.LAT2
+    lat0: float = config.LAT0
+    lon0: float = config.LON0
 
     def __post_init__(self):
-        self._albers = Albers()
+        self._albers = Albers(self.lat1, self.lat2, self.lat0, self.lon0)
 
     def __call__(self, lon: float, lat: float) -> tuple[float, float]:
         x, y = self._albers(lon, lat)
         return x - self.min_x + self.margin, self.max_y - y + self.margin
+
+    def raw(self, lon: float, lat: float) -> tuple[float, float]:
+        """lon/lat → unshifted projection km (the map origin is not applied).
+
+        Useful for probing the extent of a geometry before the grid exists.
+        """
+        return self._albers(lon, lat)
 
     def inverse(self, x: float, y: float) -> tuple[float, float]:
         """map km → (lon, lat)."""
         return self._albers.inverse(x + self.min_x - self.margin, self.max_y + self.margin - y)
 
     def to_dict(self) -> dict:
-        return {"min_x": self.min_x, "max_y": self.max_y, "margin": self.margin}
+        return {
+            "min_x": self.min_x,
+            "max_y": self.max_y,
+            "margin": self.margin,
+            "lat1": self.lat1,
+            "lat2": self.lat2,
+            "lat0": self.lat0,
+            "lon0": self.lon0,
+        }
 
 
 def ring_contains(ring: list[tuple[float, float]], x: float, y: float) -> bool:

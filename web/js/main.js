@@ -35,7 +35,10 @@ async function loadJSON(name, optional = false) {
 
 // Optional data files (docs/DATA_CONTRACTS.md). Small map-layer files are fetched right after the first frame; the
 // others only when something asks for them (app.loadData(name)). A missing file (404) loads as null.
-const EAGER_DATA = ["infrastructure", "military", "wonders", "trade"];
+//
+// 中国的图层：地形、河流、省界都已经在 world.json 里，没有美国那套「资源点 / 军事 /
+// 奇迹 / 贸易路线」图层，所以这里没有预取的文件——省得每次打开都留下一串 404。
+const EAGER_DATA = [];
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
@@ -50,10 +53,12 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
-  const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
+  const [world, cities, nation, lenses, sources, statesData, manifest] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
-    loadJSON("lenses", true), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true),
+    loadJSON("lenses", true), loadJSON("sources", true), loadJSON("states", true), loadJSON("manifest", true),
   ]);
+  // 中国的地图没有美国的资源点图层（矿产点还没做成图层），所以不请求 resources.json。
+  const resources = null;
   const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
   const w = prepareWorld(world, cities, { resources });
   const state = {
@@ -530,19 +535,19 @@ async function main() {
     announceEl.textContent = "";
     setTimeout(() => (announceEl.textContent = text), 30);
   };
-  const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || "State";
+  const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || "省级行政区";
 
   function describeCanvas() {
-    const parts = ["Hex map of the contiguous United States", state.lens ? `coloured by the ${state.lens.name} lens` : "showing terrain"];
-    if (state.selectedCity) parts.push(`${state.selectedCity.name} selected`);
-    else if (state.selectedState != null) parts.push(`${stateName(state.selectedState)} selected`);
-    canvas.setAttribute("aria-label", parts.join(", "));
+    const parts = ["中国数字文明地图", state.lens ? `按「${state.lens.name}」图层着色` : "显示地形"];
+    if (state.selectedCity) parts.push(`已选中 ${state.selectedCity.name}`);
+    else if (state.selectedState != null) parts.push(`已选中 ${stateName(state.selectedState)}`);
+    canvas.setAttribute("aria-label", parts.join("，"));
   }
 
   const panelCtx = () => ({
     w, nation, states, cities,
     onClose: () => clearSelection(),
-    onPedia: () => pedia.open("Yields"),
+    onPedia: () => pedia.open("文明属性"),
     onState: (idx) => selectState(idx, { fly: true }),
     onCity: (city) => selectCity(city, { fly: true }),
   });
@@ -553,7 +558,7 @@ async function main() {
     state.selectedState = null;
     app.panels.city(city, panelCtx());
     if (fly && city.cell != null) focusCity(city);
-    announce(`${city.name} selected. ${city.full || ""}`);
+    announce(`已选中城市 ${city.name}。${city.full || ""}`);
     afterSelect();
   }
 
@@ -563,7 +568,7 @@ async function main() {
     state.selectedState = idx;
     app.panels.state(idx, panelCtx());
     if (fly) focusState(idx);
-    announce(`${stateName(idx)} selected.`);
+    announce(`已选中省级行政区 ${stateName(idx)}。`);
     afterSelect();
   }
 
@@ -572,7 +577,7 @@ async function main() {
     state.selectedCity = null;
     state.selectedState = null;
     app.panels.close();
-    if (had) announce("Selection closed.");
+    if (had) announce("已关闭选中状态。");
     afterSelect();
   }
 
@@ -665,7 +670,7 @@ async function main() {
   setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">Almanac</span>`);
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "🔍", { size: 14 });
-  document.querySelector(".search-kbd")?.setAttribute("title", "Press / or Ctrl K to search");
+  document.querySelector(".search-kbd")?.setAttribute("title", "按 / 或 Ctrl K 搜索");
 
   const search = initSearch({
     cities,
@@ -838,7 +843,7 @@ async function main() {
       const on = !document.body.classList.contains("minimap-on");
       document.body.classList.toggle("minimap-on", on);
       mmBtn.setAttribute("aria-pressed", String(on));
-      mmBtn.setAttribute("aria-label", on ? "Hide the minimap" : "Show the minimap");
+      mmBtn.setAttribute("aria-label", on ? "隐藏小地图" : "显示小地图");
       minimap.draw();
     };
   }
@@ -1136,8 +1141,16 @@ async function main() {
   // The `app` object handed to ext/*/install(app) and exposed as window.__app. See the README of this API in
   // app/api.js and the summary below; names here are a stable contract with the extensions in ext/.
   const dataLoads = new Map(); // name → Promise<data | null>
+  // manifest.json lists the optional files this build actually has. A file that is not in it is not requested at all,
+  // so the console stays free of 404s (the US-only layers simply do not exist for China).
+  const OPTIONAL_FILES = ["counties", "military", "districts", "citizens", "infrastructure", "wonders", "trade", "resources"];
+  const hasFile = (name) => !manifest?.optional || manifest.optional.includes(name);
   function loadData(name) {
     if (!DATA_NAME.test(String(name))) return Promise.reject(new Error(`loadData: bad name "${name}"`));
+    if (OPTIONAL_FILES.includes(name) && !hasFile(name)) {
+      dataLoads.set(name, Promise.resolve(null));
+      return dataLoads.get(name);
+    }
     if (!dataLoads.has(name)) {
       dataLoads.set(name, loadJSON(name, true).then((d) => {
         app.data[name] = d ?? null;
@@ -1168,7 +1181,7 @@ async function main() {
   }
   Object.assign(app, {
     // data. Optional files arrive via loadData(name) (and the "data" event); see docs/DATA_CONTRACTS.md.
-    data: { world, cities, states, nation, lenses: lensFile, resources, sources: sources || [], counties: null },
+    data: { world, cities, states, nation, lenses: lensFile, resources, sources: sources || [], counties: null, manifest },
     loadData,
     loadCounties: () => loadData("counties"),
     w, cam, state, cityById, lensById,

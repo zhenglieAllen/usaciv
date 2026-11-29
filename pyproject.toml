@@ -1,7 +1,7 @@
 [project]
-name = "usaciv"
+name = "chinaciv"
 version = "0.1.0"
-description = "A Civilization-style visualizer of the real United States"
+description = "ChinaCiv · 中国数字文明地图 —— 用真实统计公报数据画的中国六边形文明地图"
 requires-python = ">=3.11"
 dependencies = []  # standard library only, on purpose
 

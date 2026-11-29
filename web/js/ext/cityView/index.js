@@ -14,7 +14,8 @@ import { buildModel, placeDistricts } from "./model.js";
 import { badgeOf } from "./districts.js";
 import { createMapLayer } from "./mapLayer.js";
 import { createBannerFocus } from "./bannerFocus.js";
-import { render, goToSection } from "./screen.js";
+import { render as renderUs, goToSection as goToSectionUs } from "./screen.js";
+import { render as renderCn, goToSection as goToSectionCn } from "./cn/screen.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
 
@@ -48,6 +49,12 @@ export async function install(app) {
   const origCityPanel = app.panels.city;
   let lastCtx = null;
 
+  // 中国数据（cities.json 里带 metrics 记录）用中国面板；美国数据仍走原来的面板。
+  const isCn = (city) => !!(city && city.metrics);
+  const screenFor = (city) => (isCn(city)
+    ? { render: renderCn, goToSection: goToSectionCn }
+    : { render: renderUs, goToSection: goToSectionUs });
+
   // --- the quick panel: keep it, add an "Open City View" button -------------------------------------------------
   function addOpenButton(city) {
     const panel = app.panels.element;
@@ -56,8 +63,10 @@ export async function install(app) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cv-open";
-    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>Open City View</span><span class="cv-open-go" aria-hidden="true">›</span>`;
-    b.title = `Open ${city.name} in the City View: its metro on the map, citizens, economy, workforce, resources and peers`;
+    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>打开城市详情</span><span class="cv-open-go" aria-hidden="true">›</span>`;
+    b.title = isCn(city)
+      ? `打开${city.name}的城市详情：人口、经济、产业与科技、城市特色、交通与能源、生态，以及与同类城市的对比`
+      : `Open ${city.name} in the City View: its metro on the map, citizens, economy, workforce, resources and peers`;
     b.onclick = () => openCityView(city);
     head.appendChild(b);
     addDistrictsLink(panel, city);
@@ -121,9 +130,10 @@ export async function install(app) {
     cv.pinned = -1;
     layer.focus(-1);
 
-    cv.dock = app.ui.dock("right", { width: dockWidth(), label: `City View: ${city.name}` });
+    const screen = screenFor(city);
+    cv.dock = app.ui.dock("right", { width: dockWidth(), label: isCn(city) ? `城市详情：${city.name}` : `City View: ${city.name}` });
     if (!same) {
-      render(cv.dock, m, {
+      screen.render(cv.dock, m, {
         onClose: () => leave(true),
         onState: (idx) => { leave(false); app.selectState(idx, { fly: true }); },
         onPeer: (id) => openCityView(app.cityById.get(id)),
@@ -141,7 +151,7 @@ export async function install(app) {
       installSwipe(cv.dock);
     }
     if (cv.section) {
-      goToSection(cv.dock, cv.section);
+      screen.goToSection(cv.dock, cv.section);
       cv.section = null;
     }
 
@@ -210,6 +220,18 @@ export async function install(app) {
     }
     const col = `rgb(${m.stateRGB.map((v) => v | 0).join(",")})`;
     const n = m.footprint.length;
+    if (isCn(m.city)) {
+      // 中国的城市面板没有「都会区／产业分区」那一套：地图上只圈出这座城市所在的格子。
+      cv.legend.setAttribute("aria-label", `${m.city.name} 在地图上的位置`);
+      cv.legend.innerHTML = `
+        <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} 个六边形</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="图例说明">i</button></div>
+        <div class="cv-ml-body" id="cv-ml-body">
+          <div class="cv-ml-r"><span class="cv-ml-hex" aria-hidden="true"></span>高亮的是这座城市所在的六边形</div>
+          <p class="cv-ml-n">六边形是按地理边界切出来的示意格，不代表行政区划的界线；城市的统计数据来自统计公报，不来自这个格子。</p>
+        </div>`;
+      setLegendOpen(legendOpen ?? false);
+      return;
+    }
     cv.legend.setAttribute("aria-label", `${m.city.name} metro on the map`);
     cv.legend.innerHTML = `
       <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} hex${n === 1 ? "" : "es"}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="Map key">i</button></div>

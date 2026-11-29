@@ -11,7 +11,7 @@
 // (borders, resources, state names, fog, selection). web/dev/art.html shows every art piece side by side.
 import { css, smoothstep } from "../color.js";
 import { OCEAN_DEEP_CSS } from "../terrain.js";
-import { LABEL_FONT, LABEL_SPACING, stateIndex, stateOutline } from "../world.js";
+import { LABEL_FONT, labelSpacing, labelEmWidth, stateIndex, stateOutline } from "../world.js";
 import { drawIcon, hasIcon } from "../icons.js";
 import { drawTerrainGlyphs, GLYPHS_MIN_RPX } from "./art/terrain.js";
 import { drawCityTile, cityTileVisible, cityIsDot, metroSpill } from "./art/city.js";
@@ -586,7 +586,7 @@ function drawStateLabels(ctx, vp, w, Rpx) {
     let a = stateLabelAlpha(lbl, Rpx, s);
     if (a < 0.02) continue;
     let px = Math.min(lbl.size * s, 110);
-    const abbr = lbl.text.length <= 3;
+    const abbr = lbl.code === true || (lbl.code === undefined && lbl.text.length <= 3 && !/[⺀-鿿]/.test(lbl.text));
     if (abbr) {
       // Small states (DE, RI, CT, NJ, MD, DC...): a modest postal code that must fit the state on screen.
       const extent = Math.sqrt(cells[lbl.state] || 1) * Rpx * 1.6;
@@ -597,7 +597,8 @@ function drawStateLabels(ctx, vp, w, Rpx) {
     const sx = (lbl.x - vp.x0) * s, sy = (lbl.y - vp.y0) * s;
     if (sx < -600 || sy < -200 || sx > vp.cssW + 600 || sy > vp.cssH + 200) continue;
     // Axis-aligned box of the rotated text (approximate width from the em estimate).
-    const tw = px * (lbl.text.length * 0.78 + LABEL_SPACING * (lbl.text.length - 1)), th = px * 0.8;
+    const spacing = labelSpacing(lbl.text);
+    const tw = px * (labelEmWidth(lbl.text) + spacing * (lbl.text.length - 1)), th = px * 0.8;
     const c = Math.abs(Math.cos(lbl.angle)), sn = Math.abs(Math.sin(lbl.angle));
     const bw = (tw * c + th * sn) / 2, bh = (tw * sn + th * c) / 2;
     const box = [sx - bw, sy - bh, sx + bw, sy + bh];
@@ -610,7 +611,7 @@ function drawStateLabels(ctx, vp, w, Rpx) {
     ctx.lineWidth = Math.max(abbr ? 2.5 : 1.5, px * 0.07);
     ctx.strokeStyle = `rgba(25,18,10,${(abbr ? 0.6 : 0.45) * a})`;
     ctx.fillStyle = `rgba(255,246,222,${(abbr ? 0.8 : 0.72) * a})`;
-    const gap = px * (abbr ? 0.12 : LABEL_SPACING);
+    const gap = px * (abbr ? 0.12 : spacing);
     if (spaced) {
       ctx.letterSpacing = `${gap.toFixed(1)}px`;
       // letterSpacing also adds space after the last glyph; shift by half of it to stay centred.

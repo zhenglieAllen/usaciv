@@ -6,8 +6,10 @@
   --panel: rgba(16, 25, 35, 0.98);
   --panel-2: rgba(28, 41, 56, 0.98);
   --line: rgba(201, 164, 92, 0.55);
-  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+  /* 中文字体排在西文字体后面：拉丁字形仍用原来的 Palatino / 系统无衬线，
+     汉字回落到系统的宋体 / 黑体族，避免中文被西文字体切碎。 */
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --sans: -apple-system, "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --topbar-h: 40px;
 }
 

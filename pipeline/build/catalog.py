@@ -1,7 +1,9 @@
-"""sources.json – the Almanac's bibliography, generated from the registry + manifests.
+"""sources.json — the Almanac's bibliography, generated from the registry + manifests.
 
 Each source cites only the raw files its latest process() used (interim "files"),
-or every manifest entry if it did not say.
+or every manifest entry if it did not say. The browser shows this list under
+"Almanac", so every number on screen can be traced back to an exact file and
+the exact moment it was downloaded.
 """
 
 from ..core.fetch import read_manifest
@@ -33,3 +35,8 @@ def build() -> None:
         vintage = payload.get("vintage")
         out.append({**s.info.to_dict(), "vintage": vintage, "files": files})
     write_web("sources.json", out)
+    print(f"    {len(out)} sources")
+
+
+if __name__ == "__main__":
+    build()

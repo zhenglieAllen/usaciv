@@ -288,44 +288,56 @@ function computeStateLabels(w) {
       return 3.46 * Math.sqrt(Math.max(vxx * uy * uy - 2 * vxy * ux * uy + vyy * ux * ux, 0)) + grid.W;
     };
     const depth = (dist[a] + 0.7) * 2 * grid.H; // how thick the state is at the anchor
-    const name = states[s].name.toUpperCase();
+    const name = (states[s].short || states[s].name || "").toUpperCase();
     // Try the PCA angle (slightly preferred), horizontal and halfway; keep the largest text that stays inside.
     const tries = [angle, 0, angle / 2].filter((t, k, arr) => arr.findIndex((u) => Math.abs(u - t) < 0.03) === k);
-    const bestFit = (text) => {
+    const bestFit = (text, code = false) => {
       let pick = null;
       for (const ang of tries) {
         const f = fitAlong(w, s, a, ang, text, Math.min(0.62 * across(ang), 0.75 * depth, 150));
         const score = f.size * (ang === angle ? 1.1 : 1);
-        if (!pick || score > pick.score) pick = { ...f, text, angle: ang, score };
+        if (!pick || score > pick.score) pick = { ...f, text, angle: ang, score, code };
       }
       return pick;
     };
     let pick = bestFit(name);
-    // Names that cannot be set at a readable size fall back to the postal code (capped, so it stays modest).
+    // Names that cannot be set at a readable size fall back to the short code (capped, so it stays modest).
     if (pick.size < 18 && states[s].abbr) {
-      pick = bestFit(states[s].abbr);
+      pick = bestFit(states[s].abbr, true);
       pick.size = Math.min(pick.size, 40);
     }
-    labels.push({ state: s, text: pick.text, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a] });
+    labels.push({ state: s, text: pick.text, code: !!pick.code, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a] });
   }
   return labels;
 }
 
 // State-name letter spacing (fraction of the font size); map.js draws with the same values.
-export const LABEL_FONT = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+// ChinaCiv draws Chinese province names, so the stack leads with CJK serif faces and the spacing is
+// tightened for full-width glyphs (they carry their own side bearings).
+export const LABEL_FONT = '"Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "PingFang SC", "Microsoft YaHei", "Palatino Linotype", Palatino, Georgia, serif';
 export const LABEL_SPACING = 0.32;
+/** True for a full-width (CJK) character. */
+const CJK = /[⺀-鿿豈-﫿＀-｠　-〿]/;
+/** Letter spacing for a label: wide for Latin capitals, tight for Chinese. */
+export function labelSpacing(text) {
+  return CJK.test(text) ? 0.06 : LABEL_SPACING;
+}
 let measureCtx = null;
-/** Width of `text` in em at LABEL_FONT with LABEL_SPACING between letters (falls back to an estimate). */
-function labelEm(text) {
+/** Width of `text` in em at LABEL_FONT, without the letter spacing (falls back to an estimate). */
+export function labelEmWidth(text) {
   try {
     measureCtx ??= document.createElement("canvas").getContext("2d");
     measureCtx.font = `100px ${LABEL_FONT}`;
     let wsum = 0;
     for (const ch of text) wsum += measureCtx.measureText(ch).width;
-    return wsum / 100 + LABEL_SPACING * (text.length - 1);
+    return wsum / 100;
   } catch {
     return text.length * 1.02;
   }
+}
+/** Width of `text` in em at LABEL_FONT with the label spacing between letters (falls back to an estimate). */
+function labelEm(text) {
+  return labelEmWidth(text) + labelSpacing(text) * (text.length - 1);
 }
 
 // Fit `text` on a baseline through hex `a` at angle `ang`, staying inside state `s`: walk the baseline (and

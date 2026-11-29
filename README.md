@@ -1,235 +1,166 @@
-# usaciv: the United States as a strategy game, built from real data
+# ChinaCiv · 中国数字文明地图
 
-**Live: [karpathy.ai/usaciv](https://karpathy.ai/usaciv)** · Source code:
-[usaciv-source.zip](https://karpathy.ai/usaciv/usaciv-source.zip) (also linked from the in-app help, `?`)
+把**真实的中国统计数据**画成一张六边形文明地图：可以缩放、平移、点击、切图层，
+点开一座城市就能看到它的人口、GDP、产业、高校、交通、能源，以及这座城市的
+「特色」——而每一个数字都能追到它的**来源、统计年份和单位**。
 
-![The lower 48 drawn as a 4X strategy map: painted hex terrain, rivers, state names and bronze city banners](docs/images/hero.jpg)
+这是一张可以查、可以点、可以对比的地图，不是一张静态图片。
 
-A visualizer (not a game) that draws the **real** United States like a turn-based strategy map. Hex terrain comes
-from elevation and land-cover data. Cities have yield banners built from GDP and job counts. Resources are real
-power plants, mines and shale plays. Roads, railroads, ports, forts and wonders sit on the tiles. There are lenses,
-a City View with citizens and districts, and a council of Advisors for slicing the data. Every number traces back
-to a public source in the in-app **Almanac**.
+![中国数字文明地图：大陆六边形地形，省界清晰，图层与图例联动](docs/images/chinaciv-map.png)
 
-It is a static site: plain ES modules and Canvas 2D, with no framework, no npm and no build step. The data is built
-by a small Python pipeline that uses only the standard library, from public downloads that need no API keys.
+> 架构与复用说明见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)；
+> 数据源清单见 [`docs/DATA_SOURCE_PLAN.md`](docs/DATA_SOURCE_PLAN.md)；
+> 数据契约见 [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md)；
+> 阶段进度见 [`docs/CHINACIV_ROADMAP.md`](docs/CHINACIV_ROADMAP.md)。
 
-<table>
-  <tr>
-    <td><img src="docs/images/east-coast.jpg" alt="The Northeast at mid zoom: Interstates and railroads between city tiles, ports, universities and the city banners of New York, Philadelphia, Baltimore and Washington"></td>
-    <td><img src="docs/images/california.jpg" alt="Central California up close: the snowy Sierra, Central Valley farmland and the coast from San Luis Obispo to Los Angeles"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/rockies.jpg" alt="The Rockies and the Colorado Plateau: snow-capped ranges, mesas, the Great Basin, Denver and Salt Lake City"></td>
-    <td><img src="docs/images/lens-income.jpg" alt="The income lens: every county coloured by median household income"></td>
-  </tr>
-</table>
+---
 
-## What's in it
+## 它长什么样
 
-- **The map.** Painted hex terrain: forests, crop patchwork, wooded hills, snowy ranges, Great Basin ranges and
-  playas, Colorado Plateau mesas, marsh and suburbs. Coasts and lakes are smoothed. There are rivers and state
-  colours. Cities grow from villages into skylines across several hexes. All art is drawn in code.
-- **Yields.** The top bar and the city banners show Food, Production, Gold, Science and Culture. Gold is GDP from BEA.
-  The others are job counts by industry from the ACS. Click a yield for a report with leaderboards.
-- **Tile improvements.** Interstates and major highways, railroads, the principal ports (ranked by tonnage) and the
-  busiest airports. Turn them on and off from the **Map** menu.
-- **Military.** DoD installations are drawn as forts, one glyph per service, and the largest ranges as restricted
-  ground. The Military advisor has troops and defense dollars by state.
-- **Wonders.** 52 wonders, each chosen by a published rule: the most-visited national parks, the R1 universities
-  with the most R&D, and a set of landmarks.
-- **Trade routes.** The largest interstate freight flows between metro areas (FAF5) are drawn as caravan arcs.
-- **Lenses.** Colour every county by income, degrees, poverty, growth, broadband, homeownership, land cover, faith,
-  wellbeing, disasters, veterans and more. The legend is a histogram you can brush, and it states the caveats.
-- **City View.** Click a city:
-  - Its **citizens** appear as rows of little figures by occupation, age, commute, education and origin, so
-    San Jose's row looks different from Elkhart's.
-  - Its **districts** come from real industry specialisation (BLS QCEW location quotients): Campus, Commercial hub,
-    Industrial zone, Harbor, Theater square, Aerodrome and others. It gets a city-type badge such as
-    "Tech city" or "Motor city".
-  - It also shows GDP by industry, the workforce, resource sites, peer cities and the metro's hexes on the map.
-- **Advisors.** Docked dashboards for Energy & Resources, Economy, People, Prosperity & Housing, Knowledge, Land,
-  Military, Commerce and Culture, each linked both ways with the map. The **Explorer** turns any column of
-  states, metros or 3,100+ counties into a table and a scatter plot, and highlights your selection on the map.
-- **Sharing and navigation.**
-  - Every view has a link (the URL hash holds it), and share images are rendered off-screen.
-  - Search with `/`; press `?` for keyboard help.
-  - Works on phones.
-- **Art gallery** at `/dev/art.html`: every terrain, city, water, icon, banner and map-layer specimen at four zoom
-  levels, for working on the art.
-- **Trailer maker** at `/dev/trailer.html`: renders a 30-second 1080p MP4 trailer of the map frame by frame,
-  entirely in the browser (WebCodecs H.264 and AAC, and a small hand-written MP4 writer, with no tools to install).
-  Its soundtrack is an original score synthesised in code with the Web Audio API and timed to the cuts
-  (`web/dev/trailer/score.js`). The shots, captions, title and URL are in `web/dev/trailer/storyboard.js`.
+| 能力 | 说明 |
+|---|---|
+| 六边形底图 | 中国 Albers 等积圆锥投影（CGCS2000）下的 pointy-top 六边形网格，152 × 150 = 22,800 格，其中 9,089 格落在中国陆地上；等积投影保证每个格子代表同样的地面面积，所以密度是诚实的 |
+| 行政区划 | 31 个省级行政区（大陆），边界来自阿里云 DataV.GeoAtlas 行政区划服务，按 GB/T 2260 行政区划代码组织 |
+| 19 个图层 | 人口、GDP、人均 GDP、工业、科技、高校、农业、能源、交通、港口、机场、铁路、高铁、旅游、文化、地形、森林、水资源、城镇化——切换图层时地图着色、图例、指标条、格子提示、城市排名同时更新 |
+| 21 座城市 | 北京、上海、深圳、广州、杭州、成都、重庆、武汉、南京、苏州、西安、天津、郑州、青岛、宁波、厦门、长沙、合肥、济南、昆明、哈尔滨。每座城市有完整档案与**城市详情面板**（概览 / 经济 / 产业与科技 / 城市特色 / 交通·能源·生态 / 城市对比） |
+| 城市对比 | 任选 2–5 座城市并排比较人口、GDP、人均 GDP、第二产业、有效发明专利、普通高校、粮食产量、港口吞吐量、铁路里程 |
+| 九位顾问 | 经济、人口、科技、产业、农业、能源、交通、文化、地理。顾问只根据地图上的真实数字说话；数字不够时原样输出 **「当前数据不足，无法进行可靠判断。」** |
+| 城市特色 | 「制造业中心」「科技创新中心」「高校之城」「港口贸易城市」……由 `pipeline/config/specialization.json` 里的规则**算出来**，界面上可以逐条查看它成立时用的那个数字、年份和来源 |
+| 年鉴（Almanac） | 每个文明属性、每个图层、每个数据源都写明出处 |
 
-## Quick start
+---
 
-You need [uv](https://docs.astral.sh/uv/), which fetches a suitable Python for you (3.11+). Nothing else needs
-installing.
+## 跑起来
+
+需要 Python 3.11+（**只用标准库**，没有 numpy / Pillow / pandas，也没有 npm 依赖）。
 
 ```bash
-uv run python -m pipeline serve        # http://127.0.0.1:8765
+python3 -m pipeline serve          # 起本地站点：http://127.0.0.1:8765
+python3 -m pipeline build --force  # 重新构建 web/data/*.json
+python3 -m pipeline check          # 数据质量检查（有 FAIL 才退出非零）
+python3 -m pipeline fetch          # 下载原始数据（需要联网）
+python3 -m pipeline all            # fetch + process + build + check
+python3 -m pipeline list           # 有哪些数据源和构建步骤
 ```
 
-The built data (`web/data/`, about 6 MB) is included, so that is all it takes to run it. `web/` is a self-contained
-static site that you can upload to any static host (Netlify, S3, GitHub Pages…).
+站点是纯静态的：`web/` 目录就是成品，没有任何后端。
 
-To make a deploy package:
+### 测试
 
 ```bash
-uv run python -m pipeline package      # → usaciv.zip: one file to upload
+python3 -m unittest discover -s tests   # 76 项：数据管线 + 界面逻辑（含 JS 套件的调用）
+node --test tests/js/*.test.js           # 25 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
-`usaciv.zip` unzips to a `usaciv/` folder: `web/` without the dev pages, plus `usaciv-source.zip`: this whole project, minus downloads and
-caches, which the in-app help links to. If you publish your own copy, change the address `karpathy.ai/usaciv` in
-`web/index.html` (the social-card tags), in `SITE_URL` in `web/js/app/share.js` (printed on share images) and in
-`web/dev/trailer/storyboard.js`.
+测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
+浏览器两份网格实现不跑偏）、下载与缓存、统计单位换算、**特色规则引擎**、
+**手写数据文件的完整性**（每个数字都有单位 / 年份 / 来源；缺数据必须是 null 而不是 0）、
+图层与 Civilization 映射的契约、JS 指标字典与 Python 指标字典的一致性、
+`pipeline check` 端到端无 FAIL。
 
-To rebuild the data from the original publishers:
+---
+
+## 数据的三条规矩
+
+这套项目最要紧的不是画得多好看，而是**数字不能骗人**：
+
+1. **缺失就是缺失。** 拿不到的指标记 `null`，界面上显示「未获取」，**不写 0**，也不编一个像样的数。
+2. **每个数字都要能追。** 每条统计记录都带 `value / unit / year / source / url / verified`；
+   拿不到来源的数字不会出现在地图上。
+3. **年份要分开。** 不同统计年份的数字不会被相加、不会被混用；界面上标出「2024 年」这样的年份。
+
+数据源优先级：国家统计局 → 国家数据 → 省级统计局 → 统计年鉴 → 城市统计年鉴 →
+自然资源公开数据 → 教育部 → 能源与交通主管部门公报 → OpenStreetMap →
+WorldPop / ESA WorldCover 等公开地理数据。
+
+当前城市与省份数据以 **2024 年**《国民经济和社会发展统计公报》为主，
+少数指标（如个别省市的研发经费、文化产业增加值）用的是 2023 年——年份在界面上逐条标注。
+
+### 关于方格数值的口径（重要，别误读）
+
+图层里的方格数值，除了**地形**（格级实测高程）之外，其余都是
+**省级统计值铺到该省的所有方格**（见 `pipeline/build/lenses.py`）。
+也就是说：**图层反映的是省与省之间的差异，不是格级的真实分布**——
+同一省内所有格子显示同一个数，这是口径决定的，不是 bug。
+
+要得到格级人口，需要 WorldPop 100 m 栅格 → 县级边界加权 → 分到方格，
+这一步（以及它依赖的县级行政区数据）还没做。界面上缺失的格子显示「未获取」，
+不会用 0 或任何插值糊过去。
+
+---
+
+## 目录
+
+```
+chinaciv/
+├── web/                     静态站点（浏览器直接加载，没有构建步骤）
+│   ├── index.html
+│   ├── css/
+│   ├── js/
+│   │   ├── main.js          应用入口
+│   │   ├── hex.js           六边形网格（与 Python 侧同一套约定）
+│   │   ├── world.js         地图世界（投影、省界、河流）
+│   │   ├── render/          地形、覆盖层、城市旗帜
+│   │   ├── ui/              顶栏、图例、搜索、省份面板、城市面板、年鉴
+│   │   └── ext/             扩展层
+│   │       ├── cn/          中国指标字典（顾问与城市详情共用）
+│   │       ├── cityView/cn/ 中国城市详情面板
+│   │       └── advisors/cn/ 九位顾问的视图与数据层
+│   └── data/                构建产物（JSON，浏览器唯一的数据入口）
+├── pipeline/                数据管线（Python 标准库）
+│   ├── core/                网格、投影、单位换算、下载缓存、特色规则引擎
+│   ├── sources/             数据源：行政区划、高程、自然地理、统计公报
+│   ├── build/               构建步骤：world → provinces → cities → lenses → nation
+│   ├── config/              手写的数据与配置（统计数字、Civilization 映射、特色规则）
+│   └── check.py             数据质量检查
+├── data/{raw,interim}/      下载缓存与中间产物（不进版本库）
+├── tests/                   单元测试（Python + JavaScript）
+└── docs/                    架构、数据源、数据契约、路线图
+```
+
+数据流：`source`（下载，缓存）→ `interim`（清洗）→ `build`（写 `web/data/*.json`）→ 浏览器。
+构建步骤用 `REQUIRES` / `PRODUCES` 声明依赖，`--force` 可强制重建，`--deps` 只重建上游。
+
+---
+
+## 当前数据覆盖（`python3 -m pipeline check` 的实测结果）
+
+- 城市：21 座，人口 21/21、GDP 21/21 有数；**0 个**「完全未获取」的城市。
+- 省级行政区：31 个，人口 31/31、GDP 31/31 有数。
+- 图层上的空格子比例（空格子显示为「未获取」，不是 0）：
+  人口 / GDP / 工业 / 农业 / 地形 / 城镇化 0%；
+  人均 GDP 9%；能源 18%；旅游 29%；机场 43%；
+  科技 51%；高校 57%；交通 72%；铁路 72%；港口 77%；森林 77%；高铁 82%；
+  水资源 90%；文化 97%。
+
+后几个空格子比例高的图层，是**下一步要补的数据**（铁路与港口的官方分市口径、
+文化产业增加值的分市口径、森林覆盖与水资源总量的公开年鉴表）。
+它们的缺失在图上表现为「未获取」，不会被 0 冒充。
+
+---
+
+## 部署
+
+站点是纯静态的，任意静态托管都能放：
 
 ```bash
-uv run python -m pipeline all          # download (cached) → process → build web/data/*.json → check
+# 本地预览
+python3 -m pipeline serve
+
+# 打包（web/ + 源码）
+python3 -m pipeline package
 ```
 
-The first full run downloads about 500 MB into `data/raw/` (not included in the source zip). Later runs reuse the cache.
+放到对象存储 / CDN / GitHub Pages 上时，把 `web/` 目录整体上传即可，
+**不需要后端、不需要数据库、不需要 API key**。
+数据更新在本地跑 `python3 -m pipeline build` 后把 `web/data/` 一起传上去。
 
-## How it works
+---
 
-```
-pipeline/
-  core/       shared plumbing: cached downloads with a provenance manifest (fetch.py), the Source base class,
-              projection (geo.py), hex grid (hexgrid.py), atomic JSON IO (store.py)
-  sources/    one module per data source: fetch() raw files, process() → data/interim/<id>.json
-  build/      builders that put the sources onto the hex map → web/data/*.json
-  check.py    validates web/data against docs/DATA_CONTRACTS.md and prints a data-quality report
-tests/        unittest suite (standard library only)
-web/
-  js/         main.js (app shell), camera, hex grid (mirrors pipeline/core/hexgrid.py),
-              render/ (map layers, banners, off-screen snapshots) and render/art/ (all the tile art),
-              ui/ (panels, lenses, Almanac, minimap), app/ (app API, search, sharing, URL state),
-              ext/ (extensions: City View, Advisors, map layers)
-  data/       the generated JSON the browser loads
-  dev/        the art gallery
-docs/         DATA_CONTRACTS.md: the shape of every web/data file, shared by pipeline and browser
-```
+## 许可与出处
 
-The flow is always **source → interim → builder → web/data**:
-
-- **Sources** know nothing about hexes or the UI. Each one turns a publisher's files into tidy JSON. Any `Source`
-  subclass with a `SourceInfo` is discovered automatically.
-- **Builders** put that data onto the shared 25 km hex grid (an Albers equal-area projection). They declare
-  `REQUIRES` and `PRODUCES`, run in dependency order and are skipped when they are up to date. A builder may define
-  `check(web_dir)` to add its own lines to the data-quality report.
-- **`catalog`** writes `sources.json` from the source registry and the download manifests (URL, sha256, size and
-  date of every file). That is the Almanac's bibliography, so provenance stays accurate automatically.
-- **`check`** is the gate: every line is PASS, NOTE, WARN or FAIL, and any FAIL exits 1.
-
-The browser side has a small app API (`web/js/app/api.js`, documented in `docs/DATA_CONTRACTS.md`). The City View,
-the Advisors and the map layers are all **extensions** built on it, and so can anything you add:
-- `registerStaticLayer` draws into the cached map.
-- `registerOverlay` draws per frame.
-- `registerMode` and `ui.dock` give you a docked screen.
-- `addMapToggle` adds a switch to the Map menu.
-- `loadData` lazy-loads a data file.
-- `setHighlight` links a view to the map.
-
-### Commands
-
-```bash
-uv run python -m pipeline list                        # sources and builders (in build order)
-uv run python -m pipeline fetch [source …]            # download raw files (cached; --force re-downloads)
-uv run python -m pipeline process [source …]          # raw → data/interim/<source>.json
-uv run python -m pipeline build [builder …]           # interim → web/data; up-to-date builders are skipped
-uv run python -m pipeline build cities --deps         # …also run the builders `cities` depends on
-uv run python -m pipeline build --force               # rebuild everything
-uv run python -m pipeline check                       # validate web/data + data-quality report (exit 1 on FAIL)
-uv run python -m pipeline all [--offline]             # fetch + process + build + check
-uv run python -m pipeline serve [--port 8765]         # serve web/
-uv run python -m pipeline package                     # usaciv.zip: the site to upload, with the source inside
-uv run python -m unittest discover -s tests           # tests
-```
-
-`--offline` never touches the network: it uses the newest complete cached release of each source.
-
-### Adding a data source
-
-1. Create `pipeline/sources/<name>.py` with a `Source` subclass. Give it a `SourceInfo` (title, publisher,
-   license, description, what it's used for), a `fetch()` that calls `self.download(url, filename)`, and a
-   `process()` that returns a dict.
-2. Use it from a builder: extend an existing one or add a module to `pipeline/build/` with `REQUIRES`, `PRODUCES`
-   and `build()`. A new lens is just another entry in `lenses.json`. Document any new file shape in
-   `docs/DATA_CONTRACTS.md`.
-3. Run `uv run python -m pipeline fetch <name> && uv run python -m pipeline process <name> && uv run python -m pipeline build --deps <builder> && uv run python -m pipeline check`.
-
-## Data sources
-
-All are public and none needs an API key: 31 sources in all. The Almanac (open it from the top bar) lists the exact
-files, URLs, checksums and caveats.
-
-| Source | Publisher | Used for |
-|---|---|---|
-| Cartographic boundaries 2023, 1:20M | U.S. Census Bureau | Land vs. water, state borders, county lookup |
-| Gazetteer 2024 | U.S. Census Bureau | City locations, county land area |
-| CBSA delineation files, July 2023 | Census / OMB | Metro member counties, principal cities |
-| American Community Survey 1-year (2025) | U.S. Census Bureau | City and state yields and panels, citizens, the national top bar |
-| American Community Survey 5-year (2024) | U.S. Census Bureau | County lenses, veterans |
-| Population estimates (vintage 2025) | U.S. Census Bureau | Population growth, yearly metro population |
-| CAGDP2, GDP by county and industry | Bureau of Economic Analysis | Gold yield (GDP), GDP by industry |
-| ETOPO1 via ERDDAP | NOAA NCEI | Relief, hill-shading, ocean depth |
-| NLCD 2021 | USGS / MRLC | Land cover |
-| Natural Earth 1:50m and 1:10m | Natural Earth | Neighbouring countries, lakes, rivers, roads, railroads |
-| EIA-860M generator inventory | Energy Information Administration | Power plants |
-| Mine-level coal production | Energy Information Administration | Coal mines |
-| Mines data set | Mine Safety and Health Administration | Mine locations, metal mines |
-| Tight oil & shale gas plays | Energy Information Administration | Oil and gas resources |
-| QCEW annual averages by county | Bureau of Labor Statistics | Districts and city-type badges |
-| Principal Ports of the United States | U.S. Army Corps of Engineers | Ports |
-| Enplanements, all-cargo data, NASR | Federal Aviation Administration | Airports |
-| Freight Analysis Framework FAF5 | FHWA / BTS | Trade routes |
-| MIRTA installations and ranges, FY2025 | Department of Defense | Forts, restricted ground |
-| Personnel by duty state | Defense Manpower Data Center | Troops by state |
-| Defense Spending by State | DoD Office of Local Defense Community Cooperation | Defense dollars by state |
-| Park boundaries; Visitor Use Statistics | National Park Service | Park wonders, protected land |
-| National Historic Landmarks | National Park Service | Landmark wonders |
-| IPEDS directory and enrollment | NCES, Department of Education | Universities |
-| HERD Survey | National Science Foundation (NCSES) | Universities ranked by R&D |
-| 2020 U.S. Religion Census | ASARB, distributed by ARDA | Faith lenses |
-| PLACES county data | CDC | Wellbeing lens |
-| Disaster Declarations Summaries | FEMA (OpenFEMA) | Disasters lens |
-| Billion-Dollar Weather and Climate Disasters | NOAA NCEI | Billion-dollar disasters by state |
-
-### Reading the map honestly
-
-The map is drawn to be fun, but the numbers are real, so it is worth knowing where the game metaphor stops:
-
-- **Yields are names given to real figures.** Gold is GDP. Food, Production, Science and Culture are job counts by
-  industry, counted where people live.
-- **Positions are schematic.** Each hex is about 1,600 km² and shows the place it covers. District plaques show
-  what a metro specialises in, not where in the metro those jobs are. Roads and rail are generalised line work.
-- **Missing data stays missing:** it is null, never 0. Where a publisher suppresses a figure, the map says so or
-  marks the estimate (≈).
-- **Selections are rules, not opinions.** Wonders, forts and trade routes are picked by rules that are published
-  inside the data files and shown in the app.
-- **Every lens states its caveat.** For example, the Religion Census counts congregations' adherents, not what
-  residents believe, and covers about half the population.
-
-### Credits and terms
-
-The code is MIT-licensed (see [LICENSE](LICENSE)). That licence covers the code only, not the data. Most of the
-data comes from U.S. federal agencies and is in the public domain. Natural Earth is public domain. The faith lenses
-are figures derived from the 2020 U.S. Religion Census (© 2022 ASARB). They are used under the ARDA usage terms,
-which ask for credit to the Association of Statisticians of American Religious Bodies and the Association of
-Religion Data Archives. Please keep that credit if you reuse them.
-
-The look is inspired by turn-based 4X strategy games, but every glyph, icon and texture here is original and drawn
-in code. This project is not affiliated with or endorsed by any game publisher.
-
-## Ideas
-
-- A county-level elections lens.
-- Alaska and Hawaii insets, so the whole country is on the map.
-- USDA crops as agricultural resources.
-- A county "Specialisation" lens from `districts.json`.
-- A time slider: yearly population (2020 onwards) is already in `cities.json`, and BEA has GDP history.
-
-Forks and experiments are welcome.
+- 代码沿用 Karpathy USACiv 的架构与视觉风格，Apache-2.0（见 `LICENSE`）。
+- 行政区划边界：阿里云 DataV.GeoAtlas 行政区划边界服务（公开可访问）。
+- 高程与自然地理：NASA Terrarium / SRTM、Natural Earth（均公开可用）。
+- 统计数据：各省市《国民经济和社会发展统计公报》，逐条记录在
+  `pipeline/config/cities.json`、`pipeline/config/provinces.json` 里（含单位、年份、来源链接）。

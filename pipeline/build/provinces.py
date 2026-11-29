@@ -1,0 +1,202 @@
+"""Provinces: the province-level profile and the label anchor on the hex map.
+
+The label anchor is the province's "pole of inaccessibility" on the hex map (the
+hex farthest from the border, by hex steps, or one nearly as deep that fits a
+bigger name), turned along the province's long axis when that helps, and sized
+to fit the run of the province's own hexes through the anchor.  It is the same
+algorithm the US pipeline uses for states, over the same hex grid.
+
+The economic and demographic fields start out as `null` here and are filled in
+by the statistics sources once they are wired up (see DATA_SOURCE_PLAN.md).
+`null` means "not measured yet" — it is never a stand-in for zero.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import deque
+
+from ..core.hexgrid import HexGrid
+from ..core.specialization import specialize
+from ..core.stats import METRICS, canonical, load_config
+from ..core.store import load_interim, write_web
+
+REQUIRES = ["_world", "china_admin"]
+PRODUCES = ["provinces.json", "states.json"]
+
+MIN_LABEL_KM, MAX_LABEL_KM = 14.0, 110.0  # suggested font height range, map km
+
+# Which statistic feeds which Civilization attribute. The same list the nation
+# and the cities use, so a province, a city and the country can be compared.
+YIELD_METRICS = [
+    ("population", "population"),
+    ("gold", "gdp"),
+    ("production", "gdp_secondary"),
+    ("science", "patents"),
+    ("culture", "gdp_tertiary_culture"),
+    ("tourism", "tourism_revenue"),
+    ("food", "grain_output"),
+    ("energy", "electricity"),
+    ("campus", "universities"),
+    ("trade", "port_throughput"),
+    ("connectivity", "railway_km"),
+    ("ecology", "forest_cover"),
+]
+
+
+def label_anchor(grid: HexGrid, owner: list[int], s: int, name: str) -> dict | None:
+    """{x, y, angle, size} for province index `s`, or None if it owns no hex.
+
+    angle: degrees, clockwise on screen (y down), in (-90, 90]. size: suggested font height in map km.
+    """
+    cells = [i for i, o in enumerate(owner) if o == s]
+    if not cells:
+        return None
+    # Multi-source BFS from the border hexes inward.
+    dist = {}
+    queue = deque()
+    for c in cells:
+        nb = grid.neighbours(c)
+        if len(nb) < 6 or any(owner[n] != s for n in nb):
+            dist[c] = 0
+            queue.append(c)
+    while queue:
+        c = queue.popleft()
+        for n in grid.neighbours(c):
+            if owner[n] == s and n not in dist:
+                dist[n] = dist[c] + 1
+                queue.append(n)
+    pts = {c: grid.center(*grid.col_row(c)) for c in cells}
+    mx = sum(p[0] for p in pts.values()) / len(cells)
+    my = sum(p[1] for p in pts.values()) / len(cells)
+
+    # Principal axis of the hex centres. Labels stay horizontal unless tilting them
+    # along a clearly elongated province (at most 45°) allows a much bigger name.
+    sxx = sum((p[0] - mx) ** 2 for p in pts.values())
+    syy = sum((p[1] - my) ** 2 for p in pts.values())
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in pts.values())
+    theta = 0.5 * math.atan2(2 * sxy, sxx - syy)  # (-90°, 90°], clockwise on screen
+    angles = [0.0] + ([theta] if 1 <= abs(math.degrees(theta)) <= 45 else [])
+    step = grid.radius / 4
+
+    def reach(x: float, y: float, ux: float, uy: float) -> float:
+        """Distance (km) from (x, y) along (ux, uy) before leaving the province's hexes."""
+        t = 0.0
+        while True:
+            c = grid.cell_at(x + (t + step) * ux, y + (t + step) * uy)
+            if c < 0 or owner[c] != s:
+                return t + step / 2
+            t += step
+
+    def fit(c: int, t: float) -> float:
+        """Font height (km) for a label centred on hex c at angle t: ~0.6 em per character
+        over 90% of the local run through c, and no taller than 80% of the local breadth.
+        The run is then re-measured along the label's top and bottom edges (twice), so the
+        whole box, not just its centre line, stays inside the province."""
+        (x, y), ux, uy = pts[c], math.cos(t), math.sin(t)
+        across = 2 * min(reach(x, y, -uy, ux), reach(x, y, uy, -ux))
+        h, offsets = 0.8 * across, [0.0]
+        for _ in range(3):
+            along = min(
+                2 * min(reach(x - o * uy, y + o * ux, ux, uy), reach(x - o * uy, y + o * ux, -ux, -uy))
+                for o in offsets
+            )
+            h = min(h, 0.9 * along / (0.6 * max(len(name), 4)))
+            offsets = [0.0, h / 2, -h / 2]
+        return h
+
+    # Candidates: the pole of inaccessibility and hexes nearly as deep; pick the one (and angle)
+    # that fits the biggest label, a tilted label only if it is 25% bigger than a flat one.
+    far = max(dist.values())
+    best = None
+    for c in cells:
+        if dist[c] < far - 1:
+            continue
+        for t in angles:
+            size = fit(c, t) / (1.25 if t else 1.0)
+            score = (round(size), -math.hypot(pts[c][0] - mx, pts[c][1] - my))
+            if best is None or score > best[0]:
+                best = (score, c, t, size * (1.25 if t else 1.0))
+    _, pole, angle, size = best
+    px, py = pts[pole]
+    return {
+        "x": round(px, 1),
+        "y": round(py, 1),
+        "angle": round(math.degrees(angle), 1),
+        "size": round(max(MIN_LABEL_KM, min(MAX_LABEL_KM, size)), 1),
+    }
+
+
+def build() -> None:
+    world = load_interim("_world")
+    admin = load_interim("china_admin")
+    grid = HexGrid(**world["grid"])
+    owner = world["owner"]
+    meta = {r["code"]: r for r in admin["regions"]}
+    stat = load_config("provinces")  # {"<adcode>": {metric: record}}
+
+    provinces = []
+    for i, code in enumerate(world["provinces"]):
+        m = meta.get(code, {})
+        row = stat.get(code, {})
+        yields = {k: canonical(row, metric)[0] for k, metric in YIELD_METRICS}
+        pop, _ = canonical(row, "population")
+        gdp, _ = canonical(row, "gdp")
+        pop_rec = row.get("population") or {}
+        gdp_rec = row.get("gdp") or {}
+        provinces.append(
+            {
+                "code": code,
+                # The browser still speaks "state" internally (USACiv's data model);
+                # `fips` is that field, and for China it carries the GB/T 2260 code.
+                "fips": code,
+                "abbr": m.get("abbr"),
+                "name": m.get("name"),
+                "short": m.get("short"),
+                "en": m.get("en"),
+                # Statistics arrive with the statistical sources; null means "not measured yet".
+                "population": pop,
+                "population_unit": pop_rec.get("unit") if isinstance(pop_rec, dict) else None,
+                "population_year": pop_rec.get("year") if isinstance(pop_rec, dict) else None,
+                "gdp": gdp,
+                "gdp_unit": gdp_rec.get("unit") if isinstance(gdp_rec, dict) else None,
+                "gdp_year": gdp_rec.get("year") if isinstance(gdp_rec, dict) else None,
+                "gdp_per_capita": canonical(row, "gdp_per_capita")[0],
+                "yields": yields,
+                "ranks": {},
+                "metrics": {
+                    k: v
+                    for k, v in row.items()
+                    if isinstance(v, dict) and "value" in v
+                },
+                "label": label_anchor(grid, owner, i, m.get("short") or m.get("name") or code),
+            }
+        )
+
+    # Ranks among the provinces that carry each metric.
+    for yield_key, _metric in YIELD_METRICS:
+        have = [p for p in provinces if p["yields"].get(yield_key) is not None]
+        have.sort(key=lambda p: p["yields"][yield_key], reverse=True)
+        for i, p in enumerate(have):
+            p["ranks"][yield_key] = {"rank": i + 1, "value": p["yields"][yield_key], "of": len(have)}
+
+    # The province's own character, computed from its numbers by the rules in
+    # pipeline/config/specialization.json — never written by hand.
+    spec_cfg = load_config("specialization")
+    spec = specialize(
+        [(code, {m: canonical(stat.get(code, {}), m)[0] for m in METRICS}) for code in world["provinces"]],
+        spec_cfg,
+        scope="province",
+    )
+    for p in provinces:
+        p["specialization"] = spec.get(p["code"], {"labels": [], "primary": None})
+
+    write_web("provinces.json", provinces)
+    # The same file under the legacy name the browser asks for.
+    write_web("states.json", provinces)
+    no_label = [p["abbr"] for p in provinces if not p["label"]]
+    with_pop = sum(1 for p in provinces if p["population"] is not None)
+    print(
+        f"    {len(provinces)} provinces; population on {with_pop}/{len(provinces)}"
+        + (f"; no hexes (no label anchor): {', '.join(no_label)}" if no_label else "")
+    )

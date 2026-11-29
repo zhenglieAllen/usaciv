@@ -1,0 +1,52 @@
+// 中国统计指标的公共字典：顾问面板和城市详情面板共用一份，避免两边对同一个
+// 指标叫不同的名字、或用不同的单位。
+//
+// 规范单位在这里定死（万人、亿元、件、公里……），数据的 metric 记录里也带同样的
+// unit，两者必须一致；排版时用 format.js 的 cnValue()，不要再做第二次缩放。
+
+/** 缺数据时必须说出的那句话。 */
+export const INSUFFICIENT = "当前数据不足，无法进行可靠判断。";
+
+/** 没有拿到的指标显示什么——不是 0，是「未获取」。 */
+export const MISSING = "未获取";
+
+export const METRICS = [
+  { key: "population", label: "常住人口", unit: "万人", lens: "population", group: "人口" },
+  { key: "gdp", label: "地区生产总值", unit: "亿元", lens: "gdp", group: "经济" },
+  { key: "gdp_per_capita", label: "人均地区生产总值", unit: "元/人", lens: "gdp_per_capita", group: "经济" },
+  { key: "gdp_primary", label: "第一产业增加值", unit: "亿元", lens: "agriculture", group: "经济" },
+  { key: "gdp_secondary", label: "第二产业增加值", unit: "亿元", lens: "industry", group: "经济" },
+  { key: "gdp_tertiary", label: "第三产业增加值", unit: "亿元", lens: "gdp", group: "经济" },
+  { key: "gdp_tertiary_culture", label: "文化产业增加值", unit: "亿元", lens: "culture", group: "文化" },
+  { key: "patents", label: "有效发明专利", unit: "件", lens: "science", group: "科技" },
+  { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: "science", group: "科技" },
+  { key: "universities", label: "普通高等学校", unit: "所", lens: "universities", group: "科技" },
+  { key: "university_students", label: "在校大学生", unit: "万人", lens: "universities", group: "科技" },
+  { key: "grain_output", label: "粮食产量", unit: "万吨", lens: "agriculture", group: "农业" },
+  { key: "electricity", label: "发电量", unit: "亿千瓦时", lens: "energy", group: "能源" },
+  { key: "mineral_output", label: "主要矿产品产量", unit: "万吨", lens: "terrain", group: "能源" },
+  { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
+  { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
+  { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },
+  { key: "railway_km", label: "铁路营业里程", unit: "公里", lens: "railway", group: "交通" },
+  { key: "hsr_km", label: "高速铁路里程", unit: "公里", lens: "hsr", group: "交通" },
+  { key: "road_km", label: "公路里程", unit: "公里", lens: "transport", group: "交通" },
+  { key: "forest_cover", label: "森林覆盖率", unit: "%", lens: "forest", group: "地理" },
+  { key: "water_resources", label: "水资源总量", unit: "亿立方米", lens: "water", group: "地理" },
+  { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
+  { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "gdp_per_capita", group: "民生" },
+  { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "population", group: "民生" },
+  { key: "employed", label: "就业人员", unit: "万人", lens: "population", group: "人口" },
+  { key: "unemployment", label: "城镇调查失业率", unit: "%", lens: "urbanization", group: "人口" },
+];
+
+export const METRIC = new Map(METRICS.map((m) => [m.key, m]));
+
+/** 指标的中文名（未知指标回退到 key，不猜）。 */
+export const metricLabel = (key) => METRIC.get(key)?.label || key;
+
+/** 指标的规范单位（未知指标没有单位）。 */
+export const metricUnit = (key) => METRIC.get(key)?.unit || "";
+
+/** 该指标在地图上有没有对应的图层（由 lenses.json 决定，代码不写死）。 */
+export const metricLens = (key) => METRIC.get(key)?.lens || null;

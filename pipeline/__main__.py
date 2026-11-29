@@ -159,8 +159,21 @@ def cmd_list():
         print(f"  {name:20} needs {', '.join(mod.REQUIRES) or '-'}")
 
 
+class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    """Serves the app with caching off.
+
+    This is a development server: a stale cached module is a bug that looks
+    like a bug in the code. Every response says "don't cache", so a reload
+    always runs the file on disk.
+    """
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        super().end_headers()
+
+
 def cmd_serve(port=8765):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(WEB))
+    handler = functools.partial(_NoCacheHandler, directory=str(WEB))
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as srv:
         print(f"serving web/ at http://127.0.0.1:{port}")
         srv.serve_forever()

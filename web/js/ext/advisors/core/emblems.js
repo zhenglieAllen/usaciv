@@ -48,6 +48,38 @@ const GLYPHS = {
     <path d="M24 51h16l-2.5-4h-11z" fill="#fff4d2" stroke="#2a1d08" stroke-width="1.3" stroke-linejoin="round"/>`,
   // a laurel wreath around a small flame
   culture: wreath(),
+  // a flask with bubbles — the science advisor
+  science: `<path d="M26 11h12v6l-2 3v10l10 20a4 4 0 0 1-3.4 6H21.4A4 4 0 0 1 18 50l10-20V20l-2-3z" fill="#e9dcb7" stroke="#2a1d08" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M21 44h22l6 12a2 2 0 0 1-1.7 3H16.7a2 2 0 0 1-1.7-3z" fill="#7fb2d8" stroke="#2a1d08" stroke-width="1.2"/>
+    <circle cx="27" cy="8" r="3.2" fill="none" stroke="#fff4d2" stroke-width="1.4"/>
+    <circle cx="38" cy="13" r="2.2" fill="none" stroke="#fff4d2" stroke-width="1.2"/>
+    <circle cx="44" cy="6" r="1.6" fill="none" stroke="#fff4d2" stroke-width="1.1"/>`,
+  // a factory with a chimney — the industry advisor
+  industry: `<path d="M12 52V32l12 8V30l12 8V26l8 5v21z" fill="#e9dcb7" stroke="#2a1d08" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M44 26V12h6v14z" fill="#fff4d2" stroke="#2a1d08" stroke-width="1.4"/>
+    <path d="M14 52h38v4H14z" fill="#d9823b" stroke="#2a1d08" stroke-width="1.2"/>
+    <rect x="17" y="40" width="6" height="7" fill="#12202c"/>
+    <rect x="28" y="40" width="6" height="7" fill="#12202c"/>`,
+  // wheat ears over a field — the agriculture advisor
+  agriculture: `<path d="M32 54V26" stroke="#2a1d08" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 26c-8 0-12-5-12-11 8 0 12 5 12 11zM32 26c8 0 12-5 12-11-8 0-12 5-12 11z" fill="#ffe08a" stroke="#2a1d08" stroke-width="1.3"/>
+    <path d="M32 38c-8 0-12-5-12-11 8 0 12 5 12 11zM32 38c8 0 12-5 12-11-8 0-12 5-12 11z" fill="#f6dc8a" stroke="#2a1d08" stroke-width="1.3"/>
+    <path d="M8 54h48" stroke="#2a1d08" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M14 58h36" stroke="#2a1d08" stroke-width="2" stroke-linecap="round"/>`,
+  // a train on a bridge — the transport advisor
+  transport: `<path d="M14 20h36a4 4 0 0 1 4 4v18H10V24a4 4 0 0 1 4-4z" fill="#e9dcb7" stroke="#2a1d08" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M16 26h10v8H16zM38 26h10v8H38z" fill="#2fa4b8" stroke="#2a1d08" stroke-width="1.1"/>
+    <path d="M8 42h48v5H8z" fill="#d9823b" stroke="#2a1d08" stroke-width="1.2"/>
+    <circle cx="20" cy="47" r="4" fill="#fff4d2" stroke="#2a1d08" stroke-width="1.3"/>
+    <circle cx="44" cy="47" r="4" fill="#fff4d2" stroke="#2a1d08" stroke-width="1.3"/>
+    <path d="M10 56h44" stroke="#2a1d08" stroke-width="2" stroke-linecap="round"/>`,
+  // mountains over water with a sun — the geography advisor
+  geography: `<path d="M6 44 22 20l10 14 7-9 19 19z" fill="#e9dcb7" stroke="#2a1d08" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m22 20-5 7 5-2 4 3z" fill="#dfe8ef" stroke="#2a1d08" stroke-width="0.9"/>
+    <path d="M4 48h56v4H4z" fill="#3f9c82" stroke="#2a1d08" stroke-width="1.2"/>
+    <path d="M10 56h44" stroke="#2a1d08" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="46" cy="14" r="6" fill="#ffe08a" stroke="#2a1d08" stroke-width="1.3"/>
+    <path d="M46 8v12M40 14h12" stroke="#2a1d08" stroke-width="1.2" stroke-linecap="round"/>`,
 };
 
 function wreath() {

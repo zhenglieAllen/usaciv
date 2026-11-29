@@ -12,18 +12,22 @@ export const DISTRICT_ICON = {
 
 const panelEl = () => document.getElementById("city-panel");
 
-// Yield tiles; `ranks` (optional) adds "#3 of 49" under each.
+// 统计数值：整数不写小数点，小数保留一位；不使用「万/亿」缩写，避免与单位冲突。
+const num = (v) => (Number.isInteger(v) ? int(v) : Number(v).toFixed(1));
+
+// 产出属性方块；`ranks`（可选）在下方加上「第 3 / 31 名」。
 export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
   return nation.yields
     .map((y) => {
       const v = yields?.[y.key];
       const r = ranks?.[y.key];
       const label = y.key === "gold" ? "GDP" : y.label;
-      return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? " (GDP)" : ""}: ${esc(y.description || "")}">
+      const unit = v != null && y.unit_label ? ` <span class="muted">${esc(y.unit_label)}</span>` : "";
+      return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? "（GDP）" : ""}：${esc(y.description || "")}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
-        <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}</div>
+        <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}${unit}</div>
         <div class="lbl">${esc(label)}</div>
-        ${r ? `<div class="rank" title="Rank among the ${rankOf} mapped states (1 = largest)">#${r} of ${rankOf}</div>` : ""}</div>`;
+        ${r ? `<div class="rank" title="在 ${rankOf} 个省级行政区中的排名（1 为最大）">第 ${r} / ${rankOf}</div>` : ""}</div>`;
     })
     .join("");
 }
@@ -34,20 +38,38 @@ export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {
   if (v != null && nv != null && nv !== 0) {
     const ratio = v / nv;
     const cls = Math.abs(ratio - 1) < 0.03 || higherIsGood == null ? "" : (higherIsGood ? ratio >= 1 : ratio <= 1) ? "good" : "bad";
-    // Within 3% of the U.S. value reads as level: no arrow, no colour (the colour uses the same band).
+    // 与全国值相差 3% 以内视为持平：不显示箭头、不着色（配色用的是同一档）。
     const arrow = Math.abs(ratio - 1) < 0.03 ? "≈" : ratio > 1 ? "▲" : "▼";
-    cmp = `<span class="cmp ${cls}">${arrow} US ${fmt(nv)}</span>`;
+    cmp = `<span class="cmp ${cls}">${arrow} 全国 ${fmt(nv)}</span>`;
   }
   return `<div class="stat-row"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span><b>${fmt(v)}</b>${cmp}</span></div>`;
 }
 
+// 一个统计指标行：直接读统计记录，带单位与统计年份；未获取的数据显示「未获取」，绝不显示 0。
+export function metricRow(ic, fallback, label, o, key) {
+  const rec = o?.metrics?.[key];
+  const v = rec && rec.value != null ? rec.value : null;
+  const unit = rec?.unit || "";
+  const yr = rec?.year;
+  const src = rec?.source || "";
+  const tip = src ? `来源：${src}` : "尚未获取公开数据";
+  const body = v == null
+    ? `<b class="muted">未获取</b>`
+    : `<b>${unit === "%" ? pct(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
+        yr ? ` <span class="muted">（${yr} 年）</span>` : ""}`;
+  return `<div class="stat-row" title="${esc(tip)}"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span>${body}</span></div>`;
+}
+
+// 民生与经济：人口、经济总量、人均、收入、公共服务，全部来自统计公报。
 export function amenities(o, n) {
-  return `
-    ${statRow("unemployment", "😐", "Unemployment", o.unemployment, n.unemployment, (x) => pct(x), false)}
-    ${statRow("l-income", "💵", "Median household income", o.median_income, n.median_income, dollars, true)}
-    ${statRow("l-home", "🏠", "Median home value", o.home_value, n.home_value, dollars, null)}
-    ${statRow("l-homeownership", "🔑", "Median gross rent / mo", o.median_rent, n.median_rent, dollars, false)}
-    ${statRow(null, "⚖️", "Rent ÷ income", o.rent_burden, n.rent_burden, (x) => pct(x), false)}`;
+  return [
+    metricRow("pop", "👥", "人口", o, "population"),
+    metricRow("y-gold", "💰", "地区生产总值", o, "gdp"),
+    metricRow("l-income", "💵", "人均地区生产总值", o, "gdp_per_capita"),
+    metricRow("l-homeownership", "🏠", "居民人均可支配收入", o, "per_capita_income"),
+    metricRow(null, "🏥", "医疗卫生机构床位数", o, "hospital_beds"),
+    metricRow(null, "📈", "城镇化率", o, "urbanization_rate"),
+  ].join("");
 }
 
 // Workforce by industry with location quotients vs. the nation ("specialisation"). limit = max rows (0 = all).
@@ -59,14 +81,14 @@ export function industries(o, nation, limit = 0) {
     .filter(([, v]) => v > 0)
     .sort((a, b) => b[1] - a[1]);
   if (limit) rows = rows.slice(0, limit);
-  if (!rows.length) return `<p class="muted">No industry data.</p>`;
+  if (!rows.length) return `<p class="muted">暂无行业构成数据。</p>`;
   const maxShare = rows[0][1] / total;
   return rows
     .map(([k, v]) => {
       const share = v / total;
       const nShare = (n.jobs?.[k] || 0) / nTotal;
       const lq = nShare > 0 ? share / nShare : 1;
-      const tip = `Share of jobs is ${lq.toFixed(1)}× the national share`;
+      const tip = `该行业就业占比是全国占比的 ${lq.toFixed(1)} 倍`;
       const badge = lq >= 1.3 ? `<span class="lq hi" title="${tip}">×${lq.toFixed(1)}</span>`
         : lq <= 0.6 ? `<span class="lq lo" title="${tip}">×${lq.toFixed(1)}</span>` : "";
       return `<div class="ind"><span aria-hidden="true">${icon(`i-${k}`, DISTRICT_ICON[k] || "•")}</span>
@@ -76,28 +98,35 @@ export function industries(o, nation, limit = 0) {
     .join("");
 }
 
-export const gdpRow = (o) =>
-  o.gdp != null
-    ? `<div class="stat-row"><span class="sl">${icon("y-gold", "💰", { size: 14 })}GDP${o.gdp_year ? ` (${o.gdp_year})` : ""}</span><span><b>${money(o.gdp)}</b>${
-        o.population ? `<span class="cmp">${money(o.gdp / o.population)} per person</span>` : ""}</span></div>`
-    : "";
+export const gdpRow = (o) => {
+  if (o.gdp == null) return "";
+  const unit = o.gdp_unit || "亿元";
+  // 人均值优先用统计公报口径；缺失时才由 亿元 / 万人 换算（1 亿元 ÷ 1 万人 = 1 万元/人）。
+  const pc = o.gdp_per_capita ?? (o.population && unit === "亿元" ? (o.gdp * 1e4) / o.population : null);
+  return `<div class="stat-row"><span class="sl">${icon("y-gold", "💰", { size: 14 })}地区生产总值${
+    o.gdp_year ? `（${o.gdp_year} 年）` : ""}</span><span><b>${int(o.gdp)} ${esc(unit)}</b>${
+    pc != null ? `<span class="cmp">人均 ${int(pc)} 元</span>` : ""}</span></div>`;
+};
 
-// " · ▲ 3.4% since 2021" from growth / growth_years (cities and states), compared with the U.S. in the tooltip.
-// Empty when growth is missing (null means "not measured", never zero).
+// " · ▲ 3.4% 自 2021 年"：来自 growth / growth_years（城市与省份共用），悬停时与全国对比。
+// growth 缺失时返回空串（null 表示「未统计」，不是 0）。
 export function growthSpan(o, n = null) {
   if (!Number.isFinite(o?.growth)) return "";
   const yrs = Array.isArray(o.growth_years) && o.growth_years.length === 2 ? o.growth_years : null;
   const p = (g) => `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(1)}%`;
-  const period = yrs ? `${yrs[0]}–${yrs[1]}` : "the last few years";
-  const us = Number.isFinite(n?.growth) ? ` (U.S. ${p(n.growth)})` : "";
-  const tip = `Population change ${period}, Census population estimates: ${p(o.growth)}${us}`;
+  const period = yrs ? `${yrs[0]}–${yrs[1]} 年` : "近些年";
+  const nat = Number.isFinite(n?.growth) ? `（全国 ${p(n.growth)}）` : "";
+  const tip = `${period}人口变化：${p(o.growth)}${nat}`;
   const cls = o.growth >= 0 ? "good" : "bad";
   return ` · <span class="growth ${cls}" title="${esc(tip)}">${o.growth >= 0 ? "▲" : "▼"} ${Math.abs(o.growth * 100).toFixed(1)}%${
-    yrs ? ` <span class="since">since ${yrs[0]}</span>` : ""}</span>`;
+    yrs ? ` <span class="since">自 ${yrs[0]} 年</span>` : ""}</span>`;
 }
 
+// 人口行：带单位；未获取时写「未获取」，不写 0。
 export const popLine = (o, extra = "") =>
-  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> people · ${int(o.employed)} employed${extra}</div>`;
+  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${
+    o.population == null ? "未获取" : `${int(o.population)} ${esc(o.population_unit || "万人")}`}</b>${
+    o.employed != null ? ` · 就业 ${int(o.employed)} 人` : ""}${extra}</div>`;
 
 /**
  * Fill and show the panel.
@@ -106,19 +135,19 @@ export const popLine = (o, extra = "") =>
 export function showPanel(spec) {
   const panel = panelEl();
   panel.dataset.kind = spec.kind;
-  panel.setAttribute("aria-label", `${spec.kind === "state" ? "State" : "City"}: ${spec.title}`);
+  panel.setAttribute("aria-label", `${spec.kind === "state" ? "省级行政区" : "城市"}：${spec.title}`);
   panel.innerHTML = `
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="cp-head">
       <div class="stripe" style="background:${spec.stripe}"></div>
-      <button class="icon-btn cp-close" aria-label="Close panel (Esc)" title="Close (Esc)">${icon("close", "✕", { size: 13 })}</button>
-      <div class="cp-kind">${spec.kind === "state" ? "State" : "City"}</div>
+      <button class="icon-btn cp-close" aria-label="关闭面板（Esc）" title="关闭（Esc）">${icon("close", "✕", { size: 13 })}</button>
+      <div class="cp-kind">${spec.kind === "state" ? "省级行政区" : "城市"}</div>
       <h2 class="cp-name">${spec.titleHtml ?? esc(spec.title)}</h2>
       ${spec.sub ? `<div class="cp-full">${spec.sub}</div>` : ""}
       ${spec.headExtra || ""}
     </div>
     ${spec.sections.filter(Boolean).map((s) => `<section class="cp-section"><h3>${s.title}</h3>${s.html}</section>`).join("")}
-    <div class="cp-foot">${spec.foot || ""} <a href="#" data-pedia>Almanac ›</a></div>`;
+    <div class="cp-foot">${spec.foot || ""} <a href="#" data-pedia>年鉴 ›</a></div>`;
   panel.hidden = false;
   panel.scrollTop = 0;
   panel.classList.remove("dragging-sheet");

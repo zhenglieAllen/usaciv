@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "description": "第一批上图的 20 座城市。code 是 GB/T 2260 行政区划代码，province 是所属省级行政区的代码。坐标不手写——来自 pipeline/sources/china_admin.py 抓取的行政区几何质心，build 时反算到六边形格子的行列。",
+  "cities": [
+    { "code": "110000", "name": "北京", "full": "北京市", "province": "110000", "capital": true,  "level": "municipality" },
+    { "code": "310000", "name": "上海", "full": "上海市", "province": "310000", "capital": false, "level": "municipality" },
+    { "code": "440300", "name": "深圳", "full": "深圳市", "province": "440000", "capital": false, "level": "prefecture" },
+    { "code": "440100", "name": "广州", "full": "广州市", "province": "440000", "capital": false, "level": "prefecture" },
+    { "code": "330100", "name": "杭州", "full": "杭州市", "province": "330000", "capital": false, "level": "prefecture" },
+    { "code": "510100", "name": "成都", "full": "成都市", "province": "510000", "capital": false, "level": "prefecture" },
+    { "code": "500000", "name": "重庆", "full": "重庆市", "province": "500000", "capital": false, "level": "municipality" },
+    { "code": "420100", "name": "武汉", "full": "武汉市", "province": "420000", "capital": false, "level": "prefecture" },
+    { "code": "320100", "name": "南京", "full": "南京市", "province": "320000", "capital": false, "level": "prefecture" },
+    { "code": "320500", "name": "苏州", "full": "苏州市", "province": "320000", "capital": false, "level": "prefecture" },
+    { "code": "610100", "name": "西安", "full": "西安市", "province": "610000", "capital": false, "level": "prefecture" },
+    { "code": "120000", "name": "天津", "full": "天津市", "province": "120000", "capital": false, "level": "municipality" },
+    { "code": "410100", "name": "郑州", "full": "郑州市", "province": "410000", "capital": false, "level": "prefecture" },
+    { "code": "370200", "name": "青岛", "full": "青岛市", "province": "370000", "capital": false, "level": "prefecture" },
+    { "code": "330200", "name": "宁波", "full": "宁波市", "province": "330000", "capital": false, "level": "prefecture" },
+    { "code": "350200", "name": "厦门", "full": "厦门市", "province": "350000", "capital": false, "level": "prefecture" },
+    { "code": "430100", "name": "长沙", "full": "长沙市", "province": "430000", "capital": false, "level": "prefecture" },
+    { "code": "340100", "name": "合肥", "full": "合肥市", "province": "340000", "capital": false, "level": "prefecture" },
+    { "code": "370100", "name": "济南", "full": "济南市", "province": "370000", "capital": false, "level": "prefecture" },
+    { "code": "530100", "name": "昆明", "full": "昆明市", "province": "530000", "capital": false, "level": "prefecture" },
+    { "code": "230100", "name": "哈尔滨", "full": "哈尔滨市", "province": "230000", "capital": false, "level": "prefecture" }
+  ]
+}
