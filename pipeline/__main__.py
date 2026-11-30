@@ -6,6 +6,9 @@
                          builders are skipped (--force rebuilds); --deps also runs
                          the upstream builders of the named ones
   check                  validate web/data/*.json and print a data-quality report
+  verify                 fetch every cited source page and confirm the number is really
+                         there (--only metric1,metric2 to check a subset; --no-cache to
+                         re-fetch instead of using the cached pages)
   all                    fetch + process + build everything, then check
   list                   show sources and builders
   serve                  serve web/ on http://127.0.0.1:8765
@@ -150,6 +153,32 @@ def cmd_check() -> int:
     return check.main()
 
 
+def cmd_verify(only: str = "", jobs: int = 8, use_cache: bool = True) -> int:
+    """Check that every recorded number really appears in the page it cites."""
+    from .core.paths import CONFIG, INTERIM
+    from .core.verify import check_all, load_interim_records, load_records
+
+    recs = load_records(CONFIG) + load_interim_records(INTERIM)
+    if only:
+        wanted = {m.strip() for m in only.split(",") if m.strip()}
+        recs = [r for r in recs if r.metric in wanted]
+    if not recs:
+        print("verify: nothing to check")
+        return 0
+
+    print(f"verify: fetching {len(recs)} source pages…")
+    report = check_all(recs, jobs=jobs, use_cache=use_cache)
+    for o in report.mismatch:
+        print(f"  MISMATCH  {o.rec.where} {o.rec.metric} = {o.rec.value} {o.rec.unit}")
+        print(f"            {o.rec.url}")
+        print(f"            {o.detail}")
+    for o in report.unreadable:
+        print(f"  UNREADABLE {o.rec.where} {o.rec.metric}: {o.detail}")
+        print(f"            {o.rec.url}")
+    print(report.summary())
+    return 1 if report.mismatch else 0
+
+
 def cmd_list():
     print("sources:")
     for s in SOURCES:
@@ -181,12 +210,15 @@ def cmd_serve(port=8765):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="pipeline", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("command", choices=["fetch", "process", "build", "check", "all", "list", "serve", "package"])
+    p.add_argument("command", choices=["fetch", "process", "build", "check", "verify", "all", "list", "serve", "package"])
     p.add_argument("names", nargs="*")
     p.add_argument("--force", action="store_true", help="fetch: re-download even if cached; build: rebuild even if up to date")
     p.add_argument("--deps", action="store_true", help="build: also run upstream builders of the named ones")
     p.add_argument("--offline", action="store_true", help="use cached downloads only; never touch the network")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--only", default="", help="verify: check only these metrics (comma separated)")
+    p.add_argument("--jobs", type=int, default=8, help="verify: how many pages to fetch at once")
+    p.add_argument("--no-cache", action="store_true", help="verify: ignore the cached pages and fetch again")
     a = p.parse_args(argv)
     fetch.OFFLINE = a.offline
     if a.command == "fetch":
@@ -197,6 +229,8 @@ def main(argv=None):
         cmd_build(a.names, a.force, a.deps)
     elif a.command == "check":
         sys.exit(cmd_check())
+    elif a.command == "verify":
+        sys.exit(cmd_verify(a.only, a.jobs, not a.no_cache))
     elif a.command == "all":
         cmd_fetch([], a.force)
         cmd_process([])

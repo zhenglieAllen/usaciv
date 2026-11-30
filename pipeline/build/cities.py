@@ -21,10 +21,10 @@ from __future__ import annotations
 from ..core.geo import MapProjection
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, canonical_record, load_config
+from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin"]
+REQUIRES = ["_world", "china_admin", "mot_ports"]
 PRODUCES = ["cities.json"]
 
 # The Civilization attributes a city reports on, and the statistic behind each.
@@ -96,6 +96,17 @@ def build() -> None:
     admin = load_interim("china_admin")
     roster = load_config("city_roster").get("cities", [])
     stats = load_config("cities")
+
+    # 港口货物吞吐量：交通运输部《2024年12月港口货物、集装箱吞吐量》里逐行列出的
+    # 主要港口。直辖市在表里是省一级的行，地级市是缩进的港口行，两边分开取。
+    # 只补 config 里没有的城市——已经人工核对过的数字不覆盖。
+    mot = load_interim("mot_ports").get("records", {})
+    for entry in roster:
+        row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
+        if not row:
+            row = stats.setdefault(entry["code"], {})
+        group = "province" if entry.get("level") == "municipality" else "port"
+        merge_missing(row, mot.get(group, {}).get(entry["name"], {}))
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])

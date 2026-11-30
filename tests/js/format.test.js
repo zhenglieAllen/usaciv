@@ -6,7 +6,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { cnValue, yieldValue, pct, esc, compact, popShort } from "../../web/js/format.js";
+import { cnValue, yieldValue, yieldCell, pct, pctRaw, esc, compact, popShort } from "../../web/js/format.js";
 
 test("万人换算成亿人，不再二次缩放", () => {
   assert.equal(cnValue(140629.52, "万人"), "14.06 亿人");
@@ -44,6 +44,22 @@ test("pct 把比例变成百分比", () => {
   assert.equal(pct(null), "–");
 });
 
+test("pctRaw 排版已经是百分数的值，不再乘 100", () => {
+  // 城镇化率 85.0 就是 85%，乘 100 会变成 8500%。
+  assert.equal(pctRaw(85), "85%");
+  assert.equal(pctRaw(85.0, 2), "85%");
+  assert.equal(pctRaw(5.1, 2), "5.1%");
+  assert.equal(pctRaw(65.74, 1), "65.7%");
+  assert.equal(pctRaw(null), "–");
+});
+
 test("转义会挡住 HTML", () => {
   assert.equal(esc('<a href="x">&</a>'), "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
+});
+
+test("yieldCell 把数值和单位分开，百分比自己带 %", () => {
+  // 森林覆盖率 61.36 取整成 61 就丢了精度。
+  assert.deepEqual(yieldCell({ unit_label: "%" }, 61.36), { value: "61.4%", unit: "" });
+  assert.deepEqual(yieldCell({ unit_label: "万吨" }, 210000), { value: "210,000", unit: "万吨" });
+  assert.deepEqual(yieldCell({ unit_label: "万吨" }, null), { value: "未获取", unit: "" });
 });

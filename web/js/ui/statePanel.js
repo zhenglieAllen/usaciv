@@ -45,7 +45,7 @@ export function openStatePanel(idx, ctx) {
       { title: "主要城市", html: cityRows },
       !hasEcon && { title: "数据", html: `<p class="muted">本次数据构建尚未包含省级统计数据（provinces.json 缺失）。</p>` },
     ],
-    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在 ${count} 个已绘制的省级行政区之间比较（1 为最大）。`,
+    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在有该指标的省级行政区之间比较（1 为最大），所以每项的分母不同——没统计到这一项的省不参与排名。`,
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

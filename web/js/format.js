@@ -14,12 +14,28 @@ export const dollars = (n) => (n == null ? "–" : int(n));
 export const int = (n) => (n == null ? "–" : Math.round(n).toLocaleString("zh-CN"));
 export const pct = (x, d = 1) => (x == null ? "–" : (x * 100).toFixed(d) + "%");
 
+// 已经是百分数的值：中国的失业率、城镇化率就是 5.1、67.0 这种写法，
+// 再乘 100 会变成 510%、6700%。这类值要用这个排版。
+export const pctRaw = (x, d = 1) =>
+  Number.isFinite(x) ? `${Number(x.toFixed(d))}%` : "–";
+
 export function yieldValue(y, v) {
   // 未获取 ≠ 0：没有统计到的指标显示「未获取」，不显示一个看起来像 0 的数字。
   // 数值已经是规范单位（万人、亿元…），所以这里只排版，不再做「万/亿」缩写——
   // 缩写会二次缩放：12706 万人会被写成「1.27万」。
   if (v == null) return "未获取";
   return int(v);
+}
+
+// 产出方块里的一格：数值 + 单位标签。
+//
+// 百分比保留一位小数：森林覆盖率 61.36 被四舍五入成 61 就丢了精度，
+// 而 % 也不该像「万人」那样前面留一个空格（那是为了读作「6,670 万人」）。
+// 其余单位按整数排版，单位单独交给调用方放进 muted 的 span。
+export function yieldCell(y, v) {
+  if (v == null) return { value: "未获取", unit: "" };
+  if (y && y.unit_label === "%") return { value: pctRaw(v, 1), unit: "" };
+  return { value: yieldValue(y, v), unit: (y && y.unit_label) || "" };
 }
 
 // 人口已经是「万人」，同样只排版不缩写；单位由调用方补上。

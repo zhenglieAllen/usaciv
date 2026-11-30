@@ -1,5 +1,5 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
-import { compact, dollars, esc, int, money, pct, yieldValue } from "../format.js";
+import { compact, dollars, esc, int, money, pct, pctRaw, yieldCell } from "../format.js";
 import { icon, glyph } from "./icon.js";
 
 // Industry → a "district" glyph: SVG icons i-<key> from icons.js; these emoji are only the fallback.
@@ -16,18 +16,25 @@ const panelEl = () => document.getElementById("city-panel");
 const num = (v) => (Number.isInteger(v) ? int(v) : Number(v).toFixed(1));
 
 // 产出属性方块；`ranks`（可选）在下方加上「第 3 / 31 名」。
-export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
+//
+// 排名记录是一个对象 {rank, value, of}：名次在 rank 里，分母 of 是**该指标真正
+// 有数据的那些行政区**（没数据的不参与排名），不是行政区总数。原来直接把对象
+// 插进模板，页面上就出现了「第 [object Object] / 31」。
+export function yieldGrid(nation, yields, ranks = null, rankOf = 0, kind = "省级行政区") {
   return nation.yields
     .map((y) => {
       const v = yields?.[y.key];
       const r = ranks?.[y.key];
       const label = y.key === "gold" ? "GDP" : y.label;
-      const unit = v != null && y.unit_label ? ` <span class="muted">${esc(y.unit_label)}</span>` : "";
+      const cell = yieldCell(y, v);
+      const unit = cell.unit ? ` <span class="muted">${esc(cell.unit)}</span>` : "";
+      const rank = r && typeof r === "object" ? r.rank : r;
+      const of = (r && typeof r === "object" ? r.of : null) ?? rankOf;
       return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? "（GDP）" : ""}：${esc(y.description || "")}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
-        <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}${unit}</div>
+        <div class="val" style="color:${esc(y.color)}">${cell.value}${unit}</div>
         <div class="lbl">${esc(label)}</div>
-        ${r ? `<div class="rank" title="在 ${rankOf} 个省级行政区中的排名（1 为最大）">第 ${r} / ${rankOf}</div>` : ""}</div>`;
+        ${rank != null ? `<div class="rank" title="在 ${of} 个有该数据的${esc(kind)}中的排名（1 为最大）">第 ${rank} / ${of}</div>` : ""}</div>`;
     })
     .join("");
 }
@@ -55,7 +62,7 @@ export function metricRow(ic, fallback, label, o, key) {
   const tip = src ? `来源：${src}` : "尚未获取公开数据";
   const body = v == null
     ? `<b class="muted">未获取</b>`
-    : `<b>${unit === "%" ? pct(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
+    : `<b>${unit === "%" ? pctRaw(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
         yr ? ` <span class="muted">（${yr} 年）</span>` : ""}`;
   return `<div class="stat-row" title="${esc(tip)}"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span>${body}</span></div>`;
 }

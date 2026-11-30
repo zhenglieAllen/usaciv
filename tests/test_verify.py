@@ -1,0 +1,257 @@
+"""The honesty gate: core.verify, core.pdftext and core.docread.
+
+These three modules are what make "every number is traceable to a page you can
+open" an executable claim, so they are tested on their own: the text readers
+on hand-built documents, the matcher on hand-built pages.
+"""
+
+import io
+import json
+import tempfile
+import unittest
+import zipfile
+import zlib
+from pathlib import Path
+
+from pipeline.core import pdftext, verify
+from pipeline.core.docread import extract, extract_docx, is_ole2
+
+
+def _pdf(objects: dict, root: int = 1) -> bytes:
+    """A tiny PDF from `objects` (number → body bytes)."""
+    out = bytearray(b"%PDF-1.4\n")
+    for num, body in objects.items():
+        out += b"%d 0 obj\n" % num + body + b"\nendobj\n"
+    out += b"trailer\n<< /Root %d 0 R >>\n" % root
+    return bytes(out)
+
+
+def _pdf_with_object_stream() -> bytes:
+    """A PDF whose page and font objects live inside an object stream.
+
+    This is the shape every PDF 1.5+ file has, including the 2024 Guangdong
+    communiqué — the case a plain "N 0 obj" scan silently misses.
+    """
+    page = b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>"
+    font = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+    header = b"3 0 4 %d " % len(page)
+    payload = header + page + font
+    packed = zlib.compress(payload)
+    content = b"BT /F1 24 Tf 10 100 Td (Hello 12.5) Tj ET"
+
+    return _pdf(
+        {
+            1: b"<< /Type /Catalog /Pages 2 0 R >>",
+            2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            5: b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream",
+            6: b"<< /Type /ObjStm /N 2 /First %d /Length %d /Filter /FlateDecode >>\nstream\n"
+            % (len(header), len(packed))
+            + packed
+            + b"\nendstream",
+        }
+    )
+
+
+def _docx(text: str) -> bytes:
+    """A .docx holding one paragraph."""
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        "<w:body><w:p><w:r><w:t>" + text + "</w:t></w:r></w:p></w:body></w:document>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("word/document.xml", xml)
+    return buf.getvalue()
+
+
+class TestPdfText(unittest.TestCase):
+    def test_reads_literal_strings_and_hex_strings(self):
+        data = _pdf(
+            {
+                1: b"<< /Type /Catalog /Pages 2 0 R >>",
+                2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                3: b"<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+                4: b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+                5: b"<< /Length 44 >>\nstream\nBT /F1 12 Tf (Hello) Tj <48 69> Tj ET\nendstream",
+            }
+        )
+        text = pdftext.extract_text(data)
+        self.assertIn("Hello", text)
+        self.assertIn("Hi", text)
+
+    def test_reads_objects_packed_in_an_object_stream(self):
+        text = pdftext.extract_text(_pdf_with_object_stream())
+        self.assertIn("Hello 12.5", text)
+
+    def test_a_scanned_pdf_yields_no_text(self):
+        data = _pdf(
+            {
+                1: b"<< /Type /Catalog /Pages 2 0 R >>",
+                2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                3: b"<< /Type /Page /Parent 2 0 R /Contents 5 0 R >>",
+                5: b"<< /Length 8 >>\nstream\nq Q\nendstream",
+            }
+        )
+        self.assertEqual(pdftext.extract_text(data).strip(), "")
+
+    def test_a_jpeg_inside_the_file_is_not_a_page(self):
+        # A binary image stream can contain the bytes "/Type /Page"; the page
+        # list must not take it for a page.
+        blob = b"\xff\xd8\xff\xe0 /Type /Page \xff\xd9" * 4
+        data = _pdf(
+            {
+                1: b"<< /Type /Catalog /Pages 2 0 R >>",
+                2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                3: b"<< /Type /Page /Parent 2 0 R /Contents 5 0 R >>",
+                5: b"<< /Length %d >>\nstream\n" % len(blob) + blob + b"\nendstream",
+            }
+        )
+        self.assertEqual(len(pdftext.extract_pages(data)), 1)
+
+
+class TestDocRead(unittest.TestCase):
+    def test_reads_a_docx_exactly(self):
+        text, faithful = extract(_docx("年末全区常住人口729万人"), "x.docx")
+        self.assertIn("年末全区常住人口729万人", text)
+        self.assertTrue(faithful)
+
+    def test_a_legacy_doc_is_only_guessed_at(self):
+        data = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + "年末常住人口".encode("utf-16-le") + b"\x00\x00" * 4
+        self.assertTrue(is_ole2(data))
+        text, faithful = extract(data, "x.doc")
+        self.assertIn("年末常住人口", text)
+        self.assertFalse(faithful)  # a guess is never proof
+
+    def test_extract_docx_reads_the_document_part(self):
+        self.assertIn("729", extract_docx(_docx("729万人")))
+
+
+class TestMatching(unittest.TestCase):
+    """The matcher: what counts as proof, and what does not."""
+
+    def rec(self, value=729, note="公报原文：年末全区常住人口729万人。"):
+        return verify.Record(
+            where="宁夏",
+            metric="population",
+            value=value,
+            unit="万人",
+            year=2024,
+            source="统计公报",
+            url="http://example.gov.cn/gb.html",
+            note=note,
+        )
+
+    def doc(self, text, faithful=True, url="http://example.gov.cn/gb.html"):
+        return verify.Document(url=url, text=text, faithful=faithful)
+
+    def test_a_quote_in_the_page_is_proof(self):
+        status, _detail, matched = verify._match([self.doc("年末全区常住人口729万人。")], self.rec())
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "quote")
+
+    def test_the_number_alone_is_proof_too(self):
+        status, _detail, matched = verify._match([self.doc("常住人口729万人")], self.rec())
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "number")
+
+    def test_a_number_written_in_another_unit_is_proof(self):
+        # Our record is 91200 公里; the source writes "9.12万公里", in words
+        # that do not match our quote verbatim.
+        rec = self.rec(value=91200, note="公报原文：公路通车里程9.12万公里，其中高速公路4143公里。")
+        status, _detail, matched = verify._match([self.doc("公路通车里程达到9.12万公里，高速公路4143公里。")], rec)
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "quote-figure")
+
+    def test_a_page_without_the_number_is_a_mismatch(self):
+        status, detail, _ = verify._match([self.doc("年末全区常住人口700万人。")], self.rec())
+        self.assertEqual(status, "mismatch")
+        self.assertIn("neither", detail)
+
+    def test_an_image_only_page_is_unreadable_not_a_mismatch(self):
+        doc = self.doc("首页 统计公报 附件下载")
+        doc.images_only = True
+        status, detail, _ = verify._match([doc], self.rec())
+        self.assertEqual(status, "unreadable")
+        self.assertIn("images", detail)
+
+    def test_a_guess_in_a_legacy_doc_is_not_a_pass(self):
+        # The number is there, but only in a heuristically read .doc: the
+        # gate must not call that a pass.
+        status, detail, _ = verify._match([self.doc("常住人口729万人", faithful=False)], self.rec())
+        self.assertEqual(status, "unreadable")
+        self.assertIn("heuristically", detail)
+
+    def test_a_quote_in_a_legacy_doc_is_still_a_pass(self):
+        status, detail, matched = verify._match(
+            [self.doc("年末全区常住人口729万人。", faithful=False)], self.rec()
+        )
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "quote")
+        self.assertIn("heuristically", detail)
+
+
+class TestHelpers(unittest.TestCase):
+    def test_number_variants_cover_the_ways_a_figure_is_written(self):
+        self.assertIn("12780", verify._number_variants(12780))
+        self.assertIn("12,780", verify._number_variants(12780))
+        self.assertIn("5502.76", verify._number_variants(5502.76))
+        self.assertIn("5,502.76", verify._number_variants(5502.76))
+        self.assertIn("729", verify._number_variants(729.0))
+
+    def test_a_gbk_page_is_decoded_as_chinese(self):
+        body = "<html><meta charset='gb2312'><p>年末常住人口729万人</p></html>".encode("gb18030")
+        text = verify._decode(body, "")
+        self.assertIn("年末常住人口729万人", text)
+
+    def test_attachments_ignore_the_query_string(self):
+        html = (
+            '<a href="/a/jiucuo.html?site_code=1&url=http%3A%2F%2Fx%2Findex.html">x</a>'
+            '<a href="./gb.docx">y</a>'
+            '<a href="./chart.png">z</a>'
+        )
+        links = verify._attachments("http://example.gov.cn/tj/gb.html", html)
+        self.assertEqual(links, ["http://example.gov.cn/tj/gb.docx"])
+
+    def test_numbers_in_a_quote_keeps_the_meaningful_ones(self):
+        self.assertEqual(verify._numbers_in("里程9.12万公里，高速4143公里"), ["9.12", "4143"])
+
+    def test_load_records_reads_the_stat_records_of_a_config(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "rows": {
+                            "640000": {
+                                "population": {
+                                    "value": 729,
+                                    "unit": "万人",
+                                    "year": 2024,
+                                    "source": "公报",
+                                    "url": "http://x",
+                                    "verified": True,
+                                },
+                                "gdp": {
+                                    "value": None,
+                                    "unit": "亿元",
+                                    "year": 2024,
+                                    "source": "",
+                                    "url": "",
+                                    "verified": False,
+                                },
+                            }
+                        }
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            recs = verify.load_records(Path(tmp))
+        self.assertEqual(len(recs), 1)  # the null value is not a record to check
+        self.assertEqual(recs[0].where, "640000")
+        self.assertEqual(recs[0].metric, "population")
+
+
+if __name__ == "__main__":
+    unittest.main()

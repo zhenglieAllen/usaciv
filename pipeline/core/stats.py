@@ -90,6 +90,27 @@ def load_config(name: str) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def merge_missing(row: dict, extra: dict) -> list[str]:
+    """Fill the metrics `row` does not have from `extra`; returns what was filled.
+
+    A figure that is already there is never replaced. The figures in
+    pipeline/config/ were read by a person out of a bulletin and checked one
+    by one; a figure read out of a table may fill a hole but may not overrule
+    one. A metric that is absent and a metric whose value is `null` are the
+    same hole — both are filled.
+    """
+    filled: list[str] = []
+    for key, rec in extra.items():
+        if not isinstance(rec, dict) or rec.get("value") is None:
+            continue
+        cur = row.get(key)
+        if isinstance(cur, dict) and cur.get("value") is not None:
+            continue
+        row[key] = rec
+        filled.append(key)
+    return filled
+
+
 def metric(rec: dict, key: str) -> dict | None:
     """The statistics record for `key` in `rec`, or None when the row has no entry."""
     if not isinstance(rec, dict):

@@ -3,7 +3,7 @@
 //
 // The first half is pure data (statDefs, buildReport): plain objects from nation.json, states.json, cities.json and
 // lenses.json, no DOM, so it is easy to check from the console (`window.__app.reports`). The second half renders.
-import { cnValue, esc, int, pct } from "../format.js";
+import { cnValue, esc, int, pct, pctRaw } from "../format.js";
 import { icon, glyph } from "./icon.js";
 
 const TOP = 8;
@@ -215,7 +215,7 @@ function fmtMetric(unit, v) {
 }
 
 // 已经是百分数的指标（中国的失业率、城镇化率就是 5.1、67.0 这种写法）不能再乘 100。
-const pctRaw = (x, d = 1) => (fin(x) ? `${Number(x.toFixed(d))}%` : "–");
+// pctRaw 就是干这个的，见 format.js。
 
 // 全国合计里某个统计指标的记录（值、单位、年份、来源）。
 const natRecord = (n, key) => (n.records && n.records[key]) || null;

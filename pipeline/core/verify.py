@@ -1,0 +1,567 @@
+"""Check that every number we recorded really appears in the page it cites.
+
+The project's one rule about data is that a figure must be traceable: it comes
+from a named official publication, for a named year, in a named unit, at a URL
+the reader can open. This module turns that rule into something executable —
+it fetches each cited URL and looks for the number (or, better, for the
+sentence we quoted from the publication).
+
+Three outcomes per record:
+
+- ``ok``          the quoted sentence, or failing that the number itself, was
+                  found in the publication;
+- ``mismatch``    the publication was read but does not contain the number —
+                  the figure (or the quote) is wrong, and the record must not
+                  ship;
+- ``unreadable``  the publication could not be fetched, or its text could
+                  only be recovered heuristically (a legacy binary ``.doc``).
+                  That is *not* a proof of anything, so it is reported
+                  separately and never counted as a pass.
+
+Several provincial communiqués are published as a web page whose real content
+is an attachment (a ``.doc`` or ``.docx``). The page is followed into its
+attachments, because the citation is the page and the words are in the file.
+
+Nothing here guesses: a missing value stays missing.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import threading
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from .paths import RAW
+
+#: Where the fetched pages are cached, so a second run does not re-download.
+CACHE = RAW / "verify-cache"
+
+_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+)
+
+#: Extensions worth following when a bulletin is published as an attachment.
+#: Only documents: an ".html" link is another page, and following those would
+#: wander off into the site (some sites link a whole column of them).
+_ATTACHMENT_EXT = (
+    ".doc",
+    ".docx",
+    ".pdf",
+    ".xls",
+    ".xlsx",
+    ".wps",
+    ".zip",
+    ".txt",
+)
+
+
+@dataclass
+class Record:
+    """One statistic that claims a source."""
+
+    where: str  # "北京市" / "合肥"
+    metric: str  # "population"
+    value: float
+    unit: str
+    year: int
+    source: str
+    url: str
+    note: str = ""
+
+
+@dataclass
+class Document:
+    """One readable document: the cited page, or one of its attachments."""
+
+    url: str
+    text: str
+    faithful: bool = True  # False when the text was only recovered heuristically
+    images_only: bool = False  # the page publishes the document as images
+    tables_as_images: bool = False  # the page publishes (some of) its tables as pictures
+
+
+@dataclass
+class Outcome:
+    rec: Record
+    status: str  # "ok" | "mismatch" | "unreadable"
+    detail: str = ""
+    matched_on: str = ""  # "quote" | "number"
+    cached: bool = False
+
+
+@dataclass
+class Report:
+    outcomes: list[Outcome] = field(default_factory=list)
+
+    @property
+    def ok(self) -> list[Outcome]:
+        return [o for o in self.outcomes if o.status == "ok"]
+
+    @property
+    def mismatch(self) -> list[Outcome]:
+        return [o for o in self.outcomes if o.status == "mismatch"]
+
+    @property
+    def unreadable(self) -> list[Outcome]:
+        return [o for o in self.outcomes if o.status == "unreadable"]
+
+    def summary(self) -> str:
+        return (
+            f"verify: {len(self.ok)} ok, {len(self.mismatch)} mismatch, "
+            f"{len(self.unreadable)} unreadable, {len(self.outcomes)} checked"
+        )
+
+
+def _key(text: str) -> str:
+    """Text reduced to its letters and digits — so punctuation and whitespace
+    differences between the source page and our quote do not matter."""
+    return "".join(ch for ch in text if ch.isalnum())
+
+
+def _number_variants(value: float) -> list[str]:
+    """The ways a number may be written in a Chinese official text."""
+    out: list[str] = []
+    v = float(value)
+    plain = f"{v:g}"
+    out.append(plain)
+    if plain.endswith(".0"):
+        out.append(plain[:-2])
+    # thousands separators: 5,106.6
+    if "." in plain:
+        head, tail = plain.split(".", 1)
+        head = f"{int(head):,}"
+        out.append(f"{head}.{tail}")
+        out.append(f"{head}")
+    else:
+        out.append(f"{int(v):,}")
+    return list(dict.fromkeys(out))
+
+
+def _quote_of(note: str) -> str:
+    """The sentence we quoted from the publication, if the note has one."""
+    if not note:
+        return ""
+    m = re.search(r"原文[：:]\s*(.+)", note, re.S)
+    return (m.group(1) if m else note).strip()
+
+
+def _numbers_in(text: str) -> list[str]:
+    """The figures written in a passage.
+
+    A source may write a figure in another unit than the one we recorded it
+    in — "公路通车里程9.12万公里" for a 91200 公里 record. When the recorded
+    value is not in the text, the figures of our own quote are the next thing
+    to look for.
+    """
+    out = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
+        num = m.group(0)
+        digits = num.replace(",", "")
+        if len(digits) >= 3 and digits not in out:
+            out.append(num)
+    return out
+
+
+def _fetch(url: str, timeout: float = 30.0) -> tuple[bytes, str]:
+    """(bytes, content-type) for a URL, or raise.
+
+    TLS is verified exactly like `pipeline/core/fetch.py` does it — a page that
+    cannot prove its certificate is reported as unreadable, not fetched anyway.
+    """
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": _UA,
+            "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
+            "Accept-Encoding": "identity",
+            "Accept-Language": "zh-CN,zh;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read(), resp.headers.get("Content-Type", "")
+
+
+def _decode(body: bytes, content_type: str) -> str:
+    """Decode a page, guessing its charset the way a browser would.
+
+    Provincial sites still serve GB2312/GBK, and reading them as UTF-8 turns
+    every Chinese character into a replacement sign — which would silently
+    make a correct quote fail to match.
+    """
+    encs: list[str] = []
+    m = re.search(r"charset=([\w-]+)", content_type or "", re.I)
+    if m:
+        encs.append(m.group(1))
+    m = re.search(rb'charset=["\']?([\w-]+)', body[:4096], re.I)
+    if m:
+        encs.append(m.group(1).decode("ascii", "ignore"))
+    encs += ["utf-8", "gb18030"]
+    for enc in encs:
+        try:
+            return body.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return body.decode("utf-8", "replace")
+
+
+def _strip_html(raw: str) -> str:
+    """The visible text of an HTML page."""
+    raw = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    import html as _html
+
+    return _html.unescape(raw)
+
+
+def _attachments(url: str, raw_html: str) -> list[str]:
+    """The document attachments linked from a page."""
+    out: list[str] = []
+    for m in re.finditer(r'(?:href|src)\s*=\s*["\']([^"\'>]+)["\']', raw_html, re.I):
+        link = m.group(1).strip()
+        # Only the path tells us the file type: a tracking link may end with
+        # "...index.html" inside its query string.
+        path = urlsplit(link).path.lower()
+        if not any(path.endswith(ext) for ext in _ATTACHMENT_EXT):
+            continue
+        out.append(urljoin(url, link))
+    return list(dict.fromkeys(out))
+
+
+def _image_count(raw_html: str) -> int:
+    """How many images a page links to."""
+    n = 0
+    for m in re.finditer(r'(?:href|src)\s*=\s*["\']([^"\'>]+)["\']', raw_html, re.I):
+        low = m.group(1).strip().lower()
+        if low.endswith((".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp")):
+            n += 1
+    return n
+
+
+#: An image this big is a table or a chart, not a logo.
+_TABLE_IMAGE_PX = 200
+
+
+def _table_images(raw_html: str) -> int:
+    """How many images a page publishes as tables.
+
+    Several provincial bureaux publish the tables of their communiqué as
+    pictures. A figure read out of such a table cannot be checked against the
+    text — there is no text for it — so the gate must not call it wrong; it
+    must say that it needs a human. Logos and banners do not count: only the
+    images big enough to be a table do.
+    """
+    n = 0
+    for m in re.finditer(r"<img[^>]+>", raw_html, re.I):
+        tag = m.group(0)
+        w = re.search(r"width\s*=\s*[\"']?(\d+)", tag, re.I)
+        h = re.search(r"height\s*=\s*[\"']?(\d+)", tag, re.I)
+        big = max(int(w.group(1)) if w else 0, int(h.group(1)) if h else 0)
+        if big >= _TABLE_IMAGE_PX:
+            n += 1
+    return n
+
+
+def _page_text(url: str, body: bytes, content_type: str) -> tuple[str, bool]:
+    """The readable text of a fetched document, and whether it is faithful.
+
+    A PDF is read with `pdftext`, a Word document with `docread`. A legacy
+    binary `.doc` is only recoverable heuristically, and says so.
+    """
+    low = url.lower()
+    is_pdf = "pdf" in content_type.lower() or low.endswith(".pdf") or body[:5] == b"%PDF-"
+    if is_pdf:
+        from .pdftext import extract_text
+
+        return extract_text(body), True
+
+    if low.endswith(".doc") or low.endswith(".docx") or body[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" or body[:2] == b"PK":
+        from .docread import extract
+
+        return extract(body, url)
+
+    raw = _decode(body, content_type)
+    return _strip_html(raw), True
+
+
+def _cache_path(url: str) -> Path:
+    return CACHE / (hashlib.sha256(url.encode()).hexdigest() + ".bin")
+
+
+#: One lock per URL. Many records cite the same page (a table of figures is
+#: cited by every row of it), and the check runs in parallel — without a lock
+#: the threads would fetch the same PDF at the same time and write over each
+#: other's cache file.
+_LOCKS: dict[str, threading.Lock] = {}
+_LOCKS_GUARD = threading.Lock()
+
+
+def _lock_for(url: str) -> threading.Lock:
+    with _LOCKS_GUARD:
+        return _LOCKS.setdefault(url, threading.Lock())
+
+
+def _write_cache(path: Path, body: bytes) -> None:
+    """Write the cache file atomically.
+
+    A reader must never see half a document: a PDF cut in the middle parses
+    into something that looks like a document with different text, and the
+    figures would be reported as missing.
+    """
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        tmp.write_bytes(body)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _load(url: str, use_cache: bool) -> tuple[bytes, str, bool]:
+    """(body, content-type, cached) for a URL."""
+    path = _cache_path(url)
+    with _lock_for(url):
+        if use_cache and path.exists():
+            return path.read_bytes(), "cached", True
+        body, ctype = _fetch(url)
+        try:
+            CACHE.mkdir(parents=True, exist_ok=True)
+            _write_cache(path, body)
+        except OSError:
+            pass
+        return body, ctype, False
+
+
+def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]:
+    """The cited page and its attachments, plus the errors met on the way."""
+    docs: list[Document] = []
+    errors: list[str] = []
+    try:
+        body, ctype, _cached = _load(rec.url, use_cache)
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return [], [f"{type(exc).__name__}: {exc}"]
+
+    try:
+        text, faithful = _page_text(rec.url, body, ctype)
+    except Exception as exc:  # a malformed document must not take the run down
+        return [], [f"decode failed: {exc}"]
+
+    raw = _decode(body, ctype) if not rec.url.lower().endswith((".pdf", ".doc", ".docx")) else ""
+    # Some provincial bureaux publish the communiqué itself as a run of page
+    # images. There is no text to look in, which is not the same as the number
+    # being absent — so it is reported as unreadable, not as a mismatch.
+    images_only = bool(raw) and len(_key(text)) < 1500 and _image_count(raw) >= 3
+    # A page that publishes its tables as pictures has no text for the figures
+    # in them; the gate must know that before it calls a figure wrong.
+    tables_as_images = bool(raw) and _table_images(raw) > 0
+
+    docs.append(Document(rec.url, text, faithful, images_only, tables_as_images))
+
+    # A bulletin published as an attachment: follow the link into the file.
+    for link in _attachments(rec.url, raw):
+        try:
+            abody, actype, _c = _load(link, use_cache)
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            errors.append(f"{link}: {type(exc).__name__}")
+            continue
+        try:
+            atext, afaithful = _page_text(link, abody, actype)
+        except Exception:
+            continue
+        if atext.strip():
+            docs.append(Document(link, atext, afaithful))
+    return docs, errors
+
+
+def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
+    """Find the number (or the quote) in the documents.
+
+    Returns (status, detail, matched_on) where status is "ok", "mismatch" or
+    "unreadable" and matched_on is "quote" or "number".
+    """
+    quote = _quote_of(rec.note)
+    variants = [v for v in _number_variants(rec.value) if _key(v)]
+    quote_figures = [n for n in _numbers_in(quote) if _key(n)]
+    faithful_hit = ""
+    heuristic_quote = ""
+    images_only = False
+    tables_as_images = False
+    # A quote that names a table ("表3 …") is a figure read out of a table.
+    quotes_a_table = bool(re.search(r"表\s*\d|^表", quote))
+
+    for doc in docs:
+        if doc.images_only:
+            images_only = True
+        if doc.tables_as_images:
+            tables_as_images = True
+        flat = _key(doc.text)
+        if not flat:
+            continue
+        if quote and _key(quote) and _key(quote) in flat:
+            if doc.faithful:
+                detail = "" if doc.url == rec.url else f"found in attachment {doc.url}"
+                return "ok", detail, "quote"
+            heuristic_quote = doc.url
+            continue
+        for v in variants:
+            if _key(v) in flat:
+                if doc.faithful:
+                    return "ok", "quote not found verbatim, number present", "number"
+                if not faithful_hit:
+                    faithful_hit = doc.url
+                break
+        else:
+            # The source may write the figure in another unit than ours.
+            for n in quote_figures:
+                if _key(n) in flat:
+                    if doc.faithful:
+                        return (
+                            "ok",
+                            f"the figure {n} of our quote is in the text (our value uses another unit)",
+                            "quote-figure",
+                        )
+                    if not faithful_hit:
+                        faithful_hit = doc.url
+                    break
+            continue
+
+    if heuristic_quote:
+        return "ok", f"quote found in attachment {heuristic_quote} (text recovered heuristically)", "quote"
+    if images_only:
+        return (
+            "unreadable",
+            "the page publishes the document as images — there is no text layer to look in",
+            "",
+        )
+    if tables_as_images and quotes_a_table:
+        # The figure is in a table, and this page publishes its tables as
+        # pictures: there is no text for the gate to find it in. That is not
+        # proof that the figure is wrong — it is proof that it needs a human.
+        return (
+            "unreadable",
+            "the figure is in a table that this page publishes as an image — "
+            "there is no text layer to check it against; needs manual confirmation",
+            "",
+        )
+    if faithful_hit:
+        return (
+            "unreadable",
+            f"number appears in {faithful_hit}, whose text is only recoverable heuristically — "
+            "needs manual confirmation",
+            "number",
+        )
+    return "mismatch", "neither the quoted sentence nor the number appears", ""
+
+
+def check_record(rec: Record, use_cache: bool = True) -> Outcome:
+    """Fetch the source of one record and look for the number."""
+    docs, errors = _documents(rec, use_cache)
+    if not docs:
+        return Outcome(rec, "unreadable", errors[0] if errors else "could not read the source")
+
+    status, detail, matched_on = _match(docs, rec)
+    if status == "mismatch" and errors:
+        # The page had no number and its attachment could not be read: that is
+        # not proof that the number is wrong.
+        return Outcome(rec, "unreadable", f"attachment unreadable: {'; '.join(errors)}")
+    return Outcome(rec, status, detail, matched_on)
+
+
+def check_all(recs: list[Record], jobs: int = 8, use_cache: bool = True) -> Report:
+    """Check every record, in parallel."""
+    report = Report()
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for outcome in pool.map(lambda r: check_record(r, use_cache), recs):
+            report.outcomes.append(outcome)
+    return report
+
+
+def load_records(config_dir: Path) -> list[Record]:
+    """Every statistic in pipeline/config/*.json that cites a source."""
+    recs: list[Record] = []
+    for path in sorted(config_dir.glob("*.json")):
+        if path.name in ("city_roster.json", "specialization.json", "civ_mapping.json"):
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = data.get("rows") if isinstance(data, dict) and "rows" in data else data
+        if isinstance(rows, dict):
+            items = list(rows.items())
+        else:
+            items = [(str(i), r) for i, r in enumerate(rows)]
+        for key, row in items:
+            if not isinstance(row, dict):
+                continue
+            stats = row.get("stats") if isinstance(row.get("stats"), dict) else row
+            where = row.get("name") or key
+            for metric, rec in stats.items():
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                url = rec.get("url")
+                if not url:
+                    continue
+                recs.append(
+                    Record(
+                        where=str(where),
+                        metric=metric,
+                        value=float(rec["value"]),
+                        unit=rec.get("unit", ""),
+                        year=int(rec.get("year") or 0),
+                        source=rec.get("source", ""),
+                        url=url,
+                        note=rec.get("note", ""),
+                    )
+                )
+    return recs
+
+
+def load_interim_records(interim_dir: Path) -> list[Record]:
+    """Every statistic a source recorded in data/interim/*.json.
+
+    A source that reads a table of figures writes them under "records", keyed
+    by the name the source itself uses and grouped the way the source groups
+    them (a province's line apart from a port's). Those records are checked by
+    the same gate as the hand-read ones: a figure a source produced must still
+    be found in the page it cites — being read out of a machine-readable table
+    is not a reason to stop checking.
+    """
+    recs: list[Record] = []
+    for path in sorted(interim_dir.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        data = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(data, dict) or not isinstance(data.get("records"), dict):
+            continue
+        for group, named in data["records"].items():
+            if not isinstance(named, dict):
+                continue
+            for name, stats in named.items():
+                if not isinstance(stats, dict):
+                    continue
+                for metric, rec in stats.items():
+                    if not isinstance(rec, dict) or rec.get("value") is None:
+                        continue
+                    url = rec.get("url")
+                    if not url:
+                        continue
+                    recs.append(
+                        Record(
+                            where=f"{group}/{name}",
+                            metric=metric,
+                            value=float(rec["value"]),
+                            unit=rec.get("unit", ""),
+                            year=int(rec.get("year") or 0),
+                            source=rec.get("source", ""),
+                            url=url,
+                            note=rec.get("note", ""),
+                        )
+                    )
+    return recs

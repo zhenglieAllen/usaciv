@@ -18,10 +18,10 @@ from collections import deque
 
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, load_config
+from ..core.stats import METRICS, canonical, load_config, merge_missing
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin"]
+REQUIRES = ["_world", "china_admin", "mot_ports"]
 PRODUCES = ["provinces.json", "states.json"]
 
 MIN_LABEL_KM, MAX_LABEL_KM = 14.0, 110.0  # suggested font height range, map km
@@ -135,6 +135,14 @@ def build() -> None:
     meta = {r["code"]: r for r in admin["regions"]}
     stat = load_config("provinces")  # {"<adcode>": {metric: record}}
 
+    # 港口货物吞吐量：交通运输部《2024年12月港口货物、集装箱吞吐量》里逐省列出的
+    # 主要港口口径。只补 config 里没有的省份——已经人工核对过的数字不覆盖。
+    ports = load_interim("mot_ports").get("records", {}).get("province", {})
+    for code in world["provinces"]:
+        row = stat.setdefault(code, {})
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        merge_missing(row, ports.get(name, {}))
+
     provinces = []
     for i, code in enumerate(world["provinces"]):
         m = meta.get(code, {})
@@ -196,7 +204,9 @@ def build() -> None:
     write_web("states.json", provinces)
     no_label = [p["abbr"] for p in provinces if not p["label"]]
     with_pop = sum(1 for p in provinces if p["population"] is not None)
+    with_port = sum(1 for p in provinces if p["yields"].get("trade") is not None)
     print(
         f"    {len(provinces)} provinces; population on {with_pop}/{len(provinces)}"
+        f", port throughput on {with_port}/{len(provinces)}"
         + (f"; no hexes (no label anchor): {', '.join(no_label)}" if no_label else "")
     )

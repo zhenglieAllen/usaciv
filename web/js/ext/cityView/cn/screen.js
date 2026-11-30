@@ -10,7 +10,7 @@
 //
 // 样式沿用 cityview.css 里已有的类（cv-sec / cv-card / cv-stat / cv-inds / cv-cmp…），
 // 只有新增的特色卡片（cv-spec*）另加了几条规则。
-import { esc, pct, cnValue, yieldValue } from "../../../format.js";
+import { esc, pct, cnValue, yieldCell } from "../../../format.js";
 import { css } from "../../../color.js";
 import { icon, glyph } from "../../../ui/icon.js";
 import { bar, meter, sparkline } from "../charts.js";
@@ -158,10 +158,11 @@ function overview(m) {
 
   const civGrid = (m.nation?.yields || []).map((y) => {
     const v = c.yields?.[y.key];
-    const unit = v != null && y.unit_label ? ` <span class="muted">${esc(y.unit_label)}</span>` : "";
+    const cell = yieldCell(y, v);
+    const unit = cell.unit ? ` <span class="muted">${esc(cell.unit)}</span>` : "";
     return `<div class="yield-tile" title="${esc(y.label)}：${esc(y.description || "")}">
       <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
-      <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}${unit}</div>
+      <div class="val" style="color:${esc(y.color)}">${cell.value}${unit}</div>
       <div class="lbl">${esc(y.label)}</div></div>`;
   }).join("");
 
