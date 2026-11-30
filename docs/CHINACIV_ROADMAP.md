@@ -18,7 +18,7 @@
 | 4 | Lens / 城市对比 / Explorer | ✅（县级下钻 ⬜） | 19 个 Lens、2–5 城对比、省市比较与散点图 |
 | 5 | 产业 / 科技 / 能源 / 交通 / 高校 / 土地覆盖 | 🔄（统计指标已有，格级与线要素待补） | 25 项统计指标、19 图层；ESA WorldCover / POI 未接 |
 | 6 | Advisors / 城市特色自动计算 / Civilization 映射 | ✅ | 9 位顾问、规则引擎、`civ_mapping.json` |
-| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 101 项测试、`pipeline check` 零 FAIL、部署说明 |
+| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 157 项测试、`pipeline check` 零 FAIL、部署说明 |
 
 ---
 
@@ -94,7 +94,7 @@
 | 缺失数据显示明确 | ✅ | 显示「未获取」，`null` 不写成 0 |
 | README | ✅ | `README.md` |
 | 数据源文档 | ✅ | `docs/DATA_SOURCE_PLAN.md` |
-| 测试 | ✅ | 101 项（75 项 Python + 1 个 JS 套件调用 + 25 项 JavaScript） |
+| 测试 | ✅ | 157 项（123 项 Python + 1 个 JS 套件调用 + 33 项 JavaScript） |
 | 可本地部署 | ✅ | 纯静态站点，README「部署」一节 |
 
 ---
@@ -180,15 +180,16 @@
 
 ## 阶段 7：性能、测试、数据质量、部署 ✅
 
-- [x] `tests/`：**75 项 Python 测试**（行政区层级判定、投影往返、方格归属、
+- [x] `tests/`：**123 项 Python 测试**（行政区层级判定、投影往返、方格归属、
       单位换算、特色规则引擎、手写数据文件完整性、图层与映射契约、
-      `pipeline check` 端到端）+ 1 项调用 JS 套件的测试 = `unittest discover` 共 **76 项**。
+      PDF 表格读取、引用链接逐条核对、`pipeline check` 端到端）
+      + 1 项调用 JS 套件的测试 = `unittest discover` 共 **124 项**。
 - [x] **JS 侧六边形同步测试** `tests/js/hex.test.js`：用
       `tests/fixtures/hex_cases.json` 回放 `web/js/hex.js`（861 个 cellAt 黄金样本）。
 - [x] **JS 测试基础设施**：`node --test`（Node 内置，无需 npm 依赖），
-      **25 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格）。
-      `tests/test_js_suite.py` 把 JS 套件并入 Python 测试命令，
-      合计 **101 项**（75 Python + 25 JavaScript + 1 套件调用）。
+      **33 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
+      信息面板的排名与百分比排版）。`tests/test_js_suite.py` 把 JS 套件并入
+      Python 测试命令，合计 **157 项**（123 Python + 33 JavaScript + 1 套件调用）。
 - [x] `python3 -m pipeline check` 覆盖全部 `web/data/*.json`，FAIL 才退出非零；
       当前 **21 pass / 11 warn / 0 fail**。
 - [x] 性能：实测首屏 DOMContentLoaded 151 ms，19 个图层切换重绘 26–50 ms

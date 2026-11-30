@@ -48,8 +48,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 76 项：数据管线 + 界面逻辑（含 JS 套件的调用）
-node --test tests/js/*.test.js           # 25 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 124 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 33 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
