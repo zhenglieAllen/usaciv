@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel } from "./infoPanel.js";
+import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, countyTable } from "./infoPanel.js";
 
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
@@ -32,6 +32,10 @@ export function openStatePanel(idx, ctx) {
     : `<p class="muted">本省暂无纳入统计的城市数据。</p>`;
 
   const hasEcon = st.population != null || st.yields;
+  // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
+  const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
+  const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
+  const countyHtml = countyTable(counties, prefName);
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
@@ -43,6 +47,7 @@ export function openStatePanel(idx, ctx) {
       hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       { title: "主要城市", html: cityRows },
+      countyHtml && { title: `县级行政区 · 方格归属（${counties.length} 个县、区）`, html: countyHtml },
       !hasEcon && { title: "数据", html: `<p class="muted">本次数据构建尚未包含省级统计数据（provinces.json 缺失）。</p>` },
     ],
     foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在有该指标的省级行政区之间比较（1 为最大），所以每项的分母不同——没统计到这一项的省不参与排名。`,
@@ -54,6 +59,9 @@ export function openStatePanel(idx, ctx) {
           const c = ctx.cities.find((x) => x.id === b.dataset.city);
           if (c) ctx.onCity(c);
         };
+      });
+      panel.querySelectorAll("[data-county]").forEach((b) => {
+        b.onclick = () => ctx.onCounty?.(b.dataset.county);
       });
     },
   });

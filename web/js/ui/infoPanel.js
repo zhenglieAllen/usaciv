@@ -136,6 +136,42 @@ export const popLine = (o, extra = "") =>
     o.employed != null ? ` · 就业 ${int(o.employed)} 人` : ""}${extra}</div>`;
 
 /**
+ * 县级行政区的方格归属表。
+ *
+ * 一个方格（边长约 34.6 km）整体记在**它中心所在的县**：所以小县常常一个方格也没有，
+ * 大县会把邻县的边缘人口一起算进来。下表的「方格人口」是这些方格的人口合计，
+ * **不是统计公报的县人口**——这一点必须写在表里，不能让人误读。
+ *
+ * counties: [{code, name, parent, cells, pop}]，prefName: (parentCode) => 地级市名
+ */
+export function countyTable(counties, prefName = () => "", limit = 80) {
+  if (!counties || !counties.length) return "";
+  const rows = [...counties].sort(
+    (a, b) => (b.pop ?? -1) - (a.pop ?? -1) || (b.cells ?? 0) - (a.cells ?? 0) || a.name.localeCompare(b.name, "zh")
+  );
+  const shown = rows.slice(0, limit);
+  const body = shown
+    .map((c) => {
+      const pref = prefName(c.parent);
+      const cells = c.cells ?? 0;
+      const pop = c.pop == null ? "—" : `${int(c.pop)} 万人`;
+      const title = cells
+        ? `方格 ${cells} 个 · 方格人口合计 ${pop}`
+        : "没有方格中心落在境内（方格比这个县大）";
+      return `<button class="county-row" data-county="${esc(c.code)}" title="${esc(title)}">
+        <span class="cr-name">${esc(c.name)}${pref ? `<span class="muted"> · ${esc(pref)}</span>` : ""}</span>
+        <span class="cr-pop">${cells ? pop : `<span class="muted">${esc(title)}</span>`}</span>
+        <span class="cr-go" aria-hidden="true">${cells ? "›" : ""}</span></button>`;
+    })
+    .join("");
+  const more = rows.length > shown.length ? `<p class="muted">还有 ${rows.length - shown.length} 个县未列出。</p>` : "";
+  return `<div class="county-list">${body}</div>${more}
+    <p class="muted">方格边长约 34.6 km，一个方格整体记在它中心所在的县，
+      所以小县常常一个方格也没有，大县会把邻县的边缘人口算进来。
+      「方格人口」是这些方格的人口合计，不是统计公报的县人口。</p>`;
+}
+
+/**
  * Fill and show the panel.
  * spec: {kind: "city"|"state", stripe, title, sub, headExtra, sections: [{title, html}], foot, onClose, onPedia, wire(panel)}
  */

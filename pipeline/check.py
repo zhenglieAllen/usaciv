@@ -334,6 +334,55 @@ def check_world(r: Report, w) -> dict | None:
                 f"(cells {_sample(orphan_cells)})"
             )
 
+    # Counties (县级行政区): every Chinese hex belongs to one — except in the
+    # prefectures that have no counties at all (东莞市、中山市、儋州市、嘉峪关市 …).
+    counties = w.get("counties") or []
+    if counties:
+        if not all(isinstance(c, dict) and {"code", "name", "province", "parent"} <= c.keys() for c in counties):
+            r.fail("world.json counties: every entry needs code, name, province, parent")
+        bad_ccode = [
+            c.get("code")
+            for c in counties
+            if not (isinstance(c.get("code"), str) and ADCODE.fullmatch(c["code"]))
+        ]
+        if bad_ccode:
+            r.fail(f"world.json counties: codes must be 6-digit GB/T 2260 codes: {_sample(bad_ccode)}")
+        pref_codes = {p.get("code") for p in prefectures}
+        orphan_c = [c.get("code") for c in counties if c.get("parent") not in pref_codes]
+        if orphan_c:
+            r.fail(f"world.json counties: {len(orphan_c)} belong to no prefecture: {_sample(orphan_c)}")
+        orphan_cp = [c.get("code") for c in counties if c.get("province") not in prov_codes]
+        if orphan_cp:
+            r.fail(f"world.json counties: {len(orphan_cp)} belong to no province: {_sample(orphan_cp)}")
+        ok &= check_cells(r, "world.json county", w.get("county"), n, -1, len(counties) - 1)
+        # A county without a hex has no population figure — 0 would be a lie.
+        bad_pop = [c.get("code") for c in counties if not c.get("cells") and c.get("pop") is not None]
+        if bad_pop:
+            r.fail(
+                f"world.json counties: {len(bad_pop)} counties without a hex still carry a population: "
+                f"{_sample(bad_pop)}"
+            )
+        cty = w.get("county")
+        pref = w.get("prefecture")
+        if owner_ok and isinstance(cty, list) and len(cty) == n:
+            pref_has_county = {c.get("parent") for c in counties}
+            orphans = [
+                i
+                for i, (o, cf) in enumerate(zip(owner, cty))
+                if o >= 0 and cf < 0 and pref and pref[i] >= 0 and pref[i] in pref_has_county
+            ]
+            if orphans:
+                r.fail(
+                    f"world.json county: {len(orphans)} Chinese cells belong to no county although their "
+                    f"prefecture has counties (cells {_sample(orphans)})"
+                )
+            no_county = [i for i, (o, cf) in enumerate(zip(owner, cty)) if o >= 0 and cf < 0]
+            if no_county:
+                r.note(
+                    f"world.json county: {len(no_county)} Chinese cells sit in a prefecture without counties "
+                    f"(东莞市、中山市、儋州市、嘉峪关市 …) — 没有县级可属，不是数据缺失"
+                )
+
     tables = w.get("tables")
     if "tables" in w and need_keys(r, "world.json tables", tables, ["water", "relief"]):
         for t, ids in (("water", WATER_IDS), ("relief", RELIEF_IDS)):
@@ -359,7 +408,8 @@ def check_world(r: Report, w) -> dict | None:
     if ok and r.count("FAIL") == fails_before:
         r.ok(
             f"world.json: {g['cols']}×{g['rows']} grid ({n} hexes), "
-            f"{len(states)} provinces, {len(prefectures)} prefectures, {len(rivers)} rivers"
+            f"{len(states)} provinces, {len(prefectures)} prefectures, "
+            f"{len(counties)} counties, {len(rivers)} rivers"
         )
     return {
         "n": n,

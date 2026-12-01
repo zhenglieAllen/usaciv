@@ -550,7 +550,46 @@ async function main() {
     onPedia: () => pedia.open("文明属性"),
     onState: (idx) => selectState(idx, { fly: true }),
     onCity: (city) => selectCity(city, { fly: true }),
+    onCounty: (code) => selectCounty(code),
   });
+
+  // 县级下钻：把该县的方格在地图上高亮并飞过去。
+  // 一个方格（边长约 34.6 km）整体记在它中心所在的县，所以有的县一个方格也没有——
+  // 那种情况不假装能选，如实告诉用户。
+  const countyCellCache = new Map();
+  function countyCells(code) {
+    if (countyCellCache.has(code)) return countyCellCache.get(code);
+    const counties = w.raw.counties || [];
+    const idx = counties.findIndex((c) => c.code === code);
+    const cells = new Set();
+    const arr = w.raw.county || [];
+    if (idx >= 0) {
+      for (let i = 0; i < arr.length; i++) if (arr[i] === idx) cells.add(i);
+    }
+    countyCellCache.set(code, cells);
+    return cells;
+  }
+
+  function selectCounty(code) {
+    const cells = countyCells(code);
+    const name = (w.raw.counties || []).find((c) => c.code === code)?.name || code;
+    if (!cells.size) {
+      announce(`${name}：没有方格中心落在境内——方格比这个县大。`);
+      return;
+    }
+    app.setHighlight({ cells });
+    const g = w.grid;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const i of cells) {
+      const x = g.cx(i), y = g.cy(i);
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+    fitBounds(x0 - g.R, y0 - g.R, x1 + g.R, y1 + g.R);
+    announce(`已高亮 ${name} 的 ${cells.size} 个方格。`);
+  }
 
   function selectCity(city, { fly = true } = {}) {
     if (!city) return clearSelection();

@@ -1,6 +1,6 @@
-"""The map itself: hex grid, land/water, relief, province and prefecture ownership, rivers.
+"""The map itself: hex grid, land/water, relief, province, prefecture and county ownership, rivers.
 
-Saves interim "_world" (grid + projection + per-cell province/prefecture/water/relief/population)
+Saves interim "_world" (grid + projection + per-cell province/prefecture/county/water/relief/population)
 so the other builders can drop their data onto the same hexes.
 
 The ownership layer is the administrative boundary data, not the elevation: a hex
@@ -22,14 +22,14 @@ A note on the two levels:
 from __future__ import annotations
 
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 
 from ..core import config
 from ..core.geo import MapProjection, Shape, ShapeIndex
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
 
-REQUIRES = ["china_admin", "natural_earth", "elevation", "worldpop"]
+REQUIRES = ["china_admin", "natural_earth", "elevation", "worldpop", "china_admin_county"]
 PRODUCES = ["_world", "world.json"]
 
 HEX_RADIUS_KM = config.HEX_RADIUS_KM
@@ -466,6 +466,86 @@ def build() -> None:
         f"{cn_pop:,} people inside the Chinese hexes"
     )
 
+    # --- counties (县级行政区) ------------------------------------------------------------------
+    # The third level, one below the prefecture: a hex belongs to the county that holds
+    # most of its seven sample points — but only among the counties of the hex's *own*
+    # prefecture, the same rule the prefecture attribution uses one level up.
+    county_src = load_interim("china_admin_county")
+    counties = sorted(
+        [r for r in county_src["regions"] if r["level"] == "county"], key=lambda r: r["code"]
+    )
+    county_parent = [r["parent"] for r in counties]
+    county_shapes = [
+        Shape([[proj(lon, lat) for lon, lat in ring] for ring in c["rings"]]) for c in counties
+    ]
+    county_buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    COUNTY_CELL_KM = 30.0
+    for k, s in enumerate(county_shapes):
+        x0, y0, x1, y1 = s.bbox
+        for gx in range(int(x0 // COUNTY_CELL_KM), int(x1 // COUNTY_CELL_KM) + 1):
+            for gy in range(int(y0 // COUNTY_CELL_KM), int(y1 // COUNTY_CELL_KM) + 1):
+                county_buckets[(gx, gy)].append(k)
+
+    def county_at(x: float, y: float, pref_code: str | None) -> int:
+        """The county of `pref_code` that contains the point, or -1."""
+        for k in county_buckets.get((int(x // COUNTY_CELL_KM), int(y // COUNTY_CELL_KM)), ()):
+            if pref_code and county_parent[k] != pref_code:
+                continue
+            if county_shapes[k].contains(x, y):
+                return k
+        return -1
+
+    county = [-1] * grid.size
+    county_samples: list[list[int]] = [[] for _ in range(grid.size)]
+    for i in range(grid.size):
+        if owner[i] < 0:
+            continue
+        cx, cy = grid.center(*grid.col_row(i))
+        pref_code = prefectures[prefecture[i]]["code"] if prefecture[i] >= 0 else None
+        county_samples[i] = [
+            county_at(cx + dx, cy + dy, pref_code) for dx, dy in offsets
+        ]
+    borrowed_county = 0
+    for i in range(grid.size):
+        if owner[i] < 0:
+            continue
+        smp = county_samples[i]
+        valid = [k for k in smp if k >= 0]
+        if valid:
+            county[i] = smp[0] if smp[0] >= 0 else Counter(valid).most_common(1)[0][0]
+            continue
+        # None of the seven points fell in a county of this hex's own prefecture: a
+        # coastal sliver, or a hex that straddles a county line. It borrows the most
+        # common county of its same-prefecture neighbours.
+        nb = [
+            k
+            for j in grid.neighbours(i)
+            if prefecture[j] == prefecture[i]
+            for k in county_samples[j]
+            if k >= 0
+        ]
+        if nb:
+            county[i] = Counter(nb).most_common(1)[0][0]
+            borrowed_county += 1
+    county_cells = [0] * len(counties)
+    county_pop = [0.0] * len(counties)
+    for i in range(grid.size):
+        k = county[i]
+        if k < 0:
+            continue
+        county_cells[k] += 1
+        if pop[i] is not None:
+            county_pop[k] += pop[i]
+    county_prov = []
+    for c in counties:
+        pi = pref_index.get(c["parent"])
+        county_prov.append(prefectures[pi]["parent"] if pi is not None else c["parent"][:2] + "0000")
+    no_county = sum(1 for i in range(grid.size) if owner[i] >= 0 and county[i] < 0)
+    print(
+        f"    {len(counties)} counties; {borrowed_county} hexes borrowed a neighbour's county; "
+        f"{no_county} Chinese hexes without a county"
+    )
+
     # --- rivers ----------------------------------------------------------------------------------
     def on_land(pt):
         c = grid.cell_at(*pt)
@@ -505,6 +585,11 @@ def build() -> None:
         {"code": p["code"], "name": p["name"], "province": p["parent"], "virtual": bool(p.get("virtual"))}
         for p in prefectures
     ]
+    counties_out = [
+        {"code": c["code"], "name": c["name"], "parent": c["parent"], "province": county_prov[k],
+         "cells": county_cells[k], "pop": round(county_pop[k], 2) if county_cells[k] else None}
+        for k, c in enumerate(counties)
+    ]
     write_web(
         "world.json",
         {
@@ -516,6 +601,7 @@ def build() -> None:
             "projection": proj.to_dict(),
             "owner": owner,
             "prefecture": prefecture,
+            "county": county,
             "elev": elev,
             "elev_max": elev_max,
             "water": water,
@@ -527,6 +613,7 @@ def build() -> None:
             # carry the same records so either name can be used.
             "states": provinces_out,
             "prefectures": prefectures_out,
+            "counties": counties_out,
             "rivers": rivers,
         },
     )
@@ -540,6 +627,7 @@ def build() -> None:
             "pref_samples": pref_samples,
             "provinces": [p["code"] for p in provinces],
             "prefectures": [p["code"] for p in prefectures],
+            "counties": [c["code"] for c in counties],
             "water": water,
             "relief": relief,
             "elev": elev,

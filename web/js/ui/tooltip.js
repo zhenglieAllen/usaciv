@@ -28,7 +28,12 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
     // ChinaCiv: the second-level division is the prefecture (地级行政区), not the US county.
     const pref = raw.prefecture ? raw.prefecture[i] : -1;
     const prefName = pref >= 0 ? raw.prefectures?.[pref]?.name : null;
-    lines.push(`${esc(prefName ? prefName + " · " : "")}${esc(raw.states[o].name)}`);
+    // …and the third level is the county (县级行政区): the hex belongs to the county
+    // that holds its centre. A prefecture without counties (东莞市, 中山市 …) has
+    // none, and then nothing is shown — not a made-up name.
+    const cty = raw.county ? raw.county[i] : -1;
+    const ctyName = cty >= 0 ? raw.counties?.[cty]?.name : null;
+    lines.push(esc([ctyName, prefName, raw.states[o].name].filter(Boolean).join(" · ")));
     if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
   } else if (o === FOREIGN) {
     lines.push(`<span class="muted">国界之外（未绘制）</span>`);

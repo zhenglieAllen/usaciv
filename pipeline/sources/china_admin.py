@@ -64,6 +64,17 @@ def level_of(code: str) -> str:
     return COUNTY
 
 
+def virtual_prefecture_code(province_code: str) -> str:
+    """The virtual prefecture a province's direct county children hang under.
+
+    A municipality's districts and the 省直辖县级行政区划 (济源市, 儋州市 …) sit
+    directly under the province; NBS models them under a virtual prefecture.
+    The rule is the same in the province source and the county source, so a
+    county's `parent` is always a prefecture code that exists in `china_admin`.
+    """
+    return province_code[:2] + ("0100" if province_code in MUNICIPALITIES else "9000")
+
+
 def rings_of(feature: dict) -> list[list[tuple[float, float]]]:
     """The GeoJSON (Multi)Polygon rings of a feature, in lon/lat."""
     geom = feature.get("geometry") or {}
@@ -183,8 +194,8 @@ class ChinaAdmin(Source):
             virtual = None
             if county_children:
                 virtual = (
-                    (code[:2] + "0100", "市辖区") if code in MUNICIPALITIES
-                    else (code[:2] + "9000", "省直辖县级行政区划")
+                    virtual_prefecture_code(code),
+                    "市辖区" if code in MUNICIPALITIES else "省直辖县级行政区划",
                 )
                 regions.append({
                     "code": virtual[0], "name": virtual[1], "level": PREFECTURE, "parent": code,
@@ -291,9 +302,35 @@ class ChinaAdminCounty(Source):
                     "rings": mainland_rings(rings_of(f)),
                 })
             used.append(files.path(pcode))
+
+        # The counties that sit directly under a province: a municipality's districts
+        # (北京市的东城区 …) and the 省直辖县级行政区划 (济源市, 儋州市 …).  They are
+        # not in any prefecture file — their boundary is already in the province file,
+        # so no extra download is needed.  Their parent is the province's virtual
+        # prefecture, exactly as in the province source.
+        for pf in _province_features(files):
+            pcode = str(pf["properties"]["adcode"])
+            children = files.get(pcode)
+            used.append(files.path(pcode))
+            direct = [
+                cf for cf in children
+                if str((cf.get("properties") or {}).get("adcode") or "").isdigit()
+                and level_of(str(cf["properties"]["adcode"])) == COUNTY
+            ]
+            if not direct:
+                continue
+            virtual = virtual_prefecture_code(pcode)
+            for cf in direct:
+                cp = cf.get("properties") or {}
+                regions.append({
+                    "code": str(cp["adcode"]), "name": cp.get("name"), "level": COUNTY,
+                    "parent": virtual, "center": cp.get("center"), "centroid": cp.get("centroid"),
+                    "rings": mainland_rings(rings_of(cf)),
+                })
         print(f"    {len(regions)} counties")
         return {
             "vintage": "DataV.GeoAtlas 行政区划边界（县级，截至 2024 年区划）",
             "_files": used,
             "regions": regions,
         }
+

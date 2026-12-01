@@ -15,10 +15,10 @@
 | 1 | 研究与原项目跑通 | ✅ | `ARCHITECTURE.md`、`DATA_SOURCE_PLAN.md`、`CHINACIV_ROADMAP.md`、可运行的原项目 |
 | 2 | 中国底图：行政区划 + 六边形网格 + 地图交互 | ✅ | `world.json`、31 省界、中文化界面、可缩放可点击可搜索 |
 | 3 | 人口 / GDP / 城市数据 / 城市详情 | ✅ | 31 省 + 21 城档案、城市详情面板（6 个分页） |
-| 4 | Lens / 城市对比 / Explorer | ✅（县级下钻 ⬜） | 19 个 Lens、2–5 城对比、省市比较与散点图 |
+| 4 | Lens / 城市对比 / Explorer | ✅ | 19 个 Lens、2–5 城对比、省市比较与散点图、县级下钻 |
 | 5 | 产业 / 科技 / 能源 / 交通 / 高校 / 土地覆盖 | 🔄（统计指标已有，格级与线要素待补） | 25 项统计指标、19 图层；ESA WorldCover / POI 未接 |
 | 6 | Advisors / 城市特色自动计算 / Civilization 映射 | ✅ | 9 位顾问、规则引擎、`civ_mapping.json` |
-| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 196 项 Python + 46 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
+| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 217 项 Python + 53 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
 
 ---
 
@@ -63,9 +63,10 @@
 - [x] `build/world.py`：7 点采样归属、狭缝修正、地形分级、河流裁剪、省/市归属。
 - [x] `build/provinces.py`：`label_anchor` 标注锚点（照搬原 `states.py` 的极点算法）。
 - [x] 31 个省级行政区的边界与归属，来源记录在 `sources.json`（阿里云 DataV.GeoAtlas）。
-- [ ] **补齐县级**：`china_admin_county` 尚未实现——县级数据进 `world.json` 的 `counties`，
-      供阶段 4 的县级下钻。（方格人口已改走 WorldPop 格点数据，不再依赖县级加权；
-      县级数据接下来用于下钻与更细的归属。）
+- [x] **补齐县级**：`china_admin_county` 独立来源（DataV.GeoAtlas，2,844 个县、区），
+      县级边界进 `world.json` 的 `counties`，方格的县归属进 `world.json` 的 `county`；
+      直辖市的区与省直辖县级（儋州、五指山等）也在内——它们不在任何地级文件里，
+      边界在省文件里，最容易漏。
 
 ### 2.2 前端侧
 
@@ -95,7 +96,7 @@
 | 缺失数据显示明确 | ✅ | 显示「未获取」，`null` 不写成 0 |
 | README | ✅ | `README.md` |
 | 数据源文档 | ✅ | `docs/DATA_SOURCE_PLAN.md` |
-| 测试 | ✅ | 157 项 Python（`unittest discover`）+ 33 项 JavaScript（`node --test`） |
+| 测试 | ✅ | 217 项 Python（`unittest discover`）+ 53 项 JavaScript（`node --test`） |
 | 可本地部署 | ✅ | 纯静态站点，README「部署」一节 |
 
 ---
@@ -125,7 +126,7 @@
 
 ---
 
-## 阶段 4：Lens / 城市对比 / Explorer ✅（县级下钻 ⬜）
+## 阶段 4：Lens / 城市对比 / Explorer ✅
 
 - [x] **19 个 Lens**：人口、GDP、人均GDP、工业、科技、高校、农业、能源、交通、
       港口、机场、铁路、高铁、旅游、文化、地形、森林、水资源、城镇化。
@@ -136,7 +137,10 @@
       普通高校 / 粮食产量 / 港口吞吐量 / 铁路里程，面板内可点城市名跳转。
 - [x] **Explorer**：省 / 市两级比较、指标排序、表格、柱状图、散点图、地图联动
       （九位顾问共用的 `ext/advisors/core/*` 组件）。
-- [ ] **县级下钻**：依赖阶段 2 的县级行政区数据。
+- [x] **县级下钻**：省级面板列出本省各县、区及「方格人口」，点一个县就高亮它占的方格
+      并把镜头飞过去；tooltip 加上「县 · 地级市 · 省」三级。口径写在面板里：
+      方格（边长约 34.6 km）整体记在它中心所在的县，所以「方格人口」不是公报的县人口；
+      没有方格中心的县显示原因而不是 0。
 
 ---
 
@@ -203,22 +207,26 @@
 
 ## 阶段 7：性能、测试、数据质量、部署 ✅
 
-- [x] `tests/`：**195 项 Python 测试**（行政区层级判定、投影往返、方格归属、
+- [x] `tests/`：**216 项 Python 测试**（行政区层级判定、投影往返、方格归属、
       单位换算、特色规则引擎、手写数据文件完整性、图层与映射契约、
       PDF 表格读取、引用链接逐条核对、统计公报正文挖掘规则、
       GeoTIFF 读取器（LZW、水平预测器、真实 WorldPop 黄金值）、
       格级人口的聚合规则与诚实性（图上合计须与公报合计差 5% 以内）、
+      县级归属的自洽性（县必须属于它自己的地级市、没有方格的县不许带人口、
+      各县方格人口合计须与图上合计一致）、
       `pipeline check` 端到端）
-      + 1 项调用 JS 套件的测试 = `unittest discover` 共 **196 项**。
+      + 1 项调用 JS 套件的测试 = `unittest discover` 共 **217 项**。
 - [x] **JS 侧六边形同步测试** `tests/js/hex.test.js`：用
       `tests/fixtures/hex_cases.json` 回放 `web/js/hex.js`（861 个 cellAt 黄金样本）。
 - [x] **JS 测试基础设施**：`node --test`（Node 内置，无需 npm 依赖），
-      **46 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
-      信息面板的排名与百分比排版、图层数值与图例刻度的排版）。
+      **53 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
+      信息面板的排名与百分比排版、县级列表的排版与口径、图层数值与图例刻度的排版）。
       `tests/test_js_suite.py` 把 JS 套件并入
-      Python 测试命令，两个命令分别跑 **196 项**与 **46 项**。
+      Python 测试命令，两个命令分别跑 **217 项**与 **53 项**。
 - [x] `python3 -m pipeline check` 覆盖全部 `web/data/*.json`，FAIL 才退出非零；
-      当前 **21 pass / 11 warn / 0 fail**。
+      当前 **21 pass / 10 warn / 0 fail**（10 条 WARN：1 条是尚未抓取数据的
+      `china_statistics` 来源，9 条是科技/高校/交通/港口/铁路/高铁/文化/森林/水
+      几个图层在方格上大面积为空——都是如实记录的缺口，不是 FAIL）。
 - [x] 性能：实测首屏 DOMContentLoaded 151 ms，19 个图层切换重绘 26–50 ms
       （22,800 格），总传输 4.4 MB（其中 `lenses.json` 2.3 MB 是大头）。
 - [x] 部署：纯静态托管，`README.md`「部署」一节 + `python3 -m pipeline package`。

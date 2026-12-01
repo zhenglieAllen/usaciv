@@ -68,3 +68,78 @@ test("yieldCell：普通单位把单位交给调用方", () => {
   assert.deepEqual(yieldCell({ unit_label: "%" }, 61.36), { value: "61.4%", unit: "" });
   assert.deepEqual(yieldCell({ unit_label: "万吨" }, null), { value: "未获取", unit: "" });
 });
+
+// ── 县级下钻（countyTable）─────────────────────────────────────────────
+//
+// 一个方格（边长约 34.6 km）整体记在它中心所在的县，所以：
+//   * 小县常常一个方格也没有——这时不能写「0 万人」，那是谎话；
+//   * 表里的「方格人口」是方格人口合计，不是统计公报的县人口，
+//     口径必须写在表里。
+
+import { countyTable } from "../../web/js/ui/infoPanel.js";
+
+const PREF = { 330100: "杭州市", 330200: "宁波市" };
+const prefName = (code) => PREF[code] || "";
+
+test("县表：每县一行，名字、地级市、人口都在", () => {
+  const html = countyTable(
+    [
+      { code: "330109", name: "萧山区", parent: "330100", cells: 3, pop: 471 },
+      { code: "330203", name: "奉化区", parent: "330200", cells: 1, pop: 29 },
+    ],
+    prefName
+  );
+  assert.match(html, /萧山区/);
+  assert.match(html, /杭州市/);
+  assert.match(html, /471 万人/);
+  assert.match(html, /奉化区/);
+  assert.match(html, /宁波市/);
+  assert.equal((html.match(/class="county-row"/g) || []).length, 2);
+});
+
+test("县表：没有方格的县写明原因，不写「0 万人」", () => {
+  const html = countyTable([{ code: "110101", name: "东城区", parent: "110100", cells: 0, pop: null }], prefName);
+  assert.match(html, /没有方格中心落在境内/);
+  assert.ok(!html.includes("0 万人"), "没有方格不是「0 万人」");
+  assert.ok(!html.includes(">0<"), "没有方格不能被 0 顶替");
+});
+
+test("县表：人口未知时写「—」", () => {
+  const html = countyTable([{ code: "330109", name: "萧山区", parent: "330100", cells: 2, pop: null }], prefName);
+  assert.match(html, /—/);
+});
+
+test("县表：口径写清楚——不是统计公报的县人口", () => {
+  const html = countyTable([{ code: "330109", name: "萧山区", parent: "330100", cells: 3, pop: 471 }], prefName);
+  assert.match(html, /不是统计公报的县人口/);
+  assert.match(html, /方格边长约 34\.6 km/);
+});
+
+test("县表：按人口从多到少排", () => {
+  const html = countyTable(
+    [
+      { code: "330203", name: "奉化区", parent: "330200", cells: 1, pop: 29 },
+      { code: "330109", name: "萧山区", parent: "330100", cells: 3, pop: 471 },
+    ],
+    prefName
+  );
+  assert.ok(html.indexOf("萧山区") < html.indexOf("奉化区"), "人口多的县应该排在前面");
+});
+
+test("县表：超过上限时说明还有多少个县没列出", () => {
+  const counties = Array.from({ length: 12 }, (_, i) => ({
+    code: `3301${String(i).padStart(2, "0")}`,
+    name: `县${i}`,
+    parent: "330100",
+    cells: 1,
+    pop: i,
+  }));
+  const html = countyTable(counties, prefName, 10);
+  assert.equal((html.match(/class="county-row"/g) || []).length, 10);
+  assert.match(html, /还有 2 个县未列出/);
+});
+
+test("县表：没有县就返回空字符串", () => {
+  assert.equal(countyTable([], prefName), "");
+  assert.equal(countyTable(null, prefName), "");
+});

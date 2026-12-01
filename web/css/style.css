@@ -277,6 +277,14 @@ button.chip:hover { background: rgba(201,164,92,.2); }
 .cr-name .muted { font-family: var(--sans); font-size: 11px; }
 .cr-pop { color: var(--ink-dim); font-variant-numeric: tabular-nums; font-size: 12px; }
 .cr-go { color: var(--gold); }
+/* 县级归属表：与城市行同款，整行可点（高亮该县的方格）。 */
+.county-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; }
+.county-row {
+  display: grid; grid-template-columns: 1fr auto 12px; gap: 8px; align-items: center; width: 100%; text-align: left; cursor: pointer;
+  padding: 5px 8px; border-radius: 4px; background: rgba(0,0,0,.22); border: 1px solid rgba(201,164,92,.2); font-size: 13px;
+}
+.county-row:hover, .county-row:focus-visible { border-color: var(--gold); background: rgba(201,164,92,.12); }
+.county-list ~ .muted { font-size: 11px; line-height: 1.5; margin: 6px 0 0; }
 .cp-section p.muted { font-size: 12px; margin: 4px 0; }
 .cp-foot { padding: 10px 16px 0; font-size: 11px; color: var(--ink-dim); }
 .cp-foot a { color: var(--gold); cursor: pointer; }
