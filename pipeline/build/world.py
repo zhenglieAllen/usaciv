@@ -29,7 +29,7 @@ from ..core.geo import MapProjection, Shape, ShapeIndex
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
 
-REQUIRES = ["china_admin", "natural_earth", "elevation", "worldpop", "china_admin_county"]
+REQUIRES = ["china_admin", "natural_earth", "elevation", "worldpop", "worldcover", "china_admin_county"]
 PRODUCES = ["_world", "world.json"]
 
 HEX_RADIUS_KM = config.HEX_RADIUS_KM
@@ -73,6 +73,31 @@ POP_NOTE = (
     "聚合到 0.05° 网格（约 5.5 km 一格）后分到方格：方格的人口是落在它里面的网格节点之和。"
     "栅格里没有人烟的格点按 0 人计入（与 WorldPop 自身的国别总量口径一致），"
     "所以沙漠方格读 0；只有完全落在人口栅格之外、一个采样点也没有的方格才留空（未获取）。"
+)
+
+#: The ground-cover ids the browser knows (see web/js/terrain.js).  ESA's
+#: WorldCover does not tell decididuous from evergreen forest, nor pasture
+#: from grassland, so those three ids never appear — the table says so.
+COVER_TABLE = [
+    {"id": 0, "name": "未知", "rule": "没有土地覆盖数据的方格：按高程着色。"},
+    {"id": 1, "name": "落叶林", "color": "#4f7a35", "rule": "本数据集不产生：WorldCover 不区分落叶与常绿。"},
+    {"id": 2, "name": "常绿林", "color": "#2f5f3a", "rule": "本数据集不产生：WorldCover 不区分落叶与常绿。"},
+    {"id": 3, "name": "乔木（森林）", "color": "#436d36", "rule": "方格内乔木覆盖占比最高（ESA 类别 10，红树林 95 并入）。"},
+    {"id": 4, "name": "灌丛", "color": "#b8a26a", "rule": "方格内灌丛占比最高（ESA 类别 20）。"},
+    {"id": 5, "name": "草地", "color": "#9fb35a", "rule": "方格内草地占比最高（ESA 类别 30）。"},
+    {"id": 6, "name": "牧场", "color": "#a8b862", "rule": "本数据集不产生：WorldCover 不区分牧场与草地。"},
+    {"id": 7, "name": "耕地", "color": "#c2b65c", "rule": "方格内耕地占比最高（ESA 类别 40）。"},
+    {"id": 8, "name": "湿地", "color": "#4f7f68", "rule": "方格内湿地占比最高（ESA 类别 90）。"},
+    {"id": 9, "name": "城镇建设用地", "color": "#8c8780", "rule": "方格内建成区占比最高（ESA 类别 50）。"},
+    {"id": 10, "name": "裸地 · 荒漠", "color": "#b9ab94", "rule": "方格内裸地、稀疏植被占比最高（ESA 类别 60，苔藓地衣 100 并入）。"},
+    {"id": 11, "name": "冰雪", "color": "#e8eef2", "rule": "方格内积雪与冰占比最高（ESA 类别 70）。"},
+]
+COVER_NOTE = (
+    "地表覆盖来自 ESA WorldCover 2021 v200（ESA WorldCover consortium，基于 Copernicus Sentinel 影像，许可 CC BY 4.0）。"
+    "原始数据是 10 m 分辨率的全球土地覆盖图；本项目读取每张 3°×3° 瓦片的 1/32 概览（约 300 m 一个像元），"
+    "聚合到 0.1° 网格（约 10 km 一格，比方格细三倍），再落到方格："
+    "方格的地表类型取它内部占比最高的类别，各类别的比例是方格内网格节点的面积占比（合计约 100%）。"
+    "海水（ESA 类别 80）只作为比例单列，不作为地表类型。"
 )
 
 
@@ -466,6 +491,56 @@ def build() -> None:
         f"{cn_pop:,} people inside the Chinese hexes"
     )
 
+    # --- land cover per hex (ESA WorldCover) ---------------------------------------------------
+    # The source counts how much of every 0.1° node is forest, cropland, water and so on.
+    # A hex takes the type that covers most of it, and the shares become the mix that tints it.
+    wc = load_interim("worldcover")
+    w_grid = wc["grid"]
+    w_lon, w_lat, w_step = w_grid["lon_min"], w_grid["lat_min"], w_grid["step"]
+    w_cols, w_rows = w_grid["cols"], w_grid["rows"]
+    w_counts, w_groups, w_ids = wc["counts"], wc["groups"], wc["cover_ids"]
+    hex_counts = [[0] * len(w_groups) for _ in range(grid.size)]
+    for r in range(w_rows):
+        lat = w_lat + r * w_step
+        row = r * w_cols
+        for c in range(w_cols):
+            i = grid.cell_at(*proj(w_lon + c * w_step, lat))
+            if i < 0:
+                continue
+            cell = hex_counts[i]
+            for gi, counts in enumerate(w_counts):
+                cell[gi] += counts[row + c]
+    cover = [0] * grid.size
+    pct = {name: [0] * grid.size for name in w_groups}
+    for i in range(grid.size):
+        cell = hex_counts[i]
+        total = sum(cell)
+        if not total:
+            continue  # no land-cover sample in this hex: unknown, not "no cover"
+        best, best_value = -1, 0
+        for gi in range(len(w_groups)):
+            if w_ids[gi] == 0:
+                continue  # water is a share, not a ground cover
+            if cell[gi] > best_value:
+                best, best_value = gi, cell[gi]
+        if best >= 0:
+            cover[i] = w_ids[best]
+        # The shares are whole percentages that add up to exactly 100: the
+        # largest-remainder method hands the leftover points to the groups
+        # that lost the most in the rounding.
+        raw = [100.0 * c / total for c in cell]
+        whole = [int(x) for x in raw]
+        leftover = 100 - sum(whole)
+        for gi in sorted(range(len(cell)), key=lambda g: raw[g] - whole[g], reverse=True)[:leftover]:
+            whole[gi] += 1
+        for gi, name in enumerate(w_groups):
+            pct[name][i] = whole[gi]
+    cn_cover = sum(1 for i in range(grid.size) if owner[i] >= 0 and cover[i])
+    print(
+        f"    {cn_cover} of {sum(1 for o in owner if o >= 0)} Chinese hexes carry a land cover; "
+        f"{len(w_groups)} groups counted"
+    )
+
     # --- counties (县级行政区) ------------------------------------------------------------------
     # The third level, one below the prefecture: a hex belongs to the county that holds
     # most of its seven sample points — but only among the counties of the hex's *own*
@@ -573,7 +648,8 @@ def build() -> None:
     tables = {
         "water": WATER_TABLE,
         "relief": RELIEF_TABLE,
-        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE, "population": POP_NOTE},
+        "cover": COVER_TABLE,
+        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE, "population": POP_NOTE, "cover": COVER_NOTE},
     }
     provinces_out = [
         {"code": p["code"], "fips": p["code"], "abbr": p.get("abbr"), "name": p["name"],
@@ -606,6 +682,8 @@ def build() -> None:
             "elev_max": elev_max,
             "water": water,
             "relief": relief,
+            "cover": cover,
+            "pct": pct,
             "tables": tables,
             "provinces": provinces_out,
             # The browser's data model still calls the top-level divisions "states";

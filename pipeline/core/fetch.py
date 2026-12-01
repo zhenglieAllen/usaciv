@@ -21,6 +21,7 @@ import hashlib
 import http.client
 import itertools
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -35,6 +36,10 @@ USER_AGENT = "civ-usa-visualizer/0.1 (open data pipeline)"
 OFFLINE = False  # set by the CLI's --offline flag
 RETRIES = 3  # total attempts per download
 BACKOFF = 2.0  # seconds before the 2nd attempt; doubles each time
+
+#: The manifest is one file per source; a source that downloads in parallel
+#: must not lose another thread's entry.
+_MANIFEST_LOCK = threading.Lock()
 
 
 class OfflineError(RuntimeError):
@@ -135,15 +140,16 @@ def _download_with(
             time.sleep(wait)
     tmp.replace(dest)
 
-    manifest = read_manifest(source_id)
-    manifest[rel_path] = {
-        "url": url,
-        "sha256": sha,
-        "bytes": size,
-        "retrieved": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        **(extra or {}),
-    }
-    atomic_write_text(manifest_path(source_id), json.dumps(manifest, indent=2, sort_keys=True))
+    with _MANIFEST_LOCK:  # a source may download its files in parallel
+        manifest = read_manifest(source_id)
+        manifest[rel_path] = {
+            "url": url,
+            "sha256": sha,
+            "bytes": size,
+            "retrieved": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            **(extra or {}),
+        }
+        atomic_write_text(manifest_path(source_id), json.dumps(manifest, indent=2, sort_keys=True))
     print(f"      {size / 1e6:.1f} MB")
     return dest
 
@@ -166,6 +172,26 @@ def download(
     return _download_with(
         source_id, url, rel_path, lambda tmp: _fetch_to(url, tmp, timeout, headers, expect_binary), force=force
     )
+
+
+def download_via(
+    source_id: str,
+    url: str,
+    rel_path: str,
+    attempt: Callable[[Path], tuple[str, int]],
+    *,
+    force: bool = False,
+    note: str = "",
+    extra: dict | None = None,
+) -> Path:
+    """Cache a file that is not downloaded by a plain GET, but recorded like one.
+
+    `attempt(tmp)` writes one try into `tmp` and returns (sha256 hex, size) — the
+    same contract the plain download uses, for the case where the bytes come
+    from somewhere else (a byte range of a cloud-optimised GeoTIFF, say).
+    The manifest entry is written the same way, so the Almanac can trace it.
+    """
+    return _download_with(source_id, url, rel_path, attempt, force=force, note=note, extra=extra)
 
 
 def _stream_prefix(url: str, tmp: Path, prefix: bytes, header_start: bytes, timeout: int) -> tuple[str, int, int]:

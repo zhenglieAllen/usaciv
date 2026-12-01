@@ -55,6 +55,7 @@ export function initPedia(data) {
     "地形": () => {
       const t = data.w?.tables || resolveTables(data.world.tables);
       const hasCover = Array.isArray(data.world.cover);
+      const coverNote = data.world?.tables?.notes?.cover;
       const row = (x) => `<tr><td class="nm">${x.color ? `<span class="swatch" style="background:${esc(x.color)}"></span>` : ""}${
         COVER_ICON[x.key] ? icon(COVER_ICON[x.key], "", { size: 15 }) + " " : ""}<b>${esc(x.name)}</b></td><td>${esc(x.rule || "")}</td></tr>`;
       return `
@@ -65,7 +66,8 @@ export function initPedia(data) {
       ${hasCover
         ? `<p>六边形的基本颜色取决于其中占比最大的地表覆盖类型。小符号表示混合情况：树木随森林占比缩放，
            田块、芦苇、灌木与草丛分别标记耕地、湿地、灌丛与草地。</p>
-           <table>${t.cover.filter((x) => x.id > 0).map(row).join("")}</table>`
+           <table>${t.cover.filter((x) => x.id > 0).map(row).join("")}</table>
+           ${coverNote ? `<p class="muted">${esc(coverNote)}</p>` : ""}`
         : `<p class="muted">本次数据构建还没有地表覆盖图层，陆地按高程着色。</p>`}
       <h4>地貌</h4>
       <table>${t.relief.map(row).join("")}</table>

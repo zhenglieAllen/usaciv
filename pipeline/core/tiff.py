@@ -1,20 +1,27 @@
-"""Reading the GeoTIFF that WorldPop ships — standard library only.
+"""Reading GeoTIFFs — standard library only.
 
-The gridded-population source is a GeoTIFF.  This module reads the exact
-flavour WorldPop publishes:
+The gridded-population source is a GeoTIFF, and so is the land-cover source.
+This module reads the flavours those two publish:
 
-* classic TIFF or BigTIFF, one band, 32-bit float samples;
-* strips, LZW-compressed (uncompressed and Deflate also work);
+* classic TIFF or BigTIFF, one band, 8/16/32-bit samples;
+* strips *or* tiles, uncompressed, LZW- or Deflate-compressed;
 * the horizontal-differencing predictor, which libtiff applies to the *bit
   pattern* of the sample rather than to its numeric value;
 * the GeoTIFF tags that place the grid on the globe (ModelPixelScale +
   ModelTiepoint): a north-up geographic grid, a fixed fraction of a degree per
-  pixel.
+  pixel;
+* the reduced-resolution overviews a cloud-optimised GeoTIFF carries — the
+  same pixels, coarsened, which is how a 67 MB tile can be read as a 100 kB
+  range request.
 
-Nothing else is supported.  Several bands, tiles, other sample types and other
+Nothing else is supported.  Several bands, other sample types and other
 predictors are refused with a clear error rather than read as something they
 are not: the project has no third-party dependencies, and a raster the reader
 does not understand must never quietly become numbers on the map.
+
+Reading does not need a local file: everything goes through a `read(offset,
+length)` callable, so the same code reads a file on disk and a tile on a
+server (see `pipeline/core/cog.py` for the HTTP range reader).
 """
 
 from __future__ import annotations
@@ -33,6 +40,8 @@ _TYPE_SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4
 TAG_WIDTH, TAG_HEIGHT, TAG_BITS, TAG_COMPRESSION = 256, 257, 258, 259
 TAG_STRIP_OFFSETS, TAG_SAMPLES, TAG_ROWS_PER_STRIP, TAG_STRIP_BYTES = 273, 277, 278, 279
 TAG_PLANAR, TAG_PREDICTOR, TAG_FORMAT = 284, 317, 339
+TAG_TILE_WIDTH, TAG_TILE_LENGTH = 322, 323
+TAG_TILE_OFFSETS, TAG_TILE_BYTES = 324, 325
 TAG_PIXEL_SCALE, TAG_TIEPOINT, TAG_NODATA = 33550, 33922, 42113
 
 COMPRESSION_NONE, COMPRESSION_LZW, COMPRESSION_DEFLATE = 1, 5, 8
@@ -41,7 +50,13 @@ SAMPLE_UINT, SAMPLE_INT, SAMPLE_FLOAT = 1, 2, 3
 #: array type codes for the sample widths, used to undo the predictor.
 _UNSIGNED_CODE = {8: "B", 16: "H", 32: "I", 64: "Q"}
 #: array type codes for the sample values themselves.
-_VALUE_CODE = {(16, SAMPLE_UINT): "H", (32, SAMPLE_UINT): "I", (32, SAMPLE_INT): "i", (32, SAMPLE_FLOAT): "f"}
+_VALUE_CODE = {
+    (8, SAMPLE_UINT): "B",
+    (16, SAMPLE_UINT): "H",
+    (32, SAMPLE_UINT): "I",
+    (32, SAMPLE_INT): "i",
+    (32, SAMPLE_FLOAT): "f",
+}
 
 
 class TiffError(ValueError):
@@ -139,31 +154,36 @@ class Raster:
         return self.values[row * self.width + col]
 
 
-def _read_ifd(data: bytes, offset: int, big: bool, bo: str) -> dict[int, tuple[int, int, bytes]]:
-    """The tags of one image file directory: {tag: (type, count, raw bytes)}."""
+def _read_ifd(read, offset: int, big: bool, bo: str) -> dict[int, tuple[int, int, bytes]]:
+    """The tags of one image file directory: {tag: (type, count, raw bytes)}.
+
+    `read(offset, length)` returns the bytes; it is a callable so the same
+    code reads a local file and a remote tile (a range request at a time).
+    """
     if big:
-        count = struct.unpack(bo + "Q", data[offset : offset + 8])[0]
-        pos, entry_size, inline = offset + 8, 20, 8
+        count = struct.unpack(bo + "Q", read(offset, 8))[0]
+        start, entry_size, inline = offset + 8, 20, 8
     else:
-        count = struct.unpack(bo + "H", data[offset : offset + 2])[0]
-        pos, entry_size, inline = offset + 2, 12, 4
+        count = struct.unpack(bo + "H", read(offset, 2))[0]
+        start, entry_size, inline = offset + 2, 12, 4
+    raw_dir = read(start, count * entry_size)
     tags: dict[int, tuple[int, int, bytes]] = {}
-    for _ in range(count):
-        tag, typ = struct.unpack(bo + "HH", data[pos : pos + 4])
+    for i in range(count):
+        at = i * entry_size
+        tag, typ = struct.unpack(bo + "HH", raw_dir[at : at + 4])
         if big:
-            cnt = struct.unpack(bo + "Q", data[pos + 4 : pos + 12])[0]
-            value_at = pos + 12
+            cnt = struct.unpack(bo + "Q", raw_dir[at + 4 : at + 12])[0]
+            value_at = at + 12
         else:
-            cnt = struct.unpack(bo + "I", data[pos + 4 : pos + 8])[0]
-            value_at = pos + 8
+            cnt = struct.unpack(bo + "I", raw_dir[at + 4 : at + 8])[0]
+            value_at = at + 8
         size = _TYPE_SIZE.get(typ, 0) * cnt
         if size <= inline:
-            raw = data[value_at : value_at + size]
+            raw = raw_dir[value_at : value_at + size]
         else:
-            pointer = struct.unpack(bo + ("Q" if big else "I"), data[value_at : value_at + inline])[0]
-            raw = data[pointer : pointer + size]
+            pointer = struct.unpack(bo + ("Q" if big else "I"), raw_dir[value_at : value_at + inline])[0]
+            raw = read(pointer, size)
         tags[tag] = (typ, cnt, raw)
-        pos += entry_size
     return tags
 
 
@@ -229,31 +249,58 @@ def _decode_strip(raw: bytes, compression: int) -> bytes:
 def read_geotiff(path: str | Path) -> Raster:
     """Read a single-band GeoTIFF into a `Raster`.
 
-    The file must be a (Big)TIFF with one band of 16/32-bit samples, stored in
-    strips, optionally LZW- or Deflate-compressed and optionally with the
-    horizontal-differencing predictor.
+    The file must be a (Big)TIFF with one band of 8/16/32-bit samples, stored
+    in strips or tiles, optionally LZW- or Deflate-compressed and optionally
+    with the horizontal-differencing predictor.
     """
     data = Path(path).read_bytes()
-    if len(data) < 8:
+    return read_geotiff_bytes(data)
+
+
+def read_geotiff_bytes(data: bytes, *, level: int = 0) -> Raster:
+    """Read a GeoTIFF that is already in memory."""
+    return read_geotiff_source(lambda off, ln: data[off : off + ln], len(data), level=level)
+
+
+def read_geotiff_source(read, size: int, *, level: int = 0) -> Raster:
+    """Read a GeoTIFF through a random-access reader.
+
+    `read(offset, length)` returns the requested bytes.  `level` picks the
+    image: 0 is the full resolution, 1 and up are the reduced-resolution
+    overviews of a cloud-optimised GeoTIFF (the same data, coarsened).  The
+    overviews carry no position tags of their own — they are placed by the
+    full-resolution image they belong to.
+    """
+    if size < 8:
         raise TiffError("文件太短，不是 TIFF")
-    bo = "<" if data[:2] == b"II" else ">" if data[:2] == b"MM" else None
+    head = read(0, 8)
+    bo = "<" if head[:2] == b"II" else ">" if head[:2] == b"MM" else None
     if bo is None:
         raise TiffError("不是 TIFF：缺少字节序标记")
     big_endian = bo == ">"
-    magic = struct.unpack(bo + "H", data[2:4])[0]
+    magic = struct.unpack(bo + "H", head[2:4])[0]
     if magic == 42:
         big = False
-        ifd_offset = struct.unpack(bo + "I", data[4:8])[0]
+        ifd_offset = struct.unpack(bo + "I", head[4:8])[0]
     elif magic == 43:
         big = True
-        offset_size = struct.unpack(bo + "H", data[4:6])[0]
+        offset_size = struct.unpack(bo + "H", head[4:6])[0]
         if offset_size != 8:
             raise TiffError(f"不支持的 BigTIFF 偏移宽度：{offset_size}")
-        ifd_offset = struct.unpack(bo + "Q", data[8:16])[0]
+        ifd_offset = struct.unpack(bo + "Q", read(8, 8))[0]
     else:
         raise TiffError(f"不是 TIFF：魔数 {magic}")
 
-    tags = _read_ifd(data, ifd_offset, big, bo)
+    # The overviews sit in the chain of image file directories; the base
+    # image is the first one.
+    base_tags = _read_ifd(read, ifd_offset, big, bo)
+    tags = base_tags
+    for _ in range(level):
+        nxt = _next_ifd(read, ifd_offset, big, bo)
+        if not nxt:
+            raise TiffError(f"文件里没有第 {level} 级概览")
+        ifd_offset = nxt
+        tags = _read_ifd(read, ifd_offset, big, bo)
 
     def one(tag: int, default=None):
         vals = _values(tags, tag, bo)
@@ -279,30 +326,36 @@ def read_geotiff(path: str | Path) -> Raster:
     if code is None:
         raise TiffError(f"不支持的样本类型：{bits} 位 / 格式 {fmt}")
 
-    offsets = _values(tags, TAG_STRIP_OFFSETS, bo)
-    counts = _values(tags, TAG_STRIP_BYTES, bo)
-    if not offsets or not counts:
-        raise TiffError("文件里没有条带数据（可能是分块的 GeoTIFF，本读取器不支持）")
-
     values = array(code)
-    row = 0
-    for offset, length in zip(offsets, counts):
-        raw = data[offset : offset + length]
-        decoded = _decode_strip(raw, compression)
-        rows_here = min(rows_per_strip, height - row)
-        row_bytes = width * (bits // 8)
-        decoded = decoded[: rows_here * row_bytes]
-        if predictor == 2:
-            decoded = _undo_predictor(decoded, width, rows_here, bits, big_endian)
-        block = array(code)
-        block.frombytes(decoded)
-        values.extend(block)
-        row += rows_here
-        if row >= height:
-            break
+    tile_width = one(TAG_TILE_WIDTH)
+    tile_length = one(TAG_TILE_LENGTH)
+    if tile_width and tile_length:
+        values = _read_tiles(read, tags, bo, width, height, tile_width, tile_length, compression, predictor, bits, big_endian, code)
+    else:
+        offsets = _values(tags, TAG_STRIP_OFFSETS, bo)
+        counts = _values(tags, TAG_STRIP_BYTES, bo)
+        if not offsets or not counts:
+            raise TiffError("文件里既没有条带数据也没有分块数据")
+        row = 0
+        for offset, length in zip(offsets, counts):
+            raw = read(offset, length)
+            decoded = _decode_strip(raw, compression)
+            rows_here = min(rows_per_strip, height - row)
+            row_bytes = width * (bits // 8)
+            decoded = decoded[: rows_here * row_bytes]
+            if predictor == 2:
+                decoded = _undo_predictor(decoded, width, rows_here, bits, big_endian)
+            block = array(code)
+            block.frombytes(decoded)
+            values.extend(block)
+            row += rows_here
+            if row >= height:
+                break
 
-    scale = _values(tags, TAG_PIXEL_SCALE, bo)
-    tie = _values(tags, TAG_TIEPOINT, bo)
+    # The position tags live in the base image; an overview is the same
+    # rectangle with a coarser pixel.
+    scale = _values(base_tags, TAG_PIXEL_SCALE, bo)
+    tie = _values(base_tags, TAG_TIEPOINT, bo)
     if len(scale) < 2 or len(tie) < 6:
         raise TiffError("文件缺少 GeoTIFF 的位置标签（ModelPixelScale / ModelTiepoint）")
     # GeoTIFF stores the origin of the *upper left* corner and a positive y
@@ -310,7 +363,11 @@ def read_geotiff(path: str | Path) -> Raster:
     # latitude decreases with the row number.
     lon0 = tie[3] + (0 - tie[0]) * scale[0]
     lat0 = tie[4] - (0 - tie[1]) * abs(scale[1])
-    transform = GeoTransform(lon0=lon0, lat0=lat0, lon_step=scale[0], lat_step=-abs(scale[1]))
+    base_width = _values(base_tags, TAG_WIDTH, bo)[0]
+    zoom = base_width / width if width else 1.0
+    transform = GeoTransform(
+        lon0=lon0, lat0=lat0, lon_step=scale[0] * zoom, lat_step=-abs(scale[1]) * zoom
+    )
 
     nodata = None
     if TAG_NODATA in tags:
@@ -321,3 +378,131 @@ def read_geotiff(path: str | Path) -> Raster:
             nodata = None
 
     return Raster(width=width, height=height, transform=transform, values=values, nodata=nodata)
+
+
+def _next_ifd(read, offset: int, big: bool, bo: str) -> int:
+    """The offset of the image file directory that follows this one (0 if none)."""
+    if big:
+        count = struct.unpack(bo + "Q", read(offset, 8))[0]
+        pos = offset + 8 + count * 20
+    else:
+        count = struct.unpack(bo + "H", read(offset, 2))[0]
+        pos = offset + 2 + count * 12
+    size = 8 if big else 4
+    raw = read(pos, size)
+    return struct.unpack(bo + ("Q" if big else "I"), raw)[0]
+
+
+def _read_tiles(read, tags, bo, width, height, tile_width, tile_length, compression, predictor, bits, big_endian, code):
+    """Assemble a tiled image into one flat array of samples."""
+    offsets = _values(tags, TAG_TILE_OFFSETS, bo)
+    counts = _values(tags, TAG_TILE_BYTES, bo)
+    if not offsets or not counts:
+        raise TiffError("文件里没有分块数据")
+    across = (width + tile_width - 1) // tile_width
+    values = array(code, [0]) * (width * height)
+    for index, (offset, length) in enumerate(zip(offsets, counts)):
+        decoded = _decode_strip(read(offset, length), compression)
+        tile = array(code)
+        tile.frombytes(decoded[: tile_length * tile_width * (bits // 8)])
+        if predictor == 2:
+            tile = array(code)
+            tile.frombytes(_undo_predictor(tile.tobytes(), tile_width, tile_length, bits, big_endian))
+        tile_row, tile_col = divmod(index, across)
+        top = tile_row * tile_length
+        left = tile_col * tile_width
+        rows_here = min(tile_length, height - top)
+        cols_here = min(tile_width, width - left)
+        for r in range(rows_here):
+            start = r * tile_width
+            at = (top + r) * width + left
+            values[at : at + cols_here] = tile[start : start + cols_here]
+    return values
+
+
+
+#: The sample widths this writer can write, with the array type code and the
+#: TIFF sample format.
+_WRITE_FORMATS = {
+    "B": (8, SAMPLE_UINT),
+    "H": (16, SAMPLE_UINT),
+    "I": (32, SAMPLE_UINT),
+    "f": (32, SAMPLE_FLOAT),
+}
+
+
+def write_geotiff(path: str | Path, raster: Raster, *, nodata: float | None = None) -> None:
+    """Write a single-band GeoTIFF: classic TIFF, one Deflate-compressed strip.
+
+    This is the counterpart of `read_geotiff`: the pipeline saves the raster
+    it pulled from a server (a land-cover tile, say) as a plain file, so the
+    cleaning step works from the disk and not from the network.
+    """
+    code = raster.values.typecode
+    if code not in _WRITE_FORMATS:
+        raise TiffError(f"不能写入的样本类型：{code}")
+    bits, fmt = _WRITE_FORMATS[code]
+    raw = raster.values.tobytes()
+    compressed = zlib.compress(raw, 6)
+
+    bo = "<"
+    entries: list[tuple[int, int, int, bytes]] = []  # tag, type, count, payload (inline or blob)
+
+    def add(tag: int, typ: int, count: int, payload: bytes) -> None:
+        entries.append((tag, typ, count, payload))
+
+    add(256, 3, 1, struct.pack(bo + "H", raster.width))
+    add(257, 3, 1, struct.pack(bo + "H", raster.height))
+    add(258, 3, 1, struct.pack(bo + "H", bits))
+    add(259, 3, 1, struct.pack(bo + "H", COMPRESSION_DEFLATE))
+    add(262, 3, 1, struct.pack(bo + "H", 1))  # PhotometricInterpretation: BlackIsZero
+    add(277, 3, 1, struct.pack(bo + "H", 1))  # SamplesPerPixel
+    add(278, 3, 1, struct.pack(bo + "H", raster.height))  # RowsPerStrip: one strip
+    add(284, 3, 1, struct.pack(bo + "H", 1))  # PlanarConfiguration: chunky
+    add(339, 3, 1, struct.pack(bo + "H", fmt))
+    add(33550, 12, 3, struct.pack(bo + "3d", abs(raster.transform.lon_step), abs(raster.transform.lat_step), 0.0))
+    add(
+        33922,
+        12,
+        6,
+        struct.pack(bo + "6d", 0.0, 0.0, 0.0, raster.transform.lon0, raster.transform.lat0, 0.0),
+    )
+    if nodata is not None:
+        add(42113, 2, len(str(nodata)) + 1, str(nodata).encode("ascii") + b"\x00")
+
+        # Lay the file out: header, image directory, then the blobs that do not
+    # fit inline (the sample data, the doubles, the text).  The two strip
+    # tags carry a 4-byte value each, so they fit inline and do not move the
+    # blobs — they can be added after the layout is known.
+    ifd_offset = 8
+    ifd_size = 2 + 12 * (len(entries) + 2) + 4
+    blob_offset = ifd_offset + ifd_size
+    blobs: list[bytes] = []
+    packed: list[tuple[int, int, int, bytes, int]] = []
+    for tag, typ, count, payload in entries:
+        if len(payload) <= 4:
+            packed.append((tag, typ, count, payload, 0))
+        else:
+            packed.append((tag, typ, count, payload, blob_offset))
+            blobs.append(payload)
+            blob_offset += len(payload) + (len(payload) & 1)
+    strip_offset = blob_offset
+    blobs.append(compressed)
+    packed.append((273, 4, 1, struct.pack(bo + "I", strip_offset), 0))
+    packed.append((279, 4, 1, struct.pack(bo + "I", len(compressed)), 0))
+
+    out = bytearray()
+    out += b"II" + struct.pack(bo + "H", 42) + struct.pack(bo + "I", ifd_offset)
+    out += struct.pack(bo + "H", len(packed))
+    for tag, typ, count, payload, offset in packed:
+        out += struct.pack(bo + "HHI", tag, typ, count)
+        if offset:
+            out += struct.pack(bo + "I", offset)
+        else:
+            out += payload + b"\x00" * (4 - len(payload))
+    out += struct.pack(bo + "I", 0)  # no further image directory
+    for blob in blobs:
+        out += blob
+        if len(blob) & 1:
+            out += b"\x00"
+    Path(path).write_bytes(bytes(out))

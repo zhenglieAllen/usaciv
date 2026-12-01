@@ -64,6 +64,7 @@ OPTIONAL = [
 
 WATER_IDS = range(0, 4)
 RELIEF_IDS = range(0, 4)
+COVER_IDS = range(0, 12)
 
 # The Civilization attributes a region (a province or a city) reports on.
 # The same list for provinces and cities, so the two can be compared directly.
@@ -390,6 +391,48 @@ def check_world(r: Report, w) -> dict | None:
             if got != list(ids) or not all("name" in e for e in tables[t]):
                 r.fail(f"world.json tables.{t}: expected ids {list(ids)} with names, got {got}")
 
+    # Ground cover (ESA WorldCover): every cell carries a cover id, and the
+    # shares that tint it are percentages of the cell's area.
+    cover = w.get("cover")
+    if cover is not None:
+        cover_ok = check_cells(r, "world.json cover", cover, n, 0, 11)
+        ok &= cover_ok
+        pct = w.get("pct")
+        if not isinstance(pct, dict) or not pct:
+            r.fail("world.json pct: expected an object of per-group share arrays")
+        else:
+            for key, arr in pct.items():
+                ok &= check_cells(r, f"world.json pct.{key}", arr, n, 0, 100, kind="num")
+            # A cell with a cover must have at least one share, and the shares
+            # of a cell may not exceed 100% of its area.
+            if isinstance(cover, list) and len(cover) == n:
+                over = [
+                    i
+                    for i in range(n)
+                    if cover[i] > 0 and sum(float(pct[k][i]) for k in pct) > 100
+                ]
+                if over:
+                    r.fail(
+                        f"world.json pct: {len(over)} cells have shares above 100% "
+                        f"(cells {_sample(over)})"
+                    )
+                empty = [i for i in range(n) if cover[i] > 0 and not any(float(pct[k][i]) for k in pct)]
+                if empty:
+                    r.fail(
+                        f"world.json pct: {len(empty)} cells have a ground cover but no share at all "
+                        f"(cells {_sample(empty)})"
+                    )
+                if cover_ok and not over and not empty:
+                    chinese = sum(1 for i in range(n) if isinstance(owner, list) and owner[i] >= 0)
+                    r.ok(
+                        f"world.json cover: {chinese} Chinese hexes carry a ground cover, "
+                        f"{len(pct)} share groups"
+                    )
+    if isinstance(tables, dict) and "cover" in tables:
+        got = sorted(e.get("id") for e in tables["cover"] if isinstance(e, dict))
+        if got != list(COVER_IDS) or not all("name" in e for e in tables["cover"]):
+            r.fail(f"world.json tables.cover: expected ids {list(COVER_IDS)} with names, got {got}")
+
     rivers = w.get("rivers") or []
     bad = [
         i
@@ -420,6 +463,8 @@ def check_world(r: Report, w) -> dict | None:
         "width": w.get("width"),
         "height": w.get("height"),
         "rivers": rivers,
+        "cover": w.get("cover"),
+        "pct": w.get("pct"),
     }
 
 
@@ -997,6 +1042,54 @@ def quality_rivers(r: Report, ctx: dict) -> None:
         r.ok(f"rivers: all {len(ctx['rivers'])} inside the map")
 
 
+def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
+    """The land cover against the official forest coverage.
+
+    ESA's "tree cover" and the provinces' 森林覆盖率 are not the same thing
+    (the first counts every canopy, the second the surveyed 乔木林), so a gap
+    of a few points is normal — but a province whose two numbers differ by
+    half means the mapping or the projection is wrong.
+    """
+    pct = ctx.get("pct")
+    owner = ctx.get("owner")
+    cover = ctx.get("cover")
+    if not (isinstance(pct, dict) and isinstance(owner, list) and isinstance(cover, list)):
+        return
+    forest = pct.get("forest")
+    if not isinstance(forest, list):
+        return
+    per_province: dict[int, list[int]] = {}
+    for i, o in enumerate(owner):
+        if o >= 0:
+            per_province.setdefault(o, []).append(i)
+    code_index = {s.get("code"): k for k, s in enumerate(ctx.get("states") or [])}
+    compared = []
+    for row in provinces:
+        metric = (row.get("metrics") or {}).get("forest_cover")
+        if not metric or metric.get("value") is None:
+            continue
+        index = code_index.get(row.get("code"))
+        if index is None:
+            continue
+        cells = per_province.get(index)
+        if not cells:
+            continue
+        share = sum(forest[i] for i in cells) / len(cells)
+        compared.append((abs(share - metric["value"]), row.get("name"), metric["value"], share))
+    if not compared:
+        return
+    compared.sort(reverse=True)
+    worst = compared[0]
+    text = (
+        f"land cover: WorldCover 森林占比与省级森林覆盖率对照了 {len(compared)} 个省，"
+        f"最大偏差 {worst[1]} {worst[3]:.1f}% 对 {worst[2]:.1f}%"
+    )
+    if worst[0] > 35:
+        r.warn(text + "（差得超过 35 个百分点，可能映射或投影有误）")
+    else:
+        r.note(text + "（两者口径不同：ESA 计入疏林与人工林，官方按乔木林统计）")
+
+
 # ---------------------------------------------------------------- entry point
 
 
@@ -1120,6 +1213,7 @@ def run(
         quality_provinces(r, ctx, provinces)
         quality_coverage(r, "provinces", provinces, metrics)
         quality_years(r, "provinces", provinces, metrics)
+        quality_cover(r, ctx, provinces)
     if isinstance(docs["lenses.json"], dict):
         quality_lens_nulls(r, ctx, docs["lenses.json"])
     quality_rivers(r, ctx)

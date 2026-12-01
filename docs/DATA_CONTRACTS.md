@@ -52,15 +52,16 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
   "water":  [int],   // 0 land, 1 ocean, 2 coast (next to land or shallower than 200 m), 3 lake
   "relief": [int],   // 0 flat, 1 hills, 2 mountains, 3 peaks (alpine). 0 for water. A hex whose lower 60% of land
                      // samples is flat lowland (spread < 60 m, under 400 m) is eased one class (valley floors)
-  "cover":  [int],   // land-cover id (see tables.cover). 0 = unknown/none (water, foreign land outside NLCD)
-  "pct": {           // share of the cell's land samples, 0..100 ints (US cells; 0 elsewhere)
-    "forest": [int], "crop": [int], "pasture": [int], "grass": [int], "shrub": [int],
-    "wetland": [int], "developed": [int]
+  "cover":  [int],   // land-cover id (see tables.cover). 0 = unknown/none (no land-cover sample)
+  "pct": {           // share of the cell's area per group, 0..100 ints (the nine groups sum to 100)
+    "forest": [int], "shrub": [int], "grass": [int], "crop": [int], "developed": [int],
+    "wetland": [int], "barren": [int], "ice": [int], "water": [int]
   },
   "tables": {
     "water":  [{"id": 0, "name": "Land"}, {"id": 1, "name": "Ocean", "color": "#1b4266", "rule": "..."}, ...],
     "relief": [{"id": 0, "name": "Flat", "rule": "..."}, ...],
-    "cover":  [{"id": 1, "key": "forest_deciduous", "name": "Deciduous forest", "color": "#4f7a35", "nlcd": [41], "rule": "..."}, ...]
+    "cover":  [{"id": 3, "name": "乔木（森林）", "color": "#436d36", "rule": "..."}, ...],
+    "notes":  {"cover": "地表覆盖的来源、年份、许可与聚合口径……", ...}
   },
   "states":   [{"fips": "01", "abbr": "AL", "name": "Alabama"}],
   "counties": [{"geoid": "01001", "name": "Autauga County"}],
@@ -70,8 +71,18 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
 
 Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 forest_mixed · 4 scrub (scrub & desert) ·
 5 grassland · 6 pasture · 7 cropland · 8 wetland · 9 urban · 10 barren · 11 ice.
-Dominant cover per cell = the largest group among its land samples. A cell is **urban** if NLCD 22+23+24 (developed
-low/med/high) ≥ 30% of land samples. NLCD 21 (developed open space) counts toward grassland.
+
+中国构建（`pipeline/build/world.py`）：地表覆盖来自 **ESA WorldCover 2021 v200**
+（CC BY 4.0），读每张 3°×3° 瓦片的 1/32 概览（约 300 m 一个像元），聚合成 0.1° 网格
+（约 10 km 一格）再落到方格。
+
+- **`cover`**：方格内部**占比最高**的类别（同一套编号）。**海水只作比例，不作类型**；
+  没有采样点的方格记 0（未知），不是「没有覆盖」。
+- **`pct`**：九组类别在方格内的**面积占比**（整数，合计正好 100%，最大余数法取整）。
+  `water` 是海水的占比，其余八组各对应一个地表类型。
+- **1、2、6 三类本数据集不产生**：WorldCover 不区分落叶林与常绿林，
+  也不把牧场从草地中分开——图例里写明，不编。
+- 美国原项目的数据源是 NLCD，组的个数与口径都不同；两边的**编号**相同、**语义**不同。
 
 ## cities.json
 

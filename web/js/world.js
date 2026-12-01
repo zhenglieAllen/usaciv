@@ -8,7 +8,7 @@ export const WATER = -1;
 export const FOREIGN = -2;
 
 // pct group → the cover id whose colour represents it (for blending mixed cells).
-const PCT_COVER = { forest: 3, crop: 7, pasture: 6, grass: 5, shrub: 4, wetland: 8, developed: 9 };
+const PCT_COVER = { forest: 3, crop: 7, pasture: 6, grass: 5, shrub: 4, wetland: 8, developed: 9, barren: 10, ice: 11 };
 
 export function prepareWorld(world, cities, extras = {}) {
   const grid = makeGrid(world.grid);
