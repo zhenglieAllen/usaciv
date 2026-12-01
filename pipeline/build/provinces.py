@@ -21,7 +21,7 @@ from ..core.specialization import specialize
 from ..core.stats import METRICS, canonical, load_config, merge_missing
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports"]
+REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
 PRODUCES = ["provinces.json", "states.json"]
 
 MIN_LABEL_KM, MAX_LABEL_KM = 14.0, 110.0  # suggested font height range, map km
@@ -142,6 +142,14 @@ def build() -> None:
         row = stat.setdefault(code, {})
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
         merge_missing(row, ports.get(name, {}))
+
+    # 统计公报正文里明写的交通与生态指标：铁路营业里程、高速铁路里程、公路里程、
+    # 森林覆盖率、水资源总量。数字是从该省自己的公报正文里读出来的，附了原文。
+    # 只补 config 里没有的字段——已经人工核对过的数字不覆盖。
+    bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
+    for code in world["provinces"]:
+        row = stat.setdefault(code, {})
+        merge_missing(row, bulletins.get(code, {}))
 
     provinces = []
     for i, code in enumerate(world["provinces"]):

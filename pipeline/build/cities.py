@@ -24,7 +24,7 @@ from ..core.specialization import specialize
 from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports"]
+REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
 PRODUCES = ["cities.json"]
 
 # The Civilization attributes a city reports on, and the statistic behind each.
@@ -107,6 +107,16 @@ def build() -> None:
             row = stats.setdefault(entry["code"], {})
         group = "province" if entry.get("level") == "municipality" else "port"
         merge_missing(row, mot.get(group, {}).get(entry["name"], {}))
+
+    # 统计公报正文里明写的交通与生态指标（铁路/高速铁路/公路里程、森林覆盖率、
+    # 水资源总量）。数字是从该市自己的公报正文里读出来的，附了原文。
+    # 只补 config 里没有的字段——已经人工核对过的数字不覆盖。
+    bulletins = load_interim("province_bulletins").get("records", {}).get("city", {})
+    for entry in roster:
+        row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
+        if not row:
+            row = stats.setdefault(entry["code"], {})
+        merge_missing(row, bulletins.get(entry["code"], {}))
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])

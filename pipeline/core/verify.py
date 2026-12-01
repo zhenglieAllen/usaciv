@@ -292,6 +292,13 @@ def _page_text(url: str, body: bytes, content_type: str) -> tuple[str, bool]:
     return _strip_html(raw), True
 
 
+#: Public names for the two helpers above. Other modules read documents the
+#: same way the gate does — one decoder, one PDF/Word/HTML reader — so the
+#: rule for "what does this page say" lives in exactly one place.
+decode_bytes = _decode
+page_text = _page_text
+
+
 def _cache_path(url: str) -> Path:
     return CACHE / (hashlib.sha256(url.encode()).hexdigest() + ".bin")
 
