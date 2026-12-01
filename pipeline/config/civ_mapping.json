@@ -286,12 +286,12 @@
       "label": "人口",
       "unit": "万人",
       "yield": "population",
-      "metric": "population",
+      "metric": null,
       "format": "int",
       "scale": "log",
       "higher_is": "more",
       "group": "population",
-      "description": "常住人口。来源：各省市《国民经济和社会发展统计公报》。",
+      "description": "格级常住人口：WorldPop 2022 年 1 km 格点人口估算（constrained，已按联合国人口估计调整国别总量），聚合到 0.05° 网格后分到每个方格。来源：WorldPop（CC BY 4.0）。",
       "ramp": [
         "#1b1035",
         "#4b2377",
@@ -302,7 +302,7 @@
       ],
       "icon": "l-people",
       "emoji": "👥",
-      "source": "china_statistics"
+      "source": "worldpop"
     },
     {
       "key": "gdp",

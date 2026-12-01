@@ -1,6 +1,6 @@
 """The map itself: hex grid, land/water, relief, province and prefecture ownership, rivers.
 
-Saves interim "_world" (grid + projection + per-cell province/prefecture/water/relief)
+Saves interim "_world" (grid + projection + per-cell province/prefecture/water/relief/population)
 so the other builders can drop their data onto the same hexes.
 
 The ownership layer is the administrative boundary data, not the elevation: a hex
@@ -29,7 +29,7 @@ from ..core.geo import MapProjection, Shape, ShapeIndex
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
 
-REQUIRES = ["china_admin", "natural_earth", "elevation"]
+REQUIRES = ["china_admin", "natural_earth", "elevation", "worldpop"]
 PRODUCES = ["_world", "world.json"]
 
 HEX_RADIUS_KM = config.HEX_RADIUS_KM
@@ -67,6 +67,12 @@ RELIEF_TABLE = [
 RELIEF_NOTE = (
     "来自 terrarium 地形高程瓦片（zoom 6，约 2.4 km/像素），重采样到 0.05° 网格（约 5.5 km 一格），"
     "每个 20 km 方格约 13 个采样点；只取高于 −100 m 的样本，湾与海底不计入。"
+)
+POP_NOTE = (
+    "格级人口来自 WorldPop 2022 年 1 km 格点人口估算（constrained，已按联合国人口估计调整国别总量），"
+    "聚合到 0.05° 网格（约 5.5 km 一格）后分到方格：方格的人口是落在它里面的网格节点之和。"
+    "栅格里没有人烟的格点按 0 人计入（与 WorldPop 自身的国别总量口径一致），"
+    "所以沙漠方格读 0；只有完全落在人口栅格之外、一个采样点也没有的方格才留空（未获取）。"
 )
 
 
@@ -431,6 +437,35 @@ def build() -> None:
                 water[i] = COAST if near_land or elev[i] > COAST_DEPTH_M else OCEAN
     print(f"    {no_elev} hexes without elevation samples; {valley_floor} valley-floor hexes eased one relief class")
 
+    # --- gridded population per hex (WorldPop) ----------------------------------------------------
+    # Every 0.05° node of the population grid holds a *total* (the population of the
+    # 1 km cells around it), and a node belongs to the hex its centre falls in.  A hex
+    # with no node at all has no population figure: that is "not obtained", not zero.
+    # A hex whose nodes are all empty genuinely holds nobody, and reads 0.
+    pop_src = load_interim("worldpop")
+    p_lon, p_lat, p_step, p_cols = pop_src["lon_min"], pop_src["lat_min"], pop_src["step"], pop_src["cols"]
+    p_rows, p_values = pop_src["rows"], pop_src["values"]
+    pop_sum = [0] * grid.size
+    pop_nodes = [0] * grid.size
+    for r in range(p_rows):
+        lat = p_lat + r * p_step
+        row = r * p_cols
+        for c in range(p_cols):
+            i = grid.cell_at(*proj(p_lon + c * p_step, lat))
+            if i < 0:
+                continue
+            pop_nodes[i] += 1
+            pop_sum[i] += p_values[row + c]
+    pop = [None] * grid.size
+    for i in range(grid.size):
+        if pop_nodes[i]:
+            pop[i] = round(pop_sum[i] / 10000, 2)  # 人 → 万人
+    cn_pop = sum(pop_sum[i] for i in range(grid.size) if owner[i] >= 0)
+    print(
+        f"    {sum(1 for v in pop if v is not None)} hexes carry a population figure; "
+        f"{cn_pop:,} people inside the Chinese hexes"
+    )
+
     # --- rivers ----------------------------------------------------------------------------------
     def on_land(pt):
         c = grid.cell_at(*pt)
@@ -458,7 +493,7 @@ def build() -> None:
     tables = {
         "water": WATER_TABLE,
         "relief": RELIEF_TABLE,
-        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE},
+        "notes": {"water": WATER_NOTE, "relief": RELIEF_NOTE, "population": POP_NOTE},
     }
     provinces_out = [
         {"code": p["code"], "fips": p["code"], "abbr": p.get("abbr"), "name": p["name"],
@@ -508,5 +543,6 @@ def build() -> None:
             "water": water,
             "relief": relief,
             "elev": elev,
+            "pop": pop,
         },
     )

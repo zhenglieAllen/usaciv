@@ -18,7 +18,7 @@
 | 4 | Lens / 城市对比 / Explorer | ✅（县级下钻 ⬜） | 19 个 Lens、2–5 城对比、省市比较与散点图 |
 | 5 | 产业 / 科技 / 能源 / 交通 / 高校 / 土地覆盖 | 🔄（统计指标已有，格级与线要素待补） | 25 项统计指标、19 图层；ESA WorldCover / POI 未接 |
 | 6 | Advisors / 城市特色自动计算 / Civilization 映射 | ✅ | 9 位顾问、规则引擎、`civ_mapping.json` |
-| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 157 项 Python + 33 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
+| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 196 项 Python + 46 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
 
 ---
 
@@ -64,7 +64,8 @@
 - [x] `build/provinces.py`：`label_anchor` 标注锚点（照搬原 `states.py` 的极点算法）。
 - [x] 31 个省级行政区的边界与归属，来源记录在 `sources.json`（阿里云 DataV.GeoAtlas）。
 - [ ] **补齐县级**：`china_admin_county` 尚未实现——县级数据进 `world.json` 的 `counties`，
-      供阶段 3 的县级→方格人口分配与阶段 4 的县级下钻。
+      供阶段 4 的县级下钻。（方格人口已改走 WorldPop 格点数据，不再依赖县级加权；
+      县级数据接下来用于下钻与更细的归属。）
 
 ### 2.2 前端侧
 
@@ -112,9 +113,15 @@
       三次产业结构、有效发明专利、高校、科研投入、交通、能源、特殊化标签与证据。
 - [x] **缺失即缺失**：字段缺失显示「未获取」，并区分「0」与「无数据」。
 - [x] **数据来源面板（年鉴）**：列出每个来源的 URL、年份、单位。
-- [ ] **方格人口**：WorldPop 100 m 栅格 → 县级边界加权 → 方格。当前图层里的
-      人口/GDP 等数值是**省级口径铺到该省所有格子**（`build/lenses.py`），
-      不是格级真实分布——图例与年鉴里已注明口径，避免误读。
+- [x] **方格人口**：WorldPop 2022 年 1 km 格点人口（constrained，CC BY 4.0）
+      → 0.05° 网格 → 方格（`pipeline/sources/worldpop.py`、`pipeline/build/world.py`）。
+      人口图层现在是**格级口径**：方格的人口是落在它里面的网格节点之和，
+      图上合计 138,758 万人，与 31 省公报合计 140,630 万人差 1.33%
+      （行政区边界与方格边界对不齐所致，README 已写明）。
+      自写的 GeoTIFF 读取器（`pipeline/core/tiff.py`，标准库实现 LZW 与水平预测器）
+      负责解这份 BigTIFF。
+      其余图层的数值仍是**省级口径铺到该省所有格子**（`build/lenses.py`），
+      图例与年鉴里注明口径，避免误读。
 
 ---
 
@@ -196,17 +203,20 @@
 
 ## 阶段 7：性能、测试、数据质量、部署 ✅
 
-- [x] `tests/`：**156 项 Python 测试**（行政区层级判定、投影往返、方格归属、
+- [x] `tests/`：**195 项 Python 测试**（行政区层级判定、投影往返、方格归属、
       单位换算、特色规则引擎、手写数据文件完整性、图层与映射契约、
       PDF 表格读取、引用链接逐条核对、统计公报正文挖掘规则、
+      GeoTIFF 读取器（LZW、水平预测器、真实 WorldPop 黄金值）、
+      格级人口的聚合规则与诚实性（图上合计须与公报合计差 5% 以内）、
       `pipeline check` 端到端）
-      + 1 项调用 JS 套件的测试 = `unittest discover` 共 **157 项**。
+      + 1 项调用 JS 套件的测试 = `unittest discover` 共 **196 项**。
 - [x] **JS 侧六边形同步测试** `tests/js/hex.test.js`：用
       `tests/fixtures/hex_cases.json` 回放 `web/js/hex.js`（861 个 cellAt 黄金样本）。
 - [x] **JS 测试基础设施**：`node --test`（Node 内置，无需 npm 依赖），
-      **33 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
-      信息面板的排名与百分比排版）。`tests/test_js_suite.py` 把 JS 套件并入
-      Python 测试命令，两个命令分别跑 **157 项**与 **33 项**。
+      **46 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
+      信息面板的排名与百分比排版、图层数值与图例刻度的排版）。
+      `tests/test_js_suite.py` 把 JS 套件并入
+      Python 测试命令，两个命令分别跑 **196 项**与 **46 项**。
 - [x] `python3 -m pipeline check` 覆盖全部 `web/data/*.json`，FAIL 才退出非零；
       当前 **21 pass / 11 warn / 0 fail**。
 - [x] 性能：实测首屏 DOMContentLoaded 151 ms，19 个图层切换重绘 26–50 ms

@@ -34,7 +34,10 @@ export function formatLensValue(lens, v) {
 // ≤ / ≥ on the ends because the ramp clamps values beyond its domain.
 export function formatLensTick(lens, t, k = -1) {
   const raw = lensValueAt(lens, t);
-  const v = lens.format === "int" && Number.isFinite(raw) ? Math.round(raw) : raw; // a count never reads "4.5"
+  // A count never reads "4.5" — but a count that rounds away to nothing must not read "0"
+  // either: the population lens starts at 100 people, which is 0.01 万人, not 0.
+  const rounded = Math.round(raw);
+  const v = lens.format === "int" && Number.isFinite(raw) ? (rounded === 0 ? raw : rounded) : raw;
   const short = (lens.format === "int" || lens.format === "float") && lens.unit && lens.unit.length > 4
     && !(lens.format === "int" && lens.unit.startsWith("people")) ? { ...lens, unit: null } : lens;
   let s = formatLensValue(short, v);

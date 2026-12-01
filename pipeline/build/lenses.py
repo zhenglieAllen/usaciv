@@ -12,6 +12,8 @@ How the values reach the hexes:
   therefore shows that province's figure. A figure nobody has published stays
   `null`, and the hex is drawn in the "no data" colour instead of a made-up one.
 * The terrain lens reads the elevation of the hex itself.
+* The population lens reads the hex's own gridded population (WorldPop), so the
+  map shows where people actually live rather than the province's average.
 
 The colour scale spans the 2nd–98th percentile of the hexes that have a value,
 so a single outlier province cannot flatten the whole map; the legend says so.
@@ -31,6 +33,12 @@ DOMAIN_NOTE = " 颜色覆盖有值格子的第 2–98 百分位，超出区间�
 
 # The terrain lens is not a statistic: it reads the hex's own elevation.
 ELEVATION_LENSES = {"terrain"}
+
+#: Lenses that read a grid instead of a province statistic.  The source id says
+#: which grid: "worldpop" is the gridded population (WorldPop), aggregated onto
+#: the hexes by build/world.py.  Every other lens shows the province's own
+#: published figure.
+GRID_SOURCES = {"worldpop"}
 
 
 def nice(v: float, up: bool) -> float:
@@ -75,12 +83,19 @@ def build() -> None:
     lenses = []
     for L in mapping["lenses"]:
         key = L["key"]
+        source = L.get("source", "china_statistics")
         if key in ELEVATION_LENSES:
             # The terrain lens reads the hex's own elevation — but only on Chinese
             # ground: a lens value outside the country would be a number the map has
             # no place for.
             values = [world["elev"][i] if owner[i] >= 0 else None for i in range(size)]
             source = "elevation"
+        elif source in GRID_SOURCES:
+            # The population lens reads the hex's own gridded population (WorldPop),
+            # not the province's published figure spread over all its hexes.  The
+            # units already match the canonical one (万人), and a hex without a
+            # single grid node stays null: that is "not obtained", not zero.
+            values = [world["pop"][i] if owner[i] >= 0 else None for i in range(size)]
         else:
             metric = L["metric"]
             values = [None] * size
@@ -89,7 +104,6 @@ def build() -> None:
                     continue
                 v = prov_value[provinces[p]].get(metric)
                 values[i] = v
-            source = L.get("source", "china_statistics")
 
         scale = L.get("scale", "linear")
         domain = percentile_domain(values, scale == "log")

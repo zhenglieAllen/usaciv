@@ -24,6 +24,7 @@ chinaciv/
 │   │   ├── geo.py             #   投影与几何（Albers、Shape/ShapeIndex、GeoJSON/KML 解析）
 │   │   ├── hexgrid.py         #   六边形网格（与 web/js/hex.js 一一对应）
 │   │   ├── pngread.py         #   纯 Python PNG 解码（读地形瓦片）
+│   │   ├── tiff.py            #   纯 Python GeoTIFF 解码（LZW + 水平预测器，读 WorldPop）
 │   │   ├── fetch.py           #   带溯源的下载缓存（manifest.json 记录 sha256）
 │   │   ├── source.py          #   Source 契约（fetch / process）
 │   │   ├── store.py           #   原子写入、interim 读写
@@ -34,6 +35,7 @@ chinaciv/
 │   │   ├── china_admin.py     #   DataV.GeoAtlas 省级/地级边界
 │   │   ├── china_admin_county.py # DataV.GeoAtlas 县级边界
 │   │   ├── elevation.py       #   terrarium 地形高程瓦片
+│   │   ├── worldpop.py        #   WorldPop 2022 年 1 km 格点人口（constrained）
 │   │   └── natural_earth.py   #   Natural Earth 1:50m / 1:10m（裁剪到中国窗口）
 │   ├── build/                 # 构建器：interim → web/data
 │   │   ├── world.py           #   六边形网格、陆地/水域、地形、省/市归属、河流
@@ -249,12 +251,15 @@ config/specialization.json ──→ core/specialization.py（规则引擎，写
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
   **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **21 pass / 11 warn / 0 fail**；
-- `tests/`：**76 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+- `tests/`：**196 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
-  **JS 指标字典与 Python 指标字典一致**、`pipeline check` 端到端；
-- `tests/js/`：**25 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
-  覆盖指标字典、数字排版、顾问数据层，以及**六边形网格的黄金样本回放**
+  **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，
+  含真实 WorldPop 文件的黄金值）、**格级人口的聚合规则与诚实性**
+  （图上格子的合计须与统计公报的省合计差 5% 以内）、`pipeline check` 端到端；
+- `tests/js/`：**46 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
+  覆盖指标字典、数字排版、顾问数据层、图层数值与图例刻度的排版，
+  以及**六边形网格的黄金样本回放**
   （`tests/fixtures/hex_cases.json`，861 个 `cellAt` 样本）——
   这是 `pipeline/core/hexgrid.py` 与 `web/js/hex.js` 两份实现不跑偏的唯一保障；
 - `tests/test_js_suite.py` 把 JS 套件并入 Python 测试命令，一条命令跑完两侧；
@@ -264,7 +269,8 @@ config/specialization.json ──→ core/specialization.py（规则引擎，写
 
 | 项 | 取舍 | 影响 |
 |---|---|---|
-| **方格数值是省级口径铺格** | `build/lenses.py` 把省统计值铺到该省的所有方格（地形除外，地形是格级实测） | 图层反映的是**省际差异**，不是格级真实分布。要做格级人口需 WorldPop 100 m 栅格 → 县级加权，尚未实现 |
+| **方格数值多数是省级口径铺格** | `build/lenses.py` 把省统计值铺到该省的所有方格（地形是格级实测；**人口已是格级**，读 WorldPop） | 除地形与人口外，图层反映的是**省际差异**，不是格级真实分布 |
+| 格级人口与公报合计差 1.33% | WorldPop 是建模数据，行政区边界与方格边界对不齐 | 图上 138,758 万人 vs 公报 140,630 万人；另有 3,830 万人（2.69%）落在判为海域/境外的格子上（海岸线判读问题）。如实记录在 README 与 `tests/test_worldpop.py` |
 | 土地覆盖缺失 | 阶段 2 先不做 `cover`/`pct` | 森林/农田/草原/沙漠等方格类型要等阶段 5 |
 | 地形类型 | 目前由**高程**（平原/丘陵/山地/高峰）+ **水域**（海/湖）决定 | 与用户要求的十类地形还有差距，需叠加土地覆盖 |
 | Natural Earth 道路稀疏 | 中国境内 1:10m 道路较少且为历史走向 | 交通图层只能作示意，统计口径另取交通部数据 |
