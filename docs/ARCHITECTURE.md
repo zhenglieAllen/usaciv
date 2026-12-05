@@ -31,6 +31,7 @@ chinaciv/
 │   │   ├── store.py           #   原子写入、interim 读写
 │   │   ├── stats.py           #   指标字典与规范单位（与 web/js/ext/cn/metrics.js 一致）
 │   │   ├── specialization.py  #   城市特色规则引擎（条件判定 + 证据）
+│   │   ├── xlsx.py           #   纯 Python .xlsx 读取（zipfile + ElementTree，零依赖）
 │   │   └── paths.py           #   目录约定
 │   ├── sources/               # 数据源：一个来源一个模块
 │   │   ├── china_admin.py     #   DataV.GeoAtlas 省级/地级边界
@@ -38,17 +39,22 @@ chinaciv/
 │   │   ├── elevation.py       #   terrarium 地形高程瓦片
 │   │   ├── worldpop.py        #   WorldPop 2022 年 1 km 格点人口（constrained）
 │   │   ├── worldcover.py      #   ESA WorldCover 2021 v200 土地覆盖（3°×3° 瓦片的 1/32 概览）
+│   │   ├── mot_ports.py       #   交通运输部《港口货物、集装箱吞吐量》（PDF 按版面位置读）
+│   │   ├── caac_airports.py   #   民航局《机场吞吐量排名》《枢纽机场分航线吞吐量》（xlsx 按表头读）
+│   │   ├── wikidata_poi.py    #   Wikidata 港口/机场/铁路车站（公共 SPARQL 镜像，CC0）
 │   │   └── natural_earth.py   #   Natural Earth 1:50m / 1:10m（裁剪到中国窗口）
 │   ├── build/                 # 构建器：interim → web/data
 │   │   ├── world.py           #   六边形网格、陆地/水域、地形、地表覆盖、省/市归属、河流
 │   │   ├── provinces.py       #   省份档案与地图标注锚点
 │   │   ├── cities.py          #   城市档案 + 特色计算
 │   │   ├── lenses.py          #   19 个 Lens 的方格数值
+│   │   ├── poi.py             #   港口、机场、铁路枢纽（位置来路与分级规则）
 │   │   └── nation.py          #   全国数据 + Civilization 属性
 │   ├── config/                # 手写的数据与配置（版本控制内的唯一"真值"来源）
 │   │   ├── cities.json        #   21 城统计记录（value/unit/year/source/url/verified）
 │   │   ├── provinces.json     #   31 省统计记录
 │   │   ├── nation.json        #   全国统计记录
+│   │   ├── poi.json           #   POI 分级阈值与人工核对的位置对照
 │   │   ├── specialization.json#   城市特色规则（阈值写在数据文件里，不写在代码里）
 │   │   └── civ_mapping.json   #   Civilization 属性 ← 中国指标的映射
 │   └── check.py               # 数据质量检查（PASS/NOTE/WARN/FAIL）
@@ -65,6 +71,7 @@ chinaciv/
 │       └── ext/               #   扩展层
 │           ├── cn/metrics.js  #     中国指标字典（顾问与城市详情共用）
 │           ├── cityView/cn/   #     中国城市详情面板（6 个分页）
+│           ├── layers/cn/     #     中国 POI 提示框（港口/机场/铁路枢纽）
 │           └── advisors/cn/   #     九位顾问的视图与数据层
 ├── data/
 │   ├── raw/<source_id>/       #   原样下载 + manifest.json（URL、sha256、时间）
@@ -250,6 +257,11 @@ config/cities.json  ──→ build/cities.py  ───────────
 config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（19 个图层）
 config/nation.json  ┘                    └─→ build/nation.py  ──→ nation.json + civ_mapping.json
 config/specialization.json ──→ core/specialization.py（规则引擎，写进 cities.json 的 features）
+
+mot_ports       ┐
+caac_airports   ├─→ build/poi.py ────────────────→ poi.json（港口 / 机场 / 铁路枢纽）
+wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
+                   └── _world（方格归属）+ china_admin（行政区中心）
 ```
 
 规则（沿用 USACiv）：
@@ -264,8 +276,8 @@ config/specialization.json ──→ core/specialization.py（规则引擎，写
 ## 8. 测试与质量闸门
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
-  **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **22 pass / 10 warn / 0 fail**；
-- `tests/`：**253 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+  **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **27 pass / 10 warn / 0 fail**；
+- `tests/`：**323 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
   **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，
@@ -275,8 +287,10 @@ config/specialization.json ──→ core/specialization.py（规则引擎，写
   合计须与图上合计一致）、**土地覆盖的聚合规则与口径诚实性**
   （瓦片命名、像素按最近节点归属、方格的类型必须是内部占比最高的类别、
   比例合计 100%、没有数据记「未知」、森林占比与省级森林覆盖率逐省对照）、
+  **xlsx 读取器与民航局附表**（按表头标签定位列、缺数是 null 不是 0、
+  枢纽表的航线结构）、**POI 图层**（连接规则、位置来路、分级阈值、产出的每条记录）、
   `pipeline check` 端到端；
-- `tests/js/`：**58 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
+- `tests/js/`：**68 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
   覆盖指标字典、数字排版、顾问数据层、图层数值与图例刻度的排版、县级列表的排版与口径，
   以及**六边形网格的黄金样本回放**
   （`tests/fixtures/hex_cases.json`，861 个 `cellAt` 样本）——

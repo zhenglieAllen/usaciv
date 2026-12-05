@@ -16,7 +16,7 @@ import { drawOceanTexture, drawWaterGlyphs, drawRivers } from "../js/render/art/
 import { lodFor } from "../js/render/art/lod.js";
 import { drawIcon, ICON_IDS, ALIASES } from "../js/icons.js";
 import { drawBanners } from "../js/render/banners.js";
-import { drawPort, drawAirport, drawTradeMarker, MODE_STYLE } from "../js/render/art/improvements.js";
+import { drawPort, drawAirport, drawRailHub, drawTradeMarker, MODE_STYLE } from "../js/render/art/improvements.js";
 import { drawFort, drawWonder, drawPlaque, WONDER_MOTIFS, MOTIF_LABELS } from "../js/render/art/sites.js";
 import { drawCitizen, citizenSVG, CITIZEN_KINDS, CITIZEN_ROWS } from "../js/render/art/people.js";
 import { createModel, SITE_RULES } from "../js/ext/layers/model.js";
@@ -421,7 +421,8 @@ async function renderBanners() {
     sec.insertAdjacentHTML("beforeend", `<p class="err">Could not load the data for the banners (${err.message}).</p>`);
     return;
   }
-  const big = cities.filter((c) => c.population >= 1e5 && c.cell != null);
+  // 中国的城市人口以「万人」计（上海 2480.27 万人），门槛按同一口径换算：10 万人。
+  const big = cities.filter((c) => c.population >= 10 && c.cell != null);
   const byLen = [...big].sort((a, b) => a.name.length - b.name.length);
   const pick = [
     { c: byLen[0], note: "short name" },
@@ -581,10 +582,11 @@ function renderSites() {
         motifs.filter((mo) => k !== "natural" || !["obelisk"].includes(mo)).filter((mo) => k !== "landmark" || !["dam", "obelisk"].includes(mo))
           .map((mo, j) => ({ label: MOTIF_LABELS[mo] || mo, kind: "wonder", w: k, motif: mo, rank: j === 0 ? 1 : 9 }))),
     ] },
-    { name: "Ports & airports", items: [
+    { name: "Ports, airports & rail hubs", items: [
       ...[0, 1, 2].map((t) => ({ label: `port tier ${t}`, kind: "port", tier: t, type: "coastal" })),
       { label: "Great Lakes", kind: "port", tier: 1, type: "great_lakes" }, { label: "river port", kind: "port", tier: 2, type: "inland" },
       ...["L", "M", "S", "N", "cargo"].map((h, t) => ({ label: `airport ${h}`, kind: "airport", tier: t })),
+      ...[0, 1, 2].map((t) => ({ label: `rail hub tier ${t}`, kind: "railhub", tier: t })),
       ...["cart", "boat", "rail", "plane", "barrel"].map((mk) => ({ label: `marker ${mk}`, kind: "marker", mk })),
     ] },
   ];
@@ -623,6 +625,9 @@ function renderSites() {
         } else if (it.kind === "airport") {
           px2 = SITE_RULES.airport.size(it.tier, Rpx);
           drawAirport(ctx, 0, 0, px2 / s, { tier: it.tier });
+        } else if (it.kind === "railhub") {
+          px2 = SITE_RULES.railhub.size(it.tier, Rpx);
+          drawRailHub(ctx, 0, 0, px2 / s, { tier: it.tier });
         } else {
           ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
           drawTradeMarker(ctx, it.mk, px, py, 16, MODE_STYLE[{ cart: "truck", boat: "water", rail: "rail", plane: "air", barrel: "pipeline" }[it.mk]].color);

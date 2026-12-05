@@ -56,6 +56,7 @@ REQUIRED = [
 ]
 OPTIONAL = [
     "resources.json",
+    "poi.json",
     "infrastructure.json",
     "military.json",
     "wonders.json",

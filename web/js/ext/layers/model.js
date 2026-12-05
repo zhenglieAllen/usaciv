@@ -1,9 +1,9 @@
-// The map-art model: turns the optional map-layer files (infrastructure, military, wonders, trade) into what the layers
-// draw, once per data arrival, and decides where each site stands inside its hex so sites never sit on a city tile
-// or on each other.
+// The map-art model: turns the optional map-layer files (poi, infrastructure, military, wonders, trade) into what the
+// layers draw, once per data arrival, and decides where each site stands inside its hex so sites never sit on a city
+// tile or on each other.
 //
 //   createModel(w) → model; model.setData(name, data) (re-runs the placement); model.version (bumps on change)
-//   model fields: net, ports, airports, installations, ranges (cell sets), parks (cell sets), wonders, routes, data
+//   model fields: net, ports, airports, railhubs, installations, ranges (cell sets), parks (cell sets), wonders, routes, data
 //   each site item: {kind, data, cell, x, y (km, where it is drawn), size(Rpx) → css px, minRpx, prio}
 //   visibleSites(model, layerId, Rpx) → items drawn at this zoom (decluttered, cached per zoom bucket)
 //   wonderMotif(wonder) → the sprite motif for a wonders.json row (WONDER_MOTIF_BY_ID, else a generic one by kind)
@@ -11,6 +11,9 @@
 // Sites whose true hex is a city tile (or a big metro's spill tile, or the hexes its banner covers) are drawn on the
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
+//
+// A record may carry its own display tier (`tier`): ChinaCiv computes the size of a port, an airport and a railway hub
+// from its own thresholds (pipeline/config/poi.json), and that tier wins over the US tonnage / FAA hub classes.
 import { prepareNetwork, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
 import { prepareCellSet, fortKind, isAirfieldName } from "../../render/art/sites.js";
 import { metroSpill } from "../../render/art/city.js";
@@ -55,7 +58,8 @@ const RING = ring(0.52), CITY_RING = ring(0.64);
 // Zoom rules (hex radius in css px) and sizes (css px), per site kind. Exported for the gallery and the docs.
 export const SITE_RULES = {
   port: {
-    minRpx: (p) => (p.rank <= 12 ? 10 : p.rank <= 50 ? 22 : 40),
+    // A port without a rank (no throughput figure) is drawn like the smallest ones.
+    minRpx: (p) => ((p.rank ?? 999) <= 12 ? 10 : (p.rank ?? 999) <= 50 ? 22 : 40),
     size: (tier, Rpx) => clamp(Rpx * [1.0, 0.86, 0.72][tier], 13, [66, 58, 50][tier]),
   },
   airport: {
@@ -70,26 +74,34 @@ export const SITE_RULES = {
     minRpx: () => 2.4,
     size: (rank, Rpx) => clamp(Rpx * 1.3, rank <= 5 ? 15 : 13, 88),
   },
+  railhub: {
+    minRpx: (tier) => [12, 16, 20][tier] ?? 20,
+    size: (tier, Rpx) => clamp(Rpx * [1.0, 0.86, 0.72][tier], 12, [60, 52, 46][tier]),
+  },
 };
 
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, ports: [], airports: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, ports: [], airports: [], railhubs: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
   m.setData = (name, data) => {
     m.data[name] = data || null;
-    if (name === "infrastructure") {
-      m.net = data ? prepareNetwork(w, data) : null;
+    if (name === "infrastructure" || name === "poi") {
+      m.net = name === "infrastructure" && data ? prepareNetwork(w, data) : null;
       m.ports = (data?.ports || []).filter(okCell(w)).map((p) => ({
-        kind: "port", data: p, cell: p.cell, tier: portTier(p), prio: 300 + (p.rank || 999),
+        kind: "port", data: p, cell: p.cell, tier: p.tier ?? portTier(p), prio: 300 + (p.rank || 999),
         minRpx: SITE_RULES.port.minRpx(p), pref: waterAngle(w, p),
       }));
       m.airports = (data?.airports || []).filter(okCell(w)).map((a, k) => {
-        const tier = airportTier(a);
+        const tier = a.tier ?? airportTier(a);
         return { kind: "airport", data: a, cell: a.cell, tier, prio: 400 + tier * 1000 + k, minRpx: SITE_RULES.airport.minRpx(tier), pref: towards(w, a, 30) };
+      });
+      m.railhubs = (data?.railhubs || []).filter(okCell(w)).map((r, k) => {
+        const tier = r.tier ?? 2;
+        return { kind: "railhub", data: r, cell: r.cell, tier, prio: 500 + k, minRpx: SITE_RULES.railhub.minRpx(tier), pref: towards(w, r, 90) };
       });
     } else if (name === "military") {
       m.installations = (data?.installations || []).filter(okCell(w)).map((f, k) => ({
@@ -213,7 +225,7 @@ function chooseCell(m, it, blocked, load) {
 function place(m) {
   const { grid } = m.w;
   const R = grid.R;
-  const all = [...m.wonders, ...m.installations, ...m.ports, ...m.airports].sort((a, b) => a.prio - b.prio);
+  const all = [...m.wonders, ...m.installations, ...m.ports, ...m.airports, ...m.railhubs].sort((a, b) => a.prio - b.prio);
   const res = m.w.resources?.byCell;
   const blocked = blockedCells(m.w);
   const load = new Map(); // drawCell → sites so far
@@ -258,6 +270,7 @@ export function siteSize(it, Rpx) {
   if (it.kind === "port") return k * SITE_RULES.port.size(it.tier, Rpx);
   if (it.kind === "airport") return k * SITE_RULES.airport.size(it.tier, Rpx);
   if (it.kind === "fort") return k * SITE_RULES.fort.size(it.tier, Rpx);
+  if (it.kind === "railhub") return k * SITE_RULES.railhub.size(it.tier, Rpx);
   return k * SITE_RULES.wonder.size(it.data.rank || 99, Rpx);
 }
 

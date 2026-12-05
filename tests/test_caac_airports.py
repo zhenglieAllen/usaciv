@@ -1,0 +1,277 @@
+"""民航局的机场附表：pipeline/sources/caac_airports.py。
+
+这一组测试守的是三件事：
+
+* **列是按表头找的，不是按位置猜的**——所以表里挪动一列，数字不能跟着错位；
+* **表里没有的数字就是 null**——破折号不是 0；
+* **每条记录都写清楚单位、年份、来源和链接**，而且枢纽名单是民航局自己公布的
+  那一份，不是我们挑的。
+
+真表（如果已经下载）再验一遍：读出来的机场名和吞吐量必须是表里写的。
+"""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from pipeline.core.paths import RAW
+from pipeline.sources.caac_airports import (
+    RANK_URL,
+    YEAR,
+    find_attachments,
+    parse_hub,
+    parse_rank,
+    records,
+)
+
+from make_xlsx_fixture import write_xlsx
+
+RANK_PATH = RAW / "caac_airports" / "airport_rank_2025.xlsx"
+HUB_PATH = RAW / "caac_airports" / "hub_airports_2025.xlsx"
+
+GROUP_ROW = ["机场", "旅客吞吐量（人次）", "", "", "", "货邮吞吐量（吨）", "", "", "", "起降架次（架次）", "", "", ""]
+RANK_HEADER = [
+    "", "名次", "本期完成", "上年同期", "比上年同期增减%",
+    "名次", "本期完成", "上年同期", "比上年同期增减%",
+    "名次", "本期完成", "上年同期", "比上年同期增减%",
+]
+HUB_GROUP_ROW = ["机场名称", "旅客吞吐量（人次）", "", "", "", "货邮吞吐量（吨）", "", "", "", "起降架次（架次）", "", "", ""]
+HUB_HEADER = [
+    "", "合计", "国内航线", "其中：港澳台地区航线", "国际航线",
+    "合计", "国内航线", "其中：港澳台地区航线", "国际航线",
+    "合计", "国内航线", "其中：港澳台地区航线", "国际航线",
+]
+
+
+def _rank_rows():
+    """The ranking table, shaped and numbered like the one the CAAC publishes."""
+    return [
+        ["2025年全国民用运输机场吞吐量排名"],
+        ["从2025-01-01到2025-12-31"],
+        GROUP_ROW,
+        RANK_HEADER,
+        ["合计", "", 1529045687, 1459517710, 4.8, "", 21864226.64, 20061909.472, 9.0, "", 12447526, 12400484, 0.4],
+        ["上海/浦东", 1, 84994548, 76787039, 10.7, 1, 4091940.932, 3778331.004, 8.3, 1, 557043, 528074, 5.5],
+        ["广州/白云", 2, 83582952, 76364767, 9.5, 2, 2439247.507, 2381901.057, 2.4, 2, 550512, 511972, 7.5],
+        ["黔东南/黎平", "", 120000, "", "", "", 300, "", "", "", 2000, "", ""],
+        ["注：铜仁德江机场、蚌埠滕湖机场已经颁证，尚未正式通航。"],
+    ]
+
+
+def _hub_rows():
+    """The hub-airport table, shaped and numbered like the one the CAAC publishes."""
+    return [
+        ["2025年全国枢纽机场分航线吞吐量"],
+        ["从2025-01-01到2025-12-31"],
+        HUB_GROUP_ROW,
+        HUB_HEADER,
+        ["枢纽机场合计", 1276563265, 1162512289, 20496926, 114050976, 19616560.894, 10381936.722, 875395.342, 9234624.17200001, 8684073, 7835928, 139585, 848145],
+        ["上海/浦东", 84994548, 52127314, 5131141, 32867234, 4091940.932, 771891.198, 412884.351, 3320049.734, 557043, 347291, 30868, 209752],
+        ["北京/首都", 70742712, 56084337, 2613314, 14658375, 1550926.209, 838766.531, 83624.654, 712159.678, 442046, 360812, 16855, 81234],
+    ]
+
+
+class TestParseRank(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = write_xlsx(Path(self.tmp.name) / "rank.xlsx", _rank_rows())
+        self.airports, self.total = parse_rank(str(self.path))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_airports_are_read(self):
+        names = [a["name"] for a in self.airports]
+        self.assertIn("上海/浦东", names)
+        self.assertIn("广州/白云", names)
+        self.assertIn("黔东南/黎平", names)
+
+    def test_the_name_is_split_into_city_and_airport(self):
+        a = next(x for x in self.airports if x["name"] == "上海/浦东")
+        self.assertEqual(a["city"], "上海")
+        self.assertEqual(a["airport"], "浦东")
+
+    def test_the_figures_are_read_by_their_own_header(self):
+        a = next(x for x in self.airports if x["name"] == "上海/浦东")
+        self.assertEqual(a["pax"], 84994548.0)
+        self.assertEqual(a["pax_rank"], 1.0)
+        self.assertEqual(a["pax_prev"], 76787039.0)
+        self.assertEqual(a["pax_change_pct"], 10.7)
+        self.assertEqual(a["cargo"], 4091940.932)
+        self.assertEqual(a["cargo_prev"], 3778331.004)
+        self.assertEqual(a["mov"], 557043.0)
+        self.assertEqual(a["mov_prev"], 528074.0)
+
+    def test_the_unit_is_the_one_the_table_states(self):
+        a = next(x for x in self.airports if x["name"] == "上海/浦东")
+        self.assertEqual(a["pax_unit"], "人次")
+        self.assertEqual(a["cargo_unit"], "吨")
+        self.assertEqual(a["mov_unit"], "架次")
+
+    def test_a_missing_figure_is_none_and_not_zero(self):
+        a = next(x for x in self.airports if x["name"] == "黔东南/黎平")
+        self.assertIsNone(a["pax_prev"])
+        self.assertIsNone(a["cargo_prev"])
+        self.assertIsNone(a["pax_change_pct"])
+
+    def test_the_national_total_is_kept_out_of_the_airports(self):
+        self.assertNotIn("合计", [a["name"] for a in self.airports])
+        self.assertTrue(self.total)
+
+    def test_the_note_at_the_foot_is_not_an_airport(self):
+        self.assertFalse(any(a["name"].startswith("注") for a in self.airports))
+
+
+class TestParseHub(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = write_xlsx(Path(self.tmp.name) / "hub.xlsx", _hub_rows())
+        self.hubs, self.total = parse_hub(str(self.path))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_hub_airports_are_read(self):
+        self.assertEqual([h["name"] for h in self.hubs], ["上海/浦东", "北京/首都"])
+
+    def test_the_total_row_is_not_an_airport(self):
+        # 枢纽机场合计 is the total of the table, not a hub.
+        self.assertNotIn("枢纽机场合计", [h["name"] for h in self.hubs])
+        self.assertTrue(self.total)
+
+    def test_the_split_by_line_is_kept(self):
+        h = self.hubs[0]
+        self.assertEqual(h["pax"], 84994548.0)          # 合计
+        self.assertEqual(h["pax_domestic"], 52127314.0)  # 国内航线
+        self.assertEqual(h["pax_hktw"], 5131141.0)       # 其中：港澳台地区航线
+        self.assertEqual(h["pax_international"], 32867234.0)  # 国际航线
+        self.assertEqual(h["cargo"], 4091940.932)
+        self.assertEqual(h["mov"], 557043.0)
+        self.assertEqual(h["mov_domestic"], 347291.0)
+
+    def test_the_hub_table_has_no_rank(self):
+        # The hub table has no 名次 column: the figure nobody published is null.
+        self.assertIsNone(self.hubs[0]["pax_rank"])
+
+
+class TestFindingTheAttachments(unittest.TestCase):
+    """附表的地址是从民航局那一页上读出来的——附件的文件名每次重发都会变。"""
+
+    HTML = (
+        '<p>附件：<a href="P020260226360830390937.xlsx">《2025年全国民用运输机场吞吐量排名》</a></p>'
+        '<p><a href="/XXGK/XXGK/TJSJ/202602/P020260226360830545167.xlsx">'
+        "《2025年全国枢纽机场分航线吞吐量》</a></p>"
+    )
+
+    def test_the_two_attachments_are_found(self):
+        rank, hub = find_attachments(self.HTML)
+        self.assertTrue(rank and rank.endswith(".xlsx"), rank)
+        self.assertTrue(hub and hub.endswith(".xlsx"), hub)
+        self.assertNotEqual(rank, hub)
+
+    def test_a_relative_link_becomes_an_absolute_url(self):
+        rank, hub = find_attachments(self.HTML)
+        self.assertTrue(rank.startswith("https://www.caac.gov.cn/"), rank)
+        self.assertTrue(hub.startswith("https://www.caac.gov.cn/"), hub)
+
+    def test_a_page_without_the_tables_yields_nothing(self):
+        self.assertEqual(find_attachments("<a href='report.html'>统计公报</a>"), (None, None))
+
+    def test_a_link_to_another_year_is_only_a_fallback(self):
+        html = (
+            '<a href="old.xlsx">《2024年全国民用运输机场吞吐量排名》</a>'
+            '<a href="new.xlsx">《2025年全国民用运输机场吞吐量排名》</a>'
+            '<a href="hub.xlsx">《2025年全国枢纽机场分航线吞吐量》</a>'
+        )
+        rank, hub = find_attachments(html)
+        self.assertTrue(rank.endswith("new.xlsx"), rank)
+        self.assertTrue(hub.endswith("hub.xlsx"), hub)
+
+
+class TestRecords(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        rank = write_xlsx(Path(self.tmp.name) / "rank.xlsx", _rank_rows())
+        hub = write_xlsx(Path(self.tmp.name) / "hub.xlsx", _hub_rows())
+        airports, _ = parse_rank(str(rank))
+        hubs, _ = parse_hub(str(hub))
+        self.records = records(airports, hubs)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_record_says_where_it_came_from(self):
+        rec = self.records["上海/浦东"]
+        pax = rec["passengers"]
+        self.assertEqual(pax["value"], 84994548.0)
+        self.assertEqual(pax["unit"], "人次")
+        self.assertEqual(pax["year"], YEAR)
+        self.assertEqual(pax["url"], RANK_URL)
+        self.assertIs(pax["verified"], True)
+        self.assertTrue(pax["source"].strip())
+
+    def test_last_year_is_a_different_year(self):
+        rec = self.records["上海/浦东"]
+        self.assertEqual(rec["passengers_prev"]["year"], YEAR - 1)
+        self.assertEqual(rec["passengers_prev"]["value"], 76787039.0)
+
+    def test_the_hub_list_is_the_one_the_caac_publishes(self):
+        self.assertIs(self.records["上海/浦东"]["hub"], True)
+        self.assertIs(self.records["黔东南/黎平"]["hub"], False)
+
+    def test_a_missing_figure_stays_none(self):
+        rec = self.records["黔东南/黎平"]
+        self.assertIsNone(rec["passengers_prev"]["value"])
+
+    def test_a_hub_airport_carries_its_split_by_route(self):
+        rec = self.records["上海/浦东"]
+        self.assertEqual(rec["passengers_domestic"]["value"], 52127314.0)
+        self.assertEqual(rec["passengers_hktw"]["value"], 5131141.0)
+        self.assertEqual(rec["passengers_international"]["value"], 32867234.0)
+        self.assertEqual(rec["passengers_domestic"]["year"], YEAR)
+        self.assertTrue(rec["passengers_domestic"]["url"].startswith("http"))
+
+    def test_an_airport_that_is_not_a_hub_has_no_split(self):
+        self.assertNotIn("passengers_domestic", self.records["黔东南/黎平"])
+
+
+@unittest.skipUnless(RANK_PATH.exists() and HUB_PATH.exists(), "还没有下载民航局的机场附表")
+class TestTheRealTables(unittest.TestCase):
+    """真表：读出来的名字和数字必须是表里写的。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.airports, cls.total = parse_rank(str(RANK_PATH))
+        cls.hubs, cls.hub_total = parse_hub(str(HUB_PATH))
+
+    def test_the_ranking_table_covers_the_country(self):
+        self.assertGreater(len(self.airports), 200)
+        names = {a["name"] for a in self.airports}
+        for expected in ("上海/浦东", "北京/首都", "广州/白云", "成都/天府"):
+            self.assertIn(expected, names)
+
+    def test_the_table_states_a_national_total(self):
+        self.assertTrue(self.total)
+
+    def test_the_hub_table_lists_the_hub_airports(self):
+        self.assertGreater(len(self.hubs), 30)
+        names = {h["name"] for h in self.hubs}
+        for expected in ("上海/浦东", "北京/首都", "广州/白云"):
+            self.assertIn(expected, names)
+
+    def test_the_largest_airport_is_the_one_the_table_ranks_first(self):
+        by_pax = sorted((a for a in self.airports if a.get("pax")), key=lambda a: -a["pax"])
+        self.assertEqual(by_pax[0]["name"], "上海/浦东")
+        self.assertEqual(by_pax[0]["pax_rank"], 1.0)
+
+    def test_every_airport_has_a_city_and_an_airport(self):
+        for a in self.airports:
+            self.assertTrue(a["city"], f"{a['name']} 没有城市名")
+            self.assertTrue(a["airport"], f"{a['name']} 没有机场名")
+
+
+if __name__ == "__main__":
+    unittest.main()

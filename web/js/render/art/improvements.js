@@ -478,6 +478,87 @@ function paintAirport(g, upx, tier) {
   if (tier <= 1 || tier === 4) plane(g, upx, 0.55, -0.35, tier === 0 ? 0.48 : 0.4, 0.55, tier === 4 ? "#d9dee6" : "#f4f1ea");
 }
 
+// --- railway hubs -----------------------------------------------------------------------------------------------------
+
+/**
+ * A railway station: a track with sleepers, a station building with a tiled roof and — for the biggest hubs — a clock
+ * tower. Painted upright, in the style of the harbour and the airfield.
+ */
+export function drawRailHub(ctx, x, y, size, { tier = 2 } = {}) {
+  stamp(ctx, `imp:rail:${tier}`, x, y, size, BOX, (g, upx) => paintRailHub(g, upx, tier));
+}
+
+function paintRailHub(g, upx, tier) {
+  shadow(g, 0.72, 1.02, 0.24, 0.26);
+  // ballast bed
+  g.fillStyle = "#7d7161";
+  g.beginPath();
+  g.rect(-1.16, 0.4, 2.32, 0.34);
+  g.fill();
+  // sleepers
+  g.strokeStyle = "rgba(58,42,28,.85)";
+  g.lineWidth = Math.max(0.9 / upx, 0.05);
+  g.beginPath();
+  for (let k = -1.05; k <= 1.1; k += 0.22) { g.moveTo(k, 0.38); g.lineTo(k, 0.76); }
+  g.stroke();
+  // rails
+  g.strokeStyle = "#3a3630";
+  g.lineWidth = Math.max(1.2 / upx, 0.07);
+  g.beginPath();
+  g.moveTo(-1.16, 0.49); g.lineTo(1.16, 0.49);
+  g.moveTo(-1.16, 0.65); g.lineTo(1.16, 0.65);
+  g.stroke();
+  g.strokeStyle = "rgba(214,218,226,.6)";
+  g.lineWidth = Math.max(0.5 / upx, 0.03);
+  g.beginPath();
+  g.moveTo(-1.16, 0.475); g.lineTo(1.16, 0.475);
+  g.stroke();
+  // station building
+  g.fillStyle = "#e3dbc9";
+  g.beginPath();
+  g.rect(-0.78, -0.28, 1.56, 0.68);
+  g.fill();
+  inkStroke(g, upx, 1);
+  // tiled roof
+  g.fillStyle = tier === 0 ? "#8c3f34" : tier === 1 ? "#7d4a3a" : "#6b5647";
+  g.beginPath();
+  g.moveTo(-0.95, -0.28); g.lineTo(0, -0.82); g.lineTo(0.95, -0.28);
+  g.closePath();
+  g.fill();
+  inkStroke(g, upx, 1);
+  // windows and door
+  g.fillStyle = "#48627a";
+  for (const wx of [-0.55, -0.16, 0.23]) {
+    g.beginPath();
+    g.rect(wx, -0.14, 0.26, 0.26);
+    g.fill();
+  }
+  g.fillStyle = "#5c4433";
+  g.beginPath();
+  g.rect(0.56, -0.12, 0.18, 0.52);
+  g.fill();
+  inkStroke(g, upx, 0.9);
+  // clock tower for the biggest hubs
+  if (tier === 0) {
+    g.fillStyle = "#e3dbc9";
+    g.beginPath();
+    g.rect(-0.16, -1.06, 0.32, 0.3);
+    g.fill();
+    inkStroke(g, upx, 1);
+    g.fillStyle = "#f6f2e6";
+    g.beginPath();
+    g.arc(0, -0.92, 0.1, 0, Math.PI * 2);
+    g.fill();
+    inkStroke(g, upx, 0.9);
+    g.strokeStyle = "#3a3630";
+    g.lineWidth = Math.max(0.7 / upx, 0.04);
+    g.beginPath();
+    g.moveTo(0, -0.92); g.lineTo(0, -0.99);
+    g.moveTo(0, -0.92); g.lineTo(0.06, -0.9);
+    g.stroke();
+  }
+}
+
 // --- trade routes ---------------------------------------------------------------------------------------------------
 
 /** Per FAF mode: line colour (saturated, to read on any terrain over a parchment halo), dash pattern (in line widths;

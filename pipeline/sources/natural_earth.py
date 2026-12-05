@@ -42,15 +42,32 @@ def _download_any(source: Source, name: str, rel_path: str, force: bool = False)
 
     The mirrors serve the same pinned release, so the content is identical; only
     the URL recorded in the manifest differs.
+
+    `expect_binary` matters here: a mirror that is rate-limiting answers with a
+    200 and an HTML page, and that page must not be cached as if it were data.
     """
     last = None
     for base in BASES:
         try:
-            return source.download(f"{base}/{name}.geojson", rel_path, force=force)
+            return source.download(f"{base}/{name}.geojson", rel_path, force=force, expect_binary=True)
         except Exception as exc:  # unreachable host, refused connection, HTTP error
             last = exc
             print(f"      mirror unavailable ({base}): {exc}")
     raise last
+
+
+def _is_geojson(path) -> bool:
+    """True if the cached file starts like a GeoJSON document.
+
+    A mirror that rate-limits answers 200 with an HTML page; such a file must
+    never be read as data, so it is discarded and fetched again.
+    """
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(64)
+    except OSError:
+        return False
+    return head.lstrip()[:1] == b"{"
 
 
 class NaturalEarth(Source):
@@ -137,9 +154,22 @@ class NaturalEarthRoads(Source):
 
     def fetch(self, force=False):
         for name in self.FILES:
-            _download_any(self, name, self._path(name), force=force)
+            rel = self._path(name)
+            cached = self.raw_dir / rel
+            if cached.exists() and not _is_geojson(cached):
+                print(f"    ! {rel} is not GeoJSON (a mirror's error page?) — discarded, fetching again")
+                self.discard(rel)
+            _download_any(self, name, rel, force=force)
 
     def process(self):
+        for name in self.FILES:
+            path = self.raw_dir / self._path(name)
+            if path.exists() and not _is_geojson(path):
+                self.discard(self._path(name))
+                raise RuntimeError(
+                    f"{path} is not a GeoJSON file (a mirror's error page) — it was discarded; "
+                    "run: python3 -m pipeline fetch natural_earth_roads"
+                )
         roads, rail, types = [], [], {}
         for f in load_geojson(self.raw_dir / self._path("ne_10m_roads")):
             p = f["properties"]

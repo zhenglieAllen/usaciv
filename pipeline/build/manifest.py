@@ -3,7 +3,7 @@
 前端只请求 manifest 里列出的文件：没有的文件一个都不会去要，
 所以控制台里不会出现 404，也不会出现一个点了没反应的图层开关。
 
-可选文件（infrastructure / military / wonders / trade / counties / resources）
+可选文件（poi / infrastructure / military / wonders / trade / counties / resources）
 都是按需才有的：中国的地图目前没有军事基地、世界奇迹、美国县级统计这些图层，
 manifest 就不会列它们——列出来等于告诉前端去请求一个不存在的文件。
 """
@@ -16,7 +16,7 @@ from ..core.paths import WEB_DATA
 from ..core.store import write_web
 
 # 前端可能按需请求的可选文件
-OPTIONAL = ["infrastructure", "military", "wonders", "trade", "counties", "resources"]
+OPTIONAL = ["poi", "infrastructure", "military", "wonders", "trade", "counties", "resources"]
 
 REQUIRES = []
 PRODUCES = ["manifest.json"]

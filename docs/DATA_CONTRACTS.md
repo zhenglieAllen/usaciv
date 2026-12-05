@@ -520,6 +520,55 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
   port's may be on water). `county`/`cbsa` come from that cell's centre county (OMB delineation, cities.json ids only).
   Tons and pounds are as published (short tons, landed lbs).
 
+### poi.json (eager)
+
+ChinaCiv's three point layers: **ports, airports and railway hubs**. Built by `pipeline/build/poi.py` from
+`mot_ports` (交通运输部《2024年12月港口货物、集装箱吞吐量》), `caac_airports` (中国民用航空局《2025年全国民用运输机场
+吞吐量排名》《2025年全国枢纽机场分航线吞吐量》) and `wikidata_poi` (Wikidata: Chinese names, coordinates, IATA codes,
+connecting lines). The front end reads it as the `hubs` layer of `web/js/ext/layers/`.
+
+```jsonc
+{
+  "schema": "chinaciv-poi/1",
+  "lang": "zh",
+  "ports": [{"id": "大连", "name": "大连港", "table_name": "大连", "type": "coastal|inland", "qualifier": "沿海|null",
+             "rank": 3, "tier": 0,                       // tier = display size, from pipeline/config/poi.json
+             "cell": 9123, "x": …, "y": …,              // map position (km) and its hex
+             "state": "辽", "province": "辽宁省", "prefecture": "210200", "county": "210202", "county_name": "…",
+             "location": "wikidata|city_centroid|null", // where the position came from
+             "location_note": "…", "wikidata": "Q123", "lonlat": [121.6, 38.9],
+             "metrics": {"port_throughput": {"value": 31930, "unit": "万吨", "year": 2024, "source": "…", "url": "…", "verified": true},
+                         "port_foreign": {…}, "port_container": {…}}}],   // sorted by rank
+  "airports": [{"id": "上海/浦东", "name": "上海浦东国际机场", "short": "浦东", "city": "上海", "hub": true,
+                "tier": 0, "iata": "PVG", "passengers_rank": 1, "cell": …, "x": …, "y": …, "state": "沪",
+                "province": "上海市", "location": "wikidata", "lonlat": [121.8, 31.14],
+                "metrics": {"passengers": {…}, "passengers_prev": {…}, "cargo_tons": {…}, "movements": {…}}}],  // sorted by passengers
+  "railhubs": [{"id": "Q123", "name": "北京站", "type": "railhub", "tier": 0, "line_count": 8,
+                "lines": ["京沪线", "京广线"], "cell": …, "x": …, "y": …, "location": "wikidata",
+                "metrics": {"rail_lines": {"value": 8, "unit": "条", "year": 2026, "source": "Wikidata（P81）", "url": "…"}}}],
+  "notes": {…},     // the thresholds in words, quotable in the tooltip
+  "rules": {"ports": "…", "airports": "…", "railhub": "…"}
+}
+```
+
+* **The figures** are the published ones, each with its unit, its statistical year and its source: a port's cargo,
+  foreign cargo and containers (交通运输部, 2024, 万吨 / 万TEU); an airport's passengers, freight and movements
+  (民航局, 2025, 人次 / 吨 / 架次, with the previous year alongside); a station's connecting lines (Wikidata, 条).
+  A figure the table does not state is `null`, never 0.
+* **A Wikidata statement carries no statistical year**, so the year of a rail hub's line count is the year the
+  snapshot was read (`wikidata_poi.retrieved`, recorded in the interim file and named in the metric's source).
+* **`tier` is this project's display rank**, not an official class: ports by cargo (≥20 000 万吨 / ≥5 000 万吨 /
+  below), airports by 2025 passengers (≥30 M / ≥5 M / ≥500 k / below), stations by connecting lines. The thresholds
+  live in `pipeline/config/poi.json`; the tooltip says which rule applies. The CAAC's own hub list is a separate
+  fact (`hub`), reported separately.
+* **`location` says how a place was placed**: `wikidata` (its Wikidata coordinates) or `city_centroid` (no item was
+  found, so the place is drawn at the centre of its city — approximate, and said so in the tooltip). A place with
+  neither keeps its figures and gets no coordinates: it is drawn nowhere and nothing is invented.
+* **`table_name`** is the name the 交通运输部 table prints (「南通(沿海)」), next to the
+  port's own name (「南通港」) — the two are not the same string, and both are kept.
+* **`cell`** is the Chinese land cell at the point (the nearest one within three rings if the point is at sea);
+  `x`/`y` stay the true position.
+
 ### trade.json (eager)
 
 Freight "trade routes" between FAF5 zones (`faf5`), domestic flows only (`trade_type` 1), newest FAF year. Built by

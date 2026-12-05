@@ -703,6 +703,7 @@ def build() -> None:
             "owner": owner,
             "prefecture": prefecture,
             "pref_samples": pref_samples,
+            "county": county,
             "provinces": [p["code"] for p in provinces],
             "prefectures": [p["code"] for p in prefectures],
             "counties": [c["code"] for c in counties],

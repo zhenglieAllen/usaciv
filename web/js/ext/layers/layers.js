@@ -7,7 +7,7 @@
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
-import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
+import { drawRoads, drawRail, drawPort, drawAirport, drawRailHub, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
@@ -32,6 +32,8 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   // A site moved off its city tile says so under its tooltip (the numbers are always the true site's).
   const moved = (it, html) => {
     if (!html || !it.nudged || typeof html !== "string") return html;
+    const note = tips.movedNote?.(it, m);
+    if (note) return `${html}<br><span class="muted">${note}</span>`;
     const city = m.w.cityByCell.get(it.cell);
     const where = city ? `${esc(city.name)}'s city hex` : "a city hex";
     return `${html}<br><span class="muted">Drawn on the next hex so it stays visible; its true location falls in ${where}.</span>`;
@@ -86,18 +88,19 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   };
   const hubs = {
     id: "hubs", z: 65, minRpx: 10,
-    visible: () => !!on.hubs && (m.ports.length > 0 || m.airports.length > 0),
+    visible: () => !!on.hubs && (m.ports.length > 0 || m.airports.length > 0 || m.railhubs.length > 0),
     sig: ver,
-    list: (Rpx) => visibleSites(m, "hubs", [...m.ports, ...m.airports], Rpx),
+    list: (Rpx) => visibleSites(m, "hubs", [...m.ports, ...m.airports, ...m.railhubs], Rpx),
     draw(ctx, vp, w, o) {
       drawSites(ctx, vp, o, hubs.list(o.Rpx), (it, size) => {
         if (it.kind === "port") drawPort(ctx, it.x, it.y, size, { tier: it.tier, type: it.data.type });
-        else drawAirport(ctx, it.x, it.y, size, { tier: it.tier });
+        else if (it.kind === "airport") drawAirport(ctx, it.x, it.y, size, { tier: it.tier });
+        else drawRailHub(ctx, it.x, it.y, size, { tier: it.tier });
       });
     },
     warm(ctx, vp, w, o) { hubs.draw(ctx, vp, w, o); },
     hit: (x, y, Rpx) => hitSites(hubs.list(Rpx), x, y, Rpx, grid()),
-    tooltip: (it) => moved(it, (it.kind === "port" ? tips.port?.(it.data, m) : tips.airport?.(it.data, m)) ?? null),
+    tooltip: (it) => moved(it, (it.kind === "port" ? tips.port?.(it.data, m) : it.kind === "airport" ? tips.airport?.(it.data, m) : tips.railhub?.(it.data, m)) ?? null),
   };
   const forts = {
     id: "forts", z: 66, minRpx: 8,
