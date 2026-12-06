@@ -10,6 +10,10 @@ domain), cropped to the China map window and filtered to China:
 * `ne_50m_rivers_lake_centerlines` → the rivers (长江, 黄河, 珠江, 松花江 …).
 * `ne_10m_roads` / `ne_10m_railroads` → the transport network.
 
+The 1:50m layers come as GeoJSON from a pinned GitHub release; the 1:10m
+transport layers come as **shapefiles** from Natural Earth's own CDN, because
+that is where the publisher serves them (see `NaturalEarthRoads`).
+
 Note on the transport layers: Natural Earth's 1:10m roads and railroads carry
 historic alignments and are sparse over China (they follow the OpenStreetMap
 extract of a few years ago). They are drawn as map art, never as statistics —
@@ -20,6 +24,7 @@ DATA_SOURCE_PLAN.md.
 from __future__ import annotations
 
 from ..core.geo import bbox_intersects, geojson_lines, geojson_rings, load_geojson
+from ..core.shapefile import read_features
 from ..core.source import Source, SourceInfo
 
 # Pinned to a release tag so the content (and sha256) cannot change under the same URL.
@@ -27,9 +32,15 @@ TAG = "v5.1.2"
 #: Mirrors of the same release, tried in order. raw.githubusercontent.com refuses
 #: connections from some networks (it resets the TLS handshake), so a CDN mirror of
 #: the very same tag is tried first; the manifest records the URL actually used.
+#:
+#: 三个镜像各有各的脾气（本网络实测）：jsdelivr 会被限流——回 200，正文却是
+#: "429 Too Many Requests"，读的时候认得出来并丢掉重取；raw.githubusercontent.com
+#: 直接断开；gh-proxy.com 是 raw.githubusercontent.com 的转发代理，能拿到同一份内容，
+#: 只是慢。三个都失败才报错。
 BASES = [
     f"https://fastly.jsdelivr.net/gh/nvkelso/natural-earth-vector@{TAG}/geojson",
     f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{TAG}/geojson",
+    f"https://gh-proxy.com/https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{TAG}/geojson",
 ]
 # lon/lat window around China and the map margin.
 BBOX = (73.0, 18.0, 135.0, 54.0)
@@ -54,20 +65,6 @@ def _download_any(source: Source, name: str, rel_path: str, force: bool = False)
             last = exc
             print(f"      mirror unavailable ({base}): {exc}")
     raise last
-
-
-def _is_geojson(path) -> bool:
-    """True if the cached file starts like a GeoJSON document.
-
-    A mirror that rate-limits answers 200 with an HTML page; such a file must
-    never be read as data, so it is discarded and fetched again.
-    """
-    try:
-        with open(path, "rb") as fh:
-            head = fh.read(64)
-    except OSError:
-        return False
-    return head.lstrip()[:1] == b"{"
 
 
 class NaturalEarth(Source):
@@ -133,6 +130,26 @@ class NaturalEarthRoads(Source):
 
     A separate source from the 1:50m set so the map's land and water (which the
     `world` builder reads) do not depend on these two large files.
+
+    Where the files come from
+    -------------------------
+    The official Natural Earth CDN (`naciscdn.org`) serves these layers as
+    **shapefiles** (a zip with .shp/.dbf/.shx/.prj), not as GeoJSON; the
+    GeoJSON copies live in a GitHub repository whose mirrors are rate-limited
+    from some networks. So the shapefile is what this source reads, with a
+    reader of our own (`pipeline/core/shapefile.py`).
+
+    What the data does and does not have
+    -------------------------------------
+    This is **map art, not statistics**: the alignments come from an OSM extract
+    of a few years ago, carry no traffic, owner or route number, and the network
+    is much sparser than reality. In the China window Natural Earth gives us
+    **geometry only** — the road layer has no names and no country codes for
+    Asia, and the railroad layer has no name field at all. So the map draws
+    *where lines run*, and says so; it does not claim which expressway this is.
+
+    Filtering: the `continent` field (Asia) plus the map window, then the
+    builder clips what is left to Chinese ground.
     """
 
     info = SourceInfo(
@@ -141,65 +158,86 @@ class NaturalEarthRoads(Source):
         publisher="Natural Earth",
         homepage="https://www.naturalearthdata.com/",
         license="Public domain",
-        description="China's major roads and railroads as 1:10m line work. Shown as map art (roads and rail "
-        "between hex centres), not as statistics: the alignments are historic, carry no traffic or owner data, "
-        f"and the network is much sparser than reality. Files are pinned to the release {TAG}.",
+        description="中国窗口内的主要道路与铁路（1:10m 线要素），作为地图艺术绘制（格与格之间的连线），"
+        "不是统计口径：线位是历史的、没有交通量与权属信息，网络也比现实稀疏得多。"
+        "取自 Natural Earth 官方 CDN 的 shapefile；在中国窗口内 Natural Earth 只给几何，"
+        "没有道路名称与国别代码，铁路层甚至没有名称字段——所以图上只画「线在哪里」，"
+        "不声称这是哪条高速。",
         used_for=["地图上的高速与国道", "地图上的铁路"],
     )
 
-    FILES = ["ne_10m_roads", "ne_10m_railroads"]
+    #: 官方 CDN 上的 zip（shapefile）。
+    BASE = "https://naciscdn.org/naturalearth/10m/cultural"
+    FILES = {"roads": "ne_10m_roads", "rail": "ne_10m_railroads"}
 
-    def _path(self, name):
-        return f"{TAG}/{name}.geojson"
+    def _zip_path(self, stem):
+        return f"10m/{stem}.zip"
 
     def fetch(self, force=False):
-        for name in self.FILES:
-            rel = self._path(name)
-            cached = self.raw_dir / rel
-            if cached.exists() and not _is_geojson(cached):
-                print(f"    ! {rel} is not GeoJSON (a mirror's error page?) — discarded, fetching again")
-                self.discard(rel)
-            _download_any(self, name, rel, force=force)
+        # 旧的 GeoJSON 缓存（jsdelivr 限流时抓到的是 "429 Too Many Requests" 正文）不再用，丢掉。
+        for stem in self.FILES.values():
+            self.discard(f"{TAG}/{stem}.geojson")
+        for stem in self.FILES.values():
+            self.download(
+                f"{self.BASE}/{stem}.zip",
+                self._zip_path(stem),
+                force=force,
+                expect_binary=True,
+            )
+
+    def _features(self, stem):
+        """zip 里的 shapefile → 要素列表（几何 + 属性）。"""
+        import zipfile
+
+        path = self.raw_dir / self._zip_path(stem)
+        with zipfile.ZipFile(path) as zf:
+            return read_features(zf.read(f"{stem}.shp"), zf.read(f"{stem}.dbf"))
+
+    def _version(self):
+        """zip 里的 VERSION.txt —— 这两层要素自己的版本号。"""
+        import zipfile
+
+        path = self.raw_dir / self._zip_path(self.FILES["roads"])
+        if not path.exists():
+            return None
+        with zipfile.ZipFile(path) as zf:
+            name = f"{self.FILES['roads']}.VERSION.txt"
+            if name not in zf.namelist():
+                return None
+            return zf.read(name).decode("latin-1").strip()
 
     def process(self):
-        for name in self.FILES:
-            path = self.raw_dir / self._path(name)
-            if path.exists() and not _is_geojson(path):
-                self.discard(self._path(name))
-                raise RuntimeError(
-                    f"{path} is not a GeoJSON file (a mirror's error page) — it was discarded; "
-                    "run: python3 -m pipeline fetch natural_earth_roads"
-                )
         roads, rail, types = [], [], {}
-        for f in load_geojson(self.raw_dir / self._path("ne_10m_roads")):
+        for f in self._features(self.FILES["roads"]):
             p = f["properties"]
-            if p.get("sov_a3") != CHN or p.get("featurecla") == "Ferry":
+            if p.get("continent") != "Asia" or p.get("featurecla") == "Ferry":
                 continue
             types[p.get("type")] = types.get(p.get("type"), 0) + 1
-            if p.get("type") == "Ferry Route":
-                continue
-            lines = [ln for ln in geojson_lines(f["geometry"]) if bbox_intersects(ln, BBOX)]
+            lines = [ln for ln in f["geometry"]["coordinates"] if bbox_intersects(ln, BBOX)]
             if not lines:
                 continue
             roads.append({
                 "level": p.get("level") or None,
                 "type": p.get("type") or None,
                 "name": (str(p.get("name")).strip() or None) if p.get("name") not in (None, "") else None,
-                "expressway": 1 if p.get("expressway") == 1 else 0,
+                "expressway": 1 if p.get("expressway") else 0,
                 "scalerank": p.get("scalerank"),
                 "lines": [[(round(x, 4), round(y, 4)) for x, y in ln] for ln in lines],
             })
-        for f in load_geojson(self.raw_dir / self._path("ne_10m_railroads")):
+        for f in self._features(self.FILES["rail"]):
             p = f["properties"]
-            # No country field: the bbox keeps neighbouring lines too; the builder clips to Chinese land.
-            lines = [ln for ln in geojson_lines(f["geometry"]) if bbox_intersects(ln, BBOX)]
+            if p.get("continent") != "Asia" or p.get("featurecla") == "Railroad ferry":
+                continue
+            lines = [ln for ln in f["geometry"]["coordinates"] if bbox_intersects(ln, BBOX)]
             if lines:
                 rail.append({"scalerank": p.get("scalerank"), "category": p.get("category"),
                              "lines": [[(round(x, 4), round(y, 4)) for x, y in ln] for ln in lines]})
-        print(f"    {len(roads)} Chinese road features ({types}), {len(rail)} rail features in the map window")
+        version = self._version()
+        vintage = f"Natural Earth 1:10m (v{version})" if version else "Natural Earth 1:10m"
+        print(f"    {len(roads)} road features in the window ({types}), {len(rail)} rail features")
         return {
-            "vintage": f"Natural Earth {TAG} (1:10m)",
-            "_files": [self._path(n) for n in self.FILES],
+            "vintage": vintage,
+            "_files": [self._zip_path(s) for s in self.FILES.values()],
             "roads": roads,
             "rail": rail,
         }

@@ -479,6 +479,40 @@ Districts (fixed ids, in this order; NAICS 2022):
 
 ### infrastructure.json (eager)
 
+**China 版（当前实现）**：只有**道路与铁路**；港口、机场、铁路枢纽在**另一个文件**
+`poi.json`（见上面那节）。中国版由 `pipeline/build/infrastructure.py` 从
+`natural_earth_roads`（Natural Earth 1:10m，官方 CDN 的 shapefile，5.0.0）生成，
+约 87 kB：
+
+```jsonc
+{
+  "schema": "chinaciv-infrastructure/1",
+  "lang": "zh",
+  "vintage": {"roads": "Natural Earth 1:10m (v5.0.0)", "rail": "Natural Earth 1:10m (v5.0.0)"},
+  "sources": ["natural_earth_roads"],
+  "rules": {"roads": "…", "rail": "…", "sampling": "…"},   // 分级与取样规则，UI 可以引用
+  "road_classes": [{"id": "expressway", "name": "高速公路"}, {"id": "other", "name": "国道与其他道路"}],
+  "rail_tiers": [{"id": "main", "name": "干线铁路"}, {"id": "secondary", "name": "支线铁路"}],
+  "roads": [[1181, 1182, 1], …],   // [格子 a, 格子 b, 等级下标]；a < b，相邻格对，同一对只出现一次
+  "rail": [[1483, 1484, 1], …]     // [格子 a, 格子 b, 干线/支线下标]
+}
+```
+
+* **只有几何，没有名字**：Natural Earth 在中国境内不给道路名称与国别代码，铁路层连
+  `name` 字段都没有。图上画的是「线在哪里」，不是「哪一条高速」——提示框与年鉴都这么写。
+* 折线每 4 公里取一个样点；只擦到**格角**的样点丢掉（否则沿着格子边界走的路会在两排格子
+  之间来回跳）；样点落在网格外或他国国土上时线在此断开。
+* 每一对格子只出现一次，**取最好的等级**（高速不会同时又算成一般道路）。
+* 一端必须是中国陆地（`owner >= 0`），两端都不能是他国国土（`owner == -2`）；跨水的连线保留。
+* `roads` 的等级：0 = 高速（Natural Earth 标了 `expressway`），1 = 其余。
+  `rail` 的等级：0 = 干线（`scalerank ≤ 6`），1 = 支线。
+* 前端把它读成「道路」「铁路」两个静态图层（`web/js/ext/layers/`），只有
+  `data/manifest.json` 的 `optional` 列出了这个文件，开关才会出现。
+  **路网只归这个文件所有**：`poi.json` 到达时不得把路网清掉（`tests/js/layers-model.test.js` 守着这条）。
+
+<details>
+<summary>美版契约（参考，本项目未使用）</summary>
+
 Tile improvements: roads and rail rasterised onto hex links (no polylines), plus ports and airports as sites. Built by
 `pipeline/build/infrastructure.py` from `natural_earth_roads` (NE 1:10m roads + railroads, pinned v5.1.2), `usace_ports`
 and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
@@ -519,6 +553,8 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
 * A site's `cell` is the US land cell at its point, else the nearest within 2 hexes; `x`/`y` stay the true position (a
   port's may be on water). `county`/`cbsa` come from that cell's centre county (OMB delineation, cities.json ids only).
   Tons and pounds are as published (short tons, landed lbs).
+
+</details>
 
 ### poi.json (eager)
 

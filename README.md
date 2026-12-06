@@ -50,8 +50,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 324 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
-node --test tests/js/*.test.js           # 68 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 351 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 71 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
@@ -171,9 +171,9 @@ chinaciv/
 │   │       └── advisors/cn/ 九位顾问的视图与数据层
 │   └── data/                构建产物（JSON，浏览器唯一的数据入口）
 ├── pipeline/                数据管线（Python 标准库）
-│   ├── core/                网格、投影、单位换算、下载缓存、特色规则引擎
-│   ├── sources/             数据源：行政区划、高程、自然地理、统计公报、格点人口、土地覆盖
-│   ├── build/               构建步骤：world → provinces → cities → lenses → nation
+│   ├── core/                网格、投影、单位换算、下载缓存、特色规则引擎、自写的格式解析器（PNG/TIFF/XLSX/PDF/Shapefile）
+│   ├── sources/             数据源：行政区划、高程、自然地理、统计公报、格点人口、土地覆盖、线要素
+│   ├── build/               构建步骤：world → provinces → cities → lenses → nation → infrastructure
 │   ├── config/              手写的数据与配置（统计数字、Civilization 映射、特色规则）
 │   └── check.py             数据质量检查
 ├── data/{raw,interim}/      下载缓存与中间产物（不进版本库）

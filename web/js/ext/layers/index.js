@@ -13,8 +13,8 @@ import { tips as usTips } from "./tips.js";
 import { tips as cnTips } from "./cn/tips.js";
 
 const TOGGLES = [
-  { id: "roads", file: "infrastructure", label: "道路", icon: "t-road", def: true, title: "主要公路（作为地图艺术绘制）", layers: ["roads"] },
-  { id: "rail", file: "infrastructure", label: "铁路", icon: "t-rail", def: true, title: "主要铁路线（作为地图艺术绘制）", layers: ["rail"] },
+  { id: "roads", file: "infrastructure", label: "道路", icon: "t-road", def: true, title: "主要公路（示意线位：Natural Earth 1:10m，中国境内无路名）", layers: ["roads"] },
+  { id: "rail", file: "infrastructure", label: "铁路", icon: "t-rail", def: true, title: "主要铁路线（示意线位：Natural Earth 1:10m）", layers: ["rail"] },
   { id: "hubs", file: "poi", label: "港口·机场·铁路枢纽", icon: "d-harbor", def: true, title: "港口、机场与铁路枢纽（按官方吞吐量分级）", layers: ["hubs"] },
   { id: "military", file: "military", label: "军事设施", icon: "m-army", def: true, title: "军事设施与限制区", layers: ["forts", "restricted", "plates"] },
   { id: "wonders", file: "wonders", label: "名胜", icon: "w-landmark", def: true, title: "名胜古迹与保护区", layers: ["wonders", "protected", "plates"] },

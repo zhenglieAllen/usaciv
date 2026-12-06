@@ -96,16 +96,35 @@ Phase 1 不绘制其岛礁。后续如需绘制，须单独作为「海域要素
 |---|---|
 | 名称 | Natural Earth 1:50m（国界、湖泊、河流）与 1:10m（道路、铁路） |
 | 发布方 | Natural Earth（公共领域） |
-| URL | `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_*.geojson` |
+| URL（1:50m） | `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_*.geojson` |
+| URL（1:10m 线要素） | `https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip`、`ne_10m_railroads.zip`（**官方 CDN 上的 shapefile**） |
 | 许可 | Public domain |
-| 数据版本 | **v5.1.2（按 tag 固定，URL 下的内容与 sha256 不会变）** |
-| 单位 | 经纬度 |
+| 数据版本 | 1:50m：**v5.1.2（按 tag 固定，URL 下的内容与 sha256 不会变）**；1:10m 线要素：**5.0.0（zip 内的 VERSION.txt）** |
+| 单位 | 经纬度（1:10m 的 .prj 是 `GCS_WGS_1984`，坐标本身就是度） |
 | 取得方式 | `pipeline/sources/natural_earth.py`，BBOX = (73°E, 18°N, 135°E, 54°N) |
 | 用途 | 邻国陆地（雾化）、湖泊、河流（长江/黄河/珠江…）、地图上的道路与铁路 |
 
 **重要限制**：Natural Earth 的 1:10m 道路与铁路**在中国境内稀疏且为历史走向**，
 既无车流量也无归属。**只能作为地图美术图层，绝不可作为交通统计**。
 交通统计另取交通运输部/民航局/港口年报（见 §7）。
+
+#### 2.3.1 线要素（道路、铁路）怎么拿到的
+
+1:10m 的两层要素，Natural Earth **官方 CDN（naciscdn.org）只给 shapefile**
+（zip 里是 .shp / .dbf / .shx / .prj）；GeoJSON 版本在 GitHub 上，而 GitHub 的
+几个镜像在本网络并不可靠（实测：jsdelivr 被限流，回 200 但正文是
+`429 Too Many Requests`；raw.githubusercontent.com 直接断开；gh-proxy 能通，
+但只有约 18 KB/s，一份 1:10m 路网要几十分钟）。
+所以本项目**从官方 CDN 取 shapefile**，并自写读取器
+（`pipeline/core/shapefile.py`，与 `pngread.py` / `tiff.py` / `xlsx.py` 同类）。
+
+筛选口径：按 `continent = Asia` + 地图窗口过滤，再由
+`pipeline/build/infrastructure.py` 裁到中国陆地（两端都要是中国陆地或水域，
+不得落在他国国土上）。
+
+**这一层数据在中国境内只有几何**：道路层没有名称、没有国别代码，铁路层连
+`name` 字段都没有。所以图上画的是「线在哪里」，**不声称这是哪一条高速**；
+分级只按 Natural Earth 自己的属性（道路 `expressway`，铁路 `scalerank`）。
 
 ---
 

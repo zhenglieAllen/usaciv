@@ -90,7 +90,10 @@ export function createModel(w) {
   m.setData = (name, data) => {
     m.data[name] = data || null;
     if (name === "infrastructure" || name === "poi") {
-      m.net = name === "infrastructure" && data ? prepareNetwork(w, data) : null;
+      // The network (roads and rail) lives in infrastructure.json only. poi.json carries the
+      // places; it must not clear a network that has already been loaded — the two files
+      // arrive in whatever order the network answers.
+      if (name === "infrastructure") m.net = data ? prepareNetwork(w, data) : null;
       m.ports = (data?.ports || []).filter(okCell(w)).map((p) => ({
         kind: "port", data: p, cell: p.cell, tier: p.tier ?? portTier(p), prio: 300 + (p.rank || 999),
         minRpx: SITE_RULES.port.minRpx(p), pref: waterAngle(w, p),
