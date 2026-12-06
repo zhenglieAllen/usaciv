@@ -89,15 +89,24 @@
     },
     "port_throughput": null,
     "airport_passengers": null,
-    "railway_km": null,
-    "hsr_km": null,
-    "road_km": {
-      "value": 22559.6,
+    "railway_km": {
+      "value": 1557,
       "unit": "公里",
       "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 22560,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 22559.6 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": {
       "value": 44.95,
@@ -251,9 +260,25 @@
       "note": "公报原文：港口货物吞吐量5.79亿吨，增长3.7%"
     },
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 1284,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 14964,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -409,9 +434,25 @@
       "verified": true,
       "note": "公报原文：机场旅客吞吐量1369.5万人，增长12.5%"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 8520,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 215171,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -551,16 +592,24 @@
       "verified": true,
       "note": "公报原文：民航旅客吞吐量2098.2万人次，增长14.7%"
     },
-    "railway_km": null,
-    "hsr_km": null,
-    "road_km": {
-      "value": 148000,
+    "railway_km": {
+      "value": 6548,
       "unit": "公里",
       "year": 2024,
-      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
-      "verified": true,
-      "note": "公报原文：年末公路通车里程14.8万公里，其中，高速公路6445.6公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 147657,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 148000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": {
       "value": 22.2,
@@ -717,9 +766,25 @@
       "verified": true,
       "note": "公报原文：表7 2024年各种运输方式完成旅客运输量 民航 1558.2万人，增长14.1%（官方页面表格以图片形式发布，表内数值取自该公报转载页 https://tjgb.hongheiku.com/sjtjgb/58092.html）"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 14285,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 222711,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -865,13 +930,13 @@
       "note": "公报原文：全年铁路、公路、水路和民航客运量分别完成…；水路客运量455万人次，增长14.1%；民航客运量1771万人次，增长11.7%。民航客运量即民航旅客运输量（机场旅客吞吐量）口径，与广东、四川等省同一口径。"
     },
     "railway_km": {
-      "value": 6405,
+      "value": 6915,
       "unit": "公里",
       "year": 2024,
-      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
-      "verified": true,
-      "note": "公报原文：年末铁路营业里程（不含地方铁路）6405公里，比上年末增加103公里。"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 6405 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2213,
@@ -882,7 +947,15 @@
       "verified": true,
       "note": "公报原文：其中，高速铁路2213公里，与上年末持平。"
     },
-    "road_km": null,
+    "road_km": {
+      "value": 132433,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -1012,23 +1085,23 @@
       "note": "公报原文：全年共保障运输起降航班14.44万架次，完成旅客吞吐量2066.47万人次。"
     },
     "railway_km": {
-      "value": 5047,
+      "value": 5181,
       "unit": "公里",
       "year": 2024,
-      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
-      "verified": true,
-      "note": "公报原文：年末全省铁路营业里程为5047公里。"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5047 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": null,
     "road_km": {
-      "value": 111500,
+      "value": 111474,
       "unit": "公里",
       "year": 2024,
-      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
-      "verified": true,
-      "note": "公报原文：公路总里程11.15万公里，等级公路总里程10.39万公里。"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 111500 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -1166,9 +1239,25 @@
       "verified": true,
       "note": "公报原文：全年主要运输方式共完成客运量5.4亿人次…水运278.1万人次，增长19.7%；民航2872.0万人次，增长13.7%。民航客运量即民航旅客运输量（机场旅客吞吐量）口径，与广东、四川等省同一口径。"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 7241,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 169309,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -1306,9 +1395,25 @@
       "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
       "verified": true
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 557,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 12998,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": null,
@@ -1440,12 +1545,13 @@
       "verified": true
     },
     "railway_km": {
-      "value": 4730.7,
+      "value": 4816,
       "unit": "公里",
       "year": 2024,
-      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
-      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 4730.7 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2593.6,
@@ -1456,13 +1562,13 @@
       "verified": true
     },
     "road_km": {
-      "value": 159000,
+      "value": 158819,
       "unit": "公里",
       "year": 2024,
-      "note": "公报原文：年末全省公路里程15.9万公里",
-      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
-      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 159000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -1592,16 +1698,24 @@
       "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
       "verified": true
     },
-    "railway_km": null,
-    "hsr_km": null,
-    "road_km": {
-      "value": 122000,
+    "railway_km": {
+      "value": 4174,
       "unit": "公里",
       "year": 2024,
-      "note": "公报原文：年末全省公路总里程12.2万公里",
-      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
-      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 121436,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 122000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": {
       "value": 61.36,
@@ -1771,12 +1885,13 @@
       "verified": true
     },
     "railway_km": {
-      "value": 5737,
+      "value": 5766,
       "unit": "公里",
       "year": 2024,
-      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
-      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5737 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2773,
@@ -1786,7 +1901,15 @@
       "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
       "verified": true
     },
-    "road_km": null,
+    "road_km": {
+      "value": 240478,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -1940,22 +2063,23 @@
       "verified": true
     },
     "railway_km": {
-      "value": 4568.67,
+      "value": 4573,
       "unit": "公里",
       "year": 2024,
-      "note": "公报原文：铁路营业里程4568.67公里（为中国铁路南昌局管辖的铁路营业里程）",
-      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
-      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 4568.67 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": null,
     "road_km": {
-      "value": 116364.63,
+      "value": 116365,
       "unit": "公里",
       "year": 2024,
-      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
-      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 116364.63 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": {
       "value": 65.12,
@@ -2111,23 +2235,23 @@
     "port_throughput": null,
     "airport_passengers": null,
     "railway_km": {
-      "value": 5023.8,
+      "value": 5337,
       "unit": "公里",
       "year": 2024,
-      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
-      "verified": true,
-      "note": "公报原文：铁路营业里程5023.8公里（注释11：中国铁路南昌局集团有限公司所管辖全省境内铁路营业里程）"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5023.8 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": null,
     "road_km": {
-      "value": 209000,
+      "value": 209486,
       "unit": "公里",
       "year": 2024,
-      "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
-      "verified": true,
-      "note": "公报原文：年末公路通车里程20.9万公里（1万公里=10000公里）"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 209000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -2236,9 +2360,25 @@
       "note": "公报原文：沿海港口货物吞吐量20.7亿吨，比上年增长5.1%（1亿吨=10000万吨）"
     },
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 7949,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 295838,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -2362,9 +2502,25 @@
       "verified": true,
       "note": "公报原文：机场旅客吞吐量3106.59万人次，增长11.4%"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 6803,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 283101,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -2480,16 +2636,24 @@
       "note": "公报原文：港口完成货物吞吐量7.53亿吨，增长8.6%（1亿吨=10000万吨）"
     },
     "airport_passengers": null,
-    "railway_km": null,
-    "hsr_km": null,
-    "road_km": {
-      "value": 310770,
+    "railway_km": {
+      "value": 5819,
       "unit": "公里",
       "year": 2024,
-      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
-      "verified": true,
-      "note": "公报原文：年末全省公路总里程达310770公里，比上年末增长1.1%"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 310733,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 310770 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -2615,13 +2779,13 @@
     "port_throughput": null,
     "airport_passengers": null,
     "railway_km": {
-      "value": 6079.0,
+      "value": 6097,
       "unit": "公里",
       "year": 2024,
-      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
-      "verified": true,
-      "note": "公报原文：铁路营业里程6079.0公里，与上年持平。其中，高速铁路2501.0公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 6079.0 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2501.0,
@@ -2633,13 +2797,13 @@
       "note": "公报原文：铁路营业里程6079.0公里，与上年持平。其中，高速铁路2501.0公里"
     },
     "road_km": {
-      "value": 243000,
+      "value": 243464,
       "unit": "公里",
       "year": 2024,
-      "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
-      "verified": true,
-      "note": "公报原文：年末公路通车里程24.3万公里，比上年末增长0.3%（1万公里=10000公里）"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 243000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -2787,13 +2951,13 @@
       "note": "公报原文：表7 2024年各种运输方式完成旅客运输量 民航 15138万人（民航旅客运输量口径）"
     },
     "railway_km": {
-      "value": 5965,
+      "value": 6011,
       "unit": "公里",
       "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true,
-      "note": "公报原文：年末铁路运营里程5965公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5965 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2960,
@@ -2805,13 +2969,13 @@
       "note": "公报原文：其中200km/h以上标准高快速铁路运营里程2960公里"
     },
     "road_km": {
-      "value": 224000,
+      "value": 224415,
       "unit": "公里",
       "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true,
-      "note": "公报原文：年末公路通车里程22.4万公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 224000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": {
@@ -2959,13 +3123,13 @@
     },
     "airport_passengers": null,
     "railway_km": {
-      "value": 5866,
+      "value": 5867,
       "unit": "公里",
       "year": 2024,
-      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
-      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
-      "verified": true,
-      "note": "公报原文：年末铁路营业总里程5866公里，比上年末增加193公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5866 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2406,
@@ -2977,13 +3141,13 @@
       "note": "公报原文：其中，高速铁路营业里程2406公里"
     },
     "road_km": {
-      "value": 187000,
+      "value": 186996,
       "unit": "公里",
       "year": 2024,
-      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
-      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
-      "verified": true,
-      "note": "公报原文：年末全区公路总里程18.70万公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 187000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -3114,9 +3278,25 @@
       "note": "公报原文：表4 主要港口货物吞吐量 万吨 21738.92（正文表述：全年主要港口货物吞吐量2.17亿吨）"
     },
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 1043,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 42092,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -3262,16 +3442,24 @@
       "note": "公报原文：空港旅客吞吐量4991.86万人，增长8.8%"
     },
     "railway_km": {
-      "value": 2881,
+      "value": 2852,
       "unit": "公里",
       "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true,
-      "note": "公报原文：铁路营业里程2881公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 2881 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 187109,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": {
       "value": 55.07,
       "unit": "%",
@@ -3440,9 +3628,25 @@
       "verified": true,
       "note": "公报原文：表4 各运输方式完成旅客运输量 民航 万人次 7606.4"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 6792,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 425019,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -3578,15 +3782,24 @@
       "verified": true,
       "note": "公报原文：民航旅客吞吐量2793.29万人次，比上年增长12.3%"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 4273,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
     "road_km": {
       "value": 220325,
       "unit": "公里",
       "year": 2024,
-      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
-      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
-      "verified": true
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 220325 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -3734,9 +3947,25 @@
       "verified": true,
       "note": "公报原文：民用航空旅客吞吐量7143.98万人，增长11.6%"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 5225,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 340044,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": {
       "value": 1760.39,
@@ -3866,9 +4095,25 @@
     },
     "port_throughput": null,
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 1188,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 123767,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -3983,9 +4228,25 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 5600,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 190137,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
@@ -4117,23 +4378,23 @@
       "note": "公报原文：甘肃省民航机场集团完成旅客吞吐量2073.2万人次，比上年增长10.7%"
     },
     "railway_km": {
-      "value": 5106.6,
+      "value": 5797,
       "unit": "公里",
       "year": 2024,
-      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
-      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
-      "verified": true,
-      "note": "公报原文：年末全省铁路营业里程5106.6公里，增长5.1%"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5106.6 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": null,
     "road_km": {
-      "value": 159000,
+      "value": 159325,
       "unit": "公里",
       "year": 2024,
-      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
-      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
-      "verified": true,
-      "note": "公报原文：公路里程15.9万公里，增长0.7%，其中等级公路15.7万公里"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 159000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -4280,13 +4541,13 @@
       "note": "公报原文（表7 2024年各种运输方式完成客货运输量）：民航 旅客运输量 801.10 万人，比上年增长1.5%（其中出港旅客412.47万人）；公报未单列“机场旅客吞吐量”口径，此处采用民航旅客运输量"
     },
     "railway_km": {
-      "value": 2854,
+      "value": 2975,
       "unit": "公里",
       "year": 2024,
-      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
-      "verified": true,
-      "note": "公报原文：年末铁路营运里程2854公里，其中高速铁路218公里。"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 2854 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 218,
@@ -4298,13 +4559,13 @@
       "note": "公报原文：年末铁路营运里程2854公里，其中高速铁路218公里。"
     },
     "road_km": {
-      "value": 91200,
+      "value": 91172,
       "unit": "公里",
       "year": 2024,
-      "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
-      "verified": true,
-      "note": "公报原文：公路通车里程9.12万公里，其中高速公路4143公里。（1万公里=10000公里）"
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 91200 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
     },
     "forest_cover": null,
     "water_resources": null,
@@ -4474,9 +4735,25 @@
       "verified": false,
       "note": "公报原文（表4 2024年全区各种运输方式完成运输量及其增长速度）：航空 旅客运输总量 438.2 万人，比上年增长15.5%；公报未单列“机场旅客吞吐量”口径，此处采用航空旅客运输量（自治区统计局网站以整页图片发布该公报，无文本层，本值无法由校验器逐字复核）"
     },
-    "railway_km": null,
+    "railway_km": {
+      "value": 1837,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 39049,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": {
       "value": 11.55,
       "unit": "%",
@@ -4637,9 +4914,25 @@
     },
     "port_throughput": null,
     "airport_passengers": null,
-    "railway_km": null,
+    "railway_km": {
+      "value": 9229,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "hsr_km": null,
-    "road_km": null,
+    "road_km": {
+      "value": 231929,
+      "unit": "公里",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。"
+    },
     "forest_cover": {
       "value": 5.07,
       "unit": "%",

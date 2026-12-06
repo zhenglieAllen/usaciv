@@ -37,6 +37,8 @@ export const METRICS = [
   { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "gdp_per_capita", group: "民生" },
   { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "population", group: "民生" },
   { key: "employed", label: "就业人员", unit: "万人", lens: "population", group: "人口" },
+  // 城镇新增就业：当年新增的人数，与「就业人员」不是一个口径，单列一个指标。
+  { key: "new_jobs", label: "城镇新增就业", unit: "万人", lens: null, group: "人口" },
   { key: "unemployment", label: "城镇调查失业率", unit: "%", lens: "urbanization", group: "人口" },
 ];
 

@@ -175,6 +175,21 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(status, "unreadable")
         self.assertIn("images", detail)
 
+    def test_a_source_that_is_a_picture_is_unreadable_not_a_mismatch(self):
+        # 中国统计年鉴把表格发布成 .jpg：没有文本层，数字当然"找不到"。
+        # 这不是"数字错了"，是"得靠人看"，所以是 unreadable。
+        doc = self.doc("")
+        doc.is_image = True
+        status, detail, _ = verify._match([doc], self.rec())
+        self.assertEqual(status, "unreadable")
+        self.assertIn("picture", detail)
+
+    def test_a_picture_is_recognised_by_its_bytes(self):
+        self.assertTrue(verify._is_image(b"\xff\xd8\xff\xe0" + b"\x00" * 20, ""))
+        self.assertTrue(verify._is_image(b"\x89PNG\r\n\x1a\n" + b"\x00" * 20, ""))
+        self.assertTrue(verify._is_image(b"anything", "image/jpeg"))
+        self.assertFalse(verify._is_image(b"<html></html>", "text/html"))
+
     def test_a_guess_in_a_legacy_doc_is_not_a_pass(self):
         # The number is there, but only in a heuristically read .doc: the
         # gate must not call that a pass.

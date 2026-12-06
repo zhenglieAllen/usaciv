@@ -52,6 +52,9 @@ METRICS = (
     "urbanization_rate",
     "per_capita_income",
     "hospital_beds",
+    # 城镇新增就业：公报里最常写的那个就业数字（当年新增，不是就业人员数）。
+    # 与「就业人员」（employed）不是一个口径，所以单列一个指标。
+    "new_jobs",
     # 目前只有全国口径拿到的两个指标（各省公报的口径不统一，先按未获取记 null）。
     "employed",
     "unemployment",
@@ -239,6 +242,7 @@ CANONICAL_UNITS = {
     "urbanization_rate": "%",
     "per_capita_income": "元/人",
     "hospital_beds": "张",
+    "new_jobs": "万人",
     # 只在全国层面出现的两个指标（各省公报的口径不统一），同样定死单位。
     "employed": "万人",
     "unemployment": "%",
@@ -255,6 +259,10 @@ UNIT_SCALE = {
     "tourism_revenue": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "rnd_spend": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
+    # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。
+    "patents": {"件": 1.0, "万件": 1e4},
+    # 城镇新增就业：有的写「29.9 万人」，有的写「289000 人」。
+    "new_jobs": {"人": 1e-4, "万人": 1.0},
 }
 
 

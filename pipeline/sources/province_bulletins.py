@@ -66,16 +66,10 @@ import re
 from dataclasses import dataclass
 
 from ..core.source import Source, SourceInfo
-from ..core.stats import load_config
+from ..core.stats import CANONICAL_UNITS, load_config
 
-#: The metrics this module mines, and their canonical unit (core/stats.py).
-CANONICAL_UNITS = {
-    "railway_km": "公里",
-    "hsr_km": "公里",
-    "road_km": "公里",
-    "forest_cover": "%",
-    "water_resources": "亿立方米",
-}
+#: The canonical unit of every metric this module mines comes from core/stats.py
+#: (one source of truth: the unit the pipeline and the browser agree on).
 
 
 @dataclass(frozen=True)
@@ -86,6 +80,17 @@ class Rule:
     within `window` characters of the same clause, followed by the unit. The
     look-behinds in the indicator are what keep the neighbouring figures out —
     see the module docstring.
+
+    `year_guard` rejects a figure whose own clause says it belongs to another
+    year ("2023年，文化及相关产业增加值7806亿元" in a 2024 bulletin). Without it
+    that figure would be filed under the bulletin's year.
+
+    `forbid` lists the words that must **not** appear just in front of the
+    indicator: "每万人口有效发明专利拥有量" is a per-capita figure, not the
+    province's stock of patents, and "农村牧区居民人均可支配收入" is one group
+    of residents, not all of them. `forbid_after` does the same for the words
+    between the indicator and the number ("居民人均可支配收入中位数30000元" is
+    a median, not an average).
     """
 
     metric: str
@@ -93,6 +98,12 @@ class Rule:
     window: int = 40
     #: Units the number may carry. "万公里" comes first so it wins over "公里".
     units: tuple[str, ...] = ("公里",)
+    #: True if a year in front of the figure disqualifies it.
+    year_guard: bool = False
+    #: Words that must not appear in front of the indicator.
+    forbid: tuple[str, ...] = ()
+    #: Words that must not appear between the indicator and the number.
+    forbid_after: tuple[str, ...] = ()
 
 
 #: The mining rules, in the words the bulletins use.
@@ -104,7 +115,35 @@ RULES: tuple[Rule, ...] = (
     Rule("road_km", r"(?<!高速)(?<!等级)(?<!新增)(?<!新建)公路(?:总|通车|运营|建成)?里程", units=("万公里", "公里")),
     Rule("forest_cover", r"森林覆盖率", units=("%",)),
     Rule("water_resources", r"水资源总量", units=("亿立方米",)),
+    # 科技：年末「有效发明专利」。「发明专利授权量」是当年授权，「每万人口高价值
+    # 发明专利拥有量」是另一个指标——两者的指标词里都没有「有效」二字，
+    # 但「每万人口有效发明专利拥有量」有，所以要在指标词前面挡掉。
+    Rule("patents", r"有效发明专利(?:量|拥有量)?", units=("万件", "件"), year_guard=True,
+         window=8, forbid=("每万人口", "万人口", "每万人", "万人")),
+    # 民生：全体居民人均可支配收入。「城镇居民」「农村牧区居民」是分项，不是全体。
+    Rule("per_capita_income", r"居民人均可支配收入", units=("元",), year_guard=True,
+         window=8, forbid=("城镇", "农村", "牧区", "地区"), forbid_after=("中位数",)),
+    # 人口：城镇调查失业率。
+    Rule("unemployment", r"城镇调查失业率(?:均值|平均)?", units=("%", "％"), year_guard=True, window=8),
+    # 人口：城镇新增就业——当年新增的人数，与「就业人员」不是一个口径。
+    Rule("new_jobs", r"城镇新增就业(?:人员)?", units=("万人", "人"), year_guard=True, window=8),
+    # 文化：文化及相关产业增加值。
+    Rule("gdp_tertiary_culture", r"文化及相关产业增加值", units=("亿元",), year_guard=True, window=8),
 )
+
+#: 公报里的单位 → 规范单位（与 core/stats.py 的 UNIT_SCALE 同一套口径）。
+SCALES = {
+    "railway_km": {"万公里": 1e4, "公里": 1.0},
+    "hsr_km": {"万公里": 1e4, "公里": 1.0},
+    "road_km": {"万公里": 1e4, "公里": 1.0},
+    "forest_cover": {"%": 1.0},
+    "water_resources": {"亿立方米": 1.0},
+    "patents": {"万件": 1e4, "件": 1.0},
+    "per_capita_income": {"元": 1.0},
+    "unemployment": {"%": 1.0, "％": 1.0},
+    "new_jobs": {"人": 1e-4, "万人": 1.0},
+    "gdp_tertiary_culture": {"亿元": 1.0},
+}
 
 #: A number, with or without a decimal part.
 _NUM = r"\d+(?:\.\d+)?"
@@ -225,12 +264,16 @@ def _number(s: str) -> float | None:
     return float(s.replace(",", ""))
 
 
-def mine(text: str, year: int | None = None) -> dict[str, list[dict]]:
+def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
     """Every candidate figure the text states, by metric.
 
     Returns `{metric: [{"value", "unit", "quote", "footnotes", "year"}, …]}` —
     more than one candidate per metric when the bulletin states the metric
     more than once.
+
+    `rejects`, when given, collects the figures that were **not** accepted
+    because they belong to another year ("2023年，…增加值7806亿元" in a 2024
+    bulletin), so they can be looked at by hand instead of vanishing.
     """
     flat = flatten(text)
     notes = footnotes(flat)
@@ -247,12 +290,40 @@ def mine(text: str, year: int | None = None) -> dict[str, list[dict]]:
         pat = re.compile(rule.indicator + gap + f"({_NUM})({unit_alt})")
         for sent in sentences(flat):
             for m in pat.finditer(sent):
+                # The indicator must not be a sub-figure of something else
+                # ("每万人口有效发明专利拥有量" is per capita, not the stock).
+                if rule.forbid:
+                    prefix = sent[max(0, m.start() - 8) : m.start()]
+                    if any(w in prefix for w in rule.forbid):
+                        continue
+                if rule.forbid_after:
+                    between = sent[max(0, m.start(1) - rule.window) : m.start(1)]
+                    if any(w in between for w in rule.forbid_after):
+                        continue
                 value = _number(m.group(1))
                 if value is None:
                     continue
                 unit = m.group(2)
-                if unit == "万公里":
-                    value = round(value * 10000, 6)
+                # A figure that says which year it belongs to is only accepted
+                # when that is the bulletin's own year ("2023年，文化及相关产业
+                # 增加值7806亿元" in a 2024 bulletin is last year's figure).
+                if rule.year_guard and year is not None:
+                    prefix = sent[max(0, m.start() - 15) : m.start()]
+                    others = [y for y in re.findall(r"(20\d{2})年", prefix) if int(y) != year]
+                    if others:
+                        if rejects is not None:
+                            rejects.setdefault(rule.metric, []).append(
+                                {
+                                    "value": value,
+                                    "unit": unit,
+                                    "year": int(others[0]),
+                                    "quote": sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE],
+                                }
+                            )
+                        continue
+                scale = SCALES.get(rule.metric, {}).get(unit)
+                if scale is not None and scale != 1.0:
+                    value = round(value * scale, 6)
                 # The quote is the passage around the figure — a long sentence
                 # (a whole table) would drown it.
                 quote = sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE]
@@ -302,21 +373,31 @@ def _read_document(path, url: str) -> tuple[str, bool]:
 class ProvinceBulletins(Source):
     info = SourceInfo(
         id="province_bulletins",
-        title="省市统计公报正文（铁路、公路、森林、水资源）",
+        title="省市统计公报正文（交通、生态、科技、民生）",
         publisher="各省、各市统计局与调查总队",
         homepage="https://www.stats.gov.cn/",
         license="政府公开发布的统计资料（可自由引用）",
         description=(
-            "各省、各市《国民经济和社会发展统计公报》全文。公报正文里明写的交通与生态指标"
-            "（铁路营业里程、高速铁路里程、公路里程、森林覆盖率、水资源总量）由本数据源"
-            "从正文中读出：指标词后面必须跟着带单位的数字，单位决定数值口径"
-            "（万公里换算成公里，百分比与亿立方米照抄）；高速公路里程、等级公路总里程、"
-            "新增公路通车里程都不算作公路总里程，高速铁路里程也不算作铁路营业里程。"
+            "各省、各市《国民经济和社会发展统计公报》全文。公报正文里明写的十类指标"
+            "（铁路营业里程、高速铁路里程、公路里程、森林覆盖率、水资源总量、"
+            "有效发明专利、居民人均可支配收入、城镇新增就业、城镇调查失业率、"
+            "文化及相关产业增加值）由本数据源从正文中读出：指标词后面必须跟着"
+            "带单位的数字，单位决定数值口径（万公里换算成公里、万件换算成件，"
+            "百分比与亿立方米照抄）；高速公路里程、等级公路总里程、新增公路通车里程"
+            "都不算作公路总里程，高速铁路里程也不算作铁路营业里程；"
+            "「每万人口有效发明专利拥有量」不是专利总量，「城镇/农村/中位数/分区」的"
+            "人均可支配收入不是全体居民的数字；"
+            "**别年的数字不记在本年名下**（「2023年，……增加值7806亿元」出现在 2024 年的"
+            "公报里会被挡下，候选值留在中间文件里供人工核对）。"
             "每条记录都带着它被读出来的那一句原文，以及该省该市公报的链接；"
             "同一指标在正文中出现互相矛盾的两个数时，本数据源不挑一个，"
-            "该指标留空为 null，冲突的候选值记录在中间文件里供人工核对。"
+            "该指标留空为 null，冲突的候选值记在中间文件里供人工核对。"
         ),
-        used_for=["铁路营业里程", "高速铁路里程", "公路里程", "森林覆盖率", "水资源总量"],
+        used_for=[
+            "铁路营业里程", "高速铁路里程", "公路里程", "森林覆盖率", "水资源总量",
+            "有效发明专利", "居民人均可支配收入", "城镇新增就业", "城镇调查失业率",
+            "文化及相关产业增加值",
+        ],
     )
 
     def fetch(self, force: bool = False) -> None:
@@ -327,6 +408,7 @@ class ProvinceBulletins(Source):
     def process(self) -> dict:
         records: dict[str, dict[str, dict]] = {"province": {}, "city": {}}
         conflicts: dict[str, dict] = {}
+        rejects: dict[str, list] = {}
         used: list[str] = []
         for entry in plan():
             path = self.raw_dir / entry["path"]
@@ -337,7 +419,7 @@ class ProvinceBulletins(Source):
             text, faithful = _read_document(path, entry["url"])
             if not text.strip():
                 continue
-            found = mine(text, entry.get("year"))
+            found = mine(text, entry.get("year"), rejects)
             row = {}
             for metric_name, candidates in found.items():
                 picked = resolve(candidates)
@@ -363,6 +445,7 @@ class ProvinceBulletins(Source):
         return {
             "records": records,
             "conflicts": conflicts,
+            "year_mismatch": rejects,
             "provinces": len(records["province"]),
             "cities": len(records["city"]),
             "bulletins": len(plan()),

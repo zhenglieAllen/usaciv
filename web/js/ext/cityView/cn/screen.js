@@ -148,7 +148,6 @@ function overview(m) {
   const c = m.city;
   const list = m.cityList;
   const r = c.ranks || {};
-  const maxPop = maxOf(list, "population") || 1;
   const maxGdp = maxOf(list, "gdp") || 1;
   const maxPc = maxOf(list, "gdp_per_capita") || 1;
   const series = Object.entries(c.pop_series || {})
@@ -180,7 +179,7 @@ function overview(m) {
       ${statRow(c, "urbanization_rate", { ic: "l-developed", fallback: "🏙", max: 100 })}
       ${statRow(c, "per_capita_income", { ic: "l-income", fallback: "💵", max: maxPc })}
       ${statRow(c, "hospital_beds", { ic: "unemployment", fallback: "🏥", max: maxOf(list, "hospital_beds") || 1 })}
-      ${statRow(c, "employed", { ic: "pop", fallback: "👥", max: maxPop })}
+      ${statRow(c, "new_jobs", { ic: "pop", fallback: "👥", max: maxOf(list, "new_jobs") || 1 })}
       ${statRow(c, "unemployment", { ic: "unemployment", fallback: "😐", max: 10 })}
     </div>
     <h4 class="cv-h4">人口变化</h4>

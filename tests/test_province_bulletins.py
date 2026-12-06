@@ -22,6 +22,7 @@ from pipeline.core.verify import _key
 from pipeline.sources.province_bulletins import (
     CANONICAL_UNITS,
     RULES,
+    SCALES,
     flatten,
     footnotes,
     mine,
@@ -143,6 +144,98 @@ class TestRules(unittest.TestCase):
             self.assertIn(rule.metric, CANONICAL_UNITS)
 
 
+class TestTheNewRules(unittest.TestCase):
+    """后加的五条规则：每一条都有该读与不该读的句子。
+
+    这几条都是**口径容易串**的指标，所以「不该读」的例子比「该读」的更要紧：
+    专利的「每万人口拥有量」不是总量、收入的「城镇/农村/中位数/分区」不是全体、
+    就业的「城镇新增就业」不是「就业人员」、文化产业的数可能属于上一年。
+    """
+
+    def mine_one(self, text, metric, year=2024, rejects=None):
+        return mine(text, year, rejects).get(metric, [])
+
+    # --- 有效发明专利 ---
+
+    def test_the_valid_invention_patents_are_read(self):
+        cands = self.mine_one("年末拥有有效发明专利66.3万件，增长15.5%。", "patents")
+        self.assertEqual(len(cands), 1)
+        self.assertEqual(cands[0]["value"], 663000)  # 万件 → 件
+        self.assertEqual(cands[0]["unit"], "件")
+
+    def test_the_patents_written_in_pieces_are_read(self):
+        cands = self.mine_one("截至年末，有效发明专利量75338件，比上年末增长。", "patents")
+        self.assertEqual(cands[0]["value"], 75338)
+
+    def test_the_patents_granted_this_year_are_not_the_stock(self):
+        self.assertEqual(self.mine_one("全年发明专利授权量12.0万件，比上年增长。", "patents"), [])
+
+    def test_the_patents_per_capita_are_not_the_stock(self):
+        cands = self.mine_one("年末全省有效发明专利19.6万件，每万人口有效发明专利拥有量32.0件。", "patents")
+        self.assertEqual(len(cands), 1)
+        self.assertEqual(cands[0]["value"], 196000)
+
+    def test_the_high_value_patents_per_capita_are_not_read(self):
+        self.assertEqual(self.mine_one("每万人口高价值发明专利拥有量159.81件。", "patents"), [])
+
+    # --- 居民人均可支配收入 ---
+
+    def test_the_per_capita_income_of_all_residents_is_read(self):
+        cands = self.mine_one("全年全省居民人均可支配收入31552元，比上年增长5.4%。", "per_capita_income")
+        self.assertEqual(cands[0]["value"], 31552)
+        self.assertEqual(cands[0]["unit"], "元/人")
+
+    def test_the_urban_per_capita_income_is_not_the_average(self):
+        self.assertEqual(self.mine_one("按常住地分，城镇居民人均可支配收入38212元，增长4.7%。", "per_capita_income"), [])
+
+    def test_the_rural_per_capita_income_is_not_the_average(self):
+        self.assertEqual(self.mine_one("农村常住居民人均可支配收入20963元，增长6.1%。", "per_capita_income"), [])
+
+    def test_the_median_per_capita_income_is_not_the_average(self):
+        self.assertEqual(self.mine_one("居民人均可支配收入中位数30000元，增长4.9%。", "per_capita_income"), [])
+
+    def test_a_regional_per_capita_income_is_not_the_provinces(self):
+        self.assertEqual(self.mine_one("长株潭地区全体居民人均可支配收入56350元，增长4.2%。", "per_capita_income"), [])
+
+    # --- 城镇调查失业率 ---
+
+    def test_the_urban_survey_unemployment_rate_is_read(self):
+        cands = self.mine_one("城镇调查失业率均值为4.1%。", "unemployment")
+        self.assertEqual(cands[0]["value"], 4.1)
+        self.assertEqual(cands[0]["unit"], "%")
+
+    # --- 城镇新增就业 ---
+
+    def test_the_new_urban_jobs_are_read(self):
+        cands = self.mine_one("全年城镇新增就业29.9万人，比上年多增加1.8万人。", "new_jobs")
+        self.assertEqual(cands[0]["value"], 29.9)
+        self.assertEqual(cands[0]["unit"], "万人")
+
+    def test_the_new_urban_jobs_written_in_people_are_read(self):
+        cands = self.mine_one("全年城镇新增就业人员289000人。", "new_jobs")
+        self.assertEqual(cands[0]["value"], 28.9)
+
+    def test_the_reemployed_are_not_the_new_jobs(self):
+        self.assertEqual(self.mine_one("城镇失业人员再就业26.08万人，比上年减少。", "new_jobs"), [])
+
+    # --- 文化及相关产业增加值 ---
+
+    def test_the_cultural_industry_value_added_is_read(self):
+        cands = self.mine_one("全年文化及相关产业增加值3448亿元，比上年增长6.5%。", "gdp_tertiary_culture")
+        self.assertEqual(cands[0]["value"], 3448)
+
+    def test_a_figure_from_another_year_is_not_read(self):
+        rejects = {}
+        found = mine("2023年，文化及相关产业增加值7806亿元，占地区生产总值比重5.66%。", 2024, rejects)
+        self.assertEqual(found.get("gdp_tertiary_culture", []), [])
+        self.assertEqual(len(rejects["gdp_tertiary_culture"]), 1)
+        self.assertEqual(rejects["gdp_tertiary_culture"][0]["year"], 2023)
+
+    def test_a_figure_of_the_bulletins_own_year_is_read(self):
+        cands = self.mine_one("2024年，文化及相关产业增加值7806亿元。", "gdp_tertiary_culture")
+        self.assertEqual(cands[0]["value"], 7806)
+
+
 class TestYearFromFootnote(unittest.TestCase):
     """公报的注释说明这个数是上一年的，那它就记在那个年份下。"""
 
@@ -209,16 +302,19 @@ class TestTheRealBulletins(unittest.TestCase):
     def test_every_mined_figure_is_derived_from_the_text_it_quotes(self):
         """每个数都能从它引用的那一句里重新算出来。
 
-        "年末公路通车里程14.8万公里"记成 148000 公里——换算是这个数据源做的，
-        所以测试自己再算一遍："14.8万公里"→148000，"4730.7公里"→4730.7。
+        "年末公路通车里程14.8万公里"记成 148000 公里、"66.3万件"记成 663000 件——
+        换算是这个数据源做的，所以测试自己再算一遍。单位与换算系数取自数据源
+        自己的 SCALES（单一事实源），不是在这里另抄一份。
         """
+        units = sorted({u for scales in SCALES.values() for u in scales}, key=len, reverse=True)
+        pattern = r"(\d+(?:\.\d+)?)(" + "|".join(re.escape(u) for u in units) + ")"
         checked = 0
         for path, (text, _faithful) in self.pages.items():
             for metric, cands in mine(text, 2024).items():
                 for cand in cands:
                     numbers = set()
-                    for num, unit in re.findall(r"(\d+(?:\.\d+)?)(万公里|公里|%|亿立方米)", cand["quote"]):
-                        v = float(num) * (10000.0 if unit == "万公里" else 1.0)
+                    for num, unit in re.findall(pattern, cand["quote"]):
+                        v = float(num) * SCALES.get(metric, {}).get(unit, 1.0)
                         numbers.add(round(v, 6))
                     self.assertIn(
                         round(cand["value"], 6),

@@ -87,6 +87,7 @@ class Document:
     faithful: bool = True  # False when the text was only recovered heuristically
     images_only: bool = False  # the page publishes the document as images
     tables_as_images: bool = False  # the page publishes (some of) its tables as pictures
+    is_image: bool = False  # the document IS a picture (e.g. a yearbook table published as .jpg)
 
 
 @dataclass
@@ -346,6 +347,13 @@ def _load(url: str, use_cache: bool) -> tuple[bytes, str, bool]:
         return body, ctype, False
 
 
+def _is_image(body: bytes, ctype: str) -> bool:
+    """True when the downloaded bytes are a picture (no text layer to look in)."""
+    if ctype and not ctype == "cached" and ctype.lower().startswith("image/"):
+        return True
+    return body[:3] == b"\xff\xd8\xff" or body[:8] == b"\x89PNG\r\n\x1a\n" or body[:6] in (b"GIF87a", b"GIF89a")
+
+
 def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]:
     """The cited page and its attachments, plus the errors met on the way."""
     docs: list[Document] = []
@@ -368,8 +376,11 @@ def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]
     # A page that publishes its tables as pictures has no text for the figures
     # in them; the gate must know that before it calls a figure wrong.
     tables_as_images = bool(raw) and _table_images(raw) > 0
+    # The document may BE a picture: the 中国统计年鉴 publishes its tables as
+    # .jpg (there is no text layer at all). That is unreadable, not a mismatch.
+    is_image = _is_image(body, ctype) or rec.url.lower().endswith((".jpg", ".jpeg", ".png", ".gif", ".webp"))
 
-    docs.append(Document(rec.url, text, faithful, images_only, tables_as_images))
+    docs.append(Document(rec.url, text, faithful, images_only, tables_as_images, is_image))
 
     # A bulletin published as an attachment: follow the link into the file.
     for link in _attachments(rec.url, raw):
@@ -400,6 +411,7 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
     heuristic_quote = ""
     images_only = False
     tables_as_images = False
+    saw_image = False
     # A quote that names a table ("表3 …") is a figure read out of a table.
     quotes_a_table = bool(re.search(r"表\s*\d|^表", quote))
 
@@ -408,6 +420,8 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             images_only = True
         if doc.tables_as_images:
             tables_as_images = True
+        if doc.is_image:
+            saw_image = True
         flat = _key(doc.text)
         if not flat:
             continue
@@ -455,6 +469,16 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             "unreadable",
             "the figure is in a table that this page publishes as an image — "
             "there is no text layer to check it against; needs manual confirmation",
+            "",
+        )
+    if saw_image:
+        # The source IS a picture (a yearbook table published as .jpg). There
+        # is no text layer at all, so the number cannot be found in it — that
+        # is not proof that the figure is wrong; it needs a human.
+        return (
+            "unreadable",
+            "the source is a picture — there is no text layer to check the figure "
+            "against; needs manual confirmation",
             "",
         )
     if faithful_hit:
