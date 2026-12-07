@@ -54,7 +54,7 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 375 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+python3 -m unittest discover -s tests   # 387 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
 node --test tests/js/*.test.js           # 75 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
@@ -299,23 +299,30 @@ python3 -m pipeline package
 
 **https://zhenglieallen.github.io/usaciv/**
 
-站点是纯静态的，发布就是把 `web/` 目录交上去。现在用的是 **`gh-pages` 分支**：
+站点是纯静态的，发布就是把 `web/` 目录交上去。现在走的是 **GitHub Actions**
+（`.github/workflows/deploy.yml`）：`chinaciv` 分支的 `web/` 一有变动就触发，
+跑完三道闸门才发布。
 
 ```bash
 python3 -m pipeline.build      # 先把数据构建成 web/data/*.json
-python3 -m pipeline.publish    # 跑闸门 → 推 gh-pages → 触发 Pages 重建
+git commit && git push         # 推上去，Actions 自动发布
+
+python3 -m pipeline.publish    # 临时要发一次：手动触发同一个工作流，并等它跑完
 ```
 
-`publish` 在推之前先跑**三道闸门**——Python 测试（375 项）、JavaScript 测试
-（75 项）与数据闸门（`pipeline check`，**FAIL 就不发布**）——和自动发布
-工作流跑的是同三道，手动发布不比自动发布宽松。发布的是哪个提交会写进
-`gh-pages` 分支的提交信息里，线上跑的是哪一版一眼能查。
-`web/dev/` 是本地美术画廊，不进发布包。
+三道闸门是 Python 测试（387 项）、JavaScript 测试（75 项）与数据闸门
+（`pipeline check`，**FAIL 就不发布**）。自动与手动跑的是**同三道**——
+手动发布不比自动发布宽松；这一点由 `tests/test_publish.py` 守着，改一处
+忘了另一处会挂测试。`web/dev/` 是本地美术画廊，不进发布包。
 
-自动发布的工作流也已写好（`.github/workflows/deploy.yml`：`chinaciv` 分支的
-`web/` 一有变动就跑同样的三道闸门，过了才发布）。它还没进仓库：推送带
-`.github/workflows/` 的文件需要 token 有 `workflow` 权限，没有的话 git 推送
-与 REST API 都建不了那个目录下的文件（API 把权限错误报成 404）。
+**灾备路径**：`python3 -m pipeline.publish --legacy` 绕开 Actions，直接把
+`web/` 推成 `gh-pages` 分支（Pages 现在不从这个分支取内容，它是留给
+Actions 用不了时的）。这条路在本地先跑同样的三道闸门。
+
+推 git 用 SSH（`git@github.com:zhenglieAllen/usaciv.git`）：这台机器到
+`github.com` 的 HTTPS 时通时不通，而 OAuth token 没有 `workflow` 权限时
+推不了 `.github/workflows/` 下的文件（REST API 把这个权限错误报成 404，
+不是"目录不存在"）。SSH 密钥不受那条限制管。
 
 > `main` 分支是上游 Karpathy USACiv 的原样代码，与 ChinaCiv 无关；
 > ChinaCiv 的唯一来源是 `chinaciv` 分支。

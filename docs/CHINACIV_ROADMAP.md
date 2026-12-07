@@ -18,7 +18,7 @@
 | 4 | Lens / 城市对比 / Explorer | ✅ | 23 个 Lens、2–5 城对比、省市比较与散点图、县级下钻 |
 | 5 | 产业 / 科技 / 能源 / 交通 / 高校 / 土地覆盖 | 🔄（统计指标、土地覆盖、线要素已接） | 25 项统计指标、19 图层、ESA WorldCover 地表覆盖、POI 图层（港口 / 机场 / 铁路枢纽）、道路与铁路线要素图层 |
 | 6 | Advisors / 城市特色自动计算 / Civilization 映射 | ✅ | 9 位顾问、规则引擎、`civ_mapping.json` |
-| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 375 项 Python + 75 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
+| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 387 项 Python + 75 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
 
 ---
 
@@ -302,7 +302,7 @@
       **53 项 JavaScript 测试**（指标字典、数字排版、顾问数据层、六边形网格、
       信息面板的排名与百分比排版、县级列表的排版与口径、图层数值与图例刻度的排版）。
       `tests/test_js_suite.py` 把 JS 套件并入
-      Python 测试命令，两个命令分别跑 **375 项**与 **75 项**。
+      Python 测试命令，两个命令分别跑 **387 项**与 **75 项**。
 - [x] `python3 -m pipeline check` 覆盖全部 `web/data/*.json`，FAIL 才退出非零；
       当前 **33 pass / 8 warn / 0 fail**（8 条 WARN：1 条是尚未抓取数据的
       `china_statistics` 来源，7 条是科技/高校/港口/高铁/文化/森林/水
@@ -313,6 +313,10 @@
       数据体积（原始字节，实测）：`web/data` 合计 6.1 MB → **6.6 MB**，
       其中 `lenses.json` 2.3 MB → **2.8 MB**（整目录 gzip 后 0.5 MB）。
 - [x] 部署：纯静态托管，`README.md`「部署」一节 + `python3 -m pipeline package`。
+      线上站点 <https://zhenglieallen.github.io/usaciv/>，发布源是 **GitHub Actions**
+      （`.github/workflows/deploy.yml`）：`chinaciv` 分支的 `web/` 一有变动就跑三道闸门，
+      过了才发布。手动发布 `python3 -m pipeline.publish` 跑的是同三道闸门；
+      `--legacy` 是绕开 Actions 的灾备路径（推 `gh-pages` 分支）。
 
 ---
 
