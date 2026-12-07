@@ -1,0 +1,66 @@
+name: 部署到 GitHub Pages
+
+# ChinaCiv 站点是纯静态的：web/ 目录就是成品。
+# 这里把 chinaciv 分支的 web/ 发布到 GitHub Pages，
+# 发布前先跑测试与数据闸门 —— 闸门 FAIL 就不发布。
+
+on:
+  push:
+    branches: [chinaciv]
+    paths:
+      - "web/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一次部署不要并发；上一次没跑完就排队，不要抢占。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: 测试与数据闸门
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 项目要求 Python 3.11+。不显式钉住版本的话，
+      # runner 镜像里 python3 是哪个版本会随 ubuntu-latest 漂移 ——
+      # 3.9 跑不起来（set[int] | None 在 3.9 求值就报错）。
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python 测试
+        # data/raw 与 data/interim 不入库（165M / 45M），所以依赖它们的
+        # 23 项「抓取→挖掘」测试在 CI 里会跳过 —— 这是预期的，不是失败。
+        # 发布物本身由下面的数据闸门把关：它验的是已提交的 web/data/*.json。
+        run: python3 -m unittest discover -s tests
+      - name: JavaScript 测试
+        run: node --test tests/js/*.test.js
+      # check 只读 web/data/，不碰 data/raw 与 data/interim，
+      # 所以这里不需要先跑 fetch/process。
+      - name: 数据闸门
+        run: python3 -m pipeline check
+
+  deploy:
+    name: 发布
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # web/dev 是本地美术画廊，不进发布包（与 pipeline/package.py 的 SITE_SKIP_DIRS 一致）
+      - name: 移除非发布目录
+        run: rm -rf web/dev
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4
