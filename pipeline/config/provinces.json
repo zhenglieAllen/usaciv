@@ -1,91 +1,99 @@
 {
   "110000": {
     "population": {
-      "value": 2183.2,
+      "value": 2180.0,
       "unit": "万人",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口[4]2180.0万人，比上年末减少3.2万人。"
     },
     "gdp": {
-      "value": 49843.1,
+      "value": 52073.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：全年实现地区生产总值52073.4亿元，按不变价格计算，比上年增长5.4%。"
     },
     "gdp_per_capita": {
-      "value": 228000,
+      "value": 239000,
       "unit": "元/人",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：按常住人口计算，全市人均地区生产总值为22.8万元"
+      "note": "公报原文：按常住人口计算，全市人均地区生产总值为23.9万元（按年平均汇率折算为3.3万美元）。"
     },
     "gdp_primary": {
-      "value": 116.4,
+      "value": 109.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第一产业增加值109.2亿元，下降0.7%"
     },
     "gdp_secondary": {
-      "value": 7226.8,
+      "value": 7187.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值7187.4亿元，增长3.5%"
     },
     "gdp_tertiary": {
-      "value": 42499.9,
+      "value": 44776.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值44776.9亿元，增长5.8%。"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 663000,
+      "value": 748000,
       "unit": "件",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：年末拥有有效发明专利66.3万件，增长15.5%"
+      "note": "公报原文：年末拥有有效发明专利74.8万件，增长12.7%。"
     },
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 63.4,
+      "value": 66.6,
       "unit": "万人",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：普通高等学校（含高等职业学校）本专科招生19.7万人，在校生66.6万人，毕业生16.0万人。"
     },
     "grain_output": {
-      "value": 57.6,
+      "value": 59.6,
       "unit": "万吨",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量59.6万吨、增长3.5%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 6722.4,
+      "value": 7159.3,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：实现旅游总花费7159.3亿元，增长6.5%。该指标在本市公报 2024 年称作「旅游总收入」、2025 年改称「旅游总花费」，数值连续可比。"
     },
     "port_throughput": null,
     "airport_passengers": null,
@@ -106,50 +114,52 @@
       "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
       "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
       "verified": false,
-      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 22559.6 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
+      "note": "表是图片，机器读不出文字，人工逐行核对。《中国统计年鉴2026》尚未发布，2025 年底的数据暂缺；本市 2025 年统计公报载公路里程 22610 公里（较 2024 年的 22559.6 公里增加 50.7 公里）。此处采用年鉴 2025 的 2024 年底数。"
     },
     "forest_cover": {
-      "value": 44.95,
+      "value": 45.04,
       "unit": "%",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：森林覆盖率为45.04%，城市绿化覆盖率为49.97%，人均公园绿地面积17.30平方米。"
     },
     "water_resources": {
-      "value": 52.9,
+      "value": 62.0,
       "unit": "亿立方米",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：水资源总量62.00亿立方米，比上年增长17.2%。"
     },
     "urbanization_rate": {
-      "value": 88.2,
+      "value": 88.3,
       "unit": "%",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：城镇人口1926.0万人，占常住人口的比重为88.2%"
+      "note": "公报原文：城镇人口1924.9万人，占常住人口的比重为88.3%。"
     },
     "per_capita_income": {
-      "value": 85415,
+      "value": 89090,
       "unit": "元/人",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：全年全市居民人均可支配收入85415元"
+      "note": "公报原文：人均可支配收入89090元，比上年增长4.3%，扣除价格因素实际增长4.4%。"
     },
     "hospital_beds": {
-      "value": 141000,
+      "value": 144000,
       "unit": "张",
-      "year": 2024,
-      "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：医疗卫生机构实有床位14.1万张，增加0.2万张"
+      "note": "公报原文：医疗卫生机构实有床位14.4万张，增加0.3万张，其中，医院床位13.7万张，增加0.3万张。"
     }
   },
   "120000": {
@@ -2403,104 +2413,109 @@
   },
   "410000": {
     "population": {
-      "value": 9785,
+      "value": 9744,
       "unit": "万人",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
-      "verified": true
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
+      "verified": true,
+      "note": "公报原文：年末全省常住人口9744万人，其中城镇常住人口5842万人，乡村常住人口3902万人"
     },
     "gdp": {
-      "value": 63589.99,
+      "value": 66632.79,
       "unit": "亿元",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
-      "verified": true
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
+      "verified": true,
+      "note": "公报原文：全年全省地区生产总值66632.79亿元，比上年增长5.6%。公报同时载明：按第五次全国经济普查结果，2024年全省地区生产总值修订为63557.10亿元（本项目 2024 年存的是修订前的 63589.99 亿元）。"
     },
     "gdp_per_capita": {
-      "value": 64888,
+      "value": 68240,
       "unit": "元/人",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：全年人均地区生产总值64888元，增长5.5%"
+      "note": "公报原文：全年人均地区生产总值68240元，增长5.9%"
     },
     "gdp_primary": {
-      "value": 5491.4,
+      "value": 5538.08,
       "unit": "亿元",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
-      "verified": true
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
+      "verified": true,
+      "note": "公报原文：第一产业增加值5538.08亿元，增长3.6%"
     },
     "gdp_secondary": {
-      "value": 24346.17,
+      "value": 24926.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
-      "verified": true
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值24926.80亿元，增长5.5%"
     },
     "gdp_tertiary": {
-      "value": 33752.42,
+      "value": 36167.92,
       "unit": "亿元",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
-      "verified": true
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值36167.92亿元，增长6.0%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 92949,
+      "value": 101141,
       "unit": "件",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：全年专利授权量达到110742件。截至年末，有效发明专利92949件"
+      "note": "公报原文：截至年末，有效发明专利101141件"
     },
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 309.64,
+      "value": 318.92,
       "unit": "万人",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：普通高等教育招生102.80万人，在校生309.64万人，毕业生87.04万人（研究生教育单列，未计入）"
+      "note": "公报原文：普通高等教育招生100.50万人，在校生318.92万人，毕业生88.98万人（研究生教育单列，未计入）"
     },
     "grain_output": {
-      "value": 6719.37,
+      "value": 6754.87,
       "unit": "万吨",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：全年全省粮食产量6719.37万吨，比上年增加95.10万吨，增产1.4%"
+      "note": "公报原文：全年全省粮食产量6754.87万吨，比上年增加35.50万吨，增产0.5%"
     },
     "electricity": {
-      "value": 3388.23,
+      "value": 3430.18,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：全年规模以上工业发电量3388.23亿千瓦时，比上年增长5.3%（规上工业口径）"
+      "note": "公报原文：全年规模以上工业发电量3430.18亿千瓦时，比上年增长0.4%（规上工业口径）"
     },
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 3106.59,
+      "value": 3168.16,
       "unit": "万人次",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：机场旅客吞吐量3106.59万人次，增长11.4%"
+      "note": "公报原文：机场旅客吞吐量3168.16万人次，增长2.0%"
     },
     "railway_km": {
       "value": 6803,
@@ -2524,31 +2539,31 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 59.22,
+      "value": 59.95,
       "unit": "%",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：常住人口城镇化率为59.22%，比上年末提高1.14个百分点"
+      "note": "公报原文：常住人口城镇化率为59.95%"
     },
     "per_capita_income": {
-      "value": 31552,
+      "value": 33215,
       "unit": "元/人",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+      "note": "公报原文：全年全省居民人均可支配收入33215元，比上年增长5.3%"
     },
     "hospital_beds": {
-      "value": 762100,
+      "value": 751500,
       "unit": "张",
-      "year": 2024,
-      "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》",
-      "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
+      "year": 2025,
+      "source": "河南省统计局、国家统计局河南调查总队《2025年河南省国民经济和社会发展统计公报》",
+      "url": "https://tjj.henan.gov.cn/2026/04-09/3341308.html",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位76.21万张，其中医院57.02万张，卫生院13.82万张（1万张=10000张）"
+      "note": "公报原文：医疗卫生机构床位75.15万张，其中医院56.25万张，卫生院13.58万张（1万张=10000张）"
     }
   },
   "420000": {
@@ -2829,126 +2844,133 @@
   },
   "440000": {
     "population": {
-      "value": 12780,
+      "value": 12859,
       "unit": "万人",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：年末，全省常住人口12859万人，比上年末增加79万人，其中城镇常住人口9847万人"
     },
     "gdp": {
-      "value": 141633.81,
+      "value": 145846.76,
       "unit": "亿元",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：经国家统计局统一核算，全年广东实现地区生产总值（初步核算数）145846.76亿元，比上年增长3.9%。"
     },
     "gdp_per_capita": {
-      "value": 111146,
+      "value": 113769,
       "unit": "元/人",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值113769元（按年平均汇率折算为15927.56美元），增长3.2%。"
     },
     "gdp_primary": {
-      "value": 5837.03,
+      "value": 5891.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：第一产业增加值5891.80亿元，增长4.5%，对地区生产总值增长的贡献率为4.9%。"
     },
     "gdp_secondary": {
-      "value": 54365.47,
+      "value": 54993.5,
       "unit": "亿元",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值54993.50亿元，增长2.4%，对地区生产总值增长的贡献率为24.2%。"
     },
     "gdp_tertiary": {
-      "value": 81431.31,
+      "value": 84961.46,
       "unit": "亿元",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值84961.46亿元，增长4.7%，对地区生产总值增长的贡献率为70.9%。三次产业结构比重为4.0:37.7:58.3。"
     },
     "gdp_tertiary_culture": {
-      "value": 7806,
+      "value": 8378.17,
       "unit": "亿元",
-      "year": 2023,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：2023年，文化及相关产业增加值7806亿元，占地区生产总值比重5.66%（2024年公报未披露该指标2024年数）"
+      "note": "公报原文：文化及相关产业增加值8378.17亿元，占地区生产总值比重5.9%"
     },
     "patents": {
-      "value": 792300,
+      "value": 898600,
       "unit": "件",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：截至年末，全省发明专利有效量79.23万件"
+      "note": "公报原文：截至年末，全省发明专利有效量89.86万件，每万人口高价值发明专利拥有量32.15件"
     },
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 268.76,
+      "value": 275.46,
       "unit": "万人",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：普通、职业本专科在校生268.76万人（研究生教育在校生22.35万人单列，不计入）"
+      "note": "公报原文：普通、职业本专科在校生275.46万人，普通中小学在校生1855.17万人"
     },
     "grain_output": {
-      "value": 1313.43,
+      "value": 1318.76,
       "unit": "万吨",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：粮食产量1318.76万吨，比上年增长0.4%"
     },
     "electricity": {
-      "value": 6955.26,
+      "value": 7094.56,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：发电量6955.26亿千瓦小时（规模以上工业口径）"
+      "note": "公报原文：表4 2025年主要工业产品产量及增长速度：发电量 亿千瓦小时 7094.56，增长1.5%（规模以上工业口径）"
     },
     "mineral_output": {
-      "value": 2068.07,
+      "value": 2184.93,
       "unit": "万吨",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "天然原油产量，矿种：石油（原油）；公报原文：天然原油 万吨 2068.07"
+      "note": "公报原文：表4 2025年主要工业产品产量及增长速度：天然原油 万吨 2184.93，增长5.7%。矿种：石油（原油）。"
     },
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 228300,
+      "value": 232500,
       "unit": "万吨",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：港口货物吞吐量完成22.83亿吨，增长3.1%"
+      "note": "公报原文：港口货物吞吐量完成23.25亿吨，增长1.9%"
     },
     "airport_passengers": {
-      "value": 15138,
+      "value": 15852,
       "unit": "万人次",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：表7 2024年各种运输方式完成旅客运输量 民航 15138万人（民航旅客运输量口径）"
+      "note": "公报原文：表6 2025年各种运输方式完成旅客运输量及增长速度：民航 万人 15852，增长4.7%（民航旅客运输量口径）"
     },
     "railway_km": {
       "value": 6011,
@@ -2957,7 +2979,7 @@
       "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
       "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
       "verified": false,
-      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 5965 公里（2024 年），与年鉴的分省口径不同，此处统一采用年鉴口径。"
+      "note": "表是图片，机器读不出文字，人工逐行核对。《中国统计年鉴2026》尚未发布，2025 年底的数据暂缺；该省 2025 年统计公报载铁路运营里程 6433.15 公里（其中 200km/h 以上高速铁路 3410.94 公里），与年鉴的分省口径不同，此处统一采用年鉴口径。"
     },
     "hsr_km": {
       "value": 2960,
@@ -2975,43 +2997,44 @@
       "source": "国家统计局《中国统计年鉴2025》表16-3 分地区运输线路长度（2024年底）",
       "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-03.jpg",
       "verified": false,
-      "note": "表是图片，机器读不出文字，人工逐行核对。该省统计公报载 224000 公里（2024 年）（公报取整），此处采用年鉴的精确值。"
+      "note": "表是图片，机器读不出文字，人工逐行核对。《中国统计年鉴2026》尚未发布，2025 年底的数据暂缺；该省 2025 年统计公报载年末公路通车里程 22.57 万公里（其中高速公路 12050 公里），此处采用年鉴 2025 的 2024 年底精确值。"
     },
     "forest_cover": null,
     "water_resources": {
-      "value": 2300,
+      "value": 2080,
       "unit": "亿立方米",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：全年水资源总量2300亿立方米"
+      "note": "公报原文：水资源总量2080亿立方米，比上年（2349亿立方米）偏少11.5%"
     },
     "urbanization_rate": {
-      "value": 75.91,
+      "value": 76.58,
       "unit": "%",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
+      "verified": true,
+      "note": "公报原文：城镇常住人口9847万人，占常住人口比重（常住人口城镇化率）76.58%，比上年末提高0.67个百分点。"
     },
     "per_capita_income": {
-      "value": 51474,
+      "value": 53669,
       "unit": "元/人",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+      "note": "公报原文：居民人均可支配收入53669元，比上年增长4.3%，扣除价格因素，实际增长4.5%"
     },
     "hospital_beds": {
-      "value": 644400,
+      "value": 652000,
       "unit": "张",
-      "year": 2024,
-      "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》",
-      "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+      "year": 2025,
+      "source": "广东省统计局、国家统计局广东调查总队《2025年广东省国民经济和社会发展统计公报》",
+      "url": "http://stats.gd.gov.cn/attachment/0/610/610053/4876564.pdf",
       "verified": true,
-      "note": "公报原文：拥有医疗床位64.44万张，其中医院53.3万张"
+      "note": "公报原文：拥有医疗床位65.2万张，其中医院54.0万张"
     }
   },
   "450000": {
@@ -3507,126 +3530,133 @@
   },
   "510000": {
     "population": {
-      "value": 8364,
+      "value": 8318,
       "unit": "万人",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：年末全省常住人口8318万人，比上年末减少46万人，其中城镇人口5106万人，乡村人口3212万人"
     },
     "gdp": {
-      "value": 64697.0,
+      "value": 67665.3,
       "unit": "亿元",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：2025年四川省地区生产总值67665.3亿元。公报注明：2024年地区生产总值及三次产业增加值数据为最终核实数，且按第五次全国经济普查结果对历史数据作了修订。"
     },
     "gdp_per_capita": {
-      "value": 77333,
+      "value": 81124,
       "unit": "元/人",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值81124元，增长5.8%"
     },
     "gdp_primary": {
-      "value": 5619.9,
+      "value": 5751.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：第一产业增加值5751.4亿元，增长3.7%"
     },
     "gdp_secondary": {
-      "value": 22816.9,
+      "value": 23260.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值23260.2亿元，增长4.9%"
     },
     "gdp_tertiary": {
-      "value": 36260.2,
+      "value": 38653.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值38653.8亿元，增长6.1%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 160761,
+      "value": 182958,
       "unit": "件",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：拥有有效发明专利160761件"
+      "note": "公报原文：拥有有效发明专利182958件，商标申请295241件，商标注册174385件"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 139,
+      "value": 141,
       "unit": "所",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：年末共有普通高校139所"
+      "note": "公报原文：年末共有普通高校141所"
     },
     "university_students": {
-      "value": 226.8,
+      "value": 224.2,
       "unit": "万人",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：全年普通本（专）科在校生226.8万人（研究生在校生17.5万人单列）"
+      "note": "公报原文：全年普通本（专）科招生65.8万人，比上年减少8.3%；在校生224.2万人，减少1.2%；毕业生62.9万人，增长11.0%（研究生在校生18.3万人单列，未计入）"
     },
     "grain_output": {
-      "value": 3633.8,
+      "value": 3662.5,
       "unit": "万吨",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食产量3662.5万吨，比上年增长0.8%，其中，夏粮产量增长2.4%"
     },
     "electricity": {
-      "value": 5053.5,
+      "value": 5088.0,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：表2 发电量 亿千瓦小时 5053.5"
+      "note": "公报原文：表2 发电量 亿千瓦小时 5088.0，增长0.4%"
     },
     "mineral_output": {
-      "value": 2161.9,
+      "value": 1881.8,
       "unit": "万吨",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "原煤产量，矿种：煤炭；公报原文：表2 原煤 万吨 2161.9（另载铁矿石原矿量9568.8万吨、天然气656.6亿立方米）"
+      "note": "公报原文：原煤产量，矿种：煤炭；表2 原煤 万吨 1881.8（比上年 -13.2）。另载铁矿石原矿量与天然气产量。"
     },
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 4988.1,
+      "value": 5027.3,
       "unit": "万吨",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：全年港口完成货物吞吐量4988.1万吨，比上年增长11.6%"
+      "note": "公报原文：全年港口完成货物吞吐量5027.3万吨，比上年增长0.8%，其中外贸货物吞吐量168.0万吨，增长1.9%。"
     },
     "airport_passengers": {
-      "value": 7606.4,
+      "value": 7932.1,
       "unit": "万人次",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：表4 各运输方式完成旅客运输量 民航 万人次 7606.4"
+      "note": "公报原文：表3 各运输方式完成旅客运输量 民航 万人次 7932.1，增长4.2%"
     },
     "railway_km": {
       "value": 6792,
@@ -3650,30 +3680,31 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 60.1,
+      "value": 61.38,
       "unit": "%",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率61.38%，比上年末提高1.28个百分点"
     },
     "per_capita_income": {
-      "value": 34325,
+      "value": 36120,
       "unit": "元/人",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文单位为『元』，指标为居民人均可支配收入（人均口径，量纲与元/人相同，未作数值换算）"
+      "note": "公报原文：全年全体居民人均可支配收入36120元，比上年增长5.2%"
     },
     "hospital_beds": {
-      "value": 717000,
+      "value": 628000,
       "unit": "张",
-      "year": 2024,
-      "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》",
-      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
+      "year": 2025,
+      "source": "四川省统计局、国家统计局四川调查总队《2025年四川省国民经济和社会发展统计公报》",
+      "url": "https://tjj.sc.gov.cn/scstjj/c112126/2026/3/17/8caa816f574b41718423ea0b128965ca.shtml",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位71.7万张"
+      "note": "公报原文：医疗卫生机构床位62.8万张，卫生技术人员77.8万人。注：2024 年本报载床位 71.7 万张，2025 年为 62.8 万张，相差 8.9 万张（12.4%），公报未作解释；此处照 2025 年报载数。"
     }
   },
   "520000": {
@@ -4802,115 +4833,115 @@
   },
   "650000": {
     "population": {
-      "value": 2622.8,
+      "value": 2639.0,
       "unit": "万人",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：年末全疆常住人口2622.8万人，比上年末增加24.8万人。"
+      "note": "公报原文：年末全疆常住人口2639.0万人，比上年末增加16.2万人，其中城镇常住人口1626.0万人"
     },
     "gdp": {
-      "value": 20534.08,
+      "value": 21462.14,
       "unit": "亿元",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：根据地区生产总值统一核算结果，全年新疆地区生产总值20534.08亿元，比上年增长6.1%。"
+      "note": "公报原文：全年新疆地区生产总值21462.14亿元，比上年增长5.5%"
     },
     "gdp_per_capita": {
-      "value": 78660,
+      "value": 81574,
       "unit": "元/人",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全年人均地区生产总值78660元，比上年增长5.4%。"
+      "note": "公报原文：全年人均地区生产总值81574元，比上年增长4.7%"
     },
     "gdp_primary": {
-      "value": 2571.98,
+      "value": 2816.27,
       "unit": "亿元",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：第一产业增加值2571.98亿元，比上年增长6.4%。"
+      "note": "公报原文：第一产业增加值2816.27亿元，比上年增长5.2%"
     },
     "gdp_secondary": {
-      "value": 8135.87,
+      "value": 8189.91,
       "unit": "亿元",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：第二产业增加值8135.87亿元，增长9.1%。"
+      "note": "公报原文：第二产业增加值8189.91亿元，增长5.5%"
     },
     "gdp_tertiary": {
-      "value": 9826.23,
+      "value": 10455.95,
       "unit": "亿元",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：第三产业增加值9826.23亿元，增长4.1%。"
+      "note": "公报原文：第三产业增加值10455.95亿元，增长5.6%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 10697,
+      "value": 11966,
       "unit": "件",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：年末有效专利95482件，其中有效发明专利10697件。"
+      "note": "公报原文：年末有效专利102733件，其中有效发明专利11966件。"
     },
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 65.63,
+      "value": 70.66,
       "unit": "万人",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：普通本专科招生21.57万人，在校生65.63万人，毕业生17.75万人。（研究生教育在学研究生5.02万人单列，未计入）"
+      "note": "公报原文：普通本专科招生23.97万人，在校生70.66万人，毕业生17.53万人"
     },
     "grain_output": {
-      "value": 2330.2,
+      "value": 2432.3,
       "unit": "万吨",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全年粮食产量（含薯类）2330.2万吨，比上年增加211.1万吨，增产10.0%。"
+      "note": "公报原文：全年粮食产量（含薯类）2432.3万吨，比上年增加102.1万吨，增产4.4%"
     },
     "electricity": {
-      "value": 5313.18,
+      "value": 5714.0,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：规模以上工业原煤产量5.41亿吨，比上年增长17.5%；原油产量3295.80万吨，增长0.8%；发电量5313.18亿千瓦时，增长5.8%（规模以上工业口径）"
+      "note": "公报原文：发电量5714.00亿千瓦时，增长5.7%（规模以上工业口径）"
     },
     "mineral_output": {
-      "value": 54100,
+      "value": 55300,
       "unit": "万吨",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：规模以上工业原煤产量5.41亿吨，比上年增长17.5%。矿种：煤炭。（1亿吨=10000万吨）"
+      "note": "公报原文：规模以上工业原煤产量5.53亿吨，比上年增长1.9%。矿种：煤炭。（1亿吨=10000万吨）"
     },
     "tourism_revenue": {
-      "value": 3595.42,
+      "value": 3700.89,
       "unit": "亿元",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全年接待游客30203.53万人次，比上年增长14%，其中：国内游客29688.7万人次，增长13.4%；入境游客514.82万人次，增长46%。游客总花费3595.42亿元，比上年增长21%。"
+      "note": "公报原文：旅游总花费3700.89亿元，比上年增长8.4%，其中：国内旅游花费3553.6亿元，增长8.5%；国际旅游收入20.65亿美元，增长6.2%。注：2024 年本报载「游客总花费」3595.42 亿元，而按本年 8.4% 的增幅倒推基数为 3414.1 亿元，两者不一致，公报未作解释。"
     },
     "port_throughput": null,
     "airport_passengers": null,
@@ -4934,41 +4965,41 @@
       "note": "表是图片，机器读不出文字，人工逐行核对。"
     },
     "forest_cover": {
-      "value": 5.07,
+      "value": 5.6,
       "unit": "%",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全年完成造林面积10.81万公顷。森林覆盖率5.07%。"
+      "note": "公报原文：森林覆盖率5.6%"
     },
     "water_resources": null,
     "urbanization_rate": {
-      "value": 60.36,
+      "value": 61.61,
       "unit": "%",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全疆常住人口城镇化率为60.36%，比上年末提高1.12个百分点。"
+      "note": "公报原文：常住人口城镇化率为61.61%，比上年末提高1.25个百分点"
     },
     "per_capita_income": {
-      "value": 30899,
+      "value": 32881,
       "unit": "元/人",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：全年全体居民人均可支配收入30899元，比上年增长6.7%。"
+      "note": "公报原文：全年全区居民人均可支配收入32881元，比上年增长6.4%，扣除价格因素，实际增长6.4%"
     },
     "hospital_beds": {
-      "value": 169919,
+      "value": 161603,
       "unit": "张",
-      "year": 2024,
-      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》",
-      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
+      "year": 2025,
+      "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202607/2bb53ad182344d03a31714993ecd71af.shtml",
       "verified": true,
-      "note": "公报原文：年末全疆共有医疗卫生机构16744个，其中：医院、卫生院1700个……医院、卫生院实有床位169919张。（另：乡镇卫生院实有床位31759张；公报未单列医疗卫生机构床位总数）"
+      "note": "公报原文：医院、卫生院实有床位161603张，其中乡镇卫生院实有床位28164张。（另：公报未单列医疗卫生机构床位总数）"
     }
   }
 }

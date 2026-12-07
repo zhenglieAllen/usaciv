@@ -1,63 +1,68 @@
 {
   "110000": {
     "population": {
-      "value": 2183.2,
+      "value": 2180.0,
       "unit": "万人",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口[4]2180.0万人，比上年末减少3.2万人。"
     },
     "gdp": {
-      "value": 49843.1,
+      "value": 52073.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：全年实现地区生产总值52073.4亿元，按不变价格计算，比上年增长5.4%。"
     },
     "gdp_per_capita": {
-      "value": 228000,
+      "value": 239000,
       "unit": "元/人",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：全市人均地区生产总值为22.8万元"
+      "note": "公报原文：按常住人口计算，全市人均地区生产总值为23.9万元（按年平均汇率折算为3.3万美元）。"
     },
     "gdp_primary": {
-      "value": 116.4,
+      "value": 109.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第一产业增加值109.2亿元，下降0.7%"
     },
     "gdp_secondary": {
-      "value": 7226.8,
+      "value": 7187.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值7187.4亿元，增长3.5%"
     },
     "gdp_tertiary": {
-      "value": 42499.9,
+      "value": 44776.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值44776.9亿元，增长5.8%。"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 663000,
+      "value": 748000,
       "unit": "件",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：年末拥有有效发明专利66.3万件"
+      "note": "公报原文：年末拥有有效发明专利74.8万件，增长12.7%。"
     },
     "rnd_spend": {
       "value": 3958.0,
@@ -70,85 +75,91 @@
     },
     "universities": null,
     "university_students": {
-      "value": 63.4,
+      "value": 66.6,
       "unit": "万人",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：普通高等学校（含高等职业学校）本专科在校生63.4万人"
+      "note": "公报原文：普通高等学校（含高等职业学校）本专科招生19.7万人，在校生66.6万人，毕业生16.0万人。"
     },
     "grain_output": {
-      "value": 57.6,
+      "value": 59.6,
       "unit": "万吨",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量59.6万吨、增长3.5%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 6722.4,
+      "value": 7159.3,
       "unit": "亿元",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：实现旅游总花费7159.3亿元，增长6.5%。该指标在本市公报 2024 年称作「旅游总收入」、2025 年改称「旅游总花费」，数值连续可比。"
     },
     "port_throughput": null,
     "airport_passengers": null,
     "railway_km": null,
     "hsr_km": null,
     "road_km": {
-      "value": 22559.6,
+      "value": 22610,
       "unit": "公里",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：公路里程22610公里，比上年末增加50.7公里。本行用本公报口径；省级行用《中国统计年鉴》表16-3 的年鉴口径，两者口径不同、不可直接相减。"
     },
     "forest_cover": {
-      "value": 44.95,
+      "value": 45.04,
       "unit": "%",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：森林覆盖率为45.04%，城市绿化覆盖率为49.97%，人均公园绿地面积17.30平方米。"
     },
     "water_resources": {
-      "value": 52.9,
+      "value": 62.0,
       "unit": "亿立方米",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：水资源总量62.00亿立方米，比上年增长17.2%。"
     },
     "urbanization_rate": {
-      "value": 88.2,
+      "value": 88.3,
       "unit": "%",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
-      "verified": true
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：城镇人口1924.9万人，占常住人口的比重为88.3%。"
     },
     "per_capita_income": {
-      "value": 85415,
+      "value": 89090,
       "unit": "元/人",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：人均可支配收入89090元，比上年增长4.3%，扣除价格因素实际增长4.4%。"
     },
     "hospital_beds": {
-      "value": 141000,
+      "value": 144000,
       "unit": "张",
-      "year": 2024,
-      "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "year": 2025,
+      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
-      "note": "公报原文：医疗卫生机构实有床位14.1万张（不含驻军医院）"
+      "note": "公报原文：医疗卫生机构实有床位14.4万张，增加0.3万张，其中，医院床位13.7万张，增加0.3万张。"
     }
   },
   "310000": {

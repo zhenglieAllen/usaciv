@@ -275,6 +275,12 @@ class TestResolve(unittest.TestCase):
 class TestTheRealBulletins(unittest.TestCase):
     """下载过的公报：录下来的数必须真的在原文里。"""
 
+    #: 公报本身没有文本层的：正文被排成矢量路径，机器读不出文字，只能把页面
+    #: 渲染成图再人工读。广东省 2024 年那版还是 0.9 MB、有文本层（能读出两万
+    #: 多字），2025 年起改成了 10 MB 的矢量 PDF（无 /ToUnicode、无嵌入字体）。
+    #: 这样的公报其数值仍要齐全——缺一个就说明它被漏掉了，而不是"未获取"。
+    BULLETINS_WITHOUT_TEXT_LAYER = {"province_440000.pdf"}
+
     @classmethod
     def setUpClass(cls):
         if not RAW_DIR.exists():
@@ -283,6 +289,7 @@ class TestTheRealBulletins(unittest.TestCase):
         from pipeline.sources.province_bulletins import _read_document, plan
 
         cls.pages = {}
+        cls.years = {}
         cls.entries = plan()
         for entry in cls.entries:
             path = RAW_DIR / entry["path"]
@@ -291,13 +298,48 @@ class TestTheRealBulletins(unittest.TestCase):
             text, faithful = _read_document(path, entry["url"])
             if text.strip():
                 cls.pages[entry["path"]] = (text, faithful)
+                cls.years[entry["path"]] = entry.get("year")
         if not cls.pages:
             raise unittest.SkipTest("还没有下载省市统计公报")
 
     def test_every_bulletin_of_the_plan_can_be_read(self):
         # 每份公报都能读出文本来——读不出的那份不算"未获取"，它根本没有文本层。
         paths = {e["path"] for e in self.entries}
-        self.assertEqual(len(self.pages), len(paths))
+        unreadable = paths - set(self.pages)
+        self.assertEqual(
+            unreadable,
+            self.BULLETINS_WITHOUT_TEXT_LAYER & paths,
+            "有公报读不出文本，却不在已知的无文本层名单里",
+        )
+        self.assertLessEqual(
+            len(self.BULLETINS_WITHOUT_TEXT_LAYER), 2,
+            "无文本层的公报变多了——多半是发布方改了格式，要重新核对取值方式",
+        )
+
+    def test_a_bulletin_without_a_text_layer_still_has_its_figures(self):
+        """没有文本层的公报，其数值仍要齐全——缺一个就说明它被漏掉了。"""
+        import json
+
+        from pipeline.core.stats import load_config
+
+        if not self.BULLETINS_WITHOUT_TEXT_LAYER:
+            self.skipTest("没有无文本层的公报")
+        config = load_config("provinces")
+        for path in self.BULLETINS_WITHOUT_TEXT_LAYER:
+            for entry in self.entries:
+                if entry["path"] != path:
+                    continue
+                row = config.get(entry["code"])
+                if not isinstance(row, dict):
+                    continue
+                figures = {
+                    k: v for k, v in row.items()
+                    if isinstance(v, dict) and v.get("value") is not None
+                }
+                self.assertGreaterEqual(
+                    len(figures), 15,
+                    f"{entry['code']} 的公报没有文本层，数值却只有 {len(figures)} 项——多半漏转录了",
+                )
 
     def test_every_mined_figure_is_derived_from_the_text_it_quotes(self):
         """每个数都能从它引用的那一句里重新算出来。
@@ -310,7 +352,7 @@ class TestTheRealBulletins(unittest.TestCase):
         pattern = r"(\d+(?:\.\d+)?)(" + "|".join(re.escape(u) for u in units) + ")"
         checked = 0
         for path, (text, _faithful) in self.pages.items():
-            for metric, cands in mine(text, 2024).items():
+            for metric, cands in mine(text, self.years.get(path)).items():
                 for cand in cands:
                     numbers = set()
                     for num, unit in re.findall(pattern, cand["quote"]):
@@ -327,7 +369,7 @@ class TestTheRealBulletins(unittest.TestCase):
     def test_the_quote_of_a_figure_is_verbatim_too(self):
         for path, (text, _faithful) in self.pages.items():
             flat = _key(flatten(text))
-            for metric, cands in mine(text, 2024).items():
+            for metric, cands in mine(text, self.years.get(path)).items():
                 for cand in cands:
                     self.assertIn(_key(cand["quote"]), flat)
 
@@ -338,12 +380,12 @@ class TestTheRealBulletins(unittest.TestCase):
             ("province_320000.html", "railway_km"): 4730.7,
             ("province_320000.html", "hsr_km"): 2593.6,
             ("province_350000.htm", "railway_km"): 4568.67,
-            ("province_110000.html", "forest_cover"): 44.95,
+            ("province_110000.html", "forest_cover"): 45.04,
             ("province_140000.html", "road_km"): 148000.0,
         }
         found = 0
         for path, (text, _faithful) in self.pages.items():
-            for metric, cands in mine(text, 2024).items():
+            for metric, cands in mine(text, self.years.get(path)).items():
                 for cand in cands:
                     key = (path, metric)
                     if key in expected:

@@ -190,6 +190,24 @@ class TestMatching(unittest.TestCase):
         self.assertTrue(verify._is_image(b"anything", "image/jpeg"))
         self.assertFalse(verify._is_image(b"<html></html>", "text/html"))
 
+    def test_a_document_without_a_text_layer_is_unreadable_not_a_mismatch(self):
+        # 广东 2025 年的公报把正文排成矢量路径：文件很大，文字提不出来。
+        # 那里没有可查的文本，这不是"数字错了"，是"得靠人看"——不能误报。
+        doc = self.doc("")
+        doc.no_text_layer = True
+        status, detail, _ = verify._match([doc], self.rec())
+        self.assertEqual(status, "unreadable")
+        self.assertIn("no text layer", detail)
+
+    def test_a_big_document_without_text_is_recognised(self):
+        body = b"%PDF-1.6" + b"\x00" * 300_000
+        self.assertTrue(verify._no_text_layer(body, "x.pdf", "标题"))
+        # 小文件里的短文本是真的短，不是"提不出来"
+        self.assertFalse(verify._no_text_layer(b"%PDF-1.6" + b"\x00" * 1000, "x.pdf", "标题"))
+        self.assertFalse(verify._no_text_layer(body, "x.pdf", "正文" * 500))
+        # 网页不是文档
+        self.assertFalse(verify._no_text_layer(b"<html>" + b"\x00" * 300_000, "x.html", ""))
+
     def test_a_guess_in_a_legacy_doc_is_not_a_pass(self):
         # The number is there, but only in a heuristically read .doc: the
         # gate must not call that a pass.

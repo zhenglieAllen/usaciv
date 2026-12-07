@@ -88,6 +88,7 @@ class Document:
     images_only: bool = False  # the page publishes the document as images
     tables_as_images: bool = False  # the page publishes (some of) its tables as pictures
     is_image: bool = False  # the document IS a picture (e.g. a yearbook table published as .jpg)
+    no_text_layer: bool = False  # a document whose text is drawn as shapes (no text to look in)
 
 
 @dataclass
@@ -354,6 +355,20 @@ def _is_image(body: bytes, ctype: str) -> bool:
     return body[:3] == b"\xff\xd8\xff" or body[:8] == b"\x89PNG\r\n\x1a\n" or body[:6] in (b"GIF87a", b"GIF89a")
 
 
+def _no_text_layer(body: bytes, url: str, text: str) -> bool:
+    """True when a document is big but its text cannot be extracted.
+
+    Some publishers draw the text of a communiqué as vector paths instead of
+    embedding fonts: Guangdong's 2025 bulletin is 10 MB of shapes with no
+    /ToUnicode anywhere. There is then nothing for the gate to look in, which
+    is not the same as the number being absent — so it must be reported as
+    unreadable rather than as a mismatch.
+    """
+    low = url.lower()
+    binary = low.endswith((".pdf", ".doc", ".docx")) or body[:5] == b"%PDF-"
+    return binary and len(body) > 200_000 and len(_key(text)) < 200
+
+
 def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]:
     """The cited page and its attachments, plus the errors met on the way."""
     docs: list[Document] = []
@@ -380,7 +395,8 @@ def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]
     # .jpg (there is no text layer at all). That is unreadable, not a mismatch.
     is_image = _is_image(body, ctype) or rec.url.lower().endswith((".jpg", ".jpeg", ".png", ".gif", ".webp"))
 
-    docs.append(Document(rec.url, text, faithful, images_only, tables_as_images, is_image))
+    docs.append(Document(rec.url, text, faithful, images_only, tables_as_images, is_image,
+                         _no_text_layer(body, rec.url, text)))
 
     # A bulletin published as an attachment: follow the link into the file.
     for link in _attachments(rec.url, raw):
@@ -394,7 +410,7 @@ def _documents(rec: Record, use_cache: bool) -> tuple[list[Document], list[str]]
         except Exception:
             continue
         if atext.strip():
-            docs.append(Document(link, atext, afaithful))
+            docs.append(Document(link, atext, afaithful, no_text_layer=_no_text_layer(abody, link, atext)))
     return docs, errors
 
 
@@ -412,6 +428,7 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
     images_only = False
     tables_as_images = False
     saw_image = False
+    no_text_layer = False
     # A quote that names a table ("表3 …") is a figure read out of a table.
     quotes_a_table = bool(re.search(r"表\s*\d|^表", quote))
 
@@ -422,6 +439,8 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             tables_as_images = True
         if doc.is_image:
             saw_image = True
+        if doc.no_text_layer:
+            no_text_layer = True
         flat = _key(doc.text)
         if not flat:
             continue
@@ -479,6 +498,16 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             "unreadable",
             "the source is a picture — there is no text layer to check the figure "
             "against; needs manual confirmation",
+            "",
+        )
+    if no_text_layer:
+        # The document is big but its text is drawn as shapes, so there is
+        # nothing to look the figure up in. Calling that a mismatch would
+        # accuse correct figures of being wrong; it needs a human, not a verdict.
+        return (
+            "unreadable",
+            "the source is a document with no text layer (the text is drawn as shapes) — "
+            "there is nothing to check the figure against; needs manual confirmation",
             "",
         )
     if faithful_hit:
