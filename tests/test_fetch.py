@@ -135,6 +135,24 @@ class FetchTest(unittest.TestCase):
         self._dl("/ok", force=True)
         self.assertEqual(Handler.hits["/ok"], 2)
 
+    def test_same_path_new_url_refetches(self):
+        """A file name can outlive its URL: this year's bulletin lives at the
+        same path as last year's, so the cached copy is the old document."""
+        self._dl("/ok")
+        self.assertEqual(Handler.hits["/ok"], 1)
+        self._dl("/table")
+        self.assertEqual(Handler.hits["/table"], 1)
+        self.assertEqual(fetch.read_manifest("src")["f.csv"]["url"], self.base + "/table")
+        self.assertNotEqual((self.raw / "src" / "f.csv").read_bytes(), BODY)
+
+    def test_cached_file_without_manifest_entry_is_refetched(self):
+        """Without a manifest entry we cannot prove the bytes came from this
+        URL, so the file is fetched again rather than trusted."""
+        self._dl("/ok")
+        (self.raw / "src" / "manifest.json").unlink()
+        self._dl("/ok")
+        self.assertEqual(Handler.hits["/ok"], 2)
+
     def test_retries_transient_5xx(self):
         dest = self._dl("/flaky")
         self.assertEqual(dest.read_bytes(), BODY)

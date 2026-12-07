@@ -110,6 +110,20 @@ def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_bi
     return digest.hexdigest(), size
 
 
+def _cached_from(source_id: str, rel_path: str, url: str) -> bool:
+    """True when the cached file is the one this URL points at.
+
+    The cache is keyed by file name, but a file name can outlive its URL: a
+    statistics bulletin for the next year lands at the same path as this year's.
+    The manifest records where every cached file actually came from, so a
+    mismatch means the bytes on disk are the old document. Without a manifest
+    entry we cannot prove the file came from this URL, so we say no and let the
+    caller fetch it again.
+    """
+    entry = read_manifest(source_id).get(rel_path)
+    return isinstance(entry, dict) and entry.get("url") == url
+
+
 def _download_with(
     source_id: str, url: str, rel_path: str, attempt: Callable[[Path], tuple[str, int]], *,
     force: bool, note: str = "", extra: dict | None = None,
@@ -119,7 +133,12 @@ def _download_with(
     (sha256 hex, size); `extra` (a dict, may be filled in by `attempt`) is merged into the entry."""
     dest = RAW / source_id / rel_path
     if dest.exists() and not force:
-        return dest
+        if _cached_from(source_id, rel_path, url):
+            return dest
+        # The URL moved (the bulletin for the next year) — the cached copy is the
+        # old document; throw it away and fetch the new one.
+        print(f"    ↻ {rel_path}: cached copy came from another URL, refetching")
+        discard(source_id, rel_path)
     if OFFLINE:
         raise OfflineError(f"--offline: {source_id}/{rel_path} is not cached ({url})")
     dest.parent.mkdir(parents=True, exist_ok=True)
