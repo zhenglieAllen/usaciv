@@ -225,13 +225,20 @@ function dashboard(ctx, cfg) {
 
   // 在地图上按这个指标着色（lenses.json 里没有对应图层的指标就不给这个按钮）
   const lensId = m.lens;
-  if (lensId && app.lensById?.get(lensId)) {
+  const lens = lensId ? app.lensById?.get(lensId) : null;
+  if (lens) {
     const b = el("button", "adv-lensbtn");
     b.type = "button";
+    // 按钮上写的是这个图层真正画的指标，不是这个指标自己的名字。
+    // 两者不是一回事时（该指标没有自己的图层，只能借一个相近的图层着色），
+    // 说清楚是哪一层，免得读者以为图上画的就是它。
+    const same = !lens.metric || lens.metric === m.key;
+    const shown = same ? m.label : lens.name;
     const sync = () => {
       const on = app.state.lens?.id === lensId;
       b.setAttribute("aria-pressed", String(on));
-      b.innerHTML = `<span>${on ? "地图正按此指标着色" : `在地图上按${m.label}着色`}</span>`;
+      b.innerHTML = `<span>${on ? `地图正按${esc(shown)}着色` : `在地图上按${esc(shown)}着色`}</span>`;
+      b.title = same ? "" : `该指标没有自己的图层，这里按「${esc(lens.name)}」着色`;
     };
     b.addEventListener("click", () => {
       ctx.setLens(app.state.lens?.id === lensId ? null : lensId);

@@ -23,10 +23,10 @@ from __future__ import annotations
 
 import math
 
-from ..core.stats import canonical, load_config
+from ..core.stats import canonical, load_config, merge_missing
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world"]
+REQUIRES = ["_world", "province_bulletins"]
 PRODUCES = ["lenses.json"]
 
 DOMAIN_NOTE = " 颜色覆盖有值格子的第 2–98 百分位，超出区间的按端点颜色绘制。"
@@ -68,6 +68,13 @@ def build() -> None:
     world = load_interim("_world")
     mapping = load_config("civ_mapping")
     prov_stats = load_config("provinces")  # {"<adcode>": {metric: record}}
+    # 图层画的数要与省档案里的数是同一批：省档案是「人工转录 + 挖掘结果」合并出来的，
+    # 图层也用同一套合并——否则「城镇新增就业」这类只存在于挖掘结果里的指标会画不出来。
+    bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
+    for code, row in prov_stats.items():
+        extra = bulletins.get(code)
+        if extra:
+            merge_missing(row, extra)
 
     owner = world["owner"]
     provinces = world["provinces"]
@@ -114,6 +121,9 @@ def build() -> None:
             "id": key,
             "group": L.get("group", "population"),
             "name": L["label"],
+            # 这个图层画的是哪个指标。浏览器要知道它，才能说准按钮上写什么——
+            # 一个指标的「在地图上着色」按钮，写的必须是这个图层真正的指标。
+            "metric": L.get("metric"),
             "icon": L.get("icon"),
             "emoji": L.get("emoji"),
             "unit": L.get("unit"),

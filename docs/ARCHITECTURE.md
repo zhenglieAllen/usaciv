@@ -47,7 +47,7 @@ chinaciv/
 │   │   ├── world.py           #   六边形网格、陆地/水域、地形、地表覆盖、省/市归属、河流
 │   │   ├── provinces.py       #   省份档案与地图标注锚点
 │   │   ├── cities.py          #   城市档案 + 特色计算
-│   │   ├── lenses.py          #   19 个 Lens 的方格数值
+│   │   ├── lenses.py          #   23 个 Lens 的方格数值
 │   │   ├── poi.py             #   港口、机场、铁路枢纽（位置来路与分级规则）
 │   │   └── nation.py          #   全国数据 + Civilization 属性
 │   ├── config/                # 手写的数据与配置（版本控制内的唯一"真值"来源）
@@ -254,7 +254,7 @@ natural_earth   ┤        │
 elevation       ┘        └─────────────────────────→ world.json
 
 config/cities.json  ──→ build/cities.py  ───────────→ cities.json
-config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（19 个图层）
+config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（23 个图层）
 config/nation.json  ┘                    └─→ build/nation.py  ──→ nation.json + civ_mapping.json
 config/specialization.json ──→ core/specialization.py（规则引擎，写进 cities.json 的 features）
 

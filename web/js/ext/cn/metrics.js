@@ -10,6 +10,8 @@ export const INSUFFICIENT = "当前数据不足，无法进行可靠判断。";
 /** 没有拿到的指标显示什么——不是 0，是「未获取」。 */
 export const MISSING = "未获取";
 
+// lens 指该指标在地图上对应的图层（lenses.json 里的 id）。为 null 表示它没有自己的
+// 图层——那个按钮就不出现，而不是指到一个不相干的图层上去让人误以为那就是它。
 export const METRICS = [
   { key: "population", label: "常住人口", unit: "万人", lens: "population", group: "人口" },
   { key: "gdp", label: "地区生产总值", unit: "亿元", lens: "gdp", group: "经济" },
@@ -21,25 +23,25 @@ export const METRICS = [
   { key: "patents", label: "有效发明专利", unit: "件", lens: "science", group: "科技" },
   { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: "science", group: "科技" },
   { key: "universities", label: "普通高等学校", unit: "所", lens: "universities", group: "科技" },
-  { key: "university_students", label: "在校大学生", unit: "万人", lens: "universities", group: "科技" },
+  { key: "university_students", label: "在校大学生", unit: "万人", lens: "students", group: "科技" },
   { key: "grain_output", label: "粮食产量", unit: "万吨", lens: "agriculture", group: "农业" },
   { key: "electricity", label: "发电量", unit: "亿千瓦时", lens: "energy", group: "能源" },
-  { key: "mineral_output", label: "主要矿产品产量", unit: "万吨", lens: "terrain", group: "能源" },
+  { key: "mineral_output", label: "主要矿产品产量", unit: "万吨", lens: null, group: "能源" },
   { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },
   { key: "railway_km", label: "铁路营业里程", unit: "公里", lens: "railway", group: "交通" },
   { key: "hsr_km", label: "高速铁路里程", unit: "公里", lens: "hsr", group: "交通" },
-  { key: "road_km", label: "公路里程", unit: "公里", lens: "transport", group: "交通" },
+  { key: "road_km", label: "公路里程", unit: "公里", lens: "roads", group: "交通" },
   { key: "forest_cover", label: "森林覆盖率", unit: "%", lens: "forest", group: "地理" },
   { key: "water_resources", label: "水资源总量", unit: "亿立方米", lens: "water", group: "地理" },
   { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
-  { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "gdp_per_capita", group: "民生" },
-  { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "population", group: "民生" },
-  { key: "employed", label: "就业人员", unit: "万人", lens: "population", group: "人口" },
+  { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "income", group: "民生" },
+  { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "beds", group: "民生" },
+  { key: "employed", label: "就业人员", unit: "万人", lens: null, group: "人口" },
   // 城镇新增就业：当年新增的人数，与「就业人员」不是一个口径，单列一个指标。
-  { key: "new_jobs", label: "城镇新增就业", unit: "万人", lens: null, group: "人口" },
-  { key: "unemployment", label: "城镇调查失业率", unit: "%", lens: "urbanization", group: "人口" },
+  { key: "new_jobs", label: "城镇新增就业", unit: "万人", lens: "jobs", group: "人口" },
+  { key: "unemployment", label: "城镇调查失业率", unit: "%", lens: null, group: "人口" },
 ];
 
 export const METRIC = new Map(METRICS.map((m) => [m.key, m]));

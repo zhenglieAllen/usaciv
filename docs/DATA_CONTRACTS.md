@@ -203,6 +203,7 @@ Produced by `pipeline/build/lenses.py`.
              {"id": "life", "name": "Daily life"}, {"id": "land", "name": "Land"}],
   "lenses": [{
     "id": "density", "group": "people", "name": "Population", "icon": "l-people", "emoji": "👥",
+    "metric": "population",       // 这个图层画的是哪个指标；格级图层（人口、地形）为 null
     "unit": "people / km²", "format": "int|usd|pct|float|minutes|years",   // pct values are 0..1 fractions
     "scale": "log|linear", "domain": [1, 2000],   // 2nd-98th percentile of the hex values, computed at build time "ramp": ["#..", "..."], "higher_is": "good|bad|neutral",
     "source": "acs_5yr", "description": "...",

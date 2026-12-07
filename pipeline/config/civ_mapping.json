@@ -351,6 +351,29 @@
       "source": "china_statistics"
     },
     {
+      "key": "income",
+      "label": "人均可支配收入",
+      "unit": "元/人",
+      "yield": "gold",
+      "metric": "per_capita_income",
+      "format": "int",
+      "scale": "log",
+      "higher_is": "more",
+      "group": "culture",
+      "ramp": [
+        "#08203e",
+        "#0f4c81",
+        "#2a7fc1",
+        "#5fa8e0",
+        "#a6d1f2",
+        "#eaf5ff"
+      ],
+      "icon": "y-gold",
+      "emoji": "💵",
+      "source": "china_statistics",
+      "description": "居民人均可支配收入（元/人）。来源：各省市统计公报。"
+    },
+    {
       "key": "industry",
       "label": "第二产业增加值",
       "unit": "亿元",
@@ -420,6 +443,29 @@
       "source": "china_statistics"
     },
     {
+      "key": "students",
+      "label": "在校大学生",
+      "unit": "万人",
+      "yield": "campus",
+      "metric": "university_students",
+      "format": "float",
+      "scale": "log",
+      "higher_is": "more",
+      "group": "innovation",
+      "ramp": [
+        "#121218",
+        "#2c2c3c",
+        "#4b4b66",
+        "#727294",
+        "#a3a3c2",
+        "#e2e2f0"
+      ],
+      "icon": "d-campus",
+      "emoji": "🎓",
+      "source": "china_statistics",
+      "description": "普通、职业本专科在校生（万人），研究生在校生单列不计入。来源：各省市统计公报。"
+    },
+    {
       "key": "agriculture",
       "label": "粮食产量",
       "unit": "万吨",
@@ -463,29 +509,6 @@
       ],
       "icon": "i-utilities",
       "emoji": "⚡",
-      "source": "china_statistics"
-    },
-    {
-      "key": "transport",
-      "label": "交通网络",
-      "unit": "公里",
-      "yield": "connectivity",
-      "metric": "railway_km",
-      "format": "int",
-      "scale": "log",
-      "higher_is": "more",
-      "group": "connectivity",
-      "description": "铁路营业里程（公里）。来源：交通运输部统计公报。",
-      "ramp": [
-        "#141d05",
-        "#2f4510",
-        "#557019",
-        "#84a02a",
-        "#b8cf55",
-        "#eef7b8"
-      ],
-      "icon": "t-road",
-      "emoji": "🛣️",
       "source": "china_statistics"
     },
     {
@@ -558,6 +581,29 @@
       "source": "china_statistics"
     },
     {
+      "key": "roads",
+      "label": "公路里程",
+      "unit": "公里",
+      "yield": "connectivity",
+      "metric": "road_km",
+      "format": "int",
+      "scale": "log",
+      "higher_is": "more",
+      "group": "connectivity",
+      "ramp": [
+        "#141d05",
+        "#2f4510",
+        "#557019",
+        "#84a02a",
+        "#b8cf55",
+        "#eef7b8"
+      ],
+      "icon": "t-road",
+      "emoji": "🛣️",
+      "source": "china_statistics",
+      "description": "公路里程（公里）。各省公报的数是取整的，与年鉴口径略有差异；此处用《中国统计年鉴》表16-3 的分省标准表，与铁路里程同表，便于横向比较。"
+    },
+    {
       "key": "hsr",
       "label": "高速铁路里程",
       "unit": "公里",
@@ -602,6 +648,29 @@
       "icon": "l-amenities",
       "emoji": "🧳",
       "source": "china_statistics"
+    },
+    {
+      "key": "beds",
+      "label": "医疗床位",
+      "unit": "张",
+      "yield": "wellbeing",
+      "metric": "hospital_beds",
+      "format": "int",
+      "scale": "log",
+      "higher_is": "more",
+      "group": "culture",
+      "ramp": [
+        "#0b2a2e",
+        "#165a5c",
+        "#2f8f83",
+        "#7cc29a",
+        "#d4ecb0",
+        "#ffffe0"
+      ],
+      "icon": "unemployment",
+      "emoji": "🏥",
+      "source": "china_statistics",
+      "description": "医疗卫生机构床位（张）。来源：各省市统计公报。"
     },
     {
       "key": "culture",
@@ -717,6 +786,29 @@
       "icon": "l-density",
       "emoji": "🏙️",
       "source": "china_statistics"
+    },
+    {
+      "key": "jobs",
+      "label": "城镇新增就业",
+      "unit": "万人",
+      "yield": "population",
+      "metric": "new_jobs",
+      "format": "float",
+      "scale": "log",
+      "higher_is": "more",
+      "group": "population",
+      "ramp": [
+        "#3a1c0b",
+        "#7a4413",
+        "#b8781f",
+        "#e3b23c",
+        "#f6e27f",
+        "#fffbe0"
+      ],
+      "icon": "l-people",
+      "emoji": "👥",
+      "source": "china_statistics",
+      "description": "城镇新增就业（万人）：当年新增加的城镇就业人数，与「就业人员」不是一个口径。来源：各省市统计公报。"
     }
   ],
   "groups": [

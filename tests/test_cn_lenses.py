@@ -24,14 +24,15 @@ DERIVED_METRICS = {"industrial_clusters", "wellbeing", "specialization"}
 
 #: 19 个图层的 id——用户指定的那一套，一个不多一个不少。
 EXPECTED_LENSES = {
-    "population", "gdp", "gdp_per_capita", "industry", "science", "universities",
-    "agriculture", "energy", "transport", "ports", "airports", "railway", "hsr",
-    "tourism", "culture", "terrain", "forest", "water", "urbanization",
+    "population", "gdp", "gdp_per_capita", "income", "industry", "science",
+    "universities", "students", "agriculture", "energy", "ports", "airports",
+    "railway", "roads", "hsr", "tourism", "beds", "culture", "terrain", "forest",
+    "water", "urbanization", "jobs",
 }
 
 
 class MappingTest(unittest.TestCase):
-    def test_there_are_nineteen_lenses(self):
+    def test_there_are_the_expected_lenses(self):
         ids = {l["key"] for l in MAPPING["lenses"]}
         self.assertEqual(ids, EXPECTED_LENSES)
 
@@ -108,7 +109,7 @@ class BuiltLensesTest(unittest.TestCase):
             raise unittest.SkipTest("还没有构建 web/data/lenses.json")
         cls.doc = json.loads(cls.path.read_text(encoding="utf-8"))
 
-    def test_nineteen_lenses_were_built(self):
+    def test_the_expected_lenses_were_built(self):
         self.assertEqual({l["id"] for l in self.doc["lenses"]}, EXPECTED_LENSES)
 
     def test_every_lens_has_a_domain_and_values(self):
