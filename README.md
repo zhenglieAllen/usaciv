@@ -291,6 +291,18 @@ python3 -m pipeline package
 **不需要后端、不需要数据库、不需要 API key**。
 数据更新在本地跑 `python3 -m pipeline build` 后把 `web/data/` 一起传上去。
 
+### 线上站点
+
+**https://zhenglieallen.github.io/usaciv/**
+
+由 `.github/workflows/deploy.yml` 自动发布：`chinaciv` 分支的 `web/` 一有变动，
+流水线先跑 Python 测试（370 项）、JavaScript 测试（71 项）与数据闸门
+（`python3 -m pipeline check`），**闸门 FAIL 就不发布**；三项都过了才把
+`web/` 传上去。`web/dev/` 是本地美术画廊，不进发布包。
+
+> `main` 分支是上游 Karpathy USACiv 的原样代码，与 ChinaCiv 无关；
+> ChinaCiv 的唯一来源是 `chinaciv` 分支。
+
 ---
 
 ## 许可与出处
