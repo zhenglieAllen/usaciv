@@ -154,10 +154,16 @@ def _wait_for_run(commit: str, timeout: float = 900) -> dict | None:
     run_id: int | None = None
     announced = False
     while time.time() < deadline:
-        runs = json.loads(_gh([
-            f"repos/{REPO}/actions/workflows/deploy.yml/runs",
-            "-f", "event=workflow_dispatch", "-f", "per_page=10",
-        ]))["workflow_runs"]
+        try:
+            runs = json.loads(_gh([
+                f"repos/{REPO}/actions/workflows/deploy.yml/runs",
+                "-f", "event=workflow_dispatch", "-f", "per_page=10",
+            ]))["workflow_runs"]
+        except SystemExit:
+            # 工作流刚推上去时，GitHub 建索引要一小会儿，这期间查运行会 404。
+            # 一次查询失败不该判发布失败——接着等就是了。
+            time.sleep(10)
+            continue
         for r in runs:
             if r["head_sha"] != commit:
                 continue
