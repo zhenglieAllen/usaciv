@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "第一批上图的 20 座城市。code 是 GB/T 2260 行政区划代码，province 是所属省级行政区的代码。坐标不手写——来自 pipeline/sources/china_admin.py 抓取的行政区几何质心，build 时反算到六边形格子的行列。",
+  "description": "第一批上图的 21 座城市。code 是 GB/T 2260 行政区划代码，province 是所属省级行政区的代码。坐标不手写——来自 pipeline/sources/china_admin.py 抓取的行政区几何质心，build 时反算到六边形格子的行列。",
   "cities": [
     { "code": "110000", "name": "北京", "full": "北京市", "province": "110000", "capital": true,  "level": "municipality" },
     { "code": "310000", "name": "上海", "full": "上海市", "province": "310000", "capital": false, "level": "municipality" },
