@@ -36,6 +36,10 @@
 
 需要 Python 3.11+（**只用标准库**，没有 numpy / Pillow / pandas，也没有 npm 依赖）。
 
+> **macOS 注意**：系统自带的 `/usr/bin/python3` 是 **3.9**，跑不动本项目
+> （`set[int] | None` 在 3.9 求值就报错）。用 `python3.12` / `python3.13`，
+> 或 `export PATH=/opt/homebrew/bin:$PATH`（本机 homebrew 的 `python3` 是 3.14）。
+
 ```bash
 python3 -m pipeline serve          # 起本地站点：http://127.0.0.1:8765
 python3 -m pipeline build --force  # 重新构建 web/data/*.json
@@ -50,8 +54,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 370 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
-node --test tests/js/*.test.js           # 71 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 375 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 75 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与

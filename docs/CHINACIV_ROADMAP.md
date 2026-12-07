@@ -18,7 +18,7 @@
 | 4 | Lens / 城市对比 / Explorer | ✅ | 23 个 Lens、2–5 城对比、省市比较与散点图、县级下钻 |
 | 5 | 产业 / 科技 / 能源 / 交通 / 高校 / 土地覆盖 | 🔄（统计指标、土地覆盖、线要素已接） | 25 项统计指标、19 图层、ESA WorldCover 地表覆盖、POI 图层（港口 / 机场 / 铁路枢纽）、道路与铁路线要素图层 |
 | 6 | Advisors / 城市特色自动计算 / Civilization 映射 | ✅ | 9 位顾问、规则引擎、`civ_mapping.json` |
-| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 370 项 Python + 71 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
+| 7 | 性能、测试、数据质量校验、部署 | ✅（数据补齐持续进行） | 375 项 Python + 75 项 JavaScript 测试、`pipeline check` 零 FAIL、部署说明 |
 
 ---
 
