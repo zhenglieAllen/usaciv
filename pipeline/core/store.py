@@ -57,3 +57,15 @@ def write_web(name: str, data: Any) -> None:
     text = json.dumps(data, separators=(",", ":"), allow_nan=False)
     atomic_write_text(WEB_DATA / name, text)
     print(f"    → web/data/{name} ({len(text) / 1e3:.0f} kB)")
+
+
+def load_web(name: str) -> Any:
+    """Read a file another builder wrote into web/data/.
+
+    A builder that consumes another's product declares it in REQUIRES (the
+    build order then puts it after the producer) and reads it from here.
+    """
+    path = WEB_DATA / name
+    if not path.exists():
+        raise FileNotFoundError(f"web data '{name}' missing – the builder that produces it has not run")
+    return json.loads(path.read_text(encoding="utf-8"))

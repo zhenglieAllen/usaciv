@@ -256,6 +256,63 @@ the other county lenses, and the county formulas are shared with counties.json):
   `l-disasters` 🌪️, `l-veterans` 🎖️. Groups `faith` and `hazards` sit between `life` and `land`.
 * `lenses.py` defines `check(web_dir)` (presence, required notes, faith domain, a short coverage summary).
 
+## discoveries.json
+
+Produced by `pipeline/build/discoveries.py` (reads `provinces.json` + `lenses.json`;
+`REQUIRES = ["provinces.json", "lenses.json"]` puts it after them in the build order).
+
+The conclusions the map draws from the province numbers — computed at build time, so
+they follow the data instead of going stale.
+
+```jsonc
+{
+  "provinces": 31,
+  "kinds": [{"id": "extreme", "label": "极值", "blurb": "某个指标，全国第一的是谁"},
+            {"id": "gap",     "label": "省际差距", "blurb": "同一个指标，省与省之间差几倍"},
+            {"id": "truth",   "label": "数据缺口", "blurb": "哪些数字其实没拿到，哪些还停在旧年份"},
+            {"id": "contrast","label": "结构性反差", "blurb": "同样的两个数，放在一起看就不一样"}],
+  "counts": {"extreme": 16, "gap": 15, "truth": 18, "contrast": 3},
+  "discoveries": [{
+    "id": "extreme:gdp",          // unique; "<kind>:<metric>" or "<kind>:<metric>:<qualifier>"
+    "kind": "extreme",            // one of the ids above
+    "metric": "gdp",              // the metric this discovery is about (null for the global year card)
+    "metric_label": "地区生产总值",
+    "unit": "亿元",
+    "lens": "gdp",                // the lens to switch the map to (null when the metric has none)
+    "lens_name": "地区生产总值",
+    "lens_metric": "gdp",         // what that lens actually draws
+    "borrowed": false,            // true when lens_metric != metric — the card must then say so
+    "title": "地区生产总值全国第一：广东",
+    "text": "广东 145,847亿元，比第二名 江苏 多 8,838.8亿元（1.06 倍）。",
+    "stats": [{"label": "第一", "name": "广东", "value": "145,847", "unit": "亿元"}],
+    "focus": ["440000"],          // the province codes to light up on the map
+    "focus_names": ["广东"],       // their names, parallel to focus
+    "cover": 31,                  // how many provinces carry the metric (a number)
+    "year": 2025                  // the statistical year, when the whole metric shares one
+  }]
+}
+```
+
+**Rules the builder obeys** (each has a test in `tests/test_discoveries.py`):
+
+* **A missing value is never zero.** Only provinces that carry the metric take part in
+  a ranking; a province that did not report it is never "the smallest". `cover` says
+  how many provinces were counted.
+* **A gap below 3× is not a gap**, and a metric carried by fewer than 20 provinces is
+  not ranked at all — "全国第一" among three reporting provinces usually means "the
+  only one that was measured".
+* **A metric missing in one or two provinces is not a story**; a coverage card needs
+  at least three missing provinces.
+* **The year card is per-metric only when a couple of provinces lag.** "26 provinces
+  are still on 2024" said once per metric is the same sentence 23 times, so it is one
+  global card (`truth:year:all`) instead.
+* **A borrowed lens is flagged.** When the layer a discovery points at draws a
+  different metric, `borrowed` is true and the card says "该指标没有自己的图层"
+  instead of claiming the map is coloured by that metric.
+
+`check` does not treat this file as a data source: it holds no measured figures of
+its own, only computed ones, and every number in it comes from `provinces.json`.
+
 ## resources.json
 
 ```jsonc

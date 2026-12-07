@@ -1,0 +1,297 @@
+"""发现模块（pipeline/build/discoveries.py）的契约。
+
+发现模块是「让地图自己开口说话」的那部分：它从 31 个省的数字里算出四类结论
+——极值、省际差距倍数、数据缺口真相、结构性反差——每条带一张卡片，点一下就
+切图层、点亮涉及的省。
+
+这里守三件事：
+
+  * **规则本身对**（用造出来的数据测，不靠真实数据碰运气）；
+  * **产物的形状对**（web/data/discoveries.json 每条发现都有该有的字段）；
+  * **null 还是 null**（没拿到的指标不参与排名，「未获取」绝不变成 0）。
+
+第三件是硬的：这个模块最爱出的错就是把没拿到的数当 0，然后算出「某省垫底」。
+"""
+
+import json
+import unittest
+
+from pipeline.build.discoveries import (
+    Facts,
+    contrasts,
+    extremes,
+    gaps,
+    ratio,
+    truths,
+)
+from pipeline.core.paths import WEB_DATA
+
+#: 四类发现，一个都不能少。
+EXPECTED_KINDS = {"extreme", "gap", "truth", "contrast"}
+
+
+def _prov(code, name, **metrics):
+    """造一个省。metrics 的每个值是 (值, 单位, 年份)。"""
+    return {
+        "code": code,
+        "name": name,
+        "short": name,
+        "metrics": {
+            m: {"value": v, "unit": u, "year": y, "source": "测试", "url": "", "verified": True}
+            for m, (v, u, y) in metrics.items()
+        },
+    }
+
+
+def _many(n=25):
+    """造 n 个省，各项指标按序号递增（所以 gdp 差 3.4 倍、城镇化率差 24 个点）。"""
+    out = []
+    for i in range(n):
+        out.append(
+            _prov(
+                f"{i + 1:06d}",
+                f"省{i + 1}",
+                population=(1000 + i * 10, "万人", 2025),
+                gdp=(1000 + i * 100, "亿元", 2025),
+                gdp_tertiary=(500 + i * 60, "亿元", 2025),
+                urbanization_rate=(30 + i, "%", 2025),
+                grain_output=(100 + i, "万吨", 2025),
+            )
+        )
+    return out
+
+
+class RuleTest(unittest.TestCase):
+    """规则本身。"""
+
+    def test_the_extreme_is_the_largest_one(self):
+        facts = Facts(_many())
+        cards = extremes(facts, {})
+        self.assertTrue(cards)
+        gdp = next(c for c in cards if c["metric"] == "gdp")
+        self.assertEqual(gdp["focus"], ["000025"])
+        self.assertIn("省25", gdp["title"])
+
+    def test_the_gap_is_the_ratio_between_the_largest_and_the_smallest(self):
+        facts = Facts(_many())
+        cards = gaps(facts, {})
+        gdp = next(c for c in cards if c["metric"] == "gdp")
+        # 最大的 3400，最小的 1000，差 3.4 倍——刚好过门槛。
+        self.assertIn("3.4 倍", gdp["title"])
+        self.assertEqual(len(gdp["focus"]), 2)
+
+    def test_a_small_gap_is_not_reported(self):
+        """差 1.02 倍不叫差距，不该占一条卡片。"""
+        provinces = _many()
+        for i, p in enumerate(provinces):
+            p["metrics"]["gdp"] = {
+                "value": 1000 + i, "unit": "亿元", "year": 2025, "source": "", "url": "", "verified": True
+            }
+        facts = Facts(provinces)
+        self.assertFalse([c for c in gaps(facts, {}) if c["metric"] == "gdp"])
+
+    def test_a_metric_with_too_few_provinces_is_not_ranked(self):
+        """只有 3 个省有数字时，「全国第一」多半只是「谁被统计到了」。"""
+        provinces = _many()
+        for p in provinces[3:]:
+            p["metrics"].pop("gdp", None)
+        facts = Facts(provinces)
+        self.assertFalse([c for c in extremes(facts, {}) if c["metric"] == "gdp"])
+
+    def test_a_missing_metric_is_never_counted_as_zero(self):
+        """这是最要紧的一条：没拿到的数不能当 0 参与排名。
+
+        如果把 null 当 0，那么「没拿到 gdp 的省」会变成「gdp 垫底的省」，
+        极值与差距卡片就会指向一个根本没报数的地方。
+        """
+        provinces = _many()
+        for p in provinces[22:]:
+            p["metrics"].pop("gdp", None)
+        facts = Facts(provinces)
+        cards = extremes(facts, {})
+        gdp = next(c for c in cards if c["metric"] == "gdp")
+        self.assertEqual(gdp["focus"], ["000022"])
+        self.assertEqual(gdp["cover"], 22)  # 25 个省里 3 个没报数
+        # 差距卡的下限是「有数字的省里最低的那个」，不是没报数的省。
+        gap = next(c for c in gaps(facts, {}) if c["metric"] == "gdp")
+        self.assertEqual(gap["focus"], ["000022", "000001"])
+        for missing in ("000023", "000024", "000025"):
+            self.assertNotIn(missing, gdp["focus"])
+            self.assertNotIn(missing, gap["focus"])
+
+    def test_the_gap_card_names_both_ends(self):
+        facts = Facts(_many())
+        gdp = next(c for c in gaps(facts, {}) if c["metric"] == "gdp")
+        self.assertEqual(len(gdp["focus"]), 2)
+        self.assertEqual(len(gdp["focus_names"]), 2)
+        self.assertNotEqual(gdp["focus"][0], gdp["focus"][1])
+
+    def test_the_truth_card_says_a_value_is_missing_not_zero(self):
+        provinces = _many()
+        for p in provinces[8:]:
+            p["metrics"].pop("grain_output", None)
+        facts = Facts(provinces)
+        cards = truths(facts, {})
+        card = next(c for c in cards if c["id"] == "truth:cover:grain_output")
+        self.assertIn("未获取", card["text"])
+        self.assertIn("不是 0", card["text"])
+        self.assertEqual(card["cover"], 8)
+        # 点亮的是「有数字」的那些省——地图上能看出这个指标到哪儿才有。
+        self.assertEqual(len(card["focus"]), 8)
+
+    def test_a_metric_missing_in_only_one_or_two_provinces_is_not_a_story(self):
+        """「30/31 个省有数字」是四舍五入，不是缺口。"""
+        provinces = _many()
+        for p in provinces[-2:]:
+            p["metrics"].pop("grain_output", None)
+        facts = Facts(provinces)
+        cards = truths(facts, {})
+        self.assertFalse([c for c in cards if c["id"] == "truth:cover:grain_output"])
+
+    def test_the_year_card_only_appears_when_a_couple_of_provinces_lag(self):
+        """「26 个省停在 2024 年」逐个指标说一遍就是噪声。"""
+        provinces = _many()
+        for p in provinces[5:]:
+            p["metrics"]["gdp"] = dict(p["metrics"]["gdp"], year=2024)
+        facts = Facts(provinces)
+        cards = truths(facts, {})
+        self.assertFalse([c for c in cards if c["id"] == "truth:year:gdp"])
+        # 但全局那一张要说清楚这张表混着年份。
+        self.assertTrue([c for c in cards if c["id"] == "truth:year:all"])
+
+    def test_the_year_card_appears_when_only_a_couple_lag(self):
+        provinces = _many()
+        for p in provinces[:2]:
+            p["metrics"]["gdp"] = dict(p["metrics"]["gdp"], year=2024)
+        facts = Facts(provinces)
+        cards = truths(facts, {})
+        card = next(c for c in cards if c["id"] == "truth:year:gdp")
+        self.assertEqual(len(card["focus"]), 2)
+
+    def test_the_structural_contrast_names_the_two_ends(self):
+        facts = Facts(_many())
+        cards = contrasts(facts, {})
+        card = next(c for c in cards if c["id"] == "contrast:structure")
+        self.assertEqual(len(card["focus"]), 2)
+        self.assertIn("全国", card["text"])
+
+    def test_the_rank_contrast_finds_the_outlier(self):
+        """GDP 排第 1 但人口排最后的那个省——经济大省不等于人口大省。"""
+        provinces = _many()
+        # 让 1 号省的 GDP 最高但人口最低。
+        provinces[0]["metrics"]["gdp"] = {
+            "value": 99999, "unit": "亿元", "year": 2025, "source": "", "url": "", "verified": True
+        }
+        provinces[0]["metrics"]["population"] = {
+            "value": 1, "unit": "万人", "year": 2025, "source": "", "url": "", "verified": True
+        }
+        facts = Facts(provinces)
+        cards = contrasts(facts, {})
+        card = next(c for c in cards if c["id"] == "contrast:rank")
+        self.assertIn("省1", card["text"])
+
+    def test_ratio_of_zero_has_no_meaning(self):
+        self.assertIsNone(ratio(10, 0))
+        self.assertAlmostEqual(ratio(10, 4), 2.5)
+
+
+class BuiltArtifactTest(unittest.TestCase):
+    """构建产物 web/data/discoveries.json 的形状。"""
+
+    @classmethod
+    def setUpClass(cls):
+        path = WEB_DATA / "discoveries.json"
+        if not path.exists():
+            raise unittest.SkipTest("还没构建 discoveries.json")
+        cls.data = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_the_four_kinds_are_there(self):
+        ids = {k["id"] for k in self.data["kinds"]}
+        self.assertEqual(ids, EXPECTED_KINDS)
+
+    def test_every_discovery_belongs_to_a_declared_kind(self):
+        ids = {k["id"] for k in self.data["kinds"]}
+        for d in self.data["discoveries"]:
+            self.assertIn(d["kind"], ids)
+
+    def test_every_discovery_has_a_title_and_a_body(self):
+        for d in self.data["discoveries"]:
+            self.assertTrue(d["title"], f"{d['id']} 没有标题")
+            self.assertTrue(d["text"], f"{d['id']} 没有正文")
+            self.assertTrue(d["id"])
+
+    def test_the_ids_are_unique(self):
+        ids = [d["id"] for d in self.data["discoveries"]]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_the_focus_provinces_are_real_provinces(self):
+        codes = {p["code"] for p in json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))}
+        for d in self.data["discoveries"]:
+            for c in d["focus"]:
+                self.assertIn(c, codes, f"{d['id']} 指向了不存在的省 {c}")
+
+    def test_every_focus_province_has_a_name(self):
+        for d in self.data["discoveries"]:
+            self.assertEqual(len(d["focus_names"]), len(d["focus"]), f"{d['id']} 的省名对不上")
+
+    def test_a_borrowed_layer_is_flagged(self):
+        """图层画的不是这个指标时必须标出来——不然读者会把颜色当成这个数。"""
+        lenses = {
+            l["id"]: l
+            for l in json.loads((WEB_DATA / "lenses.json").read_text(encoding="utf-8"))["lenses"]
+        }
+        for d in self.data["discoveries"]:
+            if not d["lens"]:
+                self.assertFalse(d["borrowed"])
+                continue
+            lens = lenses.get(d["lens"])
+            self.assertIsNotNone(lens, f"{d['id']} 指向了不存在的图层 {d['lens']}")
+            self.assertEqual(d["borrowed"], lens.get("metric") != d["metric"], f"{d['id']} 的借用标记不对")
+
+    def test_the_lens_of_a_discovery_really_draws_that_metric(self):
+        """不为 null 的 lens 必须真的以该指标为指标——不能借。"""
+        lenses = {
+            l["id"]: l
+            for l in json.loads((WEB_DATA / "lenses.json").read_text(encoding="utf-8"))["lenses"]
+        }
+        for d in self.data["discoveries"]:
+            if not d["lens"] or d["borrowed"]:
+                continue
+            self.assertEqual(lenses[d["lens"]].get("metric"), d["metric"], f"{d['id']} 借了别人的图层")
+
+    def test_the_counts_match_the_list(self):
+        counts = {}
+        for d in self.data["discoveries"]:
+            counts[d["kind"]] = counts.get(d["kind"], 0) + 1
+        self.assertEqual(self.data["counts"], counts)
+
+    def test_all_four_kinds_have_at_least_one_discovery(self):
+        for k in EXPECTED_KINDS:
+            self.assertGreaterEqual(self.data["counts"].get(k, 0), 1, f"{k} 一条都没有")
+
+    def test_no_discovery_claims_a_missing_value_is_zero(self):
+        for d in self.data["discoveries"]:
+            if d["kind"] == "truth" and "cover:" in d["id"]:
+                self.assertIn("未获取", d["text"])
+                self.assertIn("不是 0", d["text"])
+
+
+class BuilderOrderTest(unittest.TestCase):
+    """构建顺序：发现模块得排在 provinces 与 lenses 后面。"""
+
+    def test_it_runs_after_its_inputs(self):
+        from pipeline.build import BUILDERS
+
+        order = list(BUILDERS)
+        self.assertLess(order.index("provinces"), order.index("discoveries"))
+        self.assertLess(order.index("lenses"), order.index("discoveries"))
+
+    def test_it_declares_what_it_needs(self):
+        from pipeline.build import discoveries
+
+        self.assertEqual(set(discoveries.REQUIRES), {"provinces.json", "lenses.json"})
+        self.assertEqual(discoveries.PRODUCES, ["discoveries.json"])
+
+
+if __name__ == "__main__":
+    unittest.main()

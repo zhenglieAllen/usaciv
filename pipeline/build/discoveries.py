@@ -1,0 +1,521 @@
+"""discoveries.json —— 让地图自己开口说话。
+
+这张数据是「从 31 个省的数字里自动看出来的结论」，不是人写的稿子。四类：
+
+  * **极值**（extreme）——某个指标全国第一的是谁、比第二名多多少；
+  * **省际差距倍数**（gap）——同一个指标，最高的省是最低的省的几倍；
+  * **数据缺口真相**（truth）——哪些数字其实没拿到，哪些还停在旧年份；
+  * **结构性反差**（contrast）——同样的两个数放在一起看就不一样
+    （产业结构、全国排名、城镇化率）。
+
+为什么要自动算：人写结论会过期，数字一更新就变成错的。这里的每一条都由
+当次构建的 provinces.json 算出来，改了数据它就跟着变。
+
+两条硬规矩：
+
+  * **null 不是 0。** 没拿到的指标绝不当作 0 参与排名或求和——「只有 7 个省
+    有水资源数据」本身就是一条发现（truth 那类）。
+  * **不夸大。** 只在没有该指标值的地方说「未获取」，不猜、不补、不拿旧年
+    顶新年。
+
+产出的每条发现带着 focus（该点亮哪几个省）和 lens（该切到哪个图层）。
+点击卡片时前端照着这两样做联动。
+"""
+
+from __future__ import annotations
+
+from ..core.stats import METRIC_LABELS
+from ..core.store import load_web, write_web
+
+#: 这两个文件由别的 builder 产出；写在这里，构建顺序就会排在它们后面。
+REQUIRES = ["provinces.json", "lenses.json"]
+PRODUCES = ["discoveries.json"]
+
+#: 一个指标至少要有这么多省有数字，才谈得上「全国第一」「省际差距」。
+#: 覆盖太低时，头名多半只是「谁被统计到了」，不是「谁真的最多」。
+MIN_COVER = 20
+
+#: 省际差距要大于这个倍数才值得说。差 1.2 倍不叫差距。
+MIN_RATIO = 3.0
+
+KINDS = [
+    {"id": "extreme", "label": "极值", "blurb": "某个指标，全国第一的是谁"},
+    {"id": "gap", "label": "省际差距", "blurb": "同一个指标，省与省之间差几倍"},
+    {"id": "truth", "label": "数据缺口", "blurb": "哪些数字其实没拿到，哪些还停在旧年份"},
+    {"id": "contrast", "label": "结构性反差", "blurb": "同样的两个数，放在一起看就不一样"},
+]
+
+
+def fmt(v: float | int | None) -> str:
+    """一个数字怎么写给人看：千分位、该给的小数位就给。"""
+    if v is None:
+        return "—"
+    a = abs(v)
+    if a >= 100000:
+        s = f"{v:,.0f}"
+    elif a >= 1000:
+        s = f"{v:,.1f}"
+    elif a >= 100:
+        s = f"{v:.1f}"
+    elif a >= 1:
+        s = f"{v:.2f}"
+    else:
+        s = f"{v:.3f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return s
+
+
+def ratio(a: float, b: float) -> float | None:
+    """a 是 b 的几倍。b 为 0 时没有倍数可言（0 也不是「最小的省」）。"""
+    if b in (0, None) or a is None:
+        return None
+    return a / b
+
+
+class Facts:
+    """一次构建里看全部省份的事实，按指标分好组。"""
+
+    def __init__(self, provinces: list[dict]):
+        self.provinces = provinces
+        self.total = len(provinces)
+        # 省代码 → 简称（发现卡片上要写得出名字）
+        self.names = {
+            p["code"]: (p.get("short") or p.get("name") or p["code"]) for p in provinces
+        }
+        self.by_metric: dict[str, list[dict]] = {}
+        for p in provinces:
+            metrics = p.get("metrics") or {}
+            for metric, rec in metrics.items():
+                if not isinstance(rec, dict):
+                    continue
+                v = rec.get("value")
+                if not isinstance(v, (int, float)):
+                    continue
+                self.by_metric.setdefault(metric, []).append(
+                    {
+                        "code": p["code"],
+                        "name": p.get("short") or p.get("name") or p["code"],
+                        "value": v,
+                        "unit": rec.get("unit"),
+                        "year": rec.get("year"),
+                    }
+                )
+
+    def metric_rows(self, metric: str) -> list[dict]:
+        """某个指标有数字的省，按值从大到小。"""
+        rows = list(self.by_metric.get(metric, []))
+        rows.sort(key=lambda r: r["value"], reverse=True)
+        return rows
+
+
+def _lens_index(lenses: list[dict]) -> dict[str, dict]:
+    """metric → 那个以它为指标的图层。"""
+    return {l["metric"]: l for l in lenses if l.get("metric")}
+
+
+def _card(
+    *,
+    ident: str,
+    kind: str,
+    title: str,
+    text: str,
+    metric: str | None = None,
+    unit: str | None = None,
+    lens: dict | None = None,
+    focus: list[str] | None = None,
+    names: dict[str, str] | None = None,
+    stats: list[dict] | None = None,
+    cover: int | None = None,
+    year: int | None = None,
+) -> dict:
+    """一条发现。lens 是那个要切过去的图层，borrowed 说明它画的不是同一个指标。"""
+    lens_id = lens.get("id") if lens else None
+    lens_metric = lens.get("metric") if lens else None
+    return {
+        "id": ident,
+        "kind": kind,
+        "metric": metric,
+        "metric_label": METRIC_LABELS.get(metric) if metric else None,
+        "unit": unit,
+        "lens": lens_id,
+        "lens_name": lens.get("name") if lens else None,
+        "lens_metric": lens_metric,
+        # 图层画的不是这个指标时必须说清楚，否则读的人会以为地图上那个颜色
+        # 就是这条发现说的那个数。
+        "borrowed": bool(lens_id) and lens_metric != metric,
+        "title": title,
+        "text": text,
+        "stats": stats or [],
+        "focus": focus or [],
+        # 焦点省份的名字跟代码放在一起：前端不必再翻 world.json 才知道
+        # 「440000」是广东。
+        "focus_names": [(names or {}).get(c, c) for c in (focus or [])],
+        "cover": cover,
+        "year": year,
+    }
+
+
+def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
+    """极值：每个覆盖够的指标，谁是第一。"""
+    out = []
+    for metric in facts.by_metric:
+        if len(facts.by_metric[metric]) < MIN_COVER:
+            continue
+        rows = facts.metric_rows(metric)
+        if len(rows) < 2:
+            continue
+        top, second = rows[0], rows[1]
+        label = METRIC_LABELS.get(metric, metric)
+        unit = top["unit"] or ""
+        diff = top["value"] - second["value"]
+        r = ratio(top["value"], second["value"])
+        out.append(
+            _card(
+                ident=f"extreme:{metric}",
+                kind="extreme",
+                metric=metric,
+                unit=unit,
+                lens=lens_of.get(metric),
+                focus=[top["code"]],
+                names=facts.names,
+                cover=len(rows),
+                year=top["year"],
+                title=f"{label}全国第一：{top['name']}",
+                text=(
+                    f"{top['name']} {fmt(top['value'])}{unit}，"
+                    f"比第二名 {second['name']} 多 {fmt(diff)}{unit}"
+                    + (f"（{r:.2f} 倍）。" if r else "。")
+                ),
+                stats=[
+                    {"label": "第一", "name": top["name"], "value": fmt(top["value"]), "unit": unit},
+                    {"label": "第二", "name": second["name"], "value": fmt(second["value"]), "unit": unit},
+                ],
+            )
+        )
+    return out
+
+
+def gaps(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
+    """省际差距：同一个指标，最高的是最低的几倍。"""
+    out = []
+    for metric in facts.by_metric:
+        if len(facts.by_metric[metric]) < MIN_COVER:
+            continue
+        rows = facts.metric_rows(metric)
+        hi, lo = rows[0], rows[-1]
+        r = ratio(hi["value"], lo["value"])
+        if r is None or r < MIN_RATIO:
+            continue
+        label = METRIC_LABELS.get(metric, metric)
+        unit = hi["unit"] or ""
+        out.append(
+            _card(
+                ident=f"gap:{metric}",
+                kind="gap",
+                metric=metric,
+                unit=unit,
+                lens=lens_of.get(metric),
+                focus=[hi["code"], lo["code"]],
+                names=facts.names,
+                cover=len(rows),
+                year=hi["year"],
+                title=f"{label}省际差距 {r:.1f} 倍",
+                text=(
+                    f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
+                    f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍。"
+                ),
+                stats=[
+                    {"label": "最高", "name": hi["name"], "value": fmt(hi["value"]), "unit": unit},
+                    {"label": "最低", "name": lo["name"], "value": fmt(lo["value"]), "unit": unit},
+                ],
+            )
+        )
+    return out
+
+
+def truths(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
+    """数据缺口真相：哪些没拿到，哪些停在旧年份。"""
+    out = []
+    # 哪些省的哪几项指标还没更新到最新年份——先算出来，全局那一张卡要用。
+    behind: dict[str, list[str]] = {}
+    for metric, rows in facts.by_metric.items():
+        years = {r["year"] for r in rows if r["year"] is not None}
+        if len(years) < 2:
+            continue
+        newest = max(years)
+        for r in rows:
+            if r["year"] is not None and r["year"] < newest:
+                behind.setdefault(r["code"], []).append(metric)
+
+    for metric, rows in facts.by_metric.items():
+        label = METRIC_LABELS.get(metric, metric)
+        have = {r["code"] for r in rows}
+        missing = [p for p in facts.provinces if p["code"] not in have]
+        unit = rows[0]["unit"] if rows else None
+
+        # 一、有多少省根本没拿到这个数。
+        # 只差一两个省的不算故事（「30/31 个省有数字」是四舍五入，不是缺口）。
+        if len(missing) >= 3:
+            missing_names = [p.get("short") or p.get("name") or p["code"] for p in missing]
+            shown = "、".join(missing_names[:6]) + ("…" if len(missing_names) > 6 else "")
+            out.append(
+                _card(
+                    ident=f"truth:cover:{metric}",
+                    kind="truth",
+                    metric=metric,
+                    unit=unit,
+                    lens=lens_of.get(metric),
+                    # 点亮的是「有数字」的那些省：地图上能直接看出这个指标
+                    # 到哪儿才有、哪儿是空白。没拿到的那几个省写在正文里。
+                    focus=[r["code"] for r in rows],
+                    names=facts.names,
+                    cover=len(rows),
+                    title=f"{label}：只有 {len(rows)}/{facts.total} 个省有数字",
+                    text=(
+                        f"另外 {len(missing)} 个省是「未获取」，不是 0。"
+                        f"没拿到的是：{shown}。"
+                    ),
+                    stats=[
+                        {"label": "有数字", "name": f"{len(rows)} 个省", "value": "", "unit": ""},
+                        {"label": "未获取", "name": f"{len(missing)} 个省", "value": "", "unit": ""},
+                    ],
+                )
+            )
+
+        # 二、有的省还停在旧年份。
+        # 「26 个省停在 2024 年」这句话逐个指标说一遍就是噪声——那是同一个
+        # 故事。所以只有「就差这几个」的时候才单独立一条，其余的交给下面那张
+        # 全局卡。
+        years: dict[int, list[dict]] = {}
+        for r in rows:
+            if r["year"] is not None:
+                years.setdefault(r["year"], []).append(r)
+        if len(years) > 1:
+            newest = max(years)
+            older = [y for y in years if y < newest]
+            stale = [r for y in older for r in years[y]]
+            if stale and len(stale) <= 3:
+                names = "、".join(r["name"] for r in stale)
+                out.append(
+                    _card(
+                        ident=f"truth:year:{metric}",
+                        kind="truth",
+                        metric=metric,
+                        unit=unit,
+                        lens=lens_of.get(metric),
+                        focus=[r["code"] for r in stale],
+                        names=facts.names,
+                        cover=len(rows),
+                        year=newest,
+                        title=f"{label}：就差 {len(stale)} 个省还停在 {max(older)} 年",
+                        text=(
+                            f"这一栏多数省已经是 {newest} 年，"
+                            f"还没更新的是：{names}。"
+                        ),
+                        stats=[
+                            {"label": "最新年份", "name": str(newest), "value": "", "unit": ""},
+                            {"label": "待更新", "name": f"{len(stale)} 个省", "value": "", "unit": ""},
+                        ],
+                    )
+                )
+
+    # 三、全局那一张：这张表本来就混着几个年份。
+    if behind:
+        codes = sorted(behind, key=lambda c: -len(behind[c]))
+        behind_names = []
+        for c in codes[:8]:
+            p = next((x for x in facts.provinces if x["code"] == c), None)
+            nm = (p.get("short") or p.get("name") or c) if p else c
+            behind_names.append(f"{nm}（{len(behind[c])} 项）")
+        out.append(
+            _card(
+                ident="truth:year:all",
+                kind="truth",
+                focus=codes[:10],
+                names=facts.names,
+                cover=facts.total,
+                title=f"这张表混着 {len(behind)} 个省的不同年份",
+                text=(
+                    f"各省的统计年份不一定相同——同一个指标画在同一张图上，"
+                    f"但有的省还停在旧年份。落后面最多的是："
+                    f"{'、'.join(behind_names)}{'…' if len(codes) > 8 else ''}。"
+                    f"面板里每条数字都标了它的年份。"
+                ),
+                stats=[
+                    {"label": "落后的省", "name": f"{len(behind)} 个", "value": "", "unit": ""},
+                    {"label": "覆盖的省", "name": f"{facts.total} 个", "value": "", "unit": ""},
+                ],
+            )
+        )
+    return out
+
+
+def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
+    """结构性反差：同样两个数放一起，才看得出结构不一样。"""
+    out = []
+    by_code = {p["code"]: p for p in facts.provinces}
+
+    def metric_of(code: str, metric: str):
+        rec = (by_code[code].get("metrics") or {}).get(metric)
+        if not isinstance(rec, dict):
+            return None
+        v = rec.get("value")
+        return v if isinstance(v, (int, float)) else None
+
+    # 一、产业结构：第三产业占比离全国平均最远的两个省，一高一低
+    shares = []
+    for code in by_code:
+        tert = metric_of(code, "gdp_tertiary")
+        gdp = metric_of(code, "gdp")
+        if tert is None or gdp is None or gdp <= 0:
+            continue
+        shares.append(
+            {
+                "code": code,
+                "name": by_code[code].get("short") or by_code[code]["code"],
+                "share": tert / gdp,
+                "tertiary": tert,
+                "gdp": gdp,
+            }
+        )
+    if len(shares) >= 10:
+        tot_t = sum(s["tertiary"] for s in shares)
+        tot_g = sum(s["gdp"] for s in shares)
+        nat = tot_t / tot_g if tot_g else None
+        if nat:
+            shares.sort(key=lambda s: s["share"], reverse=True)
+            hi, lo = shares[0], shares[-1]
+            out.append(
+                _card(
+                    ident="contrast:structure",
+                    kind="contrast",
+                    metric="gdp_tertiary",
+                    unit="%",
+                    lens=lens_of.get("gdp_tertiary"),
+                    focus=[hi["code"], lo["code"]],
+                    names=facts.names,
+                    cover=len(shares),
+                    title=f"第三产业占比最悬殊：{hi['name']}与{lo['name']}",
+                    text=(
+                        f"{hi['name']} 的第三产业占 GDP {hi['share'] * 100:.1f}%，"
+                        f"是全国 {nat * 100:.1f}% 的 {hi['share'] / nat:.2f} 倍；"
+                        f"{lo['name']} 只有 {lo['share'] * 100:.1f}%。"
+                    ),
+                    stats=[
+                        {"label": "偏高", "name": hi["name"], "value": f"{hi['share'] * 100:.1f}", "unit": "%"},
+                        {"label": "全国", "name": "平均", "value": f"{nat * 100:.1f}", "unit": "%"},
+                        {"label": "偏低", "name": lo["name"], "value": f"{lo['share'] * 100:.1f}", "unit": "%"},
+                    ],
+                )
+            )
+
+    # 二、排名反差：GDP 排名比人口排名靠前最多的省，和靠后最多的省
+    gdp_rows = facts.metric_rows("gdp")
+    pop_rows = facts.metric_rows("population")
+    gdp_rank = {r["code"]: i + 1 for i, r in enumerate(gdp_rows)}
+    pop_rank = {r["code"]: i + 1 for i, r in enumerate(pop_rows)}
+    both = [c for c in gdp_rank if c in pop_rank]
+    if len(both) >= 10:
+        ranked = [
+            {
+                "code": c,
+                "name": by_code[c].get("short") or c,
+                "gdp_rank": gdp_rank[c],
+                "pop_rank": pop_rank[c],
+                "gap": pop_rank[c] - gdp_rank[c],
+            }
+            for c in both
+        ]
+        ranked.sort(key=lambda x: x["gap"], reverse=True)
+        rich, poor = ranked[0], ranked[-1]
+        out.append(
+            _card(
+                ident="contrast:rank",
+                kind="contrast",
+                metric="gdp",
+                unit="亿元",
+                lens=lens_of.get("gdp"),
+                focus=[rich["code"], poor["code"]],
+                names=facts.names,
+                cover=len(ranked),
+                title="经济大省不等于人口大省",
+                text=(
+                    f"{rich['name']} GDP 全国第 {rich['gdp_rank']}，人口只排第 {rich['pop_rank']}；"
+                    f"{poor['name']} GDP 第 {poor['gdp_rank']}，人口却排第 {poor['pop_rank']}。"
+                ),
+                stats=[
+                    {"label": "GDP 靠前", "name": rich["name"], "value": f"第 {rich['gdp_rank']}", "unit": ""},
+                    {"label": "它的人口", "name": "", "value": f"第 {rich['pop_rank']}", "unit": ""},
+                    {"label": "人口靠前", "name": poor["name"], "value": f"第 {poor['pop_rank']}", "unit": ""},
+                    {"label": "它的 GDP", "name": "", "value": f"第 {poor['gdp_rank']}", "unit": ""},
+                ],
+            )
+        )
+
+    # 三、城镇化率的两端
+    urban = facts.metric_rows("urbanization_rate")
+    if len(urban) >= MIN_COVER:
+        hi, lo = urban[0], urban[-1]
+        out.append(
+            _card(
+                ident="contrast:urban",
+                kind="contrast",
+                metric="urbanization_rate",
+                unit="%",
+                lens=lens_of.get("urbanization_rate"),
+                focus=[hi["code"], lo["code"]],
+                names=facts.names,
+                cover=len(urban),
+                year=hi["year"],
+                title=f"城镇化率的两端：{hi['name']}与{lo['name']}",
+                text=(
+                    f"{hi['name']} {hi['value']:.2f}%，{lo['name']} 只有 {lo['value']:.2f}%，"
+                    f"相差 {hi['value'] - lo['value']:.2f} 个百分点。"
+                ),
+                stats=[
+                    {"label": "最高", "name": hi["name"], "value": f"{hi['value']:.2f}", "unit": "%"},
+                    {"label": "最低", "name": lo["name"], "value": f"{lo['value']:.2f}", "unit": "%"},
+                ],
+            )
+        )
+    return out
+
+
+def build() -> None:
+    provinces = load_web("provinces.json")
+    lenses = load_web("lenses.json").get("lenses", [])
+    lens_of = _lens_index(lenses)
+    facts = Facts(provinces)
+
+    discoveries = (
+        extremes(facts, lens_of)
+        + gaps(facts, lens_of)
+        + truths(facts, lens_of)
+        + contrasts(facts, lens_of)
+    )
+    order = {"extreme": 0, "gap": 1, "truth": 2, "contrast": 3}
+    discoveries.sort(key=lambda d: (order[d["kind"]], d["id"]))
+
+    counts: dict[str, int] = {}
+    for d in discoveries:
+        counts[d["kind"]] = counts.get(d["kind"], 0) + 1
+
+    write_web(
+        "discoveries.json",
+        {
+            "provinces": facts.total,
+            "kinds": KINDS,
+            "counts": counts,
+            "discoveries": discoveries,
+        },
+    )
+    print(
+        "    "
+        + "，".join(f"{k['label']} {counts.get(k['id'], 0)} 条" for k in KINDS)
+        + f"，共 {len(discoveries)} 条"
+    )
+
+
+if __name__ == "__main__":
+    build()

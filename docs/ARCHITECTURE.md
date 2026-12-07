@@ -49,7 +49,8 @@ chinaciv/
 │   │   ├── cities.py          #   城市档案 + 特色计算
 │   │   ├── lenses.py          #   23 个 Lens 的方格数值
 │   │   ├── poi.py             #   港口、机场、铁路枢纽（位置来路与分级规则）
-│   │   └── nation.py          #   全国数据 + Civilization 属性
+│   │   ├── nation.py          #   全国数据 + Civilization 属性
+│   │   └── discoveries.py     #   发现模块：极值 / 省际差距 / 数据缺口 / 结构性反差
 │   ├── config/                # 手写的数据与配置（版本控制内的唯一"真值"来源）
 │   │   ├── cities.json        #   21 城统计记录（value/unit/year/source/url/verified）
 │   │   ├── provinces.json     #   31 省统计记录
@@ -72,7 +73,8 @@ chinaciv/
 │           ├── cn/metrics.js  #     中国指标字典（顾问与城市详情共用）
 │           ├── cityView/cn/   #     中国城市详情面板（6 个分页）
 │           ├── layers/cn/     #     中国 POI 提示框（港口/机场/铁路枢纽）
-│           └── advisors/cn/   #     九位顾问的视图与数据层
+│           ├── advisors/cn/   #     九位顾问的视图与数据层
+│           └── discover/      #     发现模块：卡片列表 + 点一下切图层点亮省份
 ├── data/
 │   ├── raw/<source_id>/       #   原样下载 + manifest.json（URL、sha256、时间）
 │   ├── interim/               #   每个来源/构建器的中间产物（带 vintage）
@@ -224,6 +226,7 @@ ChinaCiv 使用 **CGCS2000 Albers 等积圆锥投影**（中国国家测绘产�
 | `web/js/ext/cn/metrics.js` | **新增**：中国指标字典，顾问与城市详情共用一份 |
 | `web/js/ext/cityView/cn/screen.js` | **新增**：中国城市详情面板（概览 / 经济 / 产业与科技 / 城市特色 / 交通·能源·生态 / 城市对比） |
 | `web/js/ext/advisors/cn/` | **新增**：九位顾问的视图（`views.js`）与数据层（`data.js`） |
+| `web/js/ext/discover/` | **新增**：发现模块——卡片列表（`cards.js` 纯函数）、数据模型（`model.js`）、面板与联动（`index.js`） |
 | `web/css/style.css` | 字体栈加入中文字体（`PingFang SC / Microsoft YaHei / Noto Sans CJK SC`；宋体族 `Songti SC / SimSun / Noto Serif CJK SC`） |
 | 全部 UI 文案 | 中文化 |
 
@@ -257,6 +260,9 @@ config/cities.json  ──→ build/cities.py  ───────────
 config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（23 个图层）
 config/nation.json  ┘                    └─→ build/nation.py  ──→ nation.json + civ_mapping.json
 config/specialization.json ──→ core/specialization.py（规则引擎，写进 cities.json 的 features）
+
+provinces.json  ┐
+lenses.json     ┴─→ build/discoveries.py ─────────→ discoveries.json（发现：极值/差距/缺口/反差）
 
 mot_ports       ┐
 caac_airports   ├─→ build/poi.py ────────────────→ poi.json（港口 / 机场 / 铁路枢纽）

@@ -3,7 +3,9 @@
 // console.info and skipped, so an extension can be left out without breaking the app. A failing install() is logged
 // as an error and does not stop the others. Modules are fetched in parallel and installed in list order.
 // layers/: static map layers (roads, rail, ports, forts, wonders, trade routes) and their toggles.
-const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js"];
+// discover/: the discoveries the map draws from the province data. Its install() is async — it waits for
+//            discoveries.json; without that file it simply does not install and leaves no empty button behind.
+const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./discover/index.js"];
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));

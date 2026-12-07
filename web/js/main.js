@@ -1182,7 +1182,7 @@ async function main() {
   const dataLoads = new Map(); // name → Promise<data | null>
   // manifest.json lists the optional files this build actually has. A file that is not in it is not requested at all,
   // so the console stays free of 404s (the US-only layers simply do not exist for China).
-  const OPTIONAL_FILES = ["counties", "military", "districts", "citizens", "infrastructure", "wonders", "trade", "resources"];
+  const OPTIONAL_FILES = ["counties", "military", "districts", "citizens", "infrastructure", "wonders", "trade", "resources", "discoveries"];
   const hasFile = (name) => !manifest?.optional || manifest.optional.includes(name);
   function loadData(name) {
     if (!DATA_NAME.test(String(name))) return Promise.reject(new Error(`loadData: bad name "${name}"`));

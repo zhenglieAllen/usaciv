@@ -248,6 +248,40 @@ CANONICAL_UNITS = {
     "unemployment": "%",
 }
 
+#: 每个指标的中文名。浏览器那边也有一份（web/js/ext/cn/metrics.js），两边必须一致——
+#: 发现模块生成的卡片是中文的，它的名字不能跟顾问面板里叫的不一样。
+#: tests/test_cn_lenses.py 里的 JsDictionaryTest 会逐条核对。
+METRIC_LABELS = {
+    "population": "常住人口",
+    "gdp": "地区生产总值",
+    "gdp_per_capita": "人均地区生产总值",
+    "gdp_primary": "第一产业增加值",
+    "gdp_secondary": "第二产业增加值",
+    "gdp_tertiary": "第三产业增加值",
+    "gdp_tertiary_culture": "文化产业增加值",
+    "patents": "有效发明专利",
+    "rnd_spend": "研发经费支出",
+    "universities": "普通高等学校",
+    "university_students": "在校大学生",
+    "grain_output": "粮食产量",
+    "electricity": "发电量",
+    "mineral_output": "主要矿产品产量",
+    "tourism_revenue": "旅游总收入",
+    "port_throughput": "港口货物吞吐量",
+    "airport_passengers": "机场旅客吞吐量",
+    "railway_km": "铁路营业里程",
+    "hsr_km": "高速铁路里程",
+    "road_km": "公路里程",
+    "forest_cover": "森林覆盖率",
+    "water_resources": "水资源总量",
+    "urbanization_rate": "城镇化率",
+    "per_capita_income": "人均可支配收入",
+    "hospital_beds": "医疗床位数",
+    "new_jobs": "城镇新增就业",
+    "employed": "就业人员",
+    "unemployment": "城镇调查失业率",
+}
+
 # unit → multiplier into the canonical unit
 UNIT_SCALE = {
     "population": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
