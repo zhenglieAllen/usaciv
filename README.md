@@ -295,10 +295,23 @@ python3 -m pipeline package
 
 **https://zhenglieallen.github.io/usaciv/**
 
-由 `.github/workflows/deploy.yml` 自动发布：`chinaciv` 分支的 `web/` 一有变动，
-流水线先跑 Python 测试（370 项）、JavaScript 测试（71 项）与数据闸门
-（`python3 -m pipeline check`），**闸门 FAIL 就不发布**；三项都过了才把
-`web/` 传上去。`web/dev/` 是本地美术画廊，不进发布包。
+站点是纯静态的，发布就是把 `web/` 目录交上去。现在用的是 **`gh-pages` 分支**：
+
+```bash
+python3 -m pipeline.build      # 先把数据构建成 web/data/*.json
+python3 -m pipeline.publish    # 跑闸门 → 推 gh-pages → 触发 Pages 重建
+```
+
+`publish` 在推之前先跑**三道闸门**——Python 测试（375 项）、JavaScript 测试
+（75 项）与数据闸门（`pipeline check`，**FAIL 就不发布**）——和自动发布
+工作流跑的是同三道，手动发布不比自动发布宽松。发布的是哪个提交会写进
+`gh-pages` 分支的提交信息里，线上跑的是哪一版一眼能查。
+`web/dev/` 是本地美术画廊，不进发布包。
+
+自动发布的工作流也已写好（`.github/workflows/deploy.yml`：`chinaciv` 分支的
+`web/` 一有变动就跑同样的三道闸门，过了才发布）。它还没进仓库：推送带
+`.github/workflows/` 的文件需要 token 有 `workflow` 权限，没有的话 git 推送
+与 REST API 都建不了那个目录下的文件（API 把权限错误报成 404）。
 
 > `main` 分支是上游 Karpathy USACiv 的原样代码，与 ChinaCiv 无关；
 > ChinaCiv 的唯一来源是 `chinaciv` 分支。
