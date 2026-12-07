@@ -96,6 +96,12 @@ class ManualPathTest(unittest.TestCase):
         self.assertIn("_dirty_web", self.text)
         self.assertIn("_unpushed", self.text)
 
+    def test_get_queries_put_their_parameters_in_the_url(self):
+        """`gh api` 的 -f 在 GET 上会把参数放进请求体，GitHub 对「带请求体的
+        GET」回 404 —— 看起来像路径写错了，其实是查询参数根本没生效。"""
+        self.assertNotIn('"-f", "event=', self.text)
+        self.assertIn("?event=workflow_dispatch", self.text)
+
 
 class GateCommandTest(unittest.TestCase):
     """闸门命令本身指向的是真东西。"""

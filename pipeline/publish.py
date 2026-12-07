@@ -52,8 +52,17 @@ def _head() -> str:
 
 
 def _gh(args: list[str]) -> str:
-    """调 gh CLI。gh 打的是 api.github.com，比 github.com 稳。"""
-    out = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+    """调 gh CLI。gh 打的是 api.github.com，比 github.com 稳。
+
+    注意 GET 的查询参数要写进 URL，不能用 `-f`：`gh api` 的 `-f` 在 GET 上会
+    把参数放进请求体，GitHub 对「带请求体的 GET」回 404 —— 看起来像路径
+    写错了，其实是查询参数没生效。
+    """
+    try:
+        out = subprocess.run(["gh", "api", *args], capture_output=True, text=True,
+                             timeout=90)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"gh api {' '.join(args)}\n请求超时")
     if out.returncode != 0:
         raise SystemExit(f"gh api {' '.join(args)}\n{out.stderr.strip()}")
     return out.stdout.strip()
@@ -156,8 +165,8 @@ def _wait_for_run(commit: str, timeout: float = 900) -> dict | None:
     while time.time() < deadline:
         try:
             runs = json.loads(_gh([
-                f"repos/{REPO}/actions/workflows/deploy.yml/runs",
-                "-f", "event=workflow_dispatch", "-f", "per_page=10",
+                f"repos/{REPO}/actions/workflows/deploy.yml/runs"
+                "?event=workflow_dispatch&per_page=10",
             ]))["workflow_runs"]
         except SystemExit:
             # 工作流刚推上去时，GitHub 建索引要一小会儿，这期间查运行会 404。
