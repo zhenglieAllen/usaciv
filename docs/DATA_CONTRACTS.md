@@ -37,6 +37,33 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
   those keys (treat as null). `acs_5yr` (`geos["0500000USsscc"]`, counties) adds `b21001` (veterans: `B21001_001` civilian
   population 18+, `_002` veterans) and `b23025` (`B23025_001` population 16+, `_006` in the armed forces, by residence).
 
+## 省市统计公报正文（`pipeline/sources/province_bulletins.py`）
+
+各省、各市的《国民经济和社会发展统计公报》被下载、读成文字，**从正文和表格里读出 25 类指标**。
+每个读出来的数是一条统计记录，字段与 `pipeline/config/provinces.json` 里的完全一样：
+
+```jsonc
+{"value": 7378.0, "unit": "万人", "year": 2024,
+ "source": "河北省统计局…《河北省2024年国民经济和社会发展统计公报》",
+ "url": "https://tjj.hebei.gov.cn/…", "verified": true,
+ "note": "公报原文：年末全省常住人口7378万人，比上年末增加…"}
+```
+
+* `note` 的前缀说明这个数是从哪儿来的：**「公报原文：」**是正文里的一句，
+  **「公报表格：」**是表格里的一行（行内各格用 ` | ` 分开）。
+* 读数规则在 `RULES` 里（指标词、单位、口径护栏）。同一指标在正文里读到
+  互相矛盾的两个数时**不挑一个**：该指标留空，两个候选值记在中间文件的
+  `conflicts` 里；被挡下的（别年的数、另一种口径的数）记在 `year_mismatch` 里。
+* 单位一律换算成规范单位（`core/stats.py` 的 `CANONICAL_UNITS`）：万公里 → 公里、
+  亿斤 → 万吨（1亿斤 = 5万吨）、万元 → 元/人、亿千瓦小时 → 亿千瓦时。
+* **主导矿种逐省不同**（山西是煤、海南是铁矿、广东是石油），记在
+  `pipeline/config/minerals.json`：`{code: {"product": "原煤", "name": "煤炭"}}`。
+  公报里别的矿种的产量不算这个省的「主要矿产品产量」。
+* 验收标准是**人工转录的数**：规则读同一份公报，读出来的数必须和
+  `pipeline/config/provinces.json` 里核对过的数一样。`tests/test_bulletin_metrics.py`
+  逐条比对；读不出来的那 20 条写在那份测试的 `KNOWN_GAPS` 里，各有原因
+  （数字只画在图里、公报是整页图片、或那个数本来就是人工加总的）。
+
 ## world.json
 
 ```jsonc

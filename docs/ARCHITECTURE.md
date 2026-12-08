@@ -32,6 +32,7 @@ chinaciv/
 │   │   ├── stats.py           #   指标字典与规范单位（与 web/js/ext/cn/metrics.js 一致）
 │   │   ├── specialization.py  #   城市特色规则引擎（条件判定 + 证据）
 │   │   ├── xlsx.py           #   纯 Python .xlsx 读取（zipfile + ElementTree，零依赖）
+│   │   ├── htmltable.py      #   纯 Python HTML 表格读取（公报里一半的数只在表里）
 │   │   └── paths.py           #   目录约定
 │   ├── sources/               # 数据源：一个来源一个模块
 │   │   ├── china_admin.py     #   DataV.GeoAtlas 省级/地级边界
@@ -255,6 +256,9 @@ china_admin     ┐
 china_admin_county ├→ build/world.py  ──→ _world ──→ build/provinces.py → provinces.json + states.json
 natural_earth   ┤        │
 elevation       ┘        └─────────────────────────→ world.json
+
+sources/province_bulletins ┐
+config/minerals.json（各省主导矿种）┴→ interim（正文与表格里读出的 25 类指标，填进 provinces.json 的空缺）
 
 config/cities.json  ──→ build/cities.py  ───────────→ cities.json
 config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（23 个图层）

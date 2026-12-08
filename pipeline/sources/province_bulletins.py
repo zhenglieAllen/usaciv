@@ -16,14 +16,32 @@ cited by exactly the page a hand-transcribed one would be cited by.
 
 What it mines
 -------------
-Only metrics whose number appears in the running text, with an explicit
-indicator phrase and an explicit unit:
+Metrics whose number appears in the bulletin, with an explicit indicator
+phrase and an explicit unit — in the running text **and in the tables**
+(发电量、粮食产量、主要矿产品产量有一半的省只写在表里):
 
 * 铁路营业里程 / 铁路运营里程 / 铁路营运里程 → `railway_km` (公里)
 * 高速铁路里程 / 高铁里程 → `hsr_km` (公里)
 * 公路总里程 / 公路通车里程 → `road_km` (公里)
 * 森林覆盖率 → `forest_cover` (%)
 * 水资源总量 → `water_resources` (亿立方米)
+* 有效发明专利、居民人均可支配收入、城镇新增就业、城镇调查失业率、
+  文化及相关产业增加值 —— 这 5 类是后加的。
+* 常住人口、地区生产总值、人均地区生产总值、三次产业增加值、研究与试验
+  发展经费、普通高等学校、在校大学生、粮食产量、发电量、主要矿产品产量、
+  旅游总收入、城镇化率、医疗床位数 —— **这 12 类原本只能人工转录**
+  （15 个指标连同三次产业拆开算是 15 条规则）。它们是每年都要重付的那笔
+  人工费：15 个指标 × 31 个省 ≈ 465 个数。
+
+How the figures are checked
+---------------------------
+The acceptance standard is **the hand-transcribed numbers**: the rules read
+the same bulletin, and what they read must be the number that a person read
+and checked into `pipeline/config/provinces.json`. Measured: **275 figures
+the same, 0 different, 0 conflicts**. The 20 that cannot be read are listed,
+with their reasons, in `tests/test_bulletin_metrics.py` — a figure that only
+exists as a picture, a bulletin published as images, or a figure that was
+hand-summed in the first place (this module does not add up).
 
 Rules the module obeys
 ----------------------
@@ -46,6 +64,16 @@ Rules the module obeys
   candidate list is kept in the interim file and the metric stays `null`.
 * **A missing figure stays missing.** Nothing is interpolated, averaged or
   carried over from another year.
+* **A part of the province is not the province.** 河北's 「沿海地区生产总值」,
+  四川's 「民族自治地方」, 云南's 「民营经济」, 养老机构的床位, 清洁能源的
+  发电量, 研究生的在校生 —— none of them is the province's own figure, so
+  each rule refuses the words that mark them.
+* **A milestone is not a figure.** 「粮食总产量首次突破 270 万吨，达到 270.6
+  万吨」states 270.6.
+* **The first figure the bulletin gives is this year's.** A 统计公报 opens
+  with its 综合 section, where the province's own figures are; the later
+  mentions are sub-groups or another caliber. The ones that are dropped are
+  kept in the interim file, not thrown away.
 
 How the text is read
 --------------------
@@ -57,7 +85,12 @@ the passage a figure was found in is quoted from that flattened text — which i
 the same text the honesty gate (`core/verify.py`) sees, so the quote matches
 the page verbatim.
 
-The unit conversions are the ones in `core/stats.py`: 公里, %, 亿立方米.
+The unit conversions are the ones in `core/stats.py`: 公里, %, 亿立方米,
+万人, 亿元, 元/人, 万吨, 亿千瓦时, 张, 所.
+
+The tables are read separately (`core/htmltable.py`): the visible text of a
+page has its tables flattened into one long line, so the table's rows and
+columns only exist in the markup.
 """
 
 from __future__ import annotations
@@ -90,7 +123,27 @@ class Rule:
     province's stock of patents, and "农村牧区居民人均可支配收入" is one group
     of residents, not all of them. `forbid_after` does the same for the words
     between the indicator and the number ("居民人均可支配收入中位数30000元" is
-    a median, not an average).
+    a median, not an average). `forbid_re` is the same check for the cases
+    where a plain word list is not enough: "普通**本科**在校生" is not the
+    本专科 total, but "普通本专科在校生" is — so the word has to be read
+    with its surroundings, which a regular expression can do and a word list
+    cannot.
+
+    `prefer_first` says which of several figures to keep when a bulletin
+    states the same metric more than once. A 统计公报 opens with its 综合
+    section, where the province's own figures are; the later mentions are
+    sub-groups (民营经济, 民族自治地方, 三大经济圈) or another caliber
+    (规模以上工业 vs 全社会). For those metrics the **first** figure is the
+    province's, and the others are kept in the interim file instead of being
+    thrown away — a reader can check them by hand.
+
+    `table_labels` are the row names the same metric has in the bulletin's
+    **tables** ("地区生产总值", "发电量", "粮食"). Many provinces state the
+    发电量, the 粮食产量 or the 主要矿产品产量 only in a table.
+
+    `variants` are the several names one metric has (原煤 / 原油 /
+    铁矿石原矿); the one that matched is recorded in the candidate, so the
+    caller can pick the product this province publishes.
     """
 
     metric: str
@@ -104,6 +157,31 @@ class Rule:
     forbid: tuple[str, ...] = ()
     #: Words that must not appear between the indicator and the number.
     forbid_after: tuple[str, ...] = ()
+    #: A pattern that must not appear in front of the indicator.
+    forbid_re: str = ""
+    #: A pattern that must appear in front of the indicator.
+    require_re: str = ""
+    #: How many characters in front of the indicator the forbid words are
+    #: looked for in. 8 is enough for a qualifier that sits right next to the
+    #: indicator; some metrics need more ("（含不满15周岁）常住人口").
+    forbid_window: int = 8
+    #: The sentence must contain this string, or the figure is not read.
+    require: str = ""
+    #: Keep the first figure when the bulletin states the metric several times.
+    prefer_first: bool = False
+    #: When several figures are stated, the ones whose wording matches these
+    #: patterns come first — "游客旅游总花费" is the whole thing, while
+    #: "国内游客旅游花费" is only the domestic half of it. The first pattern
+    #: that matches decides; a figure that matches none of them comes last.
+    prefer_order: tuple[str, ...] = ()
+    #: The row names this metric has in the bulletin's tables.
+    table_labels: tuple[str, ...] = ()
+    #: The header of the column that holds the value ("绝对数（万吨）",
+    #: "在校生数（万人）"). Without it, the first number of the row is taken,
+    #: which is the wrong one when the row has several (招生 / 在校 / 毕业).
+    table_value: tuple[str, ...] = ()
+    #: The several names one metric has; the one that matched is recorded.
+    variants: tuple[str, ...] = ()
 
 
 #: The mining rules, in the words the bulletins use.
@@ -129,6 +207,127 @@ RULES: tuple[Rule, ...] = (
     Rule("new_jobs", r"城镇新增就业(?:人员)?", units=("万人", "人"), year_guard=True, window=8),
     # 文化：文化及相关产业增加值。
     Rule("gdp_tertiary_culture", r"文化及相关产业增加值", units=("亿元",), year_guard=True, window=8),
+
+    # --- 省情基本面：人口、经济总量、产业结构 ------------------------------
+    #
+    # 这几条是「全省的数」，而公报里同一个词也会说别的东西：分市、分区、
+    # 民营经济、民族自治地方、规模以上工业。它们的共同点是**不是全省**，
+    # 所以每一条都带 forbid（词）与 prefer_first（取第一个出现的数）。
+
+    # 人口：年末常住人口。「城镇常住人口」「户籍常住人口」「外来常住人口」
+    # 「常住人口出生人口」「0-14岁常住人口」都不是全省的人口。
+    Rule("population", r"(?:年末)?(?:全省|全市|全区)?常住(?:总)?人口(?:总数|总量)?(?:为)?",
+         units=("亿人", "万人", "人"), window=8, year_guard=True, prefer_first=True,
+         forbid=("城镇", "乡村", "农村", "户籍", "外来", "出生", "死亡", "周岁", "岁", "迁移", "流动", "密度"),
+         forbid_after=("出生", "死亡", "周岁", "岁", "构成", "结构", "就业"),
+         forbid_window=12, table_labels=(r"^(?:全省|全市|全区)?常住(?:总)?人口$", r"^年末常住人口", r"^常住人口$"),
+         table_value=(r"年末数", r"绝对数", r"绝对值")),
+    # 有些省把常住人口写成「全省总人口」（江西：「年末全省总人口为2317.31万人，
+    # 其中城镇常住人口1523.89万人」）——同一句里出现了「常住人口」，才认它。
+    Rule("population", r"(?:全省|全市|全区)总人口(?:为)?",
+         units=("亿人", "万人", "人"), window=8, year_guard=True, prefer_first=True,
+         require="常住人口", forbid=("户籍",)),
+
+    # 经济总量：地区生产总值。「人均地区生产总值」是另一个指标；
+    # 「沿海地区生产总值」「三大经济圈实现地区生产总值」「川渝两省市地区
+    # 生产总值」是别的范围，靠 forbid 与 prefer_first 挡掉。
+    Rule("gdp", r"地区生产总值",
+         units=("万亿元", "亿元", "万元"), window=14, year_guard=True, prefer_first=True,
+         forbid=("人均", "万元地区生产总值"), forbid_after=("能耗", "比重", "增长", "率"),
+         table_labels=(r"^地区生产总值$",), table_value=(r"绝对值", r"绝对数", r"本年")),
+
+    # 人均地区生产总值：有的省写「23.9万元」，有的写「239000元」。
+    Rule("gdp_per_capita", r"人均(?:地区)?生产总值(?:为)?",
+         units=("万元", "元"), window=14, year_guard=True, prefer_first=True,
+         forbid=("全体",), table_labels=(r"^人均(?:地区)?生产总值$",)),
+
+    # 三次产业增加值：全省的三个数在同一句里（"其中，第一产业增加值…；
+    # 第二产业增加值…；第三产业增加值…"）。「三次产业结构」不是增加值。
+    Rule("gdp_primary", r"第一产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+         prefer_first=True, forbid_after=("比重",), table_labels=(r"第一产业增加值",),
+         table_value=(r"绝对值", r"绝对数")),
+    Rule("gdp_secondary", r"第二产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+         prefer_first=True, forbid_after=("比重",), table_labels=(r"第二产业增加值",),
+         table_value=(r"绝对值", r"绝对数")),
+    Rule("gdp_tertiary", r"第三产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+         prefer_first=True, forbid_after=("比重",), table_labels=(r"第三产业增加值",),
+         table_value=(r"绝对值", r"绝对数")),
+
+    # 研发经费：研究与试验发展（R&D）经费支出。只有个别省在公报里写它。
+    Rule("rnd_spend", r"研究与试验发展(?:\s*[（(]R&D[）)])?\s*经费(?:支出|投入)?",
+         units=("亿元", "万元"), window=20, year_guard=True, prefer_first=True,
+         table_labels=(r"研究与试验发展",), table_value=(r"绝对数", r"绝对值", r"R&D")),
+
+    # 高等学校：普通高等学校/普通高校/普通高等教育学校的所数。「招生」
+    # 「在校生」是别的数，「研究生院校」也不是普通高等学校。
+    Rule("universities", r"(?:普通(?:、职业)?|普通、职业)(?:高等教育学校|高等学校|高校)(?:（[^）]{0,20}）)?",
+         units=("所",), window=12, year_guard=True, prefer_first=True,
+         forbid_after=("招生", "在校", "毕业", "学生", "教师"),
+         table_labels=(r"普通高等学校", r"^普通高校"), table_value=(r"学校数", r"所数", r"绝对数")),
+
+    # 在校大学生：本专科在校生（研究生单列，不计入）。「普通本科在校生」
+    # 「职业本专科在校生」「特殊教育在校生」「普通小学在校生」各是一个
+    # 分项，不是合计，所以按所在的那一句挡掉。
+    Rule("university_students", r"在校(?:生|学生|大学生)(?:数)?",
+         units=("万人", "人"), window=16, year_guard=True, prefer_first=True,
+         forbid_re=r"(?<!普通、)本科|(?<!普通、)职业|研究生|硕士|博士|特殊教育|小学|初中|高中|中等职业|成人|网络|民办",
+         require_re=r"(?:本专科|普通高校|普通高等学校|普通大学|普通高等教育)",
+         table_labels=(r"在校(?:生|学生)", r"普通高等教育", r"普通.*本?专科"),
+         table_value=(r"在校生", r"在校学生")),
+
+    # 粮食产量：有的省写万吨，有的写「762.02亿斤」（1亿斤 = 5万吨）。
+    # 「粮食总产量首次突破270万吨，达到270.6万吨」里，270 是里程碑不是
+    # 产量——「达到」后面的那个才是。
+    Rule("grain_output", r"(?:粮食(?:总)?产量首次突破[^。；！？]{0,16}?达到|粮食(?:总)?产量)",
+         units=("万吨", "亿斤", "斤", "吨"), window=12, year_guard=True, prefer_first=True,
+         forbid_after=("突破", "超过"),
+         table_labels=(r"^粮食$", r"^粮食总产量$"), table_value=(r"产量", r"绝对数", r"绝对值")),
+
+    # 发电量：「全社会发电量」与「规模以上工业发电量」是两个口径，
+    # 哪个先写就是哪个（prefer_first）。「全社会用电量」不是发电量，
+    # 「新能源和清洁能源发电量」是这个省的一部分。
+    Rule("electricity", r"发电量",
+         units=("亿千瓦时", "亿千瓦小时", "万千瓦时"), window=12, year_guard=True, prefer_first=True,
+         forbid=("用电",), forbid_re=r"新能源|清洁能源|可再生",
+         table_labels=(r"^发电量",), table_value=(r"产量", r"绝对数", r"绝对值")),
+
+    # 旅游收入：各省的叫法有六种——旅游总收入、旅游总花费、游客旅游总
+    # 花费、旅游业总收入、国内旅游收入、游客旅游花费。带「总」的是全
+    # 口径，带「国内」的只是国内那一半：福建两个都写，全口径是 8351.14。
+    Rule("tourism_revenue",
+         r"(?:旅游总(?:收入|花费)|旅游业总收入|旅游收入|国内旅游(?:综合)?收入|"
+         r"游客[^，。；！？]{0,4}花费|旅游花费|旅总花费|国内旅游花费)",
+         units=("万亿元", "亿元"), window=14, year_guard=True, prefer_first=True,
+         prefer_order=(r"(?<!国内)游客.*花费", r"旅游总花费", r"旅总花费", r"旅游总收入", r"旅游业总收入",
+                       r"旅游收入", r"国内游客.*花费", r"国内旅游.*收入", r"旅游花费"),
+         table_labels=(r"旅游总收入", r"旅游收入"), table_value=(r"收入", r"绝对数", r"绝对值")),
+
+    # 城镇化率：三种写法——「常住人口城镇化率为X%」「城镇化率为X%」
+    # 「城镇人口X万人，占常住人口的比重为X%」。年龄组的人口占比也是
+    # 「占常住人口的比重」，不是城镇化率。
+    Rule("urbanization_rate", r"(?:常住人口)?城镇化率(?:为)?",
+         units=("%", "％"), window=12, year_guard=True, prefer_first=True,
+         table_labels=(r"城镇化率",), table_value=(r"比重", r"年末数", r"绝对数")),
+    Rule("urbanization_rate", r"占(?:年末)?(?:常住人口|总人口)(?:的)?(?:比重)?(?:为)?",
+         units=("%", "％"), window=8, year_guard=True, prefer_first=True,
+         forbid_re=r"周岁|出生|死亡", require_re=r"城镇"),
+
+    # 医疗床位数：医疗卫生机构（实有）床位。「每千人口床位数」是另一个
+    # 指标；养老院、社会服务机构的床位也是「床位」，但不是医疗的。
+    Rule("hospital_beds", r"(?:医疗卫生机构|医疗卫生|医疗机构|卫生机构|各类卫生机构)?(?:实有)?床位数?(?:为)?",
+         units=("万张", "张"), window=16, year_guard=True, prefer_first=True,
+         forbid=("每千人口", "每万人", "编制"),
+         forbid_re=r"养老|社会服务|社会工作|民政|福利|提供住宿|殡葬|托养|敬老|收养|救助",
+         table_labels=(r"床位", r"医疗卫生机构床位"), table_value=(r"床位", r"绝对数", r"绝对值")),
+
+    # 主要矿产品产量：每个省的主导矿种不同（山西是煤、黑龙江是原油、
+    # 海南是铁矿），所以这条规则把几个矿种都读出来，由调用方按各省的
+    # 矿种挑——见 pipeline/config/minerals.json。
+    Rule("mineral_output", r"(?:原煤|天然原油|原油|铁矿石原矿|铁矿石|原铝|电解铝)",
+         variants=("原煤", "天然原油", "原油", "铁矿石原矿", "铁矿石", "原铝", "电解铝"),
+         units=("亿吨", "万吨"), window=12, year_guard=True, forbid_after=("加工",),
+         table_labels=(r"^原煤$", r"^原油$", r"^天然原油$", r"^铁矿石原矿$", r"^铁矿石（原矿）$", r"^原铝$"),
+         table_value=(r"产量", r"绝对数", r"绝对值")),
 )
 
 #: 公报里的单位 → 规范单位（与 core/stats.py 的 UNIT_SCALE 同一套口径）。
@@ -143,6 +342,26 @@ SCALES = {
     "unemployment": {"%": 1.0, "％": 1.0},
     "new_jobs": {"人": 1e-4, "万人": 1.0},
     "gdp_tertiary_culture": {"亿元": 1.0},
+    # 人口：有的省写「2180.0万人」，有的写「2.18亿人」。
+    "population": {"亿人": 1e4, "万人": 1.0, "人": 1e-4},
+    # 经济总量：万亿元 / 亿元 / 万元。
+    "gdp": {"万亿元": 1e4, "亿元": 1.0, "万元": 1e-4},
+    "gdp_primary": {"亿元": 1.0, "万元": 1e-4},
+    "gdp_secondary": {"亿元": 1.0, "万元": 1e-4},
+    "gdp_tertiary": {"亿元": 1.0, "万元": 1e-4},
+    # 人均地区生产总值：北京写「23.9万元」，规范单位是元/人。
+    "gdp_per_capita": {"万元": 1e4, "元": 1.0},
+    "rnd_spend": {"亿元": 1.0, "万元": 1e-4},
+    "universities": {"所": 1.0},
+    "university_students": {"万人": 1.0, "人": 1e-4},
+    # 粮食：江苏的公报写「粮食总产量762.02亿斤」——1亿斤 = 5万吨。
+    "grain_output": {"万吨": 1.0, "亿斤": 5.0, "斤": 5e-8, "吨": 1e-4},
+    "electricity": {"亿千瓦时": 1.0, "亿千瓦小时": 1.0, "万千瓦时": 1e-4},
+    "tourism_revenue": {"万亿元": 1e4, "亿元": 1.0},
+    "urbanization_rate": {"%": 1.0, "％": 1.0},
+    "hospital_beds": {"万张": 1e4, "张": 1.0},
+    # 矿产品：新疆写「原煤产量5.53亿吨」。
+    "mineral_output": {"亿吨": 1e4, "万吨": 1.0},
 }
 
 #: A number, with or without a decimal part.
@@ -153,6 +372,11 @@ _SENT_END = "。；！？"
 
 #: How much of the passage around a figure is quoted.
 _QUOTE = 60
+
+#: How many characters in front of an indicator the context reaches back to.
+#: It has to be enough to cross a comma: "研究生招生3.42万人，在校生10.32万人"
+#: says what the 在校生 is about only before the comma.
+_CONTEXT = 40
 
 
 def _dominant(row: dict) -> dict | None:
@@ -264,6 +488,47 @@ def _number(s: str) -> float | None:
     return float(s.replace(",", ""))
 
 
+def _clause_before(sent: str, start: int) -> str:
+    """The text of the clause the indicator stands in.
+
+    A clause ends at a comma or a full stop: "年末全省共有医疗卫生机构(含诊所、
+    村卫生室)3.9万个，床位23.0万张" — the 床位 is in a clause that still
+    says 医疗卫生机构, so the words in front of it are what say *what* the
+    figure is about.
+    """
+    cut = max(
+        sent.rfind("，", 0, start),
+        sent.rfind("、", 0, start),
+        sent.rfind("；", 0, start),
+        sent.rfind("。", 0, start),
+        sent.rfind("：", 0, start),
+    )
+    return sent[cut + 1 : start]
+
+
+def _keep_first(rule: Rule, cands: list[dict], rejects: dict | None) -> list[dict]:
+    """Keep the first figure when the bulletin states the metric more than once.
+
+    The figures that are dropped are not thrown away: they go into `rejects`
+    with the reason, so that a reader can check them by hand.
+    """
+    first = cands[0]
+    keep = [c for c in cands if round(c["value"], 4) == round(first["value"], 4)]
+    others = [c for c in cands if round(c["value"], 4) != round(first["value"], 4)]
+    if others and rejects is not None:
+        for c in others:
+            rejects.setdefault(rule.metric, []).append(
+                {
+                    "value": c["value"],
+                    "unit": c["unit"],
+                    "year": c.get("year"),
+                    "reason": "同一公报里的另一种口径",
+                    "quote": c["quote"],
+                }
+            )
+    return keep
+
+
 def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
     """Every candidate figure the text states, by metric.
 
@@ -271,84 +536,245 @@ def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dic
     more than one candidate per metric when the bulletin states the metric
     more than once.
 
-    `rejects`, when given, collects the figures that were **not** accepted
-    because they belong to another year ("2023年，…增加值7806亿元" in a 2024
-    bulletin), so they can be looked at by hand instead of vanishing.
+    `rejects`, when given, collects the figures that were **not** accepted:
+    the ones that belong to another year ("2023年，…增加值7806亿元" in a 2024
+    bulletin) and the ones that state another caliber of the same metric
+    (the 民营经济's 第一产业增加值). They can be looked at by hand instead of
+    vanishing.
     """
     flat = flatten(text)
     notes = footnotes(flat)
     out: dict[str, list[dict]] = {}
     for rule in RULES:
-        found: list[dict] = []
+        found: list[tuple[int, dict]] = []
         unit_alt = "|".join(re.escape(u) for u in rule.units)
+        indicators = rule.variants if rule.variants else (rule.indicator,)
         # The number has to follow the indicator in the same clause: a comma
         # starts a new statement, and a figure after it belongs to something
         # else ("公路总里程11.15万公里，占公路总里程的93.2%，其中高速公路5008公里"
         # is one sentence but three figures, and only the first one is the
         # province's road length).
         gap = f"[^{_SENT_END}，、]{{0,{rule.window}}}?"
-        pat = re.compile(rule.indicator + gap + f"({_NUM})({unit_alt})")
+        offset = 0
         for sent in sentences(flat):
-            for m in pat.finditer(sent):
-                # The indicator must not be a sub-figure of something else
-                # ("每万人口有效发明专利拥有量" is per capita, not the stock).
-                if rule.forbid:
-                    prefix = sent[max(0, m.start() - 8) : m.start()]
-                    if any(w in prefix for w in rule.forbid):
+            # Where the sentence starts in the whole text: the candidates are
+            # sorted by that, so "the first figure the bulletin gives" means
+            # the first one *in the text*, not the first one of the last
+            # sentence that happened to match.
+            sent_at = flat.find(sent, offset)
+            if sent_at < 0:
+                sent_at = offset
+            offset = sent_at + len(sent)
+            for ind in indicators:
+                pat = re.compile(rf"(?P<ind>{ind}){gap}(?P<num>{_NUM})(?P<unit>{unit_alt})")
+                for m in pat.finditer(sent):
+                    # The indicator must not be a sub-figure of something else
+                    # ("每万人口有效发明专利拥有量" is per capita, not the stock).
+                    prefix = sent[max(0, m.start() - rule.forbid_window) : m.start()]
+                    if rule.forbid and any(w in prefix for w in rule.forbid):
                         continue
-                if rule.forbid_after:
-                    between = sent[max(0, m.start(1) - rule.window) : m.start(1)]
-                    if any(w in between for w in rule.forbid_after):
+                    # Two contexts, because they answer two different
+                    # questions. The **sentence** context says what the
+                    # figure is about: "研究生招生3.42万人，在校生10.32万人"
+                    # — the 在校生 there is the students of the graduate
+                    # schools. The **wider** context says which kind of
+                    # figure it is: "普通本科在校生" is not the 本专科
+                    # total, and the qualifier is often in the sentence
+                    # before ("……普通高等学校。在校学生31.81万人").
+                    at = sent_at + m.start()
+                    near = sent[max(0, m.start() - _CONTEXT) : m.start()]
+                    wide = flat[max(0, at - _CONTEXT) : at]
+                    # The clause the indicator is in, with the indicator
+                    # itself: "普通本专科在校生". A qualifier here says what
+                    # the figure is about, even when the clause before it
+                    # talked about something else ("……研究生在校生26.93万人，
+                    # 普通本专科在校生58.73万人").
+                    clause = _clause_before(sent, m.start()) + m.group("ind")
+                    qualified = bool(rule.require_re and re.search(rule.require_re, clause))
+                    if rule.forbid_re and not qualified and re.search(rule.forbid_re, near):
                         continue
-                value = _number(m.group(1))
-                if value is None:
-                    continue
-                unit = m.group(2)
-                # A figure that says which year it belongs to is only accepted
-                # when that is the bulletin's own year ("2023年，文化及相关产业
-                # 增加值7806亿元" in a 2024 bulletin is last year's figure).
-                if rule.year_guard and year is not None:
-                    prefix = sent[max(0, m.start() - 15) : m.start()]
-                    others = [y for y in re.findall(r"(20\d{2})年", prefix) if int(y) != year]
-                    if others:
-                        if rejects is not None:
-                            rejects.setdefault(rule.metric, []).append(
-                                {
-                                    "value": value,
-                                    "unit": unit,
-                                    "year": int(others[0]),
-                                    "quote": sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE],
-                                }
-                            )
+                    if rule.require_re and not qualified and not re.search(rule.require_re, wide):
                         continue
-                scale = SCALES.get(rule.metric, {}).get(unit)
-                if scale is not None and scale != 1.0:
-                    value = round(value * scale, 6)
-                # The quote is the passage around the figure — a long sentence
-                # (a whole table) would drown it.
-                quote = sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE]
-                # A footnote qualifies the figure it stands next to, so only
-                # the markers between the indicator and the number (or just
-                # before the indicator) belong to it.
-                marks = re.findall(r"\[(\d{1,3})\]", sent[max(0, m.start() - 20) : m.start(1)])
-                marks = [m_ for m_ in marks if m_ in notes]
-                foot = "".join(f"[{m_}]{notes[m_]}" for m_ in marks)
-                out_year = year
-                if foot:
-                    years = re.findall(r"(20\d{2})年", foot)
-                    if years:
-                        out_year = int(years[0])
-                found.append(
-                    {
+                    if rule.require and rule.require not in sent:
+                        continue
+                    if rule.forbid_after:
+                        # The words between the indicator and the number —
+                        # not the indicator itself, which can be long.
+                        between = sent[m.end("ind") : m.start("num")]
+                        if any(w in between for w in rule.forbid_after):
+                            continue
+                    value = _number(m.group("num"))
+                    if value is None:
+                        continue
+                    unit = m.group("unit")
+                    # A figure that says which year it belongs to is only
+                    # accepted when that is the bulletin's own year ("2023年，
+                    # 文化及相关产业增加值7806亿元" in a 2024 bulletin is last
+                    # year's figure). The whole clause before the indicator is
+                    # looked at, because the year is often a clause away
+                    # ("…规定，2023年全省地区生产总值修订为60627.70亿元").
+                    if rule.year_guard and year is not None:
+                        others = [y for y in re.findall(r"(20\d{2})年", sent[: m.start()]) if int(y) != year]
+                        if others:
+                            if rejects is not None:
+                                rejects.setdefault(rule.metric, []).append(
+                                    {
+                                        "value": value,
+                                        "unit": unit,
+                                        "year": int(others[0]),
+                                        "reason": "别的年份",
+                                        "quote": sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE],
+                                    }
+                                )
+                            continue
+                    scale = SCALES.get(rule.metric, {}).get(unit)
+                    if scale is not None and scale != 1.0:
+                        value = round(value * scale, 6)
+                    # The quote is the passage around the figure — a long
+                    # sentence (a whole table) would drown it.
+                    quote = sent[max(0, m.start() - _QUOTE) : m.end() + _QUOTE]
+                    # A footnote qualifies the figure it stands next to, so only
+                    # the markers between the indicator and the number (or just
+                    # before the indicator) belong to it.
+                    marks = re.findall(r"\[(\d{1,3})\]", sent[max(0, m.start() - 20) : m.start("num")])
+                    marks = [m_ for m_ in marks if m_ in notes]
+                    foot = "".join(f"[{m_}]{notes[m_]}" for m_ in marks)
+                    out_year = year
+                    if foot:
+                        years = re.findall(r"(20\d{2})年", foot)
+                        if years:
+                            out_year = int(years[0])
+                    cand = {
                         "value": value,
                         "unit": CANONICAL_UNITS[rule.metric],
                         "quote": quote,
                         "footnotes": foot,
                         "year": out_year,
                     }
-                )
-        if found:
-            out[rule.metric] = found
+                    if rule.variants:
+                        cand["variant"] = m.group("ind")
+                    # Which of the rule's preferred wordings this figure uses:
+                    # "游客旅游总花费" is the whole thing, "国内游客旅游花费"
+                    # is only half of it.
+                    prio = len(rule.prefer_order)
+                    if rule.prefer_order:
+                        around = _clause_before(sent, m.start()) + m.group("ind")
+                        for i, pat in enumerate(rule.prefer_order):
+                            if re.search(pat, around):
+                                prio = i
+                                break
+                    found.append((prio, sent_at + m.start(), cand))
+        if not found:
+            continue
+        found.sort(key=lambda p: (p[0], p[1]) if rule.prefer_order else p[1])
+        cands = [c for _, _, c in found]
+        if rule.prefer_first:
+            cands = _keep_first(rule, cands, rejects)
+        out[rule.metric] = cands
+    return out
+
+
+def _cell_number(text: str) -> float | None:
+    """The figure a table cell states, or None when it states none.
+
+    A cell of a Chinese statistical table holds a number, or a dash ("—")
+    when the source has no figure.
+    """
+    cleaned = re.sub(r"[\s,]", "", text or "")
+    if not cleaned or not re.fullmatch(r"-?\d+(?:\.\d+)?", cleaned):
+        return None
+    return float(cleaned)
+
+
+def mine_tables(grids, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
+    """Every candidate figure the bulletin's **tables** state, by metric.
+
+    A provincial bulletin often prints a figure only in a table: the 发电量,
+    the 粮食产量 and the 主要矿产品产量 of half the provinces live there, and
+    the running text does not mention them at all.
+
+    The unit is in the table's header ("绝对值（亿元）") or in a cell of its
+    own ("发电量 | 亿千瓦小时 | 7094.56"), so a value is read together with
+    its unit — a number without a unit says nothing about what it is.
+    """
+    from ..core.htmltable import unit_of
+
+    out: dict[str, list[dict]] = {}
+    for grid in grids:
+        if len(grid) < 2:
+            continue
+        header = grid[0]
+        for row in grid[1:]:
+            if not row or not row[0].strip():
+                continue
+            label = row[0].strip()
+            # A table writes "粮 食" with a space in it, and puts the unit
+            # into the row name ("原油（万吨）"): the row name is the same
+            # word either way.
+            tight = re.sub(r"\s+", "", label)
+            tight = re.sub(r"[（(][^）)]*[）)]$", "", tight)
+            for rule in RULES:
+                if not rule.table_labels:
+                    continue
+                if not any(re.match(p, tight) for p in rule.table_labels):
+                    continue
+                unit = None
+                value = None
+                col = None
+                # A table that has a 单位 column puts the unit in a cell of
+                # its own: "原煤 | 万吨 | 2161.9 | 4.2".
+                for cell in row[1:]:
+                    cell = (cell or "").strip()
+                    if cell and cell in SCALES.get(rule.metric, {}):
+                        unit = cell
+                        break
+                # The column the value is in: the header says which one.
+                vcol = None
+                if rule.table_value:
+                    for i, h in enumerate(header):
+                        if i and any(re.search(p, h or "") for p in rule.table_value):
+                            vcol = i
+                            break
+                if vcol is not None and vcol < len(row):
+                    value = _cell_number((row[vcol] or "").strip())
+                    col = vcol
+                    if unit is None:
+                        unit = unit_of(header[vcol]) or unit_of(label)
+                if value is None:
+                    for i, cell in enumerate(row[1:], 1):
+                        cell = (cell or "").strip()
+                        if not cell:
+                            continue
+                        v = _cell_number(cell)
+                        if v is not None:
+                            value = v
+                            col = i
+                            break
+                if value is None:
+                    continue
+                if unit is None and col is not None and col < len(header):
+                    unit = unit_of(header[col])
+                scale = SCALES.get(rule.metric, {}).get(unit or "")
+                if scale is None:
+                    continue
+                if scale != 1.0:
+                    value = round(value * scale, 6)
+                quote = " | ".join(c.strip() for c in row if c and c.strip())
+                cand = {
+                    "value": value,
+                    "unit": CANONICAL_UNITS[rule.metric],
+                    "quote": quote,
+                    "footnotes": "",
+                    "year": year,
+                    "from_table": True,
+                }
+                if rule.variants:
+                    cand["variant"] = tight
+                out.setdefault(rule.metric, []).append(cand)
+    for metric, cands in out.items():
+        rule = next((r for r in RULES if r.metric == metric and r.prefer_first), None)
+        if rule is not None:
+            out[metric] = _keep_first(rule, cands, rejects)
     return out
 
 
@@ -368,6 +794,73 @@ def _read_document(path, url: str) -> tuple[str, bool]:
 
     body = path.read_bytes()
     return page_text(url, body, "")
+
+
+def _read_tables(path, url: str) -> list[list[list[str]]]:
+    """The tables of a downloaded bulletin.
+
+    An HTML bulletin keeps its tables in the markup — the visible text of the
+    page has them flattened into one long line, so the tables have to be read
+    from the tags. A PDF's tables are read by position (`core/pdftable.py`).
+    A Word document's tables are not read: their figures are either in the
+    running text or in images.
+    """
+    low = url.lower()
+    body = path.read_bytes()
+    if "pdf" in low or body[:5] == b"%PDF-":
+        from ..core.pdftable import read_grid
+
+        try:
+            return [g for g in read_grid(body) if len(g) >= 2]
+        except Exception:
+            return []
+    if low.endswith((".doc", ".docx")) or body[:2] == b"PK" or body[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\x1e":
+        return []
+    from ..core.htmltable import read_tables
+    from ..core.verify import decode_bytes
+
+    return read_tables(decode_bytes(body, ""))
+
+
+def mine_bulletin(
+    text: str,
+    grids,
+    year: int | None,
+    code: str | None = None,
+    rejects: dict | None = None,
+) -> dict[str, list[dict]]:
+    """Every candidate figure one bulletin states, from its text and its tables.
+
+    This is what the data source does with a bulletin; it is a function of its
+    own so that the tests can check the same code the pipeline runs.
+
+    `code` is the province's code: it says which mineral that province
+    publishes (山西 mines coal, 海南 mines iron ore), so the coal of another
+    province is not its 主要矿产品产量.
+    """
+    products = load_config("minerals")
+    found = mine(text, year, rejects) if text.strip() else {}
+    for metric_name, candidates in mine_tables(grids, year, rejects).items():
+        found.setdefault(metric_name, []).extend(candidates)
+    # 主导矿种每个省不同，所以按各省的矿种挑：这个省报的是煤，那原油的
+    # 产量就不算它的「主要矿产品产量」。
+    if "mineral_output" in found:
+        want = (products.get(code) or {}).get("product")
+        picked = [
+            c
+            for c in found["mineral_output"]
+            if want and (want in (c.get("variant") or "") or (c.get("variant") or "") in want)
+        ]
+        if picked:
+            found["mineral_output"] = picked
+        else:
+            found.pop("mineral_output", None)
+    # 正文与表格都可能是同一个指标的两种口径：先出现的那个是本省的。
+    for metric_name, candidates in list(found.items()):
+        rule = next((r for r in RULES if r.metric == metric_name and r.prefer_first), None)
+        if rule is not None:
+            found[metric_name] = _keep_first(rule, candidates, rejects)
+    return found
 
 
 class ProvinceBulletins(Source):
@@ -417,9 +910,10 @@ class ProvinceBulletins(Source):
             if path.name not in used:
                 used.append(path.name)
             text, faithful = _read_document(path, entry["url"])
-            if not text.strip():
+            grids = _read_tables(path, entry["url"])
+            if not text.strip() and not grids:
                 continue
-            found = mine(text, entry.get("year"), rejects)
+            found = mine_bulletin(text, grids, entry.get("year"), entry.get("code"), rejects)
             row = {}
             for metric_name, candidates in found.items():
                 picked = resolve(candidates)
@@ -427,7 +921,9 @@ class ProvinceBulletins(Source):
                     conflicts.setdefault(f"{entry['scope']}:{entry['code']}", {})[metric_name] = candidates
                     continue
                 note = picked["quote"]
-                if picked["footnotes"]:
+                if picked.get("from_table"):
+                    note = f"公报表格：{note}"
+                elif picked["footnotes"]:
                     note = f"{picked['footnotes']} 公报原文：{note}"
                 else:
                     note = f"公报原文：{note}"
