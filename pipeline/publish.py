@@ -135,22 +135,28 @@ def publish_via_actions() -> None:
         raise SystemExit(behind + "，先 `git push` 再发布")
 
     commit = _head()
-    print(f"  触发自动发布（{commit[:10]}）…")
-    _gh(["-X", "POST", f"repos/{REPO}/actions/workflows/deploy.yml/dispatches",
-         "-f", f"ref={BRANCH}"])
+    for attempt in (1, 2):
+        print(f"  触发自动发布（{commit[:10]}）…")
+        _gh(["-X", "POST", f"repos/{REPO}/actions/workflows/deploy.yml/dispatches",
+             "-f", f"ref={BRANCH}"])
 
-    run = _wait_for_run(commit)
-    if run is None:
-        raise SystemExit("没找到对应的运行，去 Actions 页面看看")
-    status = run["status"]
-    conclusion = run["conclusion"]
-    url = run["html_url"]
-    if status != "completed":
-        raise SystemExit(f"运行还没结束（{status}）：{url}")
-    if conclusion != "success":
-        raise SystemExit(f"发布失败（{conclusion}）：{url}")
-    print(f"  发布成功：{url}")
-    print("  https://zhenglieallen.github.io/usaciv/")
+        run = _wait_for_run(commit)
+        if run is None:
+            raise SystemExit("没找到对应的运行，去 Actions 页面看看")
+        status = run["status"]
+        conclusion = run["conclusion"]
+        url = run["html_url"]
+        if status != "completed":
+            raise SystemExit(f"运行还没结束（{status}）：{url}")
+        if conclusion == "success":
+            print(f"  发布成功：{url}")
+            print("  https://zhenglieallen.github.io/usaciv/")
+            return
+        if attempt == 2:
+            raise SystemExit(f"发布失败（{conclusion}）：{url}")
+        # GitHub 偶尔会在产物传完之后一时查不到它（deploy-pages 报
+        # "Found 0 artifact(s)"）——产物其实在，重跑一次就好。
+        print(f"  发布失败（{conclusion}），重试一次：{url}")
 
 
 def _wait_for_run(commit: str, timeout: float = 900) -> dict | None:

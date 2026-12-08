@@ -65,5 +65,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web
+      # 产物传上去之后，artifact 接口要过一会儿才查得到。查得太快，
+      # deploy-pages 会说 "Found 0 artifact(s)" 然后失败——产物其实在，
+      # 重跑一次就成功了。等它一下，比重跑省事。
+      - name: 等产物登记
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
