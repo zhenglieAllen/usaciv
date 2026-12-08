@@ -1,0 +1,16 @@
+/* 导出（web/js/ext/export）：把地图上的数拿成 CSV。加载由扩展自己做。 */
+
+.ex-pop {
+  position: fixed; z-index: 60; min-width: 236px; max-width: 320px; padding: 5px;
+  display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.5);
+}
+.ex-row {
+  display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left; cursor: pointer;
+  padding: 7px 9px; border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+  font-family: var(--serif); transition: background .12s;
+}
+.ex-row:hover:not(:disabled), .ex-row:focus-visible { background: rgba(201,164,92,.16); outline: none; }
+.ex-row:disabled { cursor: default; opacity: .5; }
+.ex-lbl { font-size: 13px; color: var(--gold-bright); }
+.ex-sub { font-size: 11px; color: var(--ink-dim); }

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .paths import INTERIM, WEB_DATA
+from .paths import INTERIM, ROOT, WEB_DATA
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -57,6 +57,24 @@ def write_web(name: str, data: Any) -> None:
     text = json.dumps(data, separators=(",", ":"), allow_nan=False)
     atomic_write_text(WEB_DATA / name, text)
     print(f"    → web/data/{name} ({len(text) / 1e3:.0f} kB)")
+
+
+def write_json(path: Path, data: Any) -> None:
+    """Write JSON to an arbitrary file under web/ (not web/data).
+
+    Used by the API builder, whose files live in web/api/ — they are published
+    too, but the browser never loads them, so they are not part of web/data.
+    Chinese is written as itself (not \\uXXXX): these files are read by people
+    as well as by machines.
+    """
+    path = Path(path)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    atomic_write_text(path, text)
+    try:
+        rel = path.relative_to(ROOT)
+    except ValueError:
+        rel = path
+    print(f"    → {rel} ({len(text) / 1e3:.0f} kB)")
 
 
 def load_web(name: str) -> Any:

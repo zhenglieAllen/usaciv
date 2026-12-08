@@ -5,7 +5,8 @@
 // layers/: static map layers (roads, rail, ports, forts, wonders, trade routes) and their toggles.
 // discover/: the discoveries the map draws from the province data. Its install() is async — it waits for
 //            discoveries.json; without that file it simply does not install and leaves no empty button behind.
-const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./discover/index.js"];
+// export/: the CSV export menu (the current layer's figures, the full province table, the API address).
+const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./discover/index.js", "./export/index.js"];
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));
