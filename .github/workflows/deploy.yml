@@ -59,7 +59,10 @@ jobs:
       - name: 移除非发布目录
         run: rm -rf web/dev
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # upload-pages-artifact 必须用 v4 及以上：v3 走的是旧的 artifact 接口，
+      # 传上去的产物 deploy-pages 在新接口里查不到（"Found 0 artifact(s)"），
+      # 发布这一步就会失败。v4 起不再包含以点开头的文件——本项目 web/ 里没有。
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: web
       - id: deployment
