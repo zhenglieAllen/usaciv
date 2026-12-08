@@ -21,7 +21,7 @@ from __future__ import annotations
 from ..core.geo import MapProjection
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing
+from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing, merge_newer
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
@@ -116,7 +116,7 @@ def build() -> None:
         row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
         if not row:
             row = stats.setdefault(entry["code"], {})
-        merge_missing(row, bulletins.get(entry["code"], {}))
+        merge_newer(row, bulletins.get(entry["code"], {}))
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])

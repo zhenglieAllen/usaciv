@@ -114,6 +114,34 @@ def merge_missing(row: dict, extra: dict) -> list[str]:
     return filled
 
 
+def merge_newer(row: dict, extra: dict) -> list[str]:
+    """Fill the metrics `row` does not have from `extra`, and take the newer year.
+
+    This is the rule the yearly refresh follows, metric by metric: a figure
+    of a later year replaces the one the config has, a figure of the same year
+    does not (the config's number was checked by a person), and a metric the
+    new bulletin does not mention keeps the older figure — with that figure's
+    own year, so the panel can say "this province's 2024 figure".
+
+    Returns the metrics that were filled or replaced.
+    """
+    changed: list[str] = []
+    for key, rec in extra.items():
+        if not isinstance(rec, dict) or rec.get("value") is None:
+            continue
+        cur = row.get(key)
+        if not isinstance(cur, dict) or cur.get("value") is None:
+            row[key] = rec
+            changed.append(key)
+            continue
+        cur_year = cur.get("year")
+        new_year = rec.get("year")
+        if isinstance(cur_year, int) and isinstance(new_year, int) and new_year > cur_year:
+            row[key] = rec
+            changed.append(key)
+    return changed
+
+
 def metric(rec: dict, key: str) -> dict | None:
     """The statistics record for `key` in `rec`, or None when the row has no entry."""
     if not isinstance(rec, dict):

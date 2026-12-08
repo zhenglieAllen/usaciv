@@ -11,7 +11,7 @@ import json
 import unittest
 
 from pipeline.core.paths import CONFIG
-from pipeline.core.stats import CANONICAL_UNITS, METRICS, UNIT_SCALE
+from pipeline.core.stats import CANONICAL_UNITS, METRICS, UNIT_SCALE, merge_newer
 
 THIS_YEAR = 2026
 
@@ -121,6 +121,50 @@ class StructureTest(unittest.TestCase):
                 if rec is None or rec["value"] is None:
                     continue
                 self.assertGreaterEqual(rec["year"], 2020, f"{code}.{key} 的统计年份太旧")
+
+
+class MergeNewerTest(unittest.TestCase):
+    """逐年刷新时的合并口径：逐指标，优先新年份。
+
+    2025 年的公报读出来的数要能顶掉 config 里的 2024 年数；同一年的不动
+    （config 里的数是人核对过的）；新公报没提到的指标留着旧数，连同旧年份。
+    """
+
+    def rec(self, value, year):
+        return {"value": value, "unit": "万人", "year": year, "source": "s", "url": "u"}
+
+    def test_a_newer_year_replaces_the_older_one(self):
+        row = {"population": self.rec(3445.96, 2024)}
+        changed = merge_newer(row, {"population": self.rec(3450.0, 2025)})
+        self.assertEqual(row["population"]["value"], 3450.0)
+        self.assertEqual(row["population"]["year"], 2025)
+        self.assertEqual(changed, ["population"])
+
+    def test_the_same_year_does_not_replace_what_a_person_checked(self):
+        row = {"population": self.rec(3445.96, 2024)}
+        merge_newer(row, {"population": self.rec(3446.0, 2024)})
+        self.assertEqual(row["population"]["value"], 3445.96)
+
+    def test_a_metric_the_new_bulletin_does_not_mention_keeps_the_old_figure(self):
+        row = {"gdp": self.rec(25494.69, 2024)}
+        merge_newer(row, {"population": self.rec(3450.0, 2025)})
+        self.assertEqual(row["gdp"]["value"], 25494.69)
+        self.assertEqual(row["gdp"]["year"], 2024)
+
+    def test_a_hole_is_filled_whatever_the_year_is(self):
+        row = {}
+        merge_newer(row, {"population": self.rec(3445.96, 2023)})
+        self.assertEqual(row["population"]["value"], 3445.96)
+
+    def test_a_null_figure_is_a_hole(self):
+        row = {"population": self.rec(None, 2024)}
+        merge_newer(row, {"population": self.rec(3450.0, 2024)})
+        self.assertEqual(row["population"]["value"], 3450.0)
+
+    def test_nothing_is_invented(self):
+        row = {}
+        merge_newer(row, {"population": self.rec(None, 2024)})
+        self.assertNotIn("population", row)
 
 
 if __name__ == "__main__":

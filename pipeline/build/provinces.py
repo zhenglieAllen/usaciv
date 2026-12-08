@@ -18,7 +18,7 @@ from collections import deque
 
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, load_config, merge_missing
+from ..core.stats import METRICS, canonical, load_config, merge_missing, merge_newer
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
@@ -143,13 +143,16 @@ def build() -> None:
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
         merge_missing(row, ports.get(name, {}))
 
-    # 统计公报正文里明写的交通与生态指标：铁路营业里程、高速铁路里程、公路里程、
-    # 森林覆盖率、水资源总量。数字是从该省自己的公报正文里读出来的，附了原文。
-    # 只补 config 里没有的字段——已经人工核对过的数字不覆盖。
+    # 统计公报正文与表格里读出来的指标：交通、生态、科技、民生，以及人口、
+    # 经济总量、产业结构这些原本只能人工转录的。数字是从该省自己的公报里
+    # 读出来的，附了原文。
+    # 口径是**逐指标**的：新年份的数字顶掉旧年份的，同一年的不动（config 里
+    # 那个数是人核对过的），新公报没提到的指标留着旧数（连同它自己的年份，
+    # 面板据此说明「本省这一项还是 2024 年的」）。
     bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
     for code in world["provinces"]:
         row = stat.setdefault(code, {})
-        merge_missing(row, bulletins.get(code, {}))
+        merge_newer(row, bulletins.get(code, {}))
 
     provinces = []
     for i, code in enumerate(world["provinces"]):
