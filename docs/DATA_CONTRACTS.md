@@ -68,13 +68,20 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
   1. **规则层**：造句子，什么该读、什么不该读（口径容易串的指标：人口、GDP、
      产业结构、在校生、床位、发电量）。
   2. **人工转录层**：`pipeline/config/provinces.json` 里核对过的数是验收标准，
-     规则读同一份公报，读出来的数必须一模一样；读不出来的那 39 条写在那份
+     规则读同一份公报，读出来的数必须一模一样。**2025 年那批已写回 config**，
+     这一层现在逐条对照 **335 个数**（30 个省）；读不出来的那 39 条写在那份
      测试的 `KNOWN_GAPS` 里，各有原因（公报没给这个数、只给了增长率或占比、
      给的是另一个口径、或者那个数本来就是人工加总的）。
   3. **快照层**：`tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报
      读出来的 **461 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
      对不上，测试失败——要人看着 diff 改。用 `tests/make_mined_bulletins_fixture.py`
      重新生成。广东 2025 年的公报是扫描件 PDF，没有文字层，一个数也读不出来。
+* **写回 config**（`python3 -m pipeline.promote`）：一年的刷新走完
+  「下载 → 读数 → **人复核一遍** → 写回」。写回的三条规矩：同一年不动
+  （与 config 里那个数同年却不一样，是冲突，报出来由人判，`--take-mined=省:指标`
+  才能以读出来的为准）；**公路里程与铁路营业里程不写回**（用年鉴的分省口径）；
+  写回去的数带着它被读出来的那一句原文。写回后 config 里 30 个省、27 个
+  指标字段（各省字段一律一样，没有的记 null）。
 * 口径护栏（`RULES` 里每条规则的 `forbid`/`forbid_re`/`forbid_after`/
   `strict_forbid`/`forbid_in_clause`/`forbid_near_re`）挡的是这些：
   「突破10万亿元大关」不是 GDP，是里程碑；「男性人口占52.1%」不是城镇化率；
