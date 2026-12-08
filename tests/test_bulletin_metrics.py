@@ -9,12 +9,17 @@
   里的数是一个字一个字从公报里抄下来、核对过的。规则读同一个公报，读出来
   必须是同一个数。读不出来的那几个也写清楚为什么读不出来（数字画在图里、
   公报是整页图片、或者那个数本来就是人工加总的）。
+* **规则读出来的数，和复核过的那一批是同一批**——人工转录只覆盖 config 里
+  那几年，其余各省由 `tests/fixtures/mined_bulletins.json` 守着：461 个数，
+  变了就失败，变了要人看着改。
 
 数据没下载时（CI 里 `data/raw` 不入库）整个文件跳过。
 """
 
+import json
 import re
 import unittest
+from pathlib import Path
 
 from pipeline.core.paths import RAW
 from pipeline.core.stats import CANONICAL_UNITS, canonical, load_config
@@ -339,49 +344,81 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
     标准。读不出来的那几个写在 KNOWN_GAPS 里，说清楚为什么读不出来。
     """
 
-    #: 读不出来的那些：数字画在图里、公报是整页图片、或者那个数本来就是
-    #: 人工加总的（规则不做加法）。
+    #: 读不出来的那些：公报没给这个数，或者给的不是同一个口径。
+    #:
+    #: 这份表是 2025 年那批公报逐省核对出来的——每个省都翻过原文，写清楚
+    #: 是「公报里没有」还是「口径不一样」。规则不做加法、不做除法，所以
+    #: 「只给增长率」「只给占比」「只给其中一项」都读不出那个绝对数。
     KNOWN_GAPS = {
-        ("140000", "university_students"): "公报分列本科与职业本专科，96.8 是人工加总",
-        ("210000", "mineral_output"): "PDF 的表格读不出来（每个字单独一行）",
-        ("330000", "electricity"): "发电量只画在图里",
-        ("330000", "gdp_primary"): "三次产业只画在图里",
-        ("330000", "gdp_secondary"): "三次产业只画在图里",
-        ("330000", "gdp_tertiary"): "三次产业只画在图里",
-        ("330000", "grain_output"): "粮食只画在图里",
-        ("340000", "gdp_tertiary"): "第三产业只画在图里",
-        ("350000", "gdp"): "GDP 只画在图里",
-        ("360000", "rnd_spend"): "研发经费只画在图里",
-        ("420000", "gdp"): "GDP 只画在图里",
-        ("450000", "gdp"): "GDP 只画在图里",
-        ("460000", "mineral_output"): "矿产品只画在图里",
-        ("530000", "universities"): "公报只给「普通本科33所+高职58所」，91 是人工加总",
-        ("530000", "university_students"): "公报只给「高等教育在校生」（含研究生），口径不同",
-        ("640000", "electricity"): "公报是整页图片",
-        ("640000", "gdp"): "公报是整页图片",
-        ("640000", "mineral_output"): "公报是整页图片",
-        ("640000", "universities"): "公报是整页图片",
-        ("640000", "university_students"): "公报是整页图片",
+        # 天津：只给乡村旅游接待人次。
+        ("120000", "tourism_revenue"): "只给乡村旅游接待人次，不给旅游总收入",
+        # 河北：只给旅游总花费的增长率。
+        ("130000", "tourism_revenue"): "只给旅游总花费比上年增长10.2%，不给绝对额",
+        # 山西：本专科在校生拆成两半分着说，合计要人工加。
+        ("140000", "university_students"): "公报分列普通本科（在校生56.0万人）与职业本专科（39.6万人），合计是人工加总",
+        # 辽宁：PDF 里的表（规模以上工业主要产品产量）读不出表格结构。
+        ("210000", "mineral_output"): "PDF 的表格读不出结构，表头与数值对不上",
+        # 黑龙江：发电量没给；原油产量没给（只给原煤）；旅游只给增长率。
+        ("230000", "electricity"): "公报不给发电量",
+        ("230000", "mineral_output"): "公报只给原煤产量6329.0万吨，没有原油产量",
+        ("230000", "tourism_revenue"): "只给游客旅游花费比上年增长16.5%，不给绝对额",
+        # 江苏：只给社会服务（养老）床位，不是医疗卫生机构床位。
+        ("320000", "hospital_beds"): "只给社会服务床位40万张（其中养老38万张），不是医疗卫生机构床位",
+        # 浙江：发电量没给。
+        ("330000", "electricity"): "公报不给发电量",
+        # 福建：旅游一个数都没给。
+        ("350000", "tourism_revenue"): "公报不给旅游收入，只给文化旅游的机构数",
+        # 江西：研发只给占地区生产总值的比重。
+        ("360000", "rnd_spend"): "只给研究与试验发展经费占地区生产总值的比重预计突破2%，不给绝对额",
+        # 海南：铁矿产量没给；医疗卫生机构床位没给。
+        ("460000", "mineral_output"): "公报不给铁矿石（原矿）产量",
+        ("460000", "hospital_beds"): "公报不给医疗卫生机构床位",
+        # 云南：高校数与人工转录的口径不同；在校生没给。
+        ("530000", "universities"): "公报给「普通本科院校35所+高职（专科）57所」与「高等学校93所」两个口径，都不是人工转录的那个数",
+        ("530000", "university_students"): "公报只给各级各类在校生合计与专任教师数，不给高等教育在校生",
+        # 陕西：只给城镇人口与常住人口，不给城镇化率。
+        ("610000", "urbanization_rate"): "只给城镇人口2644万人与常住人口3936万人，不给城镇化率",
+        # 青海：发电量只给清洁能源那部分；原煤只给开采业的增长速度。
+        ("630000", "electricity"): "只给规模以上工业清洁能源发电量，占比86.6%，不给全省发电量",
+        ("630000", "mineral_output"): "只给煤炭开采和洗选业增长-6.2%，不给原煤产量",
+        # 宁夏：高校数、在校生、发电量、原煤产量都没给。
+        ("640000", "universities"): "公报不给高等学校数",
+        ("640000", "university_students"): "公报不给高校在校生",
+        ("640000", "electricity"): "只给可再生能源发电量771.19亿千瓦时，不给全省发电量",
+        ("640000", "mineral_output"): "公报不给原煤产量",
+        # 新疆：只有「医院、卫生院实有床位」，比医疗卫生机构床位窄一层。
+        ("650000", "hospital_beds"): "只有「医院、卫生院实有床位161603张」，比医疗卫生机构床位窄一层",
     }
+
+    #: 广东的公报是扫描件 PDF，没有文字层——15 个指标一个都读不出来。
+    KNOWN_GAPS.update({("440000", m): "公报是扫描件 PDF，没有文字层" for m in METRICS})
 
     @classmethod
     def setUpClass(cls):
         if not RAW_DIR.exists():
             raise unittest.SkipTest("还没有下载省市统计公报")
-        from pipeline.sources.province_bulletins import _read_document, _read_tables
+        from pipeline.sources.province_bulletins import _read_document, _read_tables, plan
 
+        # 读的就是管线要读的那几个文件——按 plan() 拿，而不是在目录里
+        # glob（早先 glob 撞到的是上一版留下的同名旧缓存，测的不是
+        # 管线正在用的那份）。
         cls.bulletins = {}
-        for path in sorted(RAW_DIR.glob("*.html")) + sorted(RAW_DIR.glob("*.htm")) + sorted(RAW_DIR.glob("*.pdf")):
-            code = path.stem.split("_")[0]
-            if len(code) != 6:
+        for entry in plan():
+            if entry["scope"] != "province":
                 continue
-            text, _faithful = _read_document(path, path.name)
-            grids = _read_tables(path, path.name)
+            path = RAW_DIR / entry["path"]
+            if not path.exists():
+                continue
+            code = entry["code"]
+            text, _faithful = _read_document(path, entry["url"])
+            grids = _read_tables(path, entry["url"])
             if not text.strip():
                 continue
             flat = flatten(text)
             m = re.search(r"(20\d{2})年[^。；！？]{0,15}国民经济和社会发展统计公报", flat)
-            year = int(m.group(1)) if m else None
+            # 公报自己的年份从正文里认；认不出（比如英文版 PDF）就用
+            # config/bulletins.json 里记的那一年。
+            year = int(m.group(1)) if m else entry.get("year")
             cls.bulletins[code] = (year, text, grids, flat)
         if not cls.bulletins:
             raise unittest.SkipTest("还没有下载省市统计公报")
@@ -425,7 +462,12 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
                     f"人工转录的是 {want}；原文：{picked['quote'][:80]}",
                 )
                 checked += 1
-        self.assertGreater(checked, 200, "对照到的数太少，这一层测试等于没跑")
+        self.assertGreater(
+            checked,
+            40,
+            "对照到的数太少，这一层测试等于没跑——config 里 2025 年的数只有"
+            "试点的那几个省，其余各省靠下面那一层（快照）守着",
+        )
 
     def test_every_mined_figure_is_quoted_from_the_bulletin(self):
         for code, (year, text, grids, flat) in sorted(self.bulletins.items()):
@@ -450,6 +492,75 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
                         0,
                         f"{code} 的 {metric} 读成了 0——没拿到的数不是 0",
                     )
+
+
+class TestTheMinedFiguresHaveNotMoved(unittest.TestCase):
+    """机器读出来的数，和复核过的那一批是同一批。
+
+    `tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报读出来的
+    461 个数（30 个省）。上面那一层守的是「读出来的数等于人工转录的数」，
+    但人工转录只覆盖到 config 里那几年；这一层守住全部：规则改了、公报换了
+    一版、下载的缓存变了，这个数就会变，测试会失败——那时候人看着 diff 改，
+    而不是让变化悄悄发生。
+
+    这个文件是**快照**，不是「核对过的数」：对不对是 config/provinces.json
+    的事。广东 2025 年的公报是扫描件 PDF，没有文字层，一个数也读不出来，
+    所以它不在文件里。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        if not RAW_DIR.exists():
+            raise unittest.SkipTest("还没有下载省市统计公报")
+        from pipeline.sources.province_bulletins import _read_document, _read_tables, plan
+
+        cls.fixed = json.loads((Path(__file__).parent / "fixtures" / "mined_bulletins.json").read_text())
+        cls.mined = {}
+        for entry in plan():
+            if entry["scope"] != "province":
+                continue
+            path = RAW_DIR / entry["path"]
+            if not path.exists():
+                continue
+            text, _faithful = _read_document(path, entry["url"])
+            if not text.strip():
+                continue
+            grids = _read_tables(path, entry["url"])
+            found = mine_bulletin(text, grids, entry.get("year"), entry.get("code"), {})
+            row = {}
+            for metric, candidates in found.items():
+                picked = resolve(candidates)
+                if picked is not None:
+                    row[metric] = [picked["value"], picked["unit"]]
+            cls.mined[entry["code"]] = row
+
+    def test_the_figures_are_the_ones_we_reviewed(self):
+        want = self.fixed["provinces"]
+        self.assertEqual(
+            sorted(self.mined),
+            sorted(want),
+            "读出来的省份和快照对不上——多半是某份公报换了或缓存变了",
+        )
+        for code in sorted(want):
+            for metric, (value, unit) in want[code].items():
+                got = self.mined[code].get(metric)
+                self.assertIsNotNone(got, f"{code} 的 {metric} 现在读不出来了")
+                self.assertAlmostEqual(got[0], value, places=4, msg=f"{code} 的 {metric} 变了")
+                self.assertEqual(got[1], unit, f"{code} 的 {metric} 的单位变了")
+
+    def test_no_figure_is_missing_from_the_snapshot(self):
+        for code, row in sorted(self.mined.items()):
+            for metric in row:
+                self.assertIn(
+                    metric,
+                    self.fixed["provinces"].get(code, {}),
+                    f"{code} 的 {metric} 是新读出来的——看过之后重跑 "
+                    "tests/make_mined_bulletins_fixture.py",
+                )
+
+    def test_the_snapshot_is_not_empty(self):
+        n = sum(len(v) for v in self.fixed["provinces"].values())
+        self.assertGreater(n, 400, "快照里的数太少，这一层等于没跑")
 
 
 if __name__ == "__main__":

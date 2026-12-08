@@ -59,10 +59,31 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
 * **主导矿种逐省不同**（山西是煤、海南是铁矿、广东是石油），记在
   `pipeline/config/minerals.json`：`{code: {"product": "原煤", "name": "煤炭"}}`。
   公报里别的矿种的产量不算这个省的「主要矿产品产量」。
-* 验收标准是**人工转录的数**：规则读同一份公报，读出来的数必须和
-  `pipeline/config/provinces.json` 里核对过的数一样。`tests/test_bulletin_metrics.py`
-  逐条比对；读不出来的那 20 条写在那份测试的 `KNOWN_GAPS` 里，各有原因
-  （数字只画在图里、公报是整页图片、或那个数本来就是人工加总的）。
+* **各省今年刷哪一份公报**，记在 `pipeline/config/bulletins.json`：
+  `{code: {"url": …, "year": 2025, "source": …}}`。`provinces.json` 里的每条
+  指标记录**各自记着自己那一年**的出处（有的还是 2024 年的公报），两者不是
+  一回事：配置文件指「今年读哪一份」，指标记录指「这个数是哪一年、哪份
+  文件里的」。
+* 验收分三层（`tests/test_bulletin_metrics.py`）：
+  1. **规则层**：造句子，什么该读、什么不该读（口径容易串的指标：人口、GDP、
+     产业结构、在校生、床位、发电量）。
+  2. **人工转录层**：`pipeline/config/provinces.json` 里核对过的数是验收标准，
+     规则读同一份公报，读出来的数必须一模一样；读不出来的那 39 条写在那份
+     测试的 `KNOWN_GAPS` 里，各有原因（公报没给这个数、只给了增长率或占比、
+     给的是另一个口径、或者那个数本来就是人工加总的）。
+  3. **快照层**：`tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报
+     读出来的 **461 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
+     对不上，测试失败——要人看着 diff 改。用 `tests/make_mined_bulletins_fixture.py`
+     重新生成。广东 2025 年的公报是扫描件 PDF，没有文字层，一个数也读不出来。
+* 口径护栏（`RULES` 里每条规则的 `forbid`/`forbid_re`/`forbid_after`/
+  `strict_forbid`/`forbid_in_clause`/`forbid_near_re`）挡的是这些：
+  「突破10万亿元大关」不是 GDP，是里程碑；「男性人口占52.1%」不是城镇化率；
+  「医院、卫生院实有床位」比「医疗卫生机构床位」窄一层；「可再生能源发电量」
+  不是全省发电量；「职业本专科在校生」不是本专科在校生合计。
+* 两道**自洽校验**：三次产业之和与地区生产总值对不上（差超过 1%）时，
+  GDP 那个数不采信（宁夏 2025 年的公报把脚注号写成上标，数字读成了
+  25696.49 亿元）；公路里程与铁路营业里程**统一用年鉴的分省口径**，不采
+  公报里的数（各省公报取整，且与年鉴口径本就不同）。
 
 ## world.json
 

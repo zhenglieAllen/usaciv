@@ -376,12 +376,12 @@ class TestTheRealBulletins(unittest.TestCase):
     def test_the_figures_that_were_read_are_the_ones_that_are_true(self):
         # 几个手工核对过的数：它们在公报里就是这个值。
         expected = {
-            ("province_210000.pdf", "railway_km"): 6405.0,
+            ("province_210000.pdf", "railway_km"): 6577.0,
             ("province_320000.html", "railway_km"): 4730.7,
             ("province_320000.html", "hsr_km"): 2593.6,
             ("province_350000.htm", "railway_km"): 4568.67,
             ("province_110000.html", "forest_cover"): 45.04,
-            ("province_140000.html", "road_km"): 148000.0,
+            ("province_140000.html", "road_km"): 149000.0,
         }
         found = 0
         for path, (text, _faithful) in self.pages.items():

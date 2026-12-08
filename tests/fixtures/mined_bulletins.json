@@ -1,0 +1,1910 @@
+{
+ "description": "What pipeline/sources/province_bulletins.py reads out of the 2025 provincial bulletins: {code: {metric: [value, unit]}}. A pin, not an endorsement — the figures a person checked are in pipeline/config/provinces.json.",
+ "year": 2025,
+ "provinces": {
+  "110000": {
+   "forest_cover": [
+    45.04,
+    "%"
+   ],
+   "gdp": [
+    52073.4,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    239000.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    109.2,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    7187.4,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    44776.9,
+    "亿元"
+   ],
+   "grain_output": [
+    59.6,
+    "万吨"
+   ],
+   "hospital_beds": [
+    144000.0,
+    "张"
+   ],
+   "new_jobs": [
+    33.0,
+    "万人"
+   ],
+   "patents": [
+    748000.0,
+    "件"
+   ],
+   "per_capita_income": [
+    89090.0,
+    "元/人"
+   ],
+   "population": [
+    2180.0,
+    "万人"
+   ],
+   "road_km": [
+    22610.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    7159.3,
+    "亿元"
+   ],
+   "unemployment": [
+    4.1,
+    "%"
+   ],
+   "university_students": [
+    66.6,
+    "万人"
+   ],
+   "urbanization_rate": [
+    88.3,
+    "%"
+   ],
+   "water_resources": [
+    62.0,
+    "亿立方米"
+   ]
+  },
+  "120000": {
+   "forest_cover": [
+    28.5,
+    "%"
+   ],
+   "gdp": [
+    18539.82,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    135972.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    293.55,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    6154.46,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    12091.81,
+    "亿元"
+   ],
+   "grain_output": [
+    279.22,
+    "万吨"
+   ],
+   "hospital_beds": [
+    74900.0,
+    "张"
+   ],
+   "new_jobs": [
+    32.73,
+    "万人"
+   ],
+   "patents": [
+    83200.0,
+    "件"
+   ],
+   "per_capita_income": [
+    55918.0,
+    "元/人"
+   ],
+   "population": [
+    1363.0,
+    "万人"
+   ],
+   "unemployment": [
+    5.2,
+    "%"
+   ],
+   "universities": [
+    56.0,
+    "所"
+   ],
+   "university_students": [
+    60.83,
+    "万人"
+   ],
+   "urbanization_rate": [
+    86.21,
+    "%"
+   ]
+  },
+  "130000": {
+   "gdp": [
+    49305.2,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    66936.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    4514.5,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    17622.4,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    27168.3,
+    "亿元"
+   ],
+   "grain_output": [
+    3919.8,
+    "万吨"
+   ],
+   "hospital_beds": [
+    543400.0,
+    "张"
+   ],
+   "mineral_output": [
+    44180.6,
+    "万吨"
+   ],
+   "new_jobs": [
+    89.97,
+    "万人"
+   ],
+   "patents": [
+    85179.0,
+    "件"
+   ],
+   "per_capita_income": [
+    36439.0,
+    "元/人"
+   ],
+   "population": [
+    7354.0,
+    "万人"
+   ],
+   "universities": [
+    131.0,
+    "所"
+   ],
+   "university_students": [
+    195.26,
+    "万人"
+   ],
+   "urbanization_rate": [
+    64.54,
+    "%"
+   ]
+  },
+  "140000": {
+   "electricity": [
+    4704.5,
+    "亿千瓦时"
+   ],
+   "forest_cover": [
+    22.8,
+    "%"
+   ],
+   "gdp": [
+    25495.68,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    74223.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    1410.52,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    10305.0,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    13780.15,
+    "亿元"
+   ],
+   "grain_output": [
+    1486.8,
+    "万吨"
+   ],
+   "hospital_beds": [
+    228000.0,
+    "张"
+   ],
+   "mineral_output": [
+    130912.1,
+    "万吨"
+   ],
+   "new_jobs": [
+    47.3,
+    "万人"
+   ],
+   "per_capita_income": [
+    33923.0,
+    "元/人"
+   ],
+   "population": [
+    3424.01,
+    "万人"
+   ],
+   "road_km": [
+    149000.0,
+    "公里"
+   ],
+   "universities": [
+    82.0,
+    "所"
+   ],
+   "urbanization_rate": [
+    67.35,
+    "%"
+   ]
+  },
+  "150000": {
+   "electricity": [
+    8757.0,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    26710.3,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    112181.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    3036.8,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    11292.7,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    12380.8,
+    "亿元"
+   ],
+   "grain_output": [
+    4203.6,
+    "万吨"
+   ],
+   "hospital_beds": [
+    171373.0,
+    "张"
+   ],
+   "mineral_output": [
+    128712.1,
+    "万吨"
+   ],
+   "new_jobs": [
+    20.9,
+    "万人"
+   ],
+   "per_capita_income": [
+    41921.0,
+    "元/人"
+   ],
+   "population": [
+    2374.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    4536.8,
+    "亿元"
+   ],
+   "universities": [
+    54.0,
+    "所"
+   ],
+   "university_students": [
+    56.3,
+    "万人"
+   ],
+   "urbanization_rate": [
+    71.48,
+    "%"
+   ]
+  },
+  "210000": {
+   "gdp": [
+    33182.9,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    80094.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2763.0,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    11027.6,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    19392.4,
+    "亿元"
+   ],
+   "grain_output": [
+    2577.8,
+    "万吨"
+   ],
+   "hospital_beds": [
+    331000.0,
+    "张"
+   ],
+   "new_jobs": [
+    48.0,
+    "万人"
+   ],
+   "patents": [
+    95725.0,
+    "件"
+   ],
+   "per_capita_income": [
+    41703.0,
+    "元/人"
+   ],
+   "population": [
+    4131.0,
+    "万人"
+   ],
+   "railway_km": [
+    6577.0,
+    "公里"
+   ],
+   "university_students": [
+    120.0,
+    "万人"
+   ],
+   "urbanization_rate": [
+    74.63,
+    "%"
+   ]
+  },
+  "220000": {
+   "electricity": [
+    1196.08,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    14973.88,
+    "亿元"
+   ],
+   "gdp_primary": [
+    1670.68,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    4716.33,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    8586.87,
+    "亿元"
+   ],
+   "grain_output": [
+    4358.03,
+    "万吨"
+   ],
+   "hospital_beds": [
+    180900.0,
+    "张"
+   ],
+   "mineral_output": [
+    396.85,
+    "万吨"
+   ],
+   "new_jobs": [
+    22.89,
+    "万人"
+   ],
+   "population": [
+    2296.69,
+    "万人"
+   ],
+   "railway_km": [
+    5290.35,
+    "公里"
+   ],
+   "road_km": [
+    112200.0,
+    "公里"
+   ],
+   "university_students": [
+    83.4,
+    "万人"
+   ],
+   "urbanization_rate": [
+    66.83,
+    "%"
+   ]
+  },
+  "230000": {
+   "gdp": [
+    16878.0,
+    "亿元"
+   ],
+   "gdp_primary": [
+    3352.6,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    4008.8,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    9516.6,
+    "亿元"
+   ],
+   "grain_output": [
+    8200.3,
+    "万吨"
+   ],
+   "hospital_beds": [
+    237700.0,
+    "张"
+   ],
+   "new_jobs": [
+    35.8,
+    "万人"
+   ],
+   "per_capita_income": [
+    32851.0,
+    "元/人"
+   ],
+   "population": [
+    3001.0,
+    "万人"
+   ],
+   "universities": [
+    80.0,
+    "所"
+   ],
+   "university_students": [
+    95.5,
+    "万人"
+   ],
+   "urbanization_rate": [
+    68.98,
+    "%"
+   ]
+  },
+  "310000": {
+   "gdp": [
+    56708.71,
+    "亿元"
+   ],
+   "gdp_primary": [
+    99.39,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    11650.62,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    44958.7,
+    "亿元"
+   ],
+   "grain_output": [
+    104.93,
+    "万吨"
+   ],
+   "new_jobs": [
+    64.1,
+    "万人"
+   ],
+   "patents": [
+    317500.0,
+    "件"
+   ],
+   "per_capita_income": [
+    91987.0,
+    "元/人"
+   ],
+   "population": [
+    2485.41,
+    "万人"
+   ],
+   "tourism_revenue": [
+    5666.81,
+    "亿元"
+   ],
+   "unemployment": [
+    4.2,
+    "%"
+   ],
+   "universities": [
+    69.0,
+    "所"
+   ],
+   "university_students": [
+    60.61,
+    "万人"
+   ]
+  },
+  "320000": {
+   "gdp": [
+    142351.5,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    167040.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    5369.7,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    60038.2,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    76943.7,
+    "亿元"
+   ],
+   "grain_output": [
+    3815.3,
+    "万吨"
+   ],
+   "hsr_km": [
+    2593.6,
+    "公里"
+   ],
+   "new_jobs": [
+    141.14,
+    "万人"
+   ],
+   "patents": [
+    709000.0,
+    "件"
+   ],
+   "per_capita_income": [
+    57971.0,
+    "元/人"
+   ],
+   "population": [
+    8518.0,
+    "万人"
+   ],
+   "railway_km": [
+    4730.7,
+    "公里"
+   ],
+   "road_km": [
+    159000.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    14773.5,
+    "亿元"
+   ],
+   "unemployment": [
+    4.6,
+    "%"
+   ],
+   "universities": [
+    175.0,
+    "所"
+   ],
+   "university_students": [
+    243.31,
+    "万人"
+   ],
+   "urbanization_rate": [
+    76.2,
+    "%"
+   ]
+  },
+  "330000": {
+   "forest_cover": [
+    58.58,
+    "%"
+   ],
+   "gdp": [
+    94545.0,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    141418.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2657.0,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    35682.0,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    56206.0,
+    "亿元"
+   ],
+   "grain_output": [
+    662.0,
+    "万吨"
+   ],
+   "hospital_beds": [
+    421000.0,
+    "张"
+   ],
+   "new_jobs": [
+    115.8,
+    "万人"
+   ],
+   "per_capita_income": [
+    70240.0,
+    "元/人"
+   ],
+   "population": [
+    6701.0,
+    "万人"
+   ],
+   "road_km": [
+    121000.0,
+    "公里"
+   ],
+   "unemployment": [
+    4.6,
+    "%"
+   ],
+   "universities": [
+    111.0,
+    "所"
+   ],
+   "urbanization_rate": [
+    76.4,
+    "%"
+   ]
+  },
+  "340000": {
+   "electricity": [
+    3522.6,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    52989.0,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    86832.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    3552.0,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    20055.0,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    29383.0,
+    "亿元"
+   ],
+   "grain_output": [
+    4192.8,
+    "万吨"
+   ],
+   "hospital_beds": [
+    433000.0,
+    "张"
+   ],
+   "hsr_km": [
+    2971.0,
+    "公里"
+   ],
+   "mineral_output": [
+    10224.7,
+    "万吨"
+   ],
+   "new_jobs": [
+    75.7,
+    "万人"
+   ],
+   "patents": [
+    220000.0,
+    "件"
+   ],
+   "per_capita_income": [
+    38755.0,
+    "元/人"
+   ],
+   "population": [
+    6082.0,
+    "万人"
+   ],
+   "railway_km": [
+    5935.0,
+    "公里"
+   ],
+   "unemployment": [
+    5.2,
+    "%"
+   ],
+   "universities": [
+    126.0,
+    "所"
+   ],
+   "university_students": [
+    159.8,
+    "万人"
+   ],
+   "urbanization_rate": [
+    63.6,
+    "%"
+   ]
+  },
+  "350000": {
+   "electricity": [
+    3747.78,
+    "亿千瓦时"
+   ],
+   "forest_cover": [
+    65.85,
+    "%"
+   ],
+   "gdp": [
+    60199.45,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    143623.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    3354.37,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    25497.34,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    31347.74,
+    "亿元"
+   ],
+   "grain_output": [
+    520.86,
+    "万吨"
+   ],
+   "hospital_beds": [
+    254000.0,
+    "张"
+   ],
+   "mineral_output": [
+    431.02,
+    "万吨"
+   ],
+   "new_jobs": [
+    54.58,
+    "万人"
+   ],
+   "patents": [
+    125161.0,
+    "件"
+   ],
+   "per_capita_income": [
+    50302.0,
+    "元/人"
+   ],
+   "population": [
+    4190.0,
+    "万人"
+   ],
+   "railway_km": [
+    4568.67,
+    "公里"
+   ],
+   "road_km": [
+    117787.44,
+    "公里"
+   ],
+   "university_students": [
+    119.23,
+    "万人"
+   ],
+   "urbanization_rate": [
+    72.58,
+    "%"
+   ],
+   "water_resources": [
+    745.0,
+    "亿立方米"
+   ]
+  },
+  "360000": {
+   "electricity": [
+    1799.0,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    36020.0,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    80259.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2649.9,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    14274.5,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    19095.6,
+    "亿元"
+   ],
+   "grain_output": [
+    2230.5,
+    "万吨"
+   ],
+   "mineral_output": [
+    77.9,
+    "万吨"
+   ],
+   "new_jobs": [
+    48.5,
+    "万人"
+   ],
+   "per_capita_income": [
+    37846.0,
+    "元/人"
+   ],
+   "population": [
+    4474.0,
+    "万人"
+   ],
+   "railway_km": [
+    5046.7,
+    "公里"
+   ],
+   "road_km": [
+    209000.0,
+    "公里"
+   ],
+   "universities": [
+    117.0,
+    "所"
+   ],
+   "university_students": [
+    164.5,
+    "万人"
+   ],
+   "urbanization_rate": [
+    64.8,
+    "%"
+   ]
+  },
+  "370000": {
+   "gdp": [
+    103197.5,
+    "亿元"
+   ],
+   "gdp_primary": [
+    6774.9,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    40541.4,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    55881.1,
+    "亿元"
+   ],
+   "grain_output": [
+    5710.6,
+    "万吨"
+   ],
+   "new_jobs": [
+    124.9,
+    "万人"
+   ],
+   "patents": [
+    327603.0,
+    "件"
+   ],
+   "per_capita_income": [
+    44180.0,
+    "元/人"
+   ],
+   "population": [
+    10043.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    12000.0,
+    "亿元"
+   ],
+   "unemployment": [
+    5.3,
+    "%"
+   ],
+   "urbanization_rate": [
+    67.54,
+    "%"
+   ]
+  },
+  "410000": {
+   "electricity": [
+    3430.18,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    66632.79,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    68240.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    5538.08,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    24926.8,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    36167.92,
+    "亿元"
+   ],
+   "grain_output": [
+    6754.87,
+    "万吨"
+   ],
+   "hospital_beds": [
+    751500.0,
+    "张"
+   ],
+   "new_jobs": [
+    121.65,
+    "万人"
+   ],
+   "patents": [
+    101141.0,
+    "件"
+   ],
+   "per_capita_income": [
+    33215.0,
+    "元/人"
+   ],
+   "population": [
+    9744.0,
+    "万人"
+   ],
+   "university_students": [
+    318.92,
+    "万人"
+   ],
+   "urbanization_rate": [
+    59.95,
+    "%"
+   ]
+  },
+  "420000": {
+   "gdp": [
+    62660.9,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    107619.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    5380.66,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    21865.9,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    35414.34,
+    "亿元"
+   ],
+   "grain_output": [
+    2791.16,
+    "万吨"
+   ],
+   "hospital_beds": [
+    460600.0,
+    "张"
+   ],
+   "new_jobs": [
+    93.91,
+    "万人"
+   ],
+   "per_capita_income": [
+    38881.0,
+    "元/人"
+   ],
+   "population": [
+    5811.0,
+    "万人"
+   ],
+   "road_km": [
+    312113.0,
+    "公里"
+   ],
+   "unemployment": [
+    5.3,
+    "%"
+   ],
+   "university_students": [
+    196.75,
+    "万人"
+   ],
+   "urbanization_rate": [
+    67.39,
+    "%"
+   ]
+  },
+  "430000": {
+   "electricity": [
+    1677.0,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    55308.7,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    84888.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    4951.8,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    19915.5,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    30441.4,
+    "亿元"
+   ],
+   "grain_output": [
+    3104.5,
+    "万吨"
+   ],
+   "new_jobs": [
+    82.7,
+    "万人"
+   ],
+   "per_capita_income": [
+    39545.0,
+    "元/人"
+   ],
+   "population": [
+    6492.0,
+    "万人"
+   ],
+   "railway_km": [
+    6097.0,
+    "公里"
+   ],
+   "road_km": [
+    273000.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    11576.3,
+    "亿元"
+   ],
+   "universities": [
+    147.0,
+    "所"
+   ],
+   "urbanization_rate": [
+    63.0,
+    "%"
+   ]
+  },
+  "450000": {
+   "electricity": [
+    2504.78,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    29727.45,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    59443.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    4631.71,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    9577.24,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    15518.5,
+    "亿元"
+   ],
+   "grain_output": [
+    1404.4,
+    "万吨"
+   ],
+   "hospital_beds": [
+    384900.0,
+    "张"
+   ],
+   "hsr_km": [
+    2487.0,
+    "公里"
+   ],
+   "mineral_output": [
+    263.35,
+    "万吨"
+   ],
+   "new_jobs": [
+    42.26,
+    "万人"
+   ],
+   "per_capita_income": [
+    32721.0,
+    "元/人"
+   ],
+   "population": [
+    4989.0,
+    "万人"
+   ],
+   "road_km": [
+    188500.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    11500.0,
+    "亿元"
+   ],
+   "university_students": [
+    151.51,
+    "万人"
+   ],
+   "urbanization_rate": [
+    58.09,
+    "%"
+   ]
+  },
+  "460000": {
+   "gdp": [
+    8108.85,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    77117.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    1642.55,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    1463.86,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    5002.44,
+    "亿元"
+   ],
+   "new_jobs": [
+    17.78,
+    "万人"
+   ],
+   "per_capita_income": [
+    36306.0,
+    "元/人"
+   ],
+   "population": [
+    1055.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    2254.32,
+    "亿元"
+   ],
+   "universities": [
+    28.0,
+    "所"
+   ],
+   "university_students": [
+    34.86,
+    "万人"
+   ],
+   "urbanization_rate": [
+    64.08,
+    "%"
+   ]
+  },
+  "500000": {
+   "forest_cover": [
+    55.06,
+    "%"
+   ],
+   "gdp": [
+    33757.93,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    105874.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2124.14,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    11787.74,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    19846.05,
+    "亿元"
+   ],
+   "grain_output": [
+    1112.47,
+    "万吨"
+   ],
+   "hospital_beds": [
+    212600.0,
+    "张"
+   ],
+   "new_jobs": [
+    72.88,
+    "万人"
+   ],
+   "patents": [
+    82300.0,
+    "件"
+   ],
+   "per_capita_income": [
+    41580.0,
+    "元/人"
+   ],
+   "population": [
+    3187.26,
+    "万人"
+   ],
+   "railway_km": [
+    3130.0,
+    "公里"
+   ],
+   "unemployment": [
+    5.3,
+    "%"
+   ],
+   "universities": [
+    75.0,
+    "所"
+   ],
+   "university_students": [
+    113.73,
+    "万人"
+   ],
+   "urbanization_rate": [
+    73.02,
+    "%"
+   ],
+   "water_resources": [
+    580.03,
+    "亿立方米"
+   ]
+  },
+  "510000": {
+   "electricity": [
+    5088.0,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    67665.3,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    81124.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    5751.4,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    23260.2,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    38653.8,
+    "亿元"
+   ],
+   "grain_output": [
+    3662.5,
+    "万吨"
+   ],
+   "hospital_beds": [
+    628000.0,
+    "张"
+   ],
+   "mineral_output": [
+    1881.8,
+    "万吨"
+   ],
+   "patents": [
+    182958.0,
+    "件"
+   ],
+   "per_capita_income": [
+    36120.0,
+    "元/人"
+   ],
+   "population": [
+    8318.0,
+    "万人"
+   ],
+   "universities": [
+    141.0,
+    "所"
+   ],
+   "university_students": [
+    224.2,
+    "万人"
+   ],
+   "urbanization_rate": [
+    61.38,
+    "%"
+   ]
+  },
+  "520000": {
+   "gdp": [
+    23562.17,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    61066.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    3023.35,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    7298.24,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    13240.58,
+    "亿元"
+   ],
+   "grain_output": [
+    1168.04,
+    "万吨"
+   ],
+   "hospital_beds": [
+    302300.0,
+    "张"
+   ],
+   "mineral_output": [
+    188.18,
+    "万吨"
+   ],
+   "new_jobs": [
+    62.6,
+    "万人"
+   ],
+   "patents": [
+    27745.0,
+    "件"
+   ],
+   "per_capita_income": [
+    30001.0,
+    "元/人"
+   ],
+   "population": [
+    3857.0,
+    "万人"
+   ],
+   "road_km": [
+    221308.0,
+    "公里"
+   ],
+   "universities": [
+    80.0,
+    "所"
+   ],
+   "university_students": [
+    91.5,
+    "万人"
+   ],
+   "urbanization_rate": [
+    57.66,
+    "%"
+   ]
+  },
+  "530000": {
+   "electricity": [
+    4596.05,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    32765.78,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    70472.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    4320.77,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    10500.61,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    17944.4,
+    "亿元"
+   ],
+   "grain_output": [
+    2001.89,
+    "万吨"
+   ],
+   "hospital_beds": [
+    368000.0,
+    "张"
+   ],
+   "mineral_output": [
+    7094.18,
+    "万吨"
+   ],
+   "new_jobs": [
+    51.1,
+    "万人"
+   ],
+   "patents": [
+    35864.0,
+    "件"
+   ],
+   "per_capita_income": [
+    31311.0,
+    "元/人"
+   ],
+   "population": [
+    4644.0,
+    "万人"
+   ],
+   "unemployment": [
+    5.2,
+    "%"
+   ],
+   "urbanization_rate": [
+    55.02,
+    "%"
+   ],
+   "water_resources": [
+    2317.0,
+    "亿立方米"
+   ]
+  },
+  "540000": {
+   "electricity": [
+    162.42,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    3031.89,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    81502.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    283.51,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    1156.24,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    1592.14,
+    "亿元"
+   ],
+   "grain_output": [
+    114.96,
+    "万吨"
+   ],
+   "hospital_beds": [
+    22009.0,
+    "张"
+   ],
+   "new_jobs": [
+    5.13,
+    "万人"
+   ],
+   "per_capita_income": [
+    33600.0,
+    "元/人"
+   ],
+   "population": [
+    374.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    816.81,
+    "亿元"
+   ],
+   "university_students": [
+    4.3916,
+    "万人"
+   ],
+   "urbanization_rate": [
+    40.11,
+    "%"
+   ]
+  },
+  "610000": {
+   "electricity": [
+    3288.92,
+    "亿千瓦时"
+   ],
+   "gdp": [
+    36551.1,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    92663.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2746.5,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    14521.16,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    19283.44,
+    "亿元"
+   ],
+   "grain_output": [
+    1347.06,
+    "万吨"
+   ],
+   "hospital_beds": [
+    301200.0,
+    "张"
+   ],
+   "new_jobs": [
+    44.14,
+    "万人"
+   ],
+   "per_capita_income": [
+    35790.0,
+    "元/人"
+   ],
+   "population": [
+    3936.0,
+    "万人"
+   ],
+   "universities": [
+    98.0,
+    "所"
+   ],
+   "university_students": [
+    132.03,
+    "万人"
+   ]
+  },
+  "620000": {
+   "gdp": [
+    13697.5,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    55897.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    1773.0,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    4558.2,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    7366.3,
+    "亿元"
+   ],
+   "grain_output": [
+    1309.3,
+    "万吨"
+   ],
+   "hospital_beds": [
+    204800.0,
+    "张"
+   ],
+   "new_jobs": [
+    31.7,
+    "万人"
+   ],
+   "patents": [
+    20495.0,
+    "件"
+   ],
+   "per_capita_income": [
+    28224.0,
+    "元/人"
+   ],
+   "population": [
+    2443.0,
+    "万人"
+   ],
+   "railway_km": [
+    5106.6,
+    "公里"
+   ],
+   "road_km": [
+    161000.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    4036.0,
+    "亿元"
+   ],
+   "unemployment": [
+    5.4,
+    "%"
+   ],
+   "university_students": [
+    67.97,
+    "万人"
+   ],
+   "urbanization_rate": [
+    58.08,
+    "%"
+   ]
+  },
+  "630000": {
+   "gdp": [
+    4121.84,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    69567.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    398.51,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    1719.86,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    2003.48,
+    "亿元"
+   ],
+   "grain_output": [
+    119.28,
+    "万吨"
+   ],
+   "hospital_beds": [
+    47200.0,
+    "张"
+   ],
+   "new_jobs": [
+    6.95,
+    "万人"
+   ],
+   "per_capita_income": [
+    31661.0,
+    "元/人"
+   ],
+   "population": [
+    592.0,
+    "万人"
+   ],
+   "railway_km": [
+    2854.27,
+    "公里"
+   ],
+   "road_km": [
+    93400.0,
+    "公里"
+   ],
+   "tourism_revenue": [
+    620.12,
+    "亿元"
+   ],
+   "unemployment": [
+    5.4,
+    "%"
+   ],
+   "university_students": [
+    11.6,
+    "万人"
+   ],
+   "urbanization_rate": [
+    64.7,
+    "%"
+   ]
+  },
+  "640000": {
+   "gdp": [
+    5696.49,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    77981.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    469.86,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    2360.38,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    2866.25,
+    "亿元"
+   ],
+   "grain_output": [
+    381.44,
+    "万吨"
+   ],
+   "hospital_beds": [
+    44749.0,
+    "张"
+   ],
+   "new_jobs": [
+    8.55,
+    "万人"
+   ],
+   "patents": [
+    8924.0,
+    "件"
+   ],
+   "per_capita_income": [
+    35184.0,
+    "元/人"
+   ],
+   "population": [
+    732.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    857.3,
+    "亿元"
+   ],
+   "unemployment": [
+    5.2,
+    "%"
+   ],
+   "urbanization_rate": [
+    69.13,
+    "%"
+   ],
+   "water_resources": [
+    10.69,
+    "亿立方米"
+   ]
+  },
+  "650000": {
+   "electricity": [
+    5714.0,
+    "亿千瓦时"
+   ],
+   "forest_cover": [
+    5.6,
+    "%"
+   ],
+   "gdp": [
+    21462.14,
+    "亿元"
+   ],
+   "gdp_per_capita": [
+    81574.0,
+    "元/人"
+   ],
+   "gdp_primary": [
+    2816.27,
+    "亿元"
+   ],
+   "gdp_secondary": [
+    8189.91,
+    "亿元"
+   ],
+   "gdp_tertiary": [
+    10455.95,
+    "亿元"
+   ],
+   "grain_output": [
+    2432.3,
+    "万吨"
+   ],
+   "mineral_output": [
+    55300.0,
+    "万吨"
+   ],
+   "new_jobs": [
+    48.81,
+    "万人"
+   ],
+   "patents": [
+    11966.0,
+    "件"
+   ],
+   "per_capita_income": [
+    32881.0,
+    "元/人"
+   ],
+   "population": [
+    2639.0,
+    "万人"
+   ],
+   "tourism_revenue": [
+    3700.89,
+    "亿元"
+   ],
+   "university_students": [
+    70.66,
+    "万人"
+   ],
+   "urbanization_rate": [
+    61.61,
+    "%"
+   ]
+  }
+ }
+}

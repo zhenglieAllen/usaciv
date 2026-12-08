@@ -55,6 +55,8 @@ chinaciv/
 │   ├── config/                # 手写的数据与配置（版本控制内的唯一"真值"来源）
 │   │   ├── cities.json        #   21 城统计记录（value/unit/year/source/url/verified）
 │   │   ├── provinces.json     #   31 省统计记录
+│   │   ├── bulletins.json     #   31 省**当前那一年**的统计公报（url/year/source）——今年刷哪一份
+│   │   ├── minerals.json      #   各省主导矿种（山西煤、海南铁矿、广东石油）
 │   │   ├── nation.json        #   全国统计记录
 │   │   ├── poi.json           #   POI 分级阈值与人工核对的位置对照
 │   │   ├── specialization.json#   城市特色规则（阈值写在数据文件里，不写在代码里）
@@ -258,7 +260,9 @@ natural_earth   ┤        │
 elevation       ┘        └─────────────────────────→ world.json
 
 sources/province_bulletins ┐
-config/minerals.json（各省主导矿种）┴→ interim（正文与表格里读出的 25 类指标，填进 provinces.json 的空缺）
+config/bulletins.json（各省今年那份公报的地址）┤
+config/minerals.json（各省主导矿种）┴→ interim（正文与表格里读出的 25 类指标，
+        合并进 provinces.json：新年份顶掉旧年份，同一年不动）
 
 config/cities.json  ──→ build/cities.py  ───────────→ cities.json
 config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（23 个图层）
@@ -287,7 +291,7 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
   **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **33 pass / 8 warn / 0 fail**；
-- `tests/`：**387 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+- `tests/`：**478 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
   **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，
@@ -300,7 +304,7 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
   **xlsx 读取器与民航局附表**（按表头标签定位列、缺数是 null 不是 0、
   枢纽表的航线结构）、**POI 图层**（连接规则、位置来路、分级阈值、产出的每条记录）、
   `pipeline check` 端到端；
-- `tests/js/`：**71 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
+- `tests/js/`：**87 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
   覆盖指标字典、数字排版、顾问数据层、图层数值与图例刻度的排版、县级列表的排版与口径，
   以及**六边形网格的黄金样本回放**
   （`tests/fixtures/hex_cases.json`，861 个 `cellAt` 样本）——
