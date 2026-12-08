@@ -1,0 +1,88 @@
+/* 精选故事（web/js/ext/stories）：几条线索，一步一步跟着看。加载由扩展自己做。 */
+
+.app-dock.st-dock { padding: 0; scrollbar-width: thin; scrollbar-color: rgba(201,164,92,.45) transparent; }
+.st-root { --st: #c9a45c; min-height: 100%; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; }
+
+/* ---------- 顶栏 ---------- */
+.st-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  background: linear-gradient(180deg, #1f2e3f, #16222f); border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 8px rgba(0,0,0,.35);
+}
+.st-titles { flex: 1; min-width: 0; }
+.st-kicker { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.st-bar h2 { margin: 1px 0 0; font-family: var(--serif); font-weight: normal; font-size: 21px; letter-spacing: .08em; color: var(--gold-bright); line-height: 1.1; }
+.st-bar .st-close { flex: none; }
+
+/* ---------- 故事切换 ---------- */
+.st-tabs {
+  display: flex; gap: 4px; padding: 8px 10px; overflow-x: auto; scrollbar-width: none;
+  background: rgba(0,0,0,.2); border-bottom: 1px solid var(--line);
+}
+.st-tabs::-webkit-scrollbar { display: none; }
+.st-tab {
+  flex: none; cursor: pointer; padding: 4px 10px; border-radius: 12px;
+  border: 1px solid rgba(201,164,92,.32); background: rgba(0,0,0,.22); color: var(--ink-dim);
+  font-family: var(--serif); font-size: 12px; white-space: nowrap;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.st-tab:hover { color: var(--gold-bright); border-color: rgba(201,164,92,.7); }
+.st-tab[aria-selected="true"] { color: #fff2d2; border-color: var(--gold); background: rgba(201,164,92,.18); }
+
+/* ---------- 正文 ---------- */
+.st-main { padding: 12px 12px 8px; overflow-y: auto; flex: 1; }
+.st-lede { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(201,164,92,.22); }
+.st-title { margin: 2px 0 6px; font-family: var(--serif); font-weight: normal; font-size: 20px; line-height: 1.2; color: var(--gold-bright); letter-spacing: .02em; }
+.st-lede-text { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
+
+.st-step-head { margin-bottom: 6px; }
+.st-step-no { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--st); }
+.st-step-title { margin: 2px 0 6px; font-family: var(--serif); font-weight: normal; font-size: 17px; line-height: 1.25; color: #fff2d2; }
+.st-text { margin: 0 0 10px; color: var(--ink); font-size: 13.5px; line-height: 1.72; }
+
+/* ---------- 图 ---------- */
+.st-fig { margin: 0 0 12px; padding: 9px 10px 8px; border-radius: 7px; background: rgba(0,0,0,.22); border: 1px solid rgba(201,164,92,.18); }
+.st-fig figcaption { margin-bottom: 7px; font-size: 11.5px; color: var(--ink-dim); }
+.st-row { display: grid; grid-template-columns: 4.6em 1fr auto; align-items: center; gap: 8px; margin-bottom: 4px; }
+.st-row-name { font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-row-track { height: 9px; border-radius: 5px; background: rgba(255,255,255,.07); overflow: hidden; }
+.st-row-fill { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, rgba(201,164,92,.55), rgba(201,164,92,.85)); }
+.st-row.on .st-row-name { color: var(--gold-bright); font-weight: 600; }
+.st-row.on .st-row-fill { background: linear-gradient(90deg, #d9823b, #e0645e); }
+.st-row-val { font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.st-row.on .st-row-val { color: var(--gold-bright); }
+.st-fig-note { margin: 7px 0 0; font-size: 11px; color: var(--ink-dim); opacity: .85; }
+
+/* ---------- 数与省 ---------- */
+.st-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.st-stat { min-width: 92px; padding: 6px 9px; border-radius: 6px; background: rgba(201,164,92,.09); border: 1px solid rgba(201,164,92,.2); }
+.st-s-label { display: block; font-size: 10px; letter-spacing: .1em; color: var(--ink-dim); }
+.st-s-name { display: block; font-size: 11.5px; color: var(--ink); }
+.st-s-val { display: block; font-family: var(--serif); font-size: 17px; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.st-s-val i { margin-left: 2px; font-style: normal; font-size: 11px; color: var(--ink-dim); }
+
+.st-focus { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.st-chip {
+  cursor: pointer; padding: 3px 9px; border-radius: 11px; border: 1px solid rgba(201,164,92,.35);
+  background: rgba(0,0,0,.22); color: var(--ink); font-family: var(--serif); font-size: 12px;
+  transition: border-color .15s, color .15s;
+}
+.st-chip:hover { color: var(--gold-bright); border-color: var(--gold); }
+
+.st-lens-note { margin: 0 0 8px; padding: 5px 8px; border-left: 2px solid rgba(217,130,59,.6); background: rgba(217,130,59,.09); font-size: 11.5px; color: var(--ink-dim); }
+.st-act { margin-bottom: 6px; font-size: 11.5px; color: var(--gold); }
+.st-source { margin: 0; font-size: 11px; color: var(--ink-dim); opacity: .8; }
+
+/* ---------- 底部 ---------- */
+.st-foot {
+  position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  background: linear-gradient(0deg, #16222f, #1f2e3f); border-top: 1px solid var(--line);
+}
+.st-nav {
+  cursor: pointer; padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(201,164,92,.4);
+  background: rgba(0,0,0,.22); color: var(--gold-bright); font-family: var(--serif); font-size: 12.5px;
+  transition: border-color .15s, background .15s;
+}
+.st-nav:hover:not(:disabled) { border-color: var(--gold); background: rgba(201,164,92,.16); }
+.st-nav:disabled { opacity: .35; cursor: default; }
+.st-count { flex: 1; text-align: center; font-size: 11.5px; color: var(--ink-dim); }

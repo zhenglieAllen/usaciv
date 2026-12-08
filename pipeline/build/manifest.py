@@ -16,7 +16,7 @@ from ..core.paths import WEB_DATA
 from ..core.store import write_web
 
 # 前端可能按需请求的可选文件
-OPTIONAL = ["poi", "infrastructure", "military", "wonders", "trade", "counties", "resources", "discoveries"]
+OPTIONAL = ["poi", "infrastructure", "military", "wonders", "trade", "counties", "resources", "discoveries", "stories"]
 
 REQUIRES = []
 PRODUCES = ["manifest.json"]

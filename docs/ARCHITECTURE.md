@@ -51,7 +51,9 @@ chinaciv/
 │   │   ├── lenses.py          #   23 个 Lens 的方格数值
 │   │   ├── poi.py             #   港口、机场、铁路枢纽（位置来路与分级规则）
 │   │   ├── nation.py          #   全国数据 + Civilization 属性
-│   │   └── discoveries.py     #   发现模块：极值 / 省际差距 / 数据缺口 / 结构性反差
+│   │   ├── discoveries.py     #   发现模块：极值 / 省际差距 / 数据缺口 / 结构性反差
+│   │   ├── stories.py         #   精选故事：线索 + 步骤（数在构建时算出，正文不写死）
+│   │   └── api.py             #   最小数据 API：web/api/index.json + regions.json
 │   ├── config/                # 手写的数据与配置（版本控制内的唯一"真值"来源）
 │   │   ├── cities.json        #   21 城统计记录（value/unit/year/source/url/verified）
 │   │   ├── provinces.json     #   31 省统计记录（核对过的数：27 个指标字段，各省一律一样）
@@ -65,6 +67,7 @@ chinaciv/
 │   └── check.py               # 数据质量检查（PASS/NOTE/WARN/FAIL）
 ├── web/                       # 静态站点（浏览器直接打开，无构建步骤）
 │   ├── index.html
+│   ├── api/                   #   最小数据 API（index.json + regions.json）
 │   ├── css/
 │   └── js/
 │       ├── main.js            #   主循环与装配
@@ -78,7 +81,9 @@ chinaciv/
 │           ├── cityView/cn/   #     中国城市详情面板（6 个分页）
 │           ├── layers/cn/     #     中国 POI 提示框（港口/机场/铁路枢纽）
 │           ├── advisors/cn/   #     九位顾问的视图与数据层
-│           └── discover/      #     发现模块：卡片列表 + 点一下切图层点亮省份
+│           ├── discover/      #     发现模块：卡片列表 + 点一下切图层点亮省份
+│           ├── stories/       #     精选故事：步骤 + 条形图 + 地图联动
+│           └── export/        #     导出：当前图层 / 全部指标 → CSV
 ├── data/
 │   ├── raw/<source_id>/       #   原样下载 + manifest.json（URL、sha256、时间）
 │   ├── interim/               #   每个来源/构建器的中间产物（带 vintage）
@@ -273,6 +278,14 @@ config/specialization.json ──→ core/specialization.py（规则引擎，写
 provinces.json  ┐
 lenses.json     ┴─→ build/discoveries.py ─────────→ discoveries.json（发现：极值/差距/缺口/反差）
 
+provinces.json  ┐
+lenses.json     ┴─→ build/stories.py ────────────→ stories.json（精选故事：步骤 + 图 + 出处）
+                                  ↑ 正文里的数在构建时从省档案算出（{占位符} → 填上）
+
+provinces.json  ┐
+                ├─→ build/api.py ───────────────→ web/api/index.json + web/api/regions.json
+                │   （单位换算成规范单位，出处跟着数走，缺的写进 missing）
+
 mot_ports       ┐
 caac_airports   ├─→ build/poi.py ────────────────→ poi.json（港口 / 机场 / 铁路枢纽）
 wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
@@ -291,8 +304,8 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
 ## 8. 测试与质量闸门
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
-  **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **33 pass / 8 warn / 0 fail**；
-- `tests/`：**478 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+  **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **35 pass / 8 warn / 0 fail**；
+- `tests/`：**507 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
   **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，
@@ -305,7 +318,7 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
   **xlsx 读取器与民航局附表**（按表头标签定位列、缺数是 null 不是 0、
   枢纽表的航线结构）、**POI 图层**（连接规则、位置来路、分级阈值、产出的每条记录）、
   `pipeline check` 端到端；
-- `tests/js/`：**87 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
+- `tests/js/`：**113 项 JavaScript 测试**（`node --test`，Node 内置，无 npm 依赖），
   覆盖指标字典、数字排版、顾问数据层、图层数值与图例刻度的排版、县级列表的排版与口径，
   以及**六边形网格的黄金样本回放**
   （`tests/fixtures/hex_cases.json`，861 个 `cellAt` 样本）——

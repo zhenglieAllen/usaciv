@@ -28,6 +28,8 @@
 | 城市对比 | 任选 2–5 座城市并排比较人口、GDP、人均 GDP、第二产业、有效发明专利、普通高校、粮食产量、港口吞吐量、铁路里程 |
 | 九位顾问 | 经济、人口、科技、产业、农业、能源、交通、文化、地理。顾问只根据地图上的真实数字说话；数字不够时原样输出 **「当前数据不足，无法进行可靠判断。」** |
 | 城市特色 | 「制造业中心」「科技创新中心」「高校之城」「港口贸易城市」……由 `pipeline/config/specialization.json` 里的规则**算出来**，界面上可以逐条查看它成立时用的那个数字、年份和来源 |
+| 精选故事 | 两条线索，一步一步跟着看：每一步地图跟着走（切图层、点亮涉及的省），故事里的数由构建时从省档案算出，正文里不写死任何一个数字 |
+| 导出与 API | 顶栏「导出」把当前图层或全部指标拿成 CSV；站点同时发布最小数据 API（`/api/index.json` + `/api/regions.json`），每个数带单位、年份与出处 |
 | 年鉴（Almanac） | 每个文明属性、每个图层、每个数据源都写明出处 |
 
 ---
@@ -54,8 +56,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 478 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
-node --test tests/js/*.test.js           # 87 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 507 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 113 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
@@ -186,6 +188,58 @@ Sentinel 影像，许可 **CC BY 4.0**），原始分辨率 10 m 的全球土地
 
 ---
 
+## 故事：跟着看的一条线索
+
+顶栏的「故事」按钮打开的不是卡片列表，而是**一条线索**：几步，每一步地图跟着
+这一步走——切到这一步的图层、点亮这一步涉及的省。
+
+现在有两条：
+
+| 故事 | 它说的是什么 |
+|---|---|
+| **账要算到人头上** | 总量榜与人均榜说的不是同一件事：天津的 GDP 全国第 24、人均可支配收入第 5；河南的 GDP 第 6、人均收入第 23 |
+| **粮食是从地图上运走的** | 产量是省的事，人均是人的事：黑龙江人均 2,732 公斤粮食，北京只有 27 公斤，差 100 倍 |
+
+**故事里的数一个都不许手写。** 正文里写的是 `{占位符}`，构建时从省档案里算出来
+填上；填不上就让构建失败——一个写死的数字，明年数据一更新就是错的。图上每根条
+的数也要与省档案对得上（`tests/test_stories.py` 逐条核对）。
+
+每一步还写明这些数**出自哪一年、几个省有、哪几个省没有**：比如「粮食产量
+（2025 年，30 个省有，1 个省没这一项（海南））」。图层画的不是这一步说的那个
+指标时，面板上会写出来——人口图层画的是**格子上**的人口（WorldPop 网格），
+不是各省的人口数，这一行说明不能省。
+
+---
+
+## 数据 API：给别人的数
+
+站点同时发布一份**最小 API**，两个文件：
+
+```
+https://zhenglieallen.github.io/usaciv/api/index.json     索引：有哪些数据、什么口径、怎么取
+https://zhenglieallen.github.io/usaciv/api/regions.json   省级统计数据：31 个省 × 28 项指标
+```
+
+```bash
+curl -s https://zhenglieallen.github.io/usaciv/api/regions.json \
+  | jq '.regions[] | {name, pop: .metrics.population.value}'
+```
+
+三条规矩：
+
+- **单位一律是规范单位**（人口万人、GDP 亿元、粮食万吨……）。各省公报表述不同，
+  出口时统一换算；原文用别的单位写的，记录里的 `converted_from` 说明原文写的是什么。
+- **出处跟着数走**。每个数带着自己的统计年份、公报名与原文链接；没有出处的数不发。
+- **缺的不是 0**。没拿到的指标不进数据，每个省另有 `missing` 列表写明哪几项
+  是「未获取」。
+
+顶栏的「导出」按钮还能在**浏览器里**把数拿成 CSV：当前图层那张表（各省一行）、
+全部指标那张长表（省份 × 指标），以及复制 API 地址。CSV 带 BOM（Excel 里中文
+不乱码）、字段里的逗号与引号按 CSV 规范转义、以 `=` `+` `-` `@` 开头的字符串
+会被挡住（不当成公式执行）。
+
+---
+
 ## 目录
 
 ```
@@ -203,12 +257,15 @@ chinaciv/
 │   │       ├── cn/          中国指标字典（顾问与城市详情共用）
 │   │       ├── cityView/cn/ 中国城市详情面板
 │   │       ├── advisors/cn/ 九位顾问的视图与数据层
-│   │       └── discover/    发现模块：地图自己看出来的结论（卡片列表 + 点一下切图层点亮）
-│   └── data/                构建产物（JSON，浏览器唯一的数据入口）
+│   │       ├── discover/    发现模块：地图自己看出来的结论（卡片列表 + 点一下切图层点亮）
+│   │       ├── stories/     精选故事：几条线索，一步一步跟着看（步骤 + 图 + 地图联动）
+│   │       └── export/      导出：把地图上的数拿成 CSV
+│   ├── data/                构建产物（JSON，浏览器唯一的数据入口）
+│   └── api/                 最小数据 API（index.json + regions.json，发布在站点 /api/ 下）
 ├── pipeline/                数据管线（Python 标准库）
 │   ├── core/                网格、投影、单位换算、下载缓存、特色规则引擎、自写的格式解析器（PNG/TIFF/XLSX/PDF/HTML 表格/Shapefile）
 │   ├── sources/             数据源：行政区划、高程、自然地理、统计公报、格点人口、土地覆盖、线要素
-│   ├── build/               构建步骤：world → provinces → cities → lenses → nation → infrastructure → discoveries
+│   ├── build/               构建步骤：world → provinces → cities → lenses → nation → infrastructure → discoveries → stories → api
 │   ├── config/              手写的数据与配置（统计数字、各省今年那份公报的地址、各省主导矿种、Civilization 映射、特色规则）
 │   └── check.py             数据质量检查
 ├── data/{raw,interim}/      下载缓存与中间产物（不进版本库）
@@ -364,7 +421,7 @@ git commit && git push         # 推上去，Actions 自动发布
 python3 -m pipeline.publish    # 临时要发一次：手动触发同一个工作流，并等它跑完
 ```
 
-三道闸门是 Python 测试（469 项）、JavaScript 测试（87 项）与数据闸门
+三道闸门是 Python 测试（507 项）、JavaScript 测试（113 项）与数据闸门
 （`pipeline check`，**FAIL 就不发布**）。自动与手动跑的是**同三道**——
 手动发布不比自动发布宽松；这一点由 `tests/test_publish.py` 守着，改一处
 忘了另一处会挂测试。`web/dev/` 是本地美术画廊，不进发布包。

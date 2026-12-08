@@ -368,6 +368,130 @@ they follow the data instead of going stale.
 `check` does not treat this file as a data source: it holds no measured figures of
 its own, only computed ones, and every number in it comes from `provinces.json`.
 
+## stories.json
+
+Produced by `pipeline/build/stories.py` (reads `provinces.json` + `lenses.json`;
+`REQUIRES = ["provinces.json", "lenses.json"]`).
+
+A discovery is one conclusion; a story is a line of enquiry, walked one step at a
+time. The panel switches the map's lens and lights up the provinces of each step.
+
+```jsonc
+{
+  "vintage": 2025,
+  "provinces": 31,
+  "stories": [{
+    "id": "grain",
+    "kicker": "产粮大省与吃饭大省",
+    "title": "粮食是从地图上运走的",
+    "lede": "粮食产量是省的事，人均粮食是人的事。……",
+    "metric": "grain_output",
+    "steps": [{
+      "id": "grain-1",
+      "title": "谁在产粮",
+      "text": "黑龙江的粮食产量 8,200.3 万吨，全国第一；……",
+      "lens": "agriculture",     // the lens to switch to (null = the map does not change)
+      "lens_name": "粮食产量",
+      "lens_metric": "grain_output",  // what that lens actually draws (null for a grid lens)
+      "lens_note": "",            // required when lens_metric is null: say what the lens draws
+      "focus": ["230000"],        // the province codes to light up
+      "focus_names": ["黑龙江"],
+      "stats": [{"label": "第一", "name": "黑龙江", "value": "8,200.3", "unit": "万吨"}],
+      "figure": {                 // optional; rows carry the number and its written form
+        "title": "粮食产量（万吨）",
+        "unit": "万吨",
+        "note": "30 个省。",
+        "metric": "grain_output", // what the bars show ("grain_output ÷ population" for a derived one)
+        "rows": [{"code": "230000", "name": "黑龙江", "value": 8200.3, "text": "8,200.3", "highlight": true}]
+      },
+      "source": "粮食产量（2025 年，30 个省有，1 个省没这一项（海南））"
+    }]
+  }]
+}
+```
+
+**Rules the builder obeys** (each has a test in `tests/test_stories.py`):
+
+* **No number in a story is written by hand.** The prose holds `{placeholders}`; the
+  builder fills them from the province records, and a placeholder it cannot fill is
+  an error — the build fails rather than shipping a half-written story.
+* **The bars match the records.** Every row of a figure is compared with the same
+  metric in `provinces.json` (a derived figure states how it is derived).
+* **A step says where its numbers come from**: the metric, the year(s), how many
+  provinces carry it, and which ones do not.
+* **A lens that draws something else says so.** The population lens draws the
+  population of each hex (WorldPop), not the province figure, so that step carries
+  a `lens_note` and the panel prints it.
+* **Data that cannot carry a story means no story.** Too few provinces, or no real
+  rank mismatch, raises instead of inventing one.
+
+## web/api/index.json and web/api/regions.json
+
+Produced by `pipeline/build/api.py` (reads `provinces.json`; writes into `web/api/`,
+which the site publishes under `/api/`). The minimal public API: an index and one
+table.
+
+```jsonc
+// web/api/index.json
+{
+  "title": "ChinaCiv 数据 API",
+  "version": "1.0",
+  "generated": "2026-12-08",
+  "vintage": 2025,
+  "base_url": "https://zhenglieallen.github.io/usaciv/api/",
+  "datasets": [{
+    "id": "regions",
+    "path": "regions.json",
+    "format": "json",
+    "rows": 31,
+    "fields": [{"key": "population", "label": "常住人口", "unit": "万人", "coverage": 31}]
+  }],
+  "metrics": [ /* the same field list */ ],
+  "notes": [ /* the calibre rules, in Chinese */ ],
+  "map_data": [{"path": "../data/provinces.json", "description": "…"}],
+  "examples": [{"title": "取全部省级数据", "curl": "curl …"}]
+}
+
+// web/api/regions.json
+{
+  "title": "ChinaCiv 省级统计数据",
+  "version": "1.0",
+  "generated": "2026-12-08",
+  "vintage": 2025,
+  "regions": [{
+    "code": "110000",
+    "name": "北京市", "short": "北京", "abbr": "京", "en": "Beijing",
+    "metrics": {
+      "population": {
+        "value": 2180.0, "unit": "万人", "year": 2025,
+        "source": "北京市统计局 …《北京市2025年国民经济和社会发展统计公报》",
+        "url": "https://tjj.beijing.gov.cn/…",
+        "note": "公报原文：年末全市常住人口[4]2180.0万人，比上年末减少3.2万人。",
+        "verified": true,
+        "converted_from": "人"   // present when the source wrote another unit
+      }
+    },
+    "missing": ["rnd_spend", "port_throughput"]   // metrics that were not obtained
+  }]
+}
+```
+
+**Rules the builder obeys** (each has a test in `tests/test_api_builder.py`):
+
+* **Units are canonical.** Every value is converted to the canonical unit of its
+  metric (`万人`, `亿元`, …); a value whose unit cannot be converted is **not
+  published** — a wrong magnitude is worse than no number. `converted_from` records
+  what the source wrote.
+* **Provenance travels with the number**: the statistical year, the bulletin's
+  title and its URL. A number without a source is not published.
+* **A missing metric is missing, not zero.** It is left out of `metrics` and listed
+  in `missing`; no consumer has to guess what "0" meant.
+* **The index points at files that exist**, and both files carry the same `vintage`.
+
+The browser exports the same numbers as CSV (`web/js/ext/export/`): the current
+layer's table and the full province table, with a BOM for Excel, RFC-style quoting,
+and a guard against spreadsheet formulas.
+
 ## resources.json
 
 ```jsonc
