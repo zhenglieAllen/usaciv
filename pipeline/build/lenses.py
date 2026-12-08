@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import math
 
-from ..core.stats import canonical, load_config, merge_missing
+from ..core.stats import canonical, load_config, merge_newer
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world", "province_bulletins"]
@@ -70,11 +70,14 @@ def build() -> None:
     prov_stats = load_config("provinces")  # {"<adcode>": {metric: record}}
     # 图层画的数要与省档案里的数是同一批：省档案是「人工转录 + 挖掘结果」合并出来的，
     # 图层也用同一套合并——否则「城镇新增就业」这类只存在于挖掘结果里的指标会画不出来。
+    # 合并口径与 build/provinces.py 一样是 merge_newer：新年份顶掉旧年份。
+    # （原先这里用的是 merge_missing——只填空缺，于是图层停在 config 里的旧年份，
+    #  省档案却已经是新年份，图与档案差了一年。）
     bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
     for code, row in prov_stats.items():
         extra = bulletins.get(code)
         if extra:
-            merge_missing(row, extra)
+            merge_newer(row, extra)
 
     owner = world["owner"]
     provinces = world["provinces"]
