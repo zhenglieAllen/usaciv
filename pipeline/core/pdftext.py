@@ -277,7 +277,7 @@ def _text_from_content(objs: dict[int, bytes], content: bytes, fonts: dict[str, 
     cur_two = True
 
     pattern = re.compile(
-        rb"/(?P<font>[A-Za-z0-9#_.-]+)\s+[\d.]+\s+Tf"
+        rb"/(?P<font>[A-Za-z0-9#+_.-]+)\s+[\d.]+\s+Tf"
         rb"|<(?P<hex>[0-9A-Fa-f\s]*)>\s*Tj"
         rb"|\[(?P<arr>.*?)\]\s*TJ"
         rb"|\((?P<lit>(?:\\.|[^\\()])*)\)\s*(?P<litop>Tj|')"
@@ -295,12 +295,34 @@ def _text_from_content(objs: dict[int, bytes], content: bytes, fonts: dict[str, 
             for hx in re.findall(rb"<([0-9A-Fa-f\s]*)>", m.group("arr")):
                 chunks.append(_decode_hex(hx, cur_map, cur_two))
             for lit in re.findall(rb"\((?:\\.|[^\\()])*\)", m.group("arr")):
-                chunks.append(_unescape(lit[1:-1]))
+                chunks.append(_decode_literal(lit[1:-1], cur_map, cur_two))
         elif m.group("lit") is not None:
-            chunks.append(_unescape(m.group("lit")))
+            chunks.append(_decode_literal(m.group("lit"), cur_map, cur_two))
         else:
             chunks.append("\n")
     return "".join(chunks)
+
+
+def _decode_literal(literal: bytes, cmap: dict[int, str], two_byte: bool) -> str:
+    """The text of a literal string `(like this)` shown with the current font.
+
+    A writer may put the character codes in the string itself instead of in a
+    hex string — 辽宁 2025 年的公报 PDF 就是这么写的：中文那些字节是字形码，
+    要用字体的 CMap 翻过来，否则读出来是一串 `!"#$%&` 这样的乱码。没有 CMap
+    的字体（英文字体）里的字节就是字面量，照旧看。
+    """
+    text = _unescape(literal)
+    if not cmap:
+        return text
+    codes = [ord(c) for c in text]
+    out = []
+    if two_byte:
+        for i in range(0, len(codes) - 1, 2):
+            out.append(cmap.get(codes[i] * 256 + codes[i + 1], ""))
+    else:
+        for code in codes:
+            out.append(cmap.get(code, chr(code)))
+    return "".join(out)
 
 
 def _decode_hex(h: bytes, cmap: dict[int, str], two_byte: bool) -> str:
@@ -327,7 +349,7 @@ def _font_table(objs: dict[int, bytes], res: bytes, cmap_objs: dict[int, dict[in
     fdict = _dict_of(objs, res, b"/Font")
     if not fdict:
         return fonts
-    for name, ref in re.findall(rb"/([A-Za-z0-9#_.-]+)\s+(\d+)\s+0\s+R", fdict):
+    for name, ref in re.findall(rb"/([A-Za-z0-9#+_.-]+)\s+(\d+)\s+0\s+R", fdict):
         fbody = objs.get(int(ref), b"")
         m = re.search(rb"/ToUnicode\s+(\d+)\s+0\s+R", fbody)
         cmap = cmap_objs.get(int(m.group(1)), {}) if m else {}
@@ -364,7 +386,7 @@ def _extract(objs: dict[int, bytes], body: bytes, cmap_objs: dict[int, dict[int,
 
     if depth < 3:
         xdict = _dict_of(objs, res, b"/XObject")
-        for _name, ref in re.findall(rb"/([A-Za-z0-9#_.-]+)\s+(\d+)\s+0\s+R", xdict):
+        for _name, ref in re.findall(rb"/([A-Za-z0-9#+_.-]+)\s+(\d+)\s+0\s+R", xdict):
             xbody = objs.get(int(ref), b"")
             if b"/Form" in xbody[:400]:
                 out += _extract(objs, xbody, cmap_objs, depth + 1)
@@ -454,7 +476,7 @@ def _runs_from_content(content: bytes, fonts: dict[str, tuple[dict[int, str], bo
         rb"|(?P<td>[-0-9.]+)\s+[-0-9.]+\s+(?P<tdop>Td|TD)"
         rb"|(?P<tl>[-0-9.]+)\s+TL"
         rb"|(?P<star>T\*)"
-        rb"|/(?P<font>[A-Za-z0-9#_.-]+)\s+(?P<size>[\d.]+)\s+Tf"
+        rb"|/(?P<font>[A-Za-z0-9#+_.-]+)\s+(?P<size>[\d.]+)\s+Tf"
         rb"|<(?P<hex>[0-9A-Fa-f\s]*)>\s*Tj"
         rb"|\[(?P<arr>.*?)\]\s*TJ"
         rb"|\((?P<lit>(?:\\.|[^\\()])*)\)\s*(?P<litop>Tj|')",
@@ -515,9 +537,9 @@ def _runs_from_content(content: bytes, fonts: dict[str, tuple[dict[int, str], bo
                 if piece.group(1) is not None:
                     show(_decode_hex(piece.group(1), cur_map, cur_two))
                 else:
-                    show(_unescape(piece.group(0)[1:-1]))
+                    show(_decode_literal(piece.group(0)[1:-1], cur_map, cur_two))
         elif m.group("lit") is not None:
-            show(_unescape(m.group("lit")))
+            show(_decode_literal(m.group("lit"), cur_map, cur_two))
     if cur:
         blocks.append(cur)
     return blocks
@@ -568,7 +590,7 @@ def _extract_runs(
 
     if depth < 3:
         xdict = _dict_of(objs, res, b"/XObject")
-        for _name, ref in re.findall(rb"/([A-Za-z0-9#_.-]+)\s+(\d+)\s+0\s+R", xdict):
+        for _name, ref in re.findall(rb"/([A-Za-z0-9#+_.-]+)\s+(\d+)\s+0\s+R", xdict):
             xbody = objs.get(int(ref), b"")
             if b"/Form" in xbody[:400]:
                 blocks.extend(_extract_runs(objs, xbody, cmap_objs, depth + 1, res))

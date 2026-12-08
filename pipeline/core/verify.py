@@ -215,10 +215,37 @@ def _decode(body: bytes, content_type: str) -> str:
     return body.decode("utf-8", "replace")
 
 
+#: 上标/下标的记号。公报文里的脚注号常写成上标：内蒙古把「[3]」拆成三个
+#: 上标（`[`、`3`、`]`），宁夏写成一个裸数字（`2`），浙江写成一个完整的
+#: 「[11]」。上标去掉之后脚注号就贴在数字前面——「生产总值`2`5696.49亿元」
+#: 被读成 25696.49 亿元——所以上标要先还原成「[N]」这样的脚注号。
+_SUP_MARK = "\x00"
+
+
+def sup_marker(inner: str) -> str:
+    """The text of a superscript, as a footnote marker: 「[3]」."""
+    digits = re.sub(r"[^0-9]", "", inner)
+    if digits:
+        return f"[{digits}]"
+    return re.sub(r"\s+", " ", inner).strip()
+
+
 def _strip_html(raw: str) -> str:
     """The visible text of an HTML page."""
     raw = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
+    # 一串挨着的上标算一个脚注号（内蒙古的「[」「3」「]」是三个上标）。
+    for tag in ("sup", "sub"):
+        raw = re.sub(
+            rf"(?is)(?:\s*<{tag}[^>]*>.*?</{tag}>)+",
+            lambda m: _SUP_MARK + re.sub(r"(?s)<[^>]+>", "", m.group(0)) + _SUP_MARK,
+            raw,
+        )
     raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    raw = re.sub(
+        _SUP_MARK + r"([^" + _SUP_MARK + r"]*)" + _SUP_MARK,
+        lambda m: sup_marker(m.group(1)),
+        raw,
+    )
     import html as _html
 
     return _html.unescape(raw)

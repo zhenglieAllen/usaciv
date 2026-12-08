@@ -17,6 +17,7 @@ Sources should consult it to skip discovery requests when cached data exists.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import http.client
 import itertools
@@ -25,6 +26,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
@@ -91,23 +93,48 @@ def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_bi
 
     A body shorter than the declared Content-Length (connection cut mid-transfer)
     raises ConnectionError, so the attempt is retried instead of cached.
+
+    A compressed body is decompressed before it is stored: 云南省统计局的
+    服务器把正文 gzip 起来发过来（管客户端要什么），原样存下来的就是一
+    堆乱码，读不出一个字。
     """
-    digest = hashlib.sha256()
-    size = 0
     with urllib.request.urlopen(_request(url, headers=headers), timeout=timeout) as resp:
         ctype = (resp.headers.get("Content-Type") or "").lower()
         length = resp.headers.get("Content-Length")
-        identity = not resp.headers.get("Content-Encoding")
+        encoding = (resp.headers.get("Content-Encoding") or "").lower().strip()
+        identity = not encoding
         if expect_binary and ctype.startswith("text/html"):
             raise UnexpectedContentError(f"{url} returned an HTML page (Content-Type {ctype!r}), not a data file")
-        with open(tmp, "wb") as out:
-            while chunk := resp.read(1 << 20):
-                out.write(chunk)
-                digest.update(chunk)
-                size += len(chunk)
+        try:
+            raw = resp.read()
+        except http.client.IncompleteRead as exc:
+            # The connection was cut mid-body: that is a short read, and a
+            # short read is retried rather than cached.
+            raise ConnectionError(f"short read from {url}: {exc}") from exc
+    size = len(raw)
     if length and identity and length.strip().isdigit() and size != int(length):
         raise ConnectionError(f"short read: got {size} of {length} bytes from {url}")
-    return digest.hexdigest(), size
+    body = _decompress(raw, encoding)
+    tmp.write_bytes(body)
+    return hashlib.sha256(body).hexdigest(), len(body)
+
+
+def _decompress(raw: bytes, encoding: str) -> bytes:
+    """The body as it should be stored, whatever the server compressed it with."""
+    if raw[:2] == b"\x1f\x8b" or encoding == "gzip":
+        try:
+            return gzip.decompress(raw)
+        except OSError:
+            return raw
+    if encoding == "deflate":
+        try:
+            return zlib.decompress(raw)
+        except zlib.error:
+            try:
+                return zlib.decompress(raw, -zlib.MAX_WBITS)
+            except zlib.error:
+                return raw
+    return raw
 
 
 def _cached_from(source_id: str, rel_path: str, url: str) -> bool:

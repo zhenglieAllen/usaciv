@@ -161,6 +161,35 @@ class Rule:
     forbid_re: str = ""
     #: A pattern that must appear in front of the indicator.
     require_re: str = ""
+    #: The forbid words count even when the clause qualifies the figure.
+    #:
+    #: Normally a qualifier in the clause ("全省共有…") excuses the forbid
+    #: words, because they may belong to a neighbouring clause. But for some
+    #: metrics the forbidden words are what the figure *is*: 陕西 2025 年的
+    #: 公报里「全省共有社会福利收养性单位1000个，床位138749张」说的是
+    #: 福利院的床位，不是医疗床位——「全省」不能把它赦免。
+    strict_forbid: bool = False
+    #: The forbid words are looked for in the clause the indicator is in,
+    #: not in the whole sentence around it.
+    #:
+    #: Some indicators come in a list, each with its own figure: 陕西 2025
+    #: 年的公报写「研究生…在学研究生23.58万人；普通、职业本专科招生38.89
+    #: 万人，在校生132.03万人；成人本专科…在校生27.68万人；网络本专科在校
+    #: 生3.54万人」。The forbidden words of one member of that list must
+    #: not condemn the next one — but they must condemn their own.
+    forbid_in_clause: bool = False
+    #: A pattern that must not appear in the text just in front of the
+    #: indicator — the wider window, not the clause.
+    #:
+    #: Some sub-figures say what they are in the clause *before* the one the
+    #: indicator stands in: 山西 2025 年的公报把本专科在校生拆成两半说
+    #: ——「普通本科招生15.5万人，在校生56.0万人，毕业生14.5万人。职业
+    #: 本专科招生14.0万人，在校生39.6万人」——「在校生」紧跟在逗号后头，
+    #: 它自己那个子句是空的，「职业本专科」在它前一个子句里。两个数各是
+    #: 一个分项，加起来才是本专科在校生（规则不做加法），所以那个省的这一
+    #: 项读不出来。这一条挡的是「职业本专科」这种写法，「普通、职业本科
+    #: 专」（河北、辽宁、吉林、黑龙江、陕西）是合计，留着。
+    forbid_near_re: str = ""
     #: How many characters in front of the indicator the forbid words are
     #: looked for in. 8 is enough for a qualifier that sits right next to the
     #: indicator; some metrics need more ("（含不满15周岁）常住人口").
@@ -191,8 +220,10 @@ RULES: tuple[Rule, ...] = (
     Rule("hsr_km", r"(?:高速|高铁)(?:铁路)?(?:营业|运营|营运|通车|总)?里程", units=("万公里", "公里")),
     # 高速公路 / 等级公路 / 新增公路 are not the province's road length.
     Rule("road_km", r"(?<!高速)(?<!等级)(?<!新增)(?<!新建)公路(?:总|通车|运营|建成)?里程", units=("万公里", "公里")),
-    Rule("forest_cover", r"森林覆盖率", units=("%",)),
-    Rule("water_resources", r"水资源总量", units=("亿立方米",)),
+    # 森林覆盖率与水资源总量：有的公报写明这是上一年的数（宁夏 2025 年的
+    # 公报里「2024年，全区森林覆盖率为12.98%」），别年的数不记在本年名下。
+    Rule("forest_cover", r"森林覆盖率", units=("%",), year_guard=True),
+    Rule("water_resources", r"水资源总量", units=("亿立方米",), year_guard=True),
     # 科技：年末「有效发明专利」。「发明专利授权量」是当年授权，「每万人口高价值
     # 发明专利拥有量」是另一个指标——两者的指标词里都没有「有效」二字，
     # 但「每万人口有效发明专利拥有量」有，所以要在指标词前面挡掉。
@@ -231,10 +262,25 @@ RULES: tuple[Rule, ...] = (
     # 经济总量：地区生产总值。「人均地区生产总值」是另一个指标；
     # 「沿海地区生产总值」「三大经济圈实现地区生产总值」「川渝两省市地区
     # 生产总值」是别的范围，靠 forbid 与 prefer_first 挡掉。
-    Rule("gdp", r"地区生产总值",
+    # 「全省地区生产总值突破10万亿元大关」里的 10 万亿是**里程碑**，不是
+    # 经济总量——山东 2025 年的公报开头就是这么写的，真正的数在同一篇里
+    # 的综合部分（「全年实现地区生产总值103197.5亿元」）。指标词与数字
+    # 之间出现「突破」这类词，就是里程碑，挡掉。
+    Rule("gdp", r"(?:地区|全省|全区|全市|我省|本省)生产总值",
          units=("万亿元", "亿元", "万元"), window=14, year_guard=True, prefer_first=True,
-         forbid=("人均", "万元地区生产总值"), forbid_after=("能耗", "比重", "增长", "率"),
+         forbid=("人均", "万元地区生产总值"),
+         forbid_after=("能耗", "比重", "增长", "率",
+                        "突破", "超过", "迈过", "站上", "跨过", "大关", "关口", "里程碑"),
          table_labels=(r"^地区生产总值$",), table_value=(r"绝对值", r"绝对数", r"本年")),
+    # 也有不写「地区」两个字的：宁夏 2025 年的公报写「初步核算，全年全区实现
+    # 生产总值5696.49亿元」。「实现」两个字把它与「人均生产总值」分开，
+    # 「全区/全省/…」把它与某个片区的生产总值分开。
+    Rule("gdp", r"实现生产总值",
+         units=("万亿元", "亿元", "万元"), window=14, year_guard=True, prefer_first=True,
+         forbid=("人均",),
+         forbid_after=("能耗", "比重", "增长", "率",
+                        "突破", "超过", "迈过", "站上", "跨过", "大关", "关口", "里程碑"),
+         require_re=r"(?:全区|全省|全市|我省|本省|本市|本区)"),
 
     # 人均地区生产总值：有的省写「23.9万元」，有的写「239000元」。
     Rule("gdp_per_capita", r"人均(?:地区)?生产总值(?:为)?",
@@ -243,13 +289,13 @@ RULES: tuple[Rule, ...] = (
 
     # 三次产业增加值：全省的三个数在同一句里（"其中，第一产业增加值…；
     # 第二产业增加值…；第三产业增加值…"）。「三次产业结构」不是增加值。
-    Rule("gdp_primary", r"第一产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    Rule("gdp_primary", r"第一产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第一产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
-    Rule("gdp_secondary", r"第二产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    Rule("gdp_secondary", r"第二产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第二产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
-    Rule("gdp_tertiary", r"第三产业增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    Rule("gdp_tertiary", r"第三产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第三产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
 
@@ -270,8 +316,18 @@ RULES: tuple[Rule, ...] = (
     # 分项，不是合计，所以按所在的那一句挡掉。
     Rule("university_students", r"在校(?:生|学生|大学生)(?:数)?",
          units=("万人", "人"), window=16, year_guard=True, prefer_first=True,
-         forbid_re=r"(?<!普通、)本科|(?<!普通、)职业|研究生|硕士|博士|特殊教育|小学|初中|高中|中等职业|成人|网络|民办",
-         require_re=r"(?:本专科|普通高校|普通高等学校|普通大学|普通高等教育)",
+         # 「职业」要分三种：「职业本专科」是分项（挡掉），「普通、职业本专科」
+         # 是合计（留），「普通高等学校（含高等职业学校）」里的那个「职业」
+         # 也不是分项——北京 2025 年的公报写「普通高等学校（含高等职业学
+         # 校）本专科招生19.7万人，在校生66.6万人」，66.6 万就是普通高校
+         # 的合计数。山西的公报把合计拆成两半分着说：「普通本科……在校生
+         # 56.0万人。职业本专科……在校生39.6万人」——56.0 与 39.6 各是一
+         # 个分项，两个加起来才是本专科在校生，规则不做加法，所以那个省
+         # 这一项读不出来（见 KNOWN_GAPS）。
+         forbid_re=r"(?<!普通、)(?<!高等)本科(?!专科)|(?<!普通、)(?<!高等)职业(?!本专科)|研究生|硕士|博士|特殊教育|小学|初中|高中|中等职业|成人|网络|民办",
+         forbid_near_re=r"(?<!普通、)职业本专科",
+         require_re=r"(?:本专科|普通高校|普通(?:、)?(?:职业)?高等学校|普通大学|普通(?:、职业)?高等教育)",
+         strict_forbid=True, forbid_in_clause=True,
          table_labels=(r"在校(?:生|学生)", r"普通高等教育", r"普通.*本?专科"),
          table_value=(r"在校生", r"在校学生")),
 
@@ -308,9 +364,15 @@ RULES: tuple[Rule, ...] = (
     Rule("urbanization_rate", r"(?:常住人口)?城镇化率(?:为)?",
          units=("%", "％"), window=12, year_guard=True, prefer_first=True,
          table_labels=(r"城镇化率",), table_value=(r"比重", r"年末数", r"绝对数")),
+    # 「城镇人口占总人口的比重」也是城镇化率。但「男性人口……分别占总人口
+    # 的52.1%和47.9%」不是——同一个句子里还有别的分母的主体时，看的是
+    # 最近的那一个：句子里出现「男性/女性/性别/乡村/农村」就说明这个比例
+    # 不是城镇的。浙江 2025 年的公报里，那句性别比排在「年末常住人口城镇化
+    # 率为76.4%」前面，靠这条规则才不至于读成 52.1%。
     Rule("urbanization_rate", r"占(?:年末)?(?:常住人口|总人口)(?:的)?(?:比重)?(?:为)?",
          units=("%", "％"), window=8, year_guard=True, prefer_first=True,
-         forbid_re=r"周岁|出生|死亡", require_re=r"城镇"),
+         forbid_re=r"周岁|出生|死亡|男性|女性|性别|乡村|农村", require_re=r"城镇",
+         strict_forbid=True),
 
     # 医疗床位数：医疗卫生机构（实有）床位。「每千人口床位数」是另一个
     # 指标；养老院、社会服务机构的床位也是「床位」，但不是医疗的。
@@ -323,6 +385,7 @@ RULES: tuple[Rule, ...] = (
          # 一层——那是另一个指标，不能拿来填同一个格子。
          forbid_re=r"养老|社会服务|社会工作|民政|福利|提供住宿|殡葬|托养|敬老|收养|救助|医院|卫生院",
          require_re=r"(?:医疗卫生机构|医疗卫生|医疗机构|卫生机构|医疗|全省|全市|全区|本省|本市)",
+         strict_forbid=True,
          table_labels=(r"床位", r"医疗卫生机构床位"), table_value=(r"床位", r"绝对数", r"绝对值")),
 
     # 主要矿产品产量：每个省的主导矿种不同（山西是煤、黑龙江是原油、
@@ -424,18 +487,32 @@ def plan() -> list[dict]:
     that has its own bulletin gets its own entry; the four municipalities
     (北京 上海 天津 重庆) are published by the same bureau as the province, so
     they share one downloaded file.
+
+    Which bulletin a province's figures come from is decided by
+    `pipeline/config/bulletins.json` — the province's **current** bulletin,
+    the one this year's refresh reads. The metric records in
+    `pipeline/config/provinces.json` keep their own citation (which year,
+    which document): a figure the new bulletin does not mention keeps the old
+    bulletin and the old year, and says so.
     """
     provinces = load_config("provinces")
     cities = load_config("cities")
     if isinstance(cities.get("cities"), dict):
         cities = cities["cities"]
+    bulletins = load_config("bulletins")
     out: list[dict] = []
     by_url: dict[str, str] = {}
     for scope, rows in (("province", provinces), ("city", cities)):
         for code, row in rows.items():
             if not isinstance(row, dict):
                 continue
-            bulletin = _dominant(row)
+            bulletin = None
+            if scope == "province":
+                pinned = bulletins.get(code)
+                if isinstance(pinned, dict) and pinned.get("url"):
+                    bulletin = pinned
+            if bulletin is None:
+                bulletin = _dominant(row)
             if not bulletin:
                 continue
             url = bulletin["url"]
@@ -534,6 +611,25 @@ def _keep_first(rule: Rule, cands: list[dict], rejects: dict | None) -> list[dic
     return keep
 
 
+def _year_scope(sent: str, start: int) -> str:
+    """The text a figure's own year may be stated in: its clause and the one
+    before it.
+
+    "2023年，文化及相关产业增加值7806亿元" — the year is in the clause
+    before the figure. But 福建 2025 年的公报 opens with the title and the
+    publication date in the same "sentence" ("2025年福建省…统计公报[1]…2026
+    年3月19日一、综合初步核算，全年实现地区生产总值…"), and scanning that
+    would read the publication date as another year's figure.
+    """
+    head = sent[:start]
+    cuts = [head.rfind(c) for c in "，、；。："]
+    cut = max(cuts)
+    if cut < 0:
+        return head
+    earlier = [c for c in cuts if c < cut]
+    return head[max(earlier) + 1 :] if earlier else head
+
+
 def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
     """Every candidate figure the text states, by metric.
 
@@ -596,7 +692,13 @@ def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dic
                     # 普通本专科在校生58.73万人").
                     clause = _clause_before(sent, m.start()) + m.group("ind")
                     qualified = bool(rule.require_re and re.search(rule.require_re, clause))
-                    if rule.forbid_re and not qualified and re.search(rule.forbid_re, near):
+                    # The words that disqualify a figure: in the sentence
+                    # around it, or (for figures that come in a list) only
+                    # in the clause the figure is in.
+                    scope = (clause + m.group("ind")) if rule.forbid_in_clause else near
+                    if rule.forbid_re and (not qualified or rule.strict_forbid) and re.search(rule.forbid_re, scope):
+                        continue
+                    if rule.forbid_near_re and re.search(rule.forbid_near_re, near):
                         continue
                     if rule.require_re and not qualified and not re.search(rule.require_re, wide):
                         continue
@@ -619,7 +721,13 @@ def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dic
                     # looked at, because the year is often a clause away
                     # ("…规定，2023年全省地区生产总值修订为60627.70亿元").
                     if rule.year_guard and year is not None:
-                        others = [y for y in re.findall(r"(20\d{2})年", sent[: m.start()]) if int(y) != year]
+                        # The year is looked for in the clause the figure is
+                        # in, not in the whole sentence: 福建 2025 年的公报
+                        # 开头是「2025年福建省…统计公报[1]福建省统计局…2026年3
+                        # 月19日一、综合初步核算，全年实现地区生产总值…」
+                        # ——标题与正文之间没有句号，按整句扫就会把公报
+                        # 的发布日期当成「别的年份」。
+                        others = [y for y in re.findall(r"(20\d{2})年", _year_scope(sent, m.start())) if int(y) != year]
                         if others:
                             if rejects is not None:
                                 rejects.setdefault(rule.metric, []).append(
@@ -865,7 +973,46 @@ def mine_bulletin(
         rule = next((r for r in RULES if r.metric == metric_name and r.prefer_first), None)
         if rule is not None:
             found[metric_name] = _keep_first(rule, candidates, rejects)
+    _check_the_three_industries(found, rejects)
     return found
+
+
+#: 三次产业之和与地区生产总值允许的偏差（1%，够放下各处的四舍五入）
+_INDUSTRY_TOLERANCE = 0.01
+
+
+def _check_the_three_industries(found: dict[str, list[dict]], rejects: dict | None) -> None:
+    """三次产业之和应当等于地区生产总值；对不上，其中必有一个读错了。
+
+    这道校验是给「脚注号粘在数字前」那类错数准备的：宁夏日报 2025 年的
+    公报把脚注写成上标，`生产总值<上标>2</上标>5696.49亿元`，数字被读成
+    25696.49 亿元——比真值大 4.5 倍。四个数对不上，就不采信那个对不上的，
+    宁可留空。
+    """
+    names = ("gdp", "gdp_primary", "gdp_secondary", "gdp_tertiary")
+    if not all(name in found for name in names):
+        return
+    picked = {}
+    for name in names:
+        one = resolve(found[name])
+        if one is None:
+            return
+        picked[name] = one
+    total = picked["gdp_primary"]["value"] + picked["gdp_secondary"]["value"] + picked["gdp_tertiary"]["value"]
+    gdp = picked["gdp"]["value"]
+    if abs(total - gdp) <= abs(gdp) * _INDUSTRY_TOLERANCE:
+        return
+    if rejects is not None:
+        rejects.setdefault("gdp", []).append(
+            {
+                "value": gdp,
+                "unit": picked["gdp"].get("unit"),
+                "year": picked["gdp"].get("year"),
+                "reason": f"与三次产业之和不符（三次产业合计 {total:.2f} 亿元）",
+                "quote": picked["gdp"].get("quote", "")[:120],
+            }
+        )
+    found.pop("gdp", None)
 
 
 class ProvinceBulletins(Source):

@@ -43,6 +43,15 @@ YIELD_METRICS = [
     ("ecology", "forest_cover"),
 ]
 
+#: 公路里程与铁路营业里程**统一用年鉴的分省口径**，不采公报里的数。
+#: `pipeline/config/provinces.json` 里逐条写着为什么：公报取整（「22.57 万
+#: 公里」），年鉴给的是精确值；而且各省公报的铁路营业里程与年鉴的分省口径
+#: 本来就不同（辽宁公报 6405 公里 vs 年鉴 6915 公里，江苏 4730.7 vs 4816，
+#: 甘肃 5106.6 vs 5797）。若让公报的数按「新年份顶掉旧年份」顶上去，同一个
+#: 图层里就会两种口径并存——这正是要防的口径冲突。年鉴 2026 未发布前，这
+#: 两项各省都停在 2024 年底数，面板照实标年份。
+YEARBOOK_CALIBER = {"road_km", "railway_km"}
+
 
 def label_anchor(grid: HexGrid, owner: list[int], s: int, name: str) -> dict | None:
     """{x, y, angle, size} for province index `s`, or None if it owns no hex.
@@ -152,7 +161,8 @@ def build() -> None:
     bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
     for code in world["provinces"]:
         row = stat.setdefault(code, {})
-        merge_newer(row, bulletins.get(code, {}))
+        merge_newer(row, {k: v for k, v in bulletins.get(code, {}).items()
+                          if k not in YEARBOOK_CALIBER})
 
     provinces = []
     for i, code in enumerate(world["provinces"]):

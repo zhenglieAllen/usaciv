@@ -16,9 +16,10 @@ The tags are the structure, so the tables are read from the markup.
 What comes out
 --------------
 `read_tables(html)` gives a list of grids: one grid per `<table>`, one list
-per row, one string per cell. A cell that spans several columns is repeated
-in each of them, so every row has the same number of cells — a row can then
-be read by column index without counting `<td>`s by hand.
+per row, one string per cell. A cell that spans several columns takes one
+column each, so a row can be read by column index without counting `<td>`s by
+hand; the text stays in the first of the spanned columns and the others are
+empty — a row read this way says exactly what the page says.
 
 The units of a table live in its header ("绝对值（亿元）"), not in the cells,
 so a table read this way has to be read together with its header. That is
@@ -42,6 +43,7 @@ class _TableParser(HTMLParser):
         self._row: list[str] | None = None
         self._cell: list[str] | None = None
         self._span = 1
+        self._sups: list[int] = []
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         if tag == "table":
@@ -55,6 +57,11 @@ class _TableParser(HTMLParser):
             for name, value in attrs:
                 if name.lower() == "colspan" and value and value.isdigit():
                     self._span = max(1, int(value))
+        elif tag in ("sup", "sub") and self._cell is not None:
+            # A footnote marker in a cell: 「396.85<sup>2</sup>」 would read
+            # as 396.852. Turn it back into a marker, so the number ends
+            # where it ends.
+            self._sups.append(len(self._cell))
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "table" and self._table is not None:
@@ -63,10 +70,22 @@ class _TableParser(HTMLParser):
         elif tag == "tr" and self._table is not None and self._row is not None:
             self._table.append(self._row)
             self._row = None
+        elif tag in ("sup", "sub") and self._cell is not None and self._sups:
+            start = self._sups.pop()
+            inner = "".join(self._cell[start:])
+            from .verify import sup_marker
+
+            self._cell[start:] = [sup_marker(inner)]
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
             text = re.sub(r"\s+", " ", "".join(self._cell)).strip()
-            # A cell that spans several columns stands for each of them.
-            self._row.extend([text] * self._span)
+            # A cell that spans several columns still takes one column each,
+            # so a row can be read by column index — but the text stays in
+            # the first of them and the rest are empty. Repeating the text
+            # would make the row read differently from the page: 吉林's
+            # 「原油 | 万吨 | 396.85 | -1.5」 has its growth rate in a cell
+            # with colspan=2, and the page says it once.
+            self._row.append(text)
+            self._row.extend([""] * (self._span - 1))
             self._cell = None
 
     def handle_data(self, data: str) -> None:
