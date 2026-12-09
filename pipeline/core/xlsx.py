@@ -28,6 +28,7 @@ the gaps.
 from __future__ import annotations
 
 import re
+import io
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -122,6 +123,44 @@ def _sheet_parts(zf: zipfile.ZipFile) -> dict[str, str]:
     return out
 
 
+def _rows_of(zf: zipfile.ZipFile, part: str, label: str) -> list[list[str]]:
+    """The rows of one sheet of an open workbook."""
+    try:
+        data = zf.read(part)
+    except KeyError as exc:
+        raise XlsxError(f"{label}: the worksheet part of {part!r} is missing") from exc
+    strings = _shared_strings(zf)
+    root = ET.fromstring(data)
+
+    rows: list[list[str]] = []
+    sheet_data = root.find(_q("sheetData"))
+    for row in sheet_data or []:
+        cells: dict[int, str] = {}
+        for c in row.findall(_q("c")):
+            idx = _col_index(c.get("r") or "")
+            ctype = c.get("t")
+            value = ""
+            if ctype == "s":
+                v = c.find(_q("v"))
+                if v is not None and (v.text or "").strip().isdigit():
+                    i = int(v.text.strip())
+                    value = strings[i] if 0 <= i < len(strings) else ""
+            elif ctype == "inlineStr":
+                value = _text(c.find(_q("is")))
+            elif ctype == "b":
+                v = c.find(_q("v"))
+                value = "TRUE" if v is not None and (v.text or "").strip() == "1" else "FALSE"
+            else:
+                v = c.find(_q("v"))
+                if v is not None and v.text is not None:
+                    value = _number(v.text.strip())
+            cells[idx] = value
+        width = max(cells) + 1 if cells else 0
+        rows.append([cells.get(i, "") for i in range(width)])
+    width = max((len(r) for r in rows), default=0)
+    return [r + [""] * (width - len(r)) for r in rows]
+
+
 def read_sheet(path: str | Path, sheet: str | None = None) -> list[list[str]]:
     """The cells of one sheet, as rows of strings.
 
@@ -143,40 +182,42 @@ def read_sheet(path: str | Path, sheet: str | None = None) -> list[list[str]]:
         name = sheet or next(iter(parts))
         if name not in parts:
             raise XlsxError(f"{path} has no sheet {name!r} (it has {', '.join(parts)})")
-        try:
-            data = zf.read(parts[name])
-        except KeyError as exc:
-            raise XlsxError(f"{path}: the worksheet part of {name!r} is missing") from exc
-        strings = _shared_strings(zf)
-        root = ET.fromstring(data)
+        return _rows_of(zf, parts[name], str(path))
 
-    rows: list[list[str]] = []
-    sheet_data = root.find(_q("sheetData"))
-    for row in sheet_data or []:
-        cells: dict[int, str] = {}
-        for c in row.findall(_q("c")):
-            idx = _col_index(c.get("r") or "")
-            ctype = c.get("t")
-            value = ""
-            if ctype == "s":
-                v = c.find(_q("v"))
-                if v is not None and (v.text or "").strip().isdigit():
-                    i = int(v.text.strip())
-                    value = strings[i] if 0 <= i < len(strings) else ""
-            elif ctype == "inlineStr":
-                value = _text(c.find(_q("is")))
-            elif ctype == "b":
-                v = c.find(_q("v"))
-                value = "TRUE" if (v is not None and (v.text or "").strip() == "1") else "FALSE"
-            else:
-                v = c.find(_q("v"))
-                if v is not None and v.text is not None:
-                    value = _number(v.text.strip())
-            cells[idx] = value
-        width = max(cells) + 1 if cells else 0
-        rows.append([cells.get(i, "") for i in range(width)])
-    width = max((len(r) for r in rows), default=0)
-    return [r + [""] * (width - len(r)) for r in rows]
+
+def read_sheet_bytes(body: bytes, sheet: str | None = None) -> list[list[str]]:
+    """The cells of one sheet of a workbook held in memory."""
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(body))
+    except zipfile.BadZipFile as exc:
+        raise XlsxError("the bytes are not a zip file — not an .xlsx workbook") from exc
+    with zf:
+        parts = _sheet_parts(zf)
+        if not parts:
+            raise XlsxError("the workbook has no sheets")
+        name = sheet or next(iter(parts))
+        if name not in parts:
+            raise XlsxError(f"the workbook has no sheet {name!r}")
+        return _rows_of(zf, parts[name], "the workbook")
+
+
+def text_of(body: bytes) -> str:
+    """Every cell of every sheet of a workbook, as one text.
+
+    A workbook has no "text", but its cells are its text: the honesty gate
+    looks for a figure in a document, and a number that is really in the
+    table has to be findable there.
+    """
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(body))
+    except zipfile.BadZipFile as exc:
+        raise XlsxError("the bytes are not a zip file — not an .xlsx workbook") from exc
+    out: list[str] = []
+    with zf:
+        for name, part in _sheet_parts(zf).items():
+            for row in _rows_of(zf, part, name):
+                out.extend(c for c in row if c)
+    return " ".join(out)
 
 
 def sheet_names(path: str | Path) -> list[str]:

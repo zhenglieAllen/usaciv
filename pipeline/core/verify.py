@@ -302,8 +302,9 @@ def _table_images(raw_html: str) -> int:
 def _page_text(url: str, body: bytes, content_type: str) -> tuple[str, bool]:
     """The readable text of a fetched document, and whether it is faithful.
 
-    A PDF is read with `pdftext`, a Word document with `docread`. A legacy
-    binary `.doc` is only recoverable heuristically, and says so.
+    A PDF is read with `pdftext`, a Word document with `docread`, a workbook
+    with `xlsx`. A legacy binary `.doc` is only recoverable heuristically,
+    and says so.
     """
     low = url.lower()
     is_pdf = "pdf" in content_type.lower() or low.endswith(".pdf") or body[:5] == b"%PDF-"
@@ -311,6 +312,11 @@ def _page_text(url: str, body: bytes, content_type: str) -> tuple[str, bool]:
         from .pdftext import extract_text
 
         return extract_text(body), True
+
+    if low.endswith((".xlsx", ".xlsm")):
+        from .xlsx import text_of
+
+        return text_of(body), True
 
     if low.endswith(".doc") or low.endswith(".docx") or body[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" or body[:2] == b"PK":
         from .docread import extract

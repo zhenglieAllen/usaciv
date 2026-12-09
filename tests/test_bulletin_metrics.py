@@ -409,6 +409,30 @@ class TestTheTableFigures(unittest.TestCase):
         found = mine_tables([grid], 2024)
         self.assertNotIn("gdp", found)
 
+    def test_the_civil_aviation_row_of_a_transport_table_is_not_the_airport_throughput(self):
+        """「各种运输方式完成旅客运输量」表里的「民航」那一行是民航客运量。
+
+        福建 2025 年公报那张表里的「民航 4078.85 万人」是客运量：全省各机场
+        的旅客吞吐量是 5487.31 万人次（厦门高崎一家就有 2919.4 万）。两个口径
+        差得很远，把客运量当吞吐量，机场图层的排名就是假的。
+        """
+        grid = [
+            ["运输方式", "旅客运输量（万人）", "比上年增长（%）"],
+            ["铁路", "3120.5", "12.3"],
+            ["民航", "4078.85", "7.6"],
+        ]
+        found = mine_tables([grid], 2025)
+        self.assertNotIn("airport_passengers", found)
+
+    def test_an_airport_throughput_row_of_a_table_is_read(self):
+        """写着「吞吐量」的行才是机场旅客吞吐量。"""
+        grid = [
+            ["指 标", "单位", "绝对数", "比上年增长（%）"],
+            ["机场旅客吞吐量", "万人次", "5487.31", "7.6"],
+        ]
+        found = mine_tables([grid], 2025)
+        self.assertEqual([c["value"] for c in found["airport_passengers"]], [5487.31])
+
 
 class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
     """规则读出来的数，和人工转录的数必须是同一个数。
@@ -466,6 +490,36 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
 
     #: 广东的公报是扫描件 PDF，没有文字层——这些指标一个都读不出来。
     KNOWN_GAPS.update({("440000", m): "公报是扫描件 PDF，没有文字层" for m in METRICS})
+
+    #: 机场旅客吞吐量：18 个省的这一项**不是从公报里读的**——取自中国民用
+    #: 航空局《2025年全国民用运输机场吞吐量排名》，按该省各机场加总。原因
+    #: 有两种：公报干脆不给这一项；或者公报只在「各种运输方式完成旅客运输
+    #: 量」表里给一行「民航」，那是**民航客运量**，与机场吞吐量不是一个口径
+    #: （辽宁 2024 年公报写「民航客运量1771万人次」，全省机场吞吐量是
+    #: 4544.68 万人次）。规则不采信客运量，这一项就交给民航局。
+    _CAAC = "这一项取自中国民用航空局《2025年全国民用运输机场吞吐量排名》按该省各机场加总"
+    KNOWN_GAPS.update(
+        {
+            ("110000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("120000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("150000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
+            ("210000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
+            ("230000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
+            ("350000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
+            ("360000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("370000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("420000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("430000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("440000", "airport_passengers"): f"公报是扫描件 PDF，没有文字层；{_CAAC}",
+            ("450000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("460000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("510000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
+            ("540000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+            ("630000", "airport_passengers"): f"公报只给「民航」旅客运输量，是另一个口径；{_CAAC}",
+            ("640000", "airport_passengers"): f"公报只给「航空旅客运输总量」，是另一个口径；{_CAAC}",
+            ("650000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
+        }
+    )
 
     @classmethod
     def setUpClass(cls):
@@ -566,6 +620,84 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
                         0,
                         f"{code} 的 {metric} 读成了 0——没拿到的数不是 0",
                     )
+
+
+class TestTheMinedCityFigures(unittest.TestCase):
+    """城市：读出来的数与写回 config 的数必须是同一个数。
+
+    `pipeline/config/cities.json` 里每座城市每个指标的数是**复核过**的：写回
+    之前，人把读出来的数与上一年人工转录的数逐条比过一遍（比值离谱的、口径
+    不对的挑出来查清）。这一层守着那份复核：规则改了、公报换了��版，读出来
+    的数不再是复核过的那个数时，测试要失败。
+
+    与上面那一层不同，这里比的是**所有**读出来的数，不只是与公报同一年的
+    那些——城市档案里有一项是**故意不写回**的（下面 KNOWN_GAPS 里写明原因），
+    写回的是人工转录的老数。
+    """
+
+    #: 读出来但**不写回**的那些：口径不对，或与人工转录的老数不是一回事。
+    KNOWN_GAPS = {
+        # 苏州 2025 年的公报写「在校学生197.9万人，其中普通高等学校在校学生
+        # 33.0万人」——197.9万是各级各类学校的在校生合计，不是高等教育在校生
+        # （2024 年人工转录的是 30.4 万人）。规则挡不住这一条，写回时跳过，
+        # 档案里留的还是人工转录的那个数。
+        ("320500", "university_students"): "公报的「在校学生197.9万人」是各级各类学校合计，不是高等教育在校生",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        if not RAW_DIR.exists():
+            raise unittest.SkipTest("还没有下载统计公报")
+        from pipeline.sources.province_bulletins import _read_document, _read_tables, plan
+
+        cls.bulletins = {}
+        for entry in plan():
+            if entry["scope"] != "city":
+                continue
+            path = RAW_DIR / entry["path"]
+            if not path.exists():
+                continue
+            text, _faithful = _read_document(path, entry["url"])
+            grids = _read_tables(path, entry["url"])
+            if not text.strip():
+                continue
+            flat = flatten(text)
+            m = re.search(r"(20\d{2})年[^。；！？]{0,15}国民经济和社会发展统计公报", flat)
+            year = int(m.group(1)) if m else entry.get("year")
+            cls.bulletins[entry["code"]] = (year, text, grids)
+        if not cls.bulletins:
+            raise unittest.SkipTest("还没有下载统计公报")
+        cls.config = load_config("cities")
+
+    def test_the_mined_city_figures_are_the_ones_we_reviewed(self):
+        checked = 0
+        for code, (year, text, grids) in sorted(self.bulletins.items()):
+            row = self.config.get(code)
+            if not isinstance(row, dict):
+                continue
+            found = mine_bulletin(text, grids, year, code, {}, scope="city")
+            for metric, cands in found.items():
+                picked = resolve(cands)
+                if picked is None:
+                    continue
+                rec = row.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                a, _u = canonical({metric: rec}, metric)
+                b, _u2 = canonical({metric: picked}, metric)
+                if a is None or b is None:
+                    continue
+                if abs(a - b) <= max(1e-9, abs(a) * 1e-9):
+                    checked += 1
+                    continue
+                self.assertIn(
+                    (code, metric),
+                    self.KNOWN_GAPS,
+                    f"{code} 的 {metric} 读出来是 {b}，档案里复核过的是 {a}"
+                    f"——如果读出来的那个是对的，就把档案里的数改掉；"
+                    f"如果读出来的那个口径不对，就在 KNOWN_GAPS 里写明原因",
+                )
+        self.assertGreater(checked, 50, "能对上的数太少了，说明城市那一层没在工作")
 
 
 class TestTheMinedFiguresHaveNotMoved(unittest.TestCase):

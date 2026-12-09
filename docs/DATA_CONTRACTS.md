@@ -58,21 +58,33 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
   某一个机场（成都的「双流国际机场旅客吞吐量3243.0万人次」只是全市
   8733.6万人次的一半），口径不同；城市的这两项仍由人工转录，口径写在
   `pipeline/config/cities.json` 的 `note` 里。
+* **「民航客运量」不是「机场旅客吞吐量」**。各省公报的口径不统一：有的给
+  真正的机场吞吐量（河北「机场旅客吞吐量1437.7万人」、贵州「民航旅客吞吐量
+  2771.49万人次」），有的只在「各种运输方式完成旅客运输量」表里给一行「民航」
+  ——那是客运量（辽宁 2024 年写「民航客运量1771万人次」，而全省各机场的
+  吞吐量是 4544.68 万人次）。**31 个省的机场旅客吞吐量统一取自中国民用
+  航空局《2025年全国民用运输机场吞吐量排名》按该省各机场加总**（13 个省
+  公报里也公布了同一口径的数，与民航局逐个机场加出来的结果**吻合到小数点
+  后一位以内**）；归省表在 `pipeline/config/airport_provinces.json`（268 个
+  机场逐个写明，六边形的格子太粗，北京大兴落在河北的格子里、铜仁凤凰落在
+  湖南的格子里，另有 20 个机场落不下格子会整个消失）。规则不采信客运量，
+  挡下的候选记在中间文件里。
 * **各省今年刷哪一份公报**，记在 `pipeline/config/bulletins.json`：
-  `{code: {"url": …, "year": 2025, "source": …}}`。`provinces.json` 里的每条
-  指标记录**各自记着自己那一年**的出处（有的还是 2024 年的公报），两者不是
-  一回事：配置文件指「今年读哪一份」，指标记录指「这个数是哪一年、哪份
-  文件里的」。
+  `{code: {"url": …, "year": 2025, "source": …}}`；**各市的**记在
+  `pipeline/config/city_bulletins.json`（同构）。`provinces.json` 与
+  `cities.json` 里的每条指标记录**各自记着自己那一年**的出处（有的还是
+  2024 年的公报），两者不是一回事：配置文件指「今年读哪一份」，指标记录指
+  「这个数是哪一年、哪份文件里的」。
 * 验收分三层（`tests/test_bulletin_metrics.py`）：
   1. **规则层**：造句子，什么该读、什么不该读（口径容易串的指标：人口、GDP、
      产业结构、在校生、床位、发电量）。
   2. **人工转录层**：`pipeline/config/provinces.json` 里核对过的数是验收标准，
      规则读同一份公报，读出来的数必须一模一样。**2025 年那批已写回 config**，
-     这一层现在逐条对照 **364 个数**（30 个省）；读不出来的那 40 条写在那份
+     这一层现在逐条对照 **464 个数**（30 个省）；读不出来的那 57 条写在那份
      测试的 `KNOWN_GAPS` 里，各有原因（公报没给这个数、只给了增长率或占比、
      给的是另一个口径、或者那个数本来就是人工加总的）。
   3. **快照层**：`tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报
-     读出来的 **490 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
+     读出来的 **488 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
      对不上，测试失败——要人看着 diff 改。用 `tests/make_mined_bulletins_fixture.py`
      重新生成。广东 2025 年的公报是扫描件 PDF，没有文字层，一个数也读不出来。
 * **写回 config**（`python3 -m pipeline.promote`）：一年的刷新走完
@@ -141,7 +153,9 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 ## cities.json
 
 21 座城市，按人口降序。每座城市是一份**档案**：指标取自该市自己的《国民经济和社会发展统计公报》，
-逐条记着单位、统计年份、发布机构与原文链接。
+逐条记着单位、统计年份、发布机构与原文链接。2025 年那批城市公报已经读进来
+（地址在 `pipeline/config/city_bulletins.json`）：21 座里 15 座读出了 2025 年的数，
+成都那版是图形化 PDF（读不出汉字），6 座还没拿到 2025 年的地址，都仍停在 2024 年。
 
 ```jsonc
 {
@@ -151,20 +165,20 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   "level": "municipality",   // municipality | prefecture
   "cell": 14985,             // 城旗所在的中国陆地格子（owner >= 0）
   "capital": false,          // 是否首都
-  "population": 3190.47, "population_unit": "万人", "population_year": 2024,
-  "gdp": 32193.15, "gdp_unit": "亿元", "gdp_year": 2024,
-  "gdp_per_capita": 100889.0,
+  "population": 3187.26, "population_unit": "万人", "population_year": 2025,
+  "gdp": 33757.93, "gdp_unit": "亿元", "gdp_year": 2025,
+  "gdp_per_capita": 105874.0,
   "states": ["渝"], "province": "500000",
   "metro": false,
   "footprint": [14985],      // 这座城市在图上的格子
   "counties": ["500100"],    // 所属县区（GB/T 2260）
-  "yields": {"population": 3190.47, "gold": 32193.15, "production": 11690.68, "science": 73200.0,
-             "culture": 1401.3, "tourism": null, "food": 1100.73, "energy": null, "campus": 73.0,
-             "trade": 22980.36, "connectivity": 2881.0, "ecology": 55.07},
+  "yields": {"population": 3187.26, "gold": 33757.93, "production": 11787.74, "science": 82300.0,
+             "culture": 1401.3, "tourism": null, "food": 1112.47, "energy": null, "campus": 75.0,
+             "trade": 24516.32, "connectivity": 3130.0, "ecology": 55.06},
   "jobs": {}, "employed": null,
-  "gdp_by_industry": {"primary": 2135.82, "secondary": 11690.68, "tertiary": 18366.65},
+  "gdp_by_industry": {"primary": 2124.14, "secondary": 11787.74, "tertiary": 19846.05},
   "growth": null, "growth_years": null,      // 中国侧还没有逐年人口序列，一律 null
-  "median_income": 39713.0, "median_rent": null, "home_value": null, "rent_burden": null,
+  "median_income": 41580.0, "median_rent": null, "home_value": null, "rent_burden": null,
   "unemployment": null,
   "pop_series": {},
   "peers": ["310000", "110000", "510100", "440100", "440300"],   // 人口最接近的另外几座城市

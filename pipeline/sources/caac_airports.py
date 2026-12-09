@@ -55,6 +55,7 @@ import re
 import urllib.parse
 
 from ..core import xlsx
+from ..core.airports import province_totals
 from ..core.source import Source, SourceInfo
 
 #: The article the two spreadsheets hang off.
@@ -73,6 +74,10 @@ HUB_URL = BASE + "P020260226360830545167.xlsx"
 YEAR = 2025
 VINTAGE = "2025年1-12月"
 SOURCE_NAME = "中国民用航空局《2025年全国民用运输机场吞吐量排名》《2025年全国枢纽机场分航线吞吐量》"
+
+#: The ranking table alone — it is where the passenger figures come from, and
+#: it is what a province's airport total is made of.
+RANK_SOURCE_NAME = "中国民用航空局《2025年全国民用运输机场吞吐量排名》"
 
 #: The units of the three measures, as the tables name them.
 UNIT_PAX = "人次"
@@ -565,6 +570,17 @@ class CaacAirports(Source):
         used = [RANK_FILE, HUB_FILE]
         if (self.raw_dir / ARTICLE_FILE).exists():
             used.append(ARTICLE_FILE)
+        # 各省各机场的旅客吞吐量合计：这张表只说机场，不说省——归省是
+        # `core/airports.py` 的事，依据是 `config/airport_provinces.json`。
+        totals, unassigned = province_totals(
+            airports, year=YEAR, source=RANK_SOURCE_NAME, url=RANK_URL
+        )
+        if unassigned:
+            raise RuntimeError(
+                "some airports could not be assigned to a province: "
+                + ", ".join(unassigned)
+                + " — add them to pipeline/config/airport_provinces.json"
+            )
         return {
             "vintage": VINTAGE,
             "year": YEAR,
@@ -575,6 +591,7 @@ class CaacAirports(Source):
             "airports": airports,
             "hubs": hubs,
             "records": records(airports, hubs),
+            "province_totals": totals,
             "_files": used,
         }
 

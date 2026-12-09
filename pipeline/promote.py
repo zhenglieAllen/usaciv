@@ -39,6 +39,7 @@ from .core.stats import METRICS, YEARBOOK_CALIBER, canonical, load_config
 
 INTERIM = ROOT / "data" / "interim" / "province_bulletins.json"
 PROVINCES = CONFIG / "provinces.json"
+CITIES = CONFIG / "cities.json"
 
 #: 这两项用年鉴的分省口径，不采公报里的数——与 build/provinces.py 同一套。
 #: 集合本身在 core/stats.py 里：免得三处各写一份、改一处漏一处。
@@ -46,6 +47,11 @@ PROVINCES = CONFIG / "provinces.json"
 #: 每个省的指标字段都一样：core/stats.py 的 METRICS，除了 employed
 #: （就业人员数只有全国口径，各省公报的口径不统一，一律 null）。
 PROVINCE_METRICS = [m for m in METRICS if m != "employed"]
+
+#: 城市的指标字段：与省的一样，只是没有「城镇新增就业」「城镇调查失业率」
+#: （城市的公报不报这两个）与「就业人员」。挖掘器读到的这三项不写进城市
+#: 档案——档案的字段是固定的，浏览器与测试都按这个字段表走。
+CITY_METRICS = [m for m in METRICS if m not in ("new_jobs", "employed", "unemployment")]
 
 
 def _order_key(metric: str) -> tuple[int, str]:
@@ -60,14 +66,14 @@ def _sorted_metrics(metrics: dict) -> list[str]:
     return sorted(metrics, key=_order_key)
 
 
-def mined() -> tuple[dict[str, dict[str, dict]], str]:
+def mined(scope: str = "province") -> tuple[dict[str, dict[str, dict]], str]:
     """管线这一轮读出来的数：{省: {指标: 记录}}，以及中间文件的处理时间。"""
     if not INTERIM.exists():
         raise SystemExit(
             "还没有中间文件——先跑 `python3 -m pipeline process province_bulletins`"
         )
     data = json.loads(INTERIM.read_text(encoding="utf-8"))
-    return data.get("data", {}).get("records", {}).get("province", {}), data.get("processed", "")
+    return data.get("data", {}).get("records", {}).get(scope, {}), data.get("processed", "")
 
 
 def _same_value(old: dict, new: dict, metric: str) -> bool:
@@ -79,7 +85,9 @@ def _same_value(old: dict, new: dict, metric: str) -> bool:
     return abs(a - b) <= max(1e-9, abs(a) * 1e-9)
 
 
-def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = None) -> tuple[list[dict], list[dict]]:
+def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = None,
+         metrics: list[str] | None = None, skip: set[tuple[str, str]] | None = None,
+         skip_yearbook: bool = True) -> tuple[list[dict], list[dict]]:
     """要写回的那些，以及写回前得由人判的那些（同年的冲突）。
 
     `take_mined` 是人判过的那些「同年却不一样」：以读出来的数为准。山西的
@@ -87,8 +95,17 @@ def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = 
     2024 名下），2025 年的公报里 22.8% 是 **2024 年末**的数（脚注[14]说明
     来自 2024 年度森林草原湿地荒漠化普查成果）。两个数不是同一年，撞的是
     记年份的规矩不同：以读出来的为准，把新的那个数写回去。
+
+    `skip` 是人判过的那些「读出来的数是另一个口径」：不写回，config 里那个
+    核对过的数留着（城市档案里那些）。`metrics` 是这一份档案的指标字段表。
+
+    `skip_yearbook` 是公路里程与铁路营业里程那一道护栏：省档案里这两项用
+    《中国统计年鉴》的分省口径，公报里的数不采信（各省公报取整，与年鉴口
+    径本就不同）。**城市档案里这两项本来就是公报口径**（没有分市年鉴数据），
+    所以城市不跳过它们——写回的是同一个口径，不会混。
     """
     take_mined = take_mined or set()
+    skip = skip or set()
     changes: list[dict] = []
     conflicts: list[dict] = []
     for code, row in sorted(config.items()):
@@ -96,7 +113,11 @@ def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = 
             continue
         got = records.get(code) or {}
         for metric in _sorted_metrics(got):
-            if metric in YEARBOOK_CALIBER:
+            if skip_yearbook and metric in YEARBOOK_CALIBER:
+                continue
+            if metrics is not None and metric not in metrics:
+                continue
+            if (code, metric) in skip:
                 continue
             new = got[metric]
             if not isinstance(new, dict) or new.get("value") is None:
@@ -120,7 +141,7 @@ def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = 
     return changes, conflicts
 
 
-def apply(config: dict, changes: list[dict]) -> dict:
+def apply(config: dict, changes: list[dict], metrics: list[str] | None = None) -> dict:
     """把 changes 写进 config（不动别的）。返回写回后的 config。
 
     每个省的指标字段都一样：少了的补成 null（未获取），这样浏览器的指标
@@ -133,7 +154,7 @@ def apply(config: dict, changes: list[dict]) -> dict:
     for code, row in config.items():
         if not isinstance(row, dict):
             continue
-        for metric in PROVINCE_METRICS:
+        for metric in metrics or PROVINCE_METRICS:
             row.setdefault(metric, None)
         # 键按 METRICS 的顺序排，和这个文件本来的样子一致。
         config[code] = {k: row[k] for k in _sorted_metrics(row)}
@@ -149,17 +170,35 @@ def _fmt(rec: dict | None) -> str:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     write = "--apply" in argv
+    cities = "--cities" in argv
     take_mined = set()
+    skip = set()
     for arg in argv:
         if arg.startswith("--take-mined="):
             for pair in arg.split("=", 1)[1].split(","):
                 code, _, metric = pair.partition(":")
                 if code and metric:
                     take_mined.add((code, metric))
-    config = load_config("provinces")
-    records, processed = mined()
-    changes, conflicts = plan(config, records, take_mined)
-    print(f"中间文件处理于 {processed}；要写回 {len(changes)} 条，同年冲突 {len(conflicts)} 条")
+        if arg.startswith("--skip="):
+            for pair in arg.split("=", 1)[1].split(","):
+                code, _, metric = pair.partition(":")
+                if code and metric:
+                    skip.add((code, metric))
+    if cities:
+        config = load_config("cities")
+        path = CITIES
+        metrics = CITY_METRICS
+        scope = "city"
+        what = "城市"
+    else:
+        config = load_config("provinces")
+        path = PROVINCES
+        metrics = PROVINCE_METRICS
+        scope = "province"
+        what = "省"
+    records, processed = mined(scope)
+    changes, conflicts = plan(config, records, take_mined, metrics, skip, skip_yearbook=not cities)
+    print(f"中间文件处理于 {processed}；{what}要写回 {len(changes)} 条，同年冲突 {len(conflicts)} 条")
     for conflict in conflicts:
         print(f"  ⚠ 冲突 {conflict['code']} {conflict['metric']}："
               f"config {_fmt(conflict['old'])} vs 读出来的 {_fmt(conflict['new'])}"
@@ -172,9 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     if not write:
         print("（dry run：加 --apply 才写）")
         return 0
-    apply(config, changes)
-    PROVINCES.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"已写回 {PROVINCES}（{len(changes)} 条）")
+    apply(config, changes, metrics)
+    path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已写回 {path}（{len(changes)} 条）")
     return 0
 
 

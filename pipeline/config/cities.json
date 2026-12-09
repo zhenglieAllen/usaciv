@@ -164,101 +164,108 @@
   },
   "310000": {
     "population": {
-      "value": 2480.26,
+      "value": 2485.41,
       "unit": "万人",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：十三、人口和就业至年末，全市常住人口为2485.41万人"
     },
     "gdp": {
-      "value": 53926.71,
+      "value": 56708.71,
       "unit": "亿元",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年实现地区生产总值56708.71亿元，比上年增长5.4%"
     },
     "gdp_per_capita": null,
     "gdp_primary": {
-      "value": 99.7,
+      "value": 99.39,
       "unit": "亿元",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值99.39亿元，增长2.0%"
     },
     "gdp_secondary": {
-      "value": 11637.57,
+      "value": 11650.62,
       "unit": "亿元",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值11650.62亿元，增长3.5%"
     },
     "gdp_tertiary": {
-      "value": 42189.44,
+      "value": 44958.7,
       "unit": "亿元",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值44958.70亿元，增长6.0%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 279000,
+      "value": 317500.0,
       "unit": "件",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "公报原文：至年末，有效专利达94.6万件。其中，有效发明专利27.9万件"
+      "note": "公报原文：其中，有效发明专利31.75万件，比上年增长13.9%"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 69,
+      "value": 69.0,
       "unit": "所",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "公报原文：2024学年，全市共有研究生培养单位48家，普通高等学校69所"
+      "note": "公报原文：十一、教育和科学技术2025学年，全市共有研究生培养单位49家，普通高等学校69所，普通中学932所，普通中等职业学校64所，普通小学654所，特殊教育学校31所"
     },
     "university_students": {
-      "value": 58.73,
+      "value": 60.61,
       "unit": "万人",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "公报原文：2024学年，普通本专科在校生58.73万人（表16同为58.73万人）；另有研究生在校生26.93万人未合并"
+      "note": "公报原文：2025学年，全市共有研究生在校生28.09万人，普通本专科在校生60.61万人，普通高中在校生23.55万人，普通初中在校生66.39万人，中职在校生10.90万人，普通小学在校生90.78万人，特"
     },
     "grain_output": {
-      "value": 98.29,
+      "value": 104.93,
       "unit": "万吨",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：全年粮食产量104.93万吨，比上年增长6.8%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 4972.64,
+      "value": 5666.81,
       "unit": "亿元",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "公报未给出旅游总收入合计，仅披露全年国际旅游收入110.92亿美元、增长79.3%；国内旅游收入4972.64亿元、增长35.2%。此处取国内旅游收入，未与美元口径的国际旅游收入合并"
+      "note": "公报原文：国内旅游收入5666.81亿元，增长14.0%"
     },
     "port_throughput": {
-      "value": 86394.75,
+      "value": 88538.18,
       "unit": "万吨",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：全年完成港口货物吞吐量88538.18万吨，比上年增长2.5%"
     },
     "airport_passengers": {
       "value": 12473.11,
@@ -276,13 +283,13 @@
     "water_resources": null,
     "urbanization_rate": null,
     "per_capita_income": {
-      "value": 88366,
+      "value": 91987.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：十四、人民生活和社会保障据抽样调查，全年全市居民人均可支配收入91987元，比上年增长4.1%（见图3）"
     },
     "hospital_beds": null
   },
@@ -365,7 +372,15 @@
     "grain_output": null,
     "electricity": null,
     "mineral_output": null,
-    "tourism_revenue": null,
+    "tourism_revenue": {
+      "value": 2230.35,
+      "unit": "亿元",
+      "year": 2024,
+      "source": "深圳市统计局、国家统计局深圳调查队《深圳市2024年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12190/post_12190509.html",
+      "verified": true,
+      "note": "公报原文：全年旅游外汇收入73.19亿美元，比上年增长93.2%，国内旅游收入2230.35亿元，增长5.5%"
+    },
     "port_throughput": {
       "value": 31789.62,
       "unit": "万吨",
@@ -818,52 +833,58 @@
   },
   "500000": {
     "population": {
-      "value": 3190.47,
+      "value": 3187.26,
       "unit": "万人",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口3187.26万人，其中，城镇常住人口2327.34万人"
     },
     "gdp": {
-      "value": 32193.15,
+      "value": 33757.93,
       "unit": "亿元",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年实现地区生产总值33757.93亿元，比上年增长5.3%"
     },
     "gdp_per_capita": {
-      "value": 100889,
+      "value": 105874.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值达到105874元，比上年增长5.3%"
     },
     "gdp_primary": {
-      "value": 2135.82,
+      "value": 2124.14,
       "unit": "亿元",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：按产业分，第一产业增加值2124.14亿元，增长3.7%"
     },
     "gdp_secondary": {
-      "value": 11690.68,
+      "value": 11787.74,
       "unit": "亿元",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值11787.74亿元，增长4.0%"
     },
     "gdp_tertiary": {
-      "value": 18366.65,
+      "value": 19846.05,
       "unit": "亿元",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值19846.05亿元，增长6.2%"
     },
     "gdp_tertiary_culture": {
       "value": 1401.3,
@@ -875,52 +896,53 @@
       "note": "公报未使用「文化旅游产业增加值」表述，原文为：全市旅游及相关产业实现增加值1401.30亿元，较上年增长7.4%，占地区生产总值比重为4.4%"
     },
     "patents": {
-      "value": 73200,
+      "value": 82300.0,
       "unit": "件",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：全年专利授权5.48万件，其中发明专利授权1.43万件。有效发明专利7.32万件"
+      "note": "公报原文：有效发明专利8.23万件"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 73,
+      "value": 75.0,
       "unit": "所",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：全市共有普通高等教育学校73所，成人高校3所，在渝军队院校2所"
+      "note": "公报原文：全市共有普通高等教育学校75所，成人高校3所，在渝军队院校2所，中等职业学校（不含技工校）125所，普通中学1087所，普通小学2178所，幼儿园48"
     },
     "university_students": {
-      "value": 112.79,
+      "value": 113.73,
       "unit": "万人",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "表9「普通高校本专科教育」在校学生数112.79万人；另有研究生教育在校生11.75万人未合并"
+      "note": "公报表格：普通高校本专科教育 | 36.98 | 113.73 | 33.63"
     },
     "grain_output": {
-      "value": 1100.73,
+      "value": 1112.47,
       "unit": "万吨",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量1112.47万吨，比上年增长1.1%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 22980.36,
+      "value": 24516.32,
       "unit": "万吨",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：全年内河港口货物吞吐量22980.36万吨，增长2.9%"
+      "note": "公报原文：全年内河港口货物吞吐量24516.32万吨，增长6.9%"
     },
     "airport_passengers": {
       "value": 4991.86,
@@ -932,75 +954,80 @@
       "note": "公报原文：空港旅客吞吐量4991.86万人，增长8.8%"
     },
     "railway_km": {
-      "value": 2881,
+      "value": 3130.0,
       "unit": "公里",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：铁路营业里程3130公里"
     },
     "hsr_km": null,
     "road_km": null,
     "forest_cover": {
-      "value": 55.07,
+      "value": 55.06,
       "unit": "%",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：全市森林覆盖率55.06%"
     },
     "water_resources": {
-      "value": 469.79,
+      "value": 580.03,
       "unit": "亿立方米",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：全年水资源总量580.03亿立方米"
     },
     "urbanization_rate": {
-      "value": 72.14,
+      "value": 73.02,
       "unit": "%",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
-      "verified": true
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为73.02%，比上年末提高0.88个百分点"
     },
     "per_capita_income": {
-      "value": 39713,
+      "value": 41580.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、居民收入消费和社会保障全市居民人均可支配收入41580元，比上年增长4.7%"
     },
     "hospital_beds": {
-      "value": 247900,
+      "value": 212600.0,
       "unit": "张",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：医疗卫生机构实有床位数24.79万张，其中医院床位18.51万张，卫生院床位4.34万张"
+      "note": "公报原文：医疗卫生机构实有床位数21.26万张，其中，医院床位16.19万张，卫生院床位3.43万张"
     }
   },
   "420100": {
     "population": {
-      "value": 1380.91,
+      "value": 1386.19,
       "unit": "万人",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "公报原文：年末全市常住人口1380.91万人，比上年末增加3.51万人。"
+      "note": "公报原文：图12021-2025年武汉市地区生产总值及其增长速度图22021-2025年三次产业增加值占地区生产总值比重年末全市常住人口1386.19万人，城镇化率达到85.22%"
     },
     "gdp": {
-      "value": 21106.23,
+      "value": 22147.35,
       "unit": "亿元",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，2025年，全市实现地区生产总值（GDP）22147.35亿元，按不变价格计算，比上年增长5.6%"
     },
     "gdp_per_capita": {
       "value": 153037,
@@ -1012,58 +1039,62 @@
       "note": "公报原文：按常住人口计算，全市人均地区生产总值153037元，比上年增长4.9%。"
     },
     "gdp_primary": {
-      "value": 506.82,
+      "value": 481.21,
       "unit": "亿元",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值481.21亿元，增长3.8%"
     },
     "gdp_secondary": {
-      "value": 6584.45,
+      "value": 6589.72,
       "unit": "亿元",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值6589.72亿元，增长5.0%"
     },
     "gdp_tertiary": {
-      "value": 14014.96,
+      "value": 15076.42,
       "unit": "亿元",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值15076.42亿元，增长5.9%"
     },
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 119.4,
+      "value": 121.87,
       "unit": "万人",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "公报原文：本专科在校生119.40万人，增长2.8%；另有在校研究生21.76万人，此处取公报直接给出的本专科在校生。"
+      "note": "公报原文：本专科在校生121.87万人，增长2.1%"
     },
     "grain_output": {
-      "value": 91.25,
+      "value": 91.55,
       "unit": "万吨",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+      "verified": true,
+      "note": "公报原文：主要农产品中，粮食产量91.55万吨，增长0.3%"
     },
     "electricity": {
-      "value": 269.91,
+      "value": 266.75,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "取自公报表1《2024年主要工业产品产量及其增长速度》之“发电量”行（规模以上工业口径，269.91亿千瓦时，同比2.6%）。该表在公报官网 HTML 页中为图片，正文未列；文字版见《武汉统计年鉴2025》“特载”所载逐字重印的同一份公报 PDF：https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/whs/202604/P020260421348708217067.pdf"
+      "note": "公报表格：发电量 | 亿千瓦时 | 266.75 | -1.2"
     },
     "mineral_output": null,
     "tourism_revenue": null,
@@ -1075,22 +1106,22 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 85.0,
+      "value": 85.22,
       "unit": "%",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "公报原文：城镇常住人口1173.77万人，占总人口比重（常住人口城镇化率）为85.0%。"
+      "note": "公报原文：汉市地区生产总值及其增长速度图22021-2025年三次产业增加值占地区生产总值比重年末全市常住人口1386.19万人，城镇化率达到85.22%"
     },
     "per_capita_income": {
-      "value": 59732,
+      "value": 62530.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》",
-      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
+      "year": 2025,
+      "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
+      "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "公报原文：全年全市居民人均可支配收入59732元，比上年增长4.6%。 单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：十一、居民生活和社会保障全年全市居民人均可支配收入62530元，比上年增长4.7%"
     },
     "hospital_beds": {
       "value": 106400,
@@ -1104,102 +1135,107 @@
   },
   "320100": {
     "population": {
-      "value": 957.7,
+      "value": 963.85,
       "unit": "万人",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：年末全市常住人口957.70万人，比上年末增加3.0万人，增长0.31%。"
+      "note": "公报原文：年末全市常住人口963.85万人，比上年末增加6.15万人，同比增长0.64%"
     },
     "gdp": {
-      "value": 18500.81,
+      "value": 19428.78,
       "unit": "亿元",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
-      "verified": true
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年全市实现地区生产总值[2]19428.78亿元，比上年增长5.2%"
     },
     "gdp_per_capita": {
-      "value": 193483,
+      "value": 202220.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：全年人均地区生产总值193483元，比上年增长4.0%。"
+      "note": "公报原文：全年人均地区生产总值202220元，比上年增长4.7%"
     },
     "gdp_primary": {
-      "value": 331.0,
+      "value": 338.5,
       "unit": "亿元",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
-      "verified": true
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值338.50亿元，增长3.4%"
     },
     "gdp_secondary": {
-      "value": 5831.06,
+      "value": 5873.07,
       "unit": "亿元",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
-      "verified": true
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
+      "verified": true,
+      "note": "公报原文：第二产业增加值5873.07亿元，增长3.7%"
     },
     "gdp_tertiary": {
-      "value": 12338.75,
+      "value": 13217.21,
       "unit": "亿元",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
-      "verified": true
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
+      "verified": true,
+      "note": "公报原文：第三产业增加值13217.21亿元，增长6.0%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 158512,
+      "value": 179291.0,
       "unit": "件",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：拥有有效发明专利158512件，比上年增长13.8%，万人有效发明专利拥有量达167.01件。"
+      "note": "公报原文：拥有有效发明专利179291件，比上年增长13.1%，万人有效发明专利拥有量达187.21件"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 53,
+      "value": 54.0,
       "unit": "所",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：全市在宁普通高等学校53所（不含部队院校）。"
+      "note": "公报原文：全市在宁普通高等学校54所（不含部队院校），在校学生（不含研究生）86.87万人，比上年增加3.44万人"
     },
     "university_students": {
-      "value": 83.43,
+      "value": 86.87,
       "unit": "万人",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：全市在宁普通高等学校53所（不含部队院校），在校学生（不含研究生）83.43万人，比上年增加3.49万人；另有在宁高校及研究生培养机构在学研究生21.99万人。"
+      "note": "公报原文：全市在宁普通高等学校54所（不含部队院校），在校学生（不含研究生）86.87万人，比上年增加3.44万人"
     },
     "grain_output": {
-      "value": 100.29,
+      "value": 100.8,
       "unit": "万吨",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
-      "verified": true
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量100.8万吨，较上年增加0.5万吨，同比增长0.5%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 2187.3,
+      "value": 2390.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：全年全市实现旅游总收入2187.3亿元，按可比口径增长10.6%。"
+      "note": "公报原文：全年全市实现游客总花费2390.2亿元，同比增长9.3%"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -1217,22 +1253,22 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 87.3,
+      "value": 87.5,
       "unit": "%",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：城镇人口836.07万人，占总人口比重（常住人口城镇化率）87.3%。"
+      "note": "公报原文：其中城镇人口843.37万人，占总人口比重（常住人口城镇化率）87.5%，比上年提升0.2个百分点"
     },
     "per_capita_income": {
-      "value": 75180,
+      "value": 78243.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "南京市统计局、国家统计局南京调查队《南京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202604/P020260403596571125416.docx",
       "verified": true,
-      "note": "公报原文：全年全市居民人均可支配收入75180元，比上年增长4.3%。 单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、人民生活和社会保障全年全市居民人均可支配收入78243元，比上年增长4.1%"
     },
     "hospital_beds": {
       "value": 74100,
@@ -1246,72 +1282,78 @@
   },
   "320500": {
     "population": {
-      "value": 1298.7,
+      "value": 1304.77,
       "unit": "万人",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：十一、人口、人民生活和社会保障年末常住人口1304.77万人，比上年末增长0.5%，常住人口城镇化率达82.9%，比上年提高0.2个百分点"
     },
     "gdp": {
-      "value": 26727.0,
+      "value": 27695.1,
       "unit": "亿元",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年实现地区生产总值27695.1亿元，按不变价格计算比上年增长5.4%，其中第一产业增加值208.9亿元，增长4.5%"
     },
     "gdp_per_capita": {
-      "value": 206000,
+      "value": 213000.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
       "verified": true,
-      "note": "公报原文：按常住人口计算，人均地区生产总值20.6万元"
+      "note": "公报原文：按常住人口计算，人均地区生产总值21.3万元，比上年增长5.0%"
     },
     "gdp_primary": {
-      "value": 202.0,
+      "value": 208.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年实现地区生产总值27695.1亿元，按不变价格计算比上年增长5.4%，其中第一产业增加值208.9亿元，增长4.5%"
     },
     "gdp_secondary": {
-      "value": 12516.7,
+      "value": 12844.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值12844.4亿元，增长5.6%"
     },
     "gdp_tertiary": {
-      "value": 14008.3,
+      "value": 14641.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值14641.8亿元，增长5.2%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 160000,
+      "value": 184000.0,
       "unit": "件",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
       "verified": true,
-      "note": "公报原文：年末有效发明专利量16.0万件"
+      "note": "公报原文：年末有效发明专利拥有量18.4万件，比上年增长14.7%"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 26,
+      "value": 27.0,
       "unit": "所",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：年末拥有各级各类学校868所（不含幼儿园），其中普通高等学校27所"
     },
     "university_students": {
       "value": 30.4,
@@ -1323,22 +1365,24 @@
       "note": "公报原文：在校学生191.9万人，其中普通高等学校在校学生30.4万人"
     },
     "grain_output": {
-      "value": 95.7,
+      "value": 96.1,
       "unit": "万吨",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量96.1万吨，比上年增长0.4%，连续六年增产，其中夏粮产量27.8万吨，秋粮产量68.3万吨"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 2041.1,
+      "value": 2227.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：全年共接待国内外游客2亿人次，实现旅游总收入2227.4亿元，比上年分别增长10.4%和9.1%"
     },
     "port_throughput": {
       "value": 59800,
@@ -1353,32 +1397,33 @@
     "railway_km": null,
     "hsr_km": null,
     "road_km": {
-      "value": 11190.6,
+      "value": 11125.6,
       "unit": "公里",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
       "verified": true,
-      "note": "公报原文：年末公路总里程11190.6公里"
+      "note": "公报原文：年末公路总里程11125.6公里，其中高速公路里程637.8公里"
     },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 82.7,
+      "value": 82.9,
       "unit": "%",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+      "verified": true,
+      "note": "公报原文：十一、人口、人民生活和社会保障年末常住人口1304.77万人，比上年末增长0.5%，常住人口城镇化率达82.9%，比上年提高0.2个百分点"
     },
     "per_capita_income": {
-      "value": 77524,
+      "value": 80796.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：全年全体居民人均可支配收入80796元，比上年增长4.2%，其中城镇居民人均可支配收入90125元，增长4.0%"
     },
     "hospital_beds": {
       "value": 92000,
@@ -1392,101 +1437,107 @@
   },
   "610100": {
     "population": {
-      "value": 1316.76,
+      "value": 1323.63,
       "unit": "万人",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "公报原文：—2—图12021—2025年地区生产总值及其增长速度年末常住人口1323.63万人，比上年末增加6.87万人，其中城镇常住人口1072.27万人"
     },
     "gdp": {
-      "value": 13317.78,
+      "value": 13902.67,
       "unit": "亿元",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "[2]地区生产总值、三次产业及相关行业增加值和人均地区生产总值绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合根据陕西省地区生产总值统一核算初步结果，2025年西安市地区生产总值[2]13902.67亿元，按不变价格计算，比上年增长4.7%"
     },
     "gdp_per_capita": {
-      "value": 101485,
+      "value": 105308.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：人均地区生产总值达到101485元，增长3.9%"
+      "note": "公报原文：人均地区生产总值达到105308元，增长4.1%"
     },
     "gdp_primary": {
-      "value": 320.13,
+      "value": 332.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值332.80亿元，增长3.6%"
     },
     "gdp_secondary": {
-      "value": 3873.96,
+      "value": 3970.37,
       "unit": "亿元",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值3970.37亿元，增长4.8%"
     },
     "gdp_tertiary": {
-      "value": 9123.69,
+      "value": 9599.5,
       "unit": "亿元",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9599.50亿元，增长4.6%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 106072,
+      "value": 124675.0,
       "unit": "件",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：年末有效发明专利106072件，比上年末增长15.2%"
+      "note": "公报原文：年末有效发明专利124675件，比上年末增长17.5%"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 63,
+      "value": 63.0,
       "unit": "所",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：年末共有普通高等学校（本专科）63所"
+      "note": "公报原文：年末共有普通高等学校（本专科）63所，在校学生85.44万人，毕业生23.34万人"
     },
     "university_students": {
-      "value": 85.56,
+      "value": 85.44,
       "unit": "万人",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：普通高等学校（本专科）63所，在校学生85.56万人；研究生培养单位42所、在校学生19.71万人单列，未计入"
+      "note": "公报原文：年末共有普通高等学校（本专科）63所，在校学生85.44万人，毕业生23.34万人"
     },
     "grain_output": {
-      "value": 143.3,
+      "value": 141.51,
       "unit": "万吨",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：全年粮食产量143.30万吨"
+      "note": "公报原文：全年粮食产量141.51万吨，持续站稳140万吨台阶"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 3760.78,
+      "value": 4026.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
-      "verified": true
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "verified": true,
+      "note": "公报原文：游客总花费4026.20亿元，增长7.1%"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -1504,119 +1555,125 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 80.43,
+      "value": 81.01,
       "unit": "%",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：城镇人口1059.07万人，城镇化率80.43%"
+      "note": "公报原文：常住人口城镇化率为81.01%，比上年末提高0.58个百分点"
     },
     "per_capita_income": {
-      "value": 45082,
+      "value": 47496.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、居民收入消费和社会保障全年全市居民人均可支配收入47496元，比上年增长5.4%"
     },
     "hospital_beds": {
-      "value": 93600,
+      "value": 90900.0,
       "unit": "张",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "西安市统计局、国家统计局西安调查队《西安市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位9.36万张，增长4.5%，其中医院床位8.69万张"
+      "note": "公报原文：医疗卫生机构床位9.09万张，其中医院8.44万张"
     }
   },
   "120000": {
     "population": {
-      "value": 1364,
+      "value": 1363.0,
       "unit": "万人",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口总量1363万人，其中城镇常住人口1175万人，乡村常住人口188万人，城镇化率为86.21%，比上年末提高0.20个百分点"
     },
     "gdp": {
-      "value": 18024.32,
+      "value": 18539.82,
       "unit": "亿元",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全市地区生产总值18539.82亿元，按不变价格计算，比上年增长4.8%"
     },
     "gdp_per_capita": {
-      "value": 132143,
+      "value": 135972.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：全市人均地区生产总值135972元，比上年增长4.8%"
     },
     "gdp_primary": {
-      "value": 284.28,
+      "value": 293.55,
       "unit": "亿元",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值293.55亿元，比上年增长3.0%"
     },
     "gdp_secondary": {
-      "value": 6214.27,
+      "value": 6154.46,
       "unit": "亿元",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值6154.46亿元，增长3.5%"
     },
     "gdp_tertiary": {
-      "value": 11525.77,
+      "value": 12091.81,
       "unit": "亿元",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值12091.81亿元，增长5.4%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 72900,
+      "value": 83200.0,
       "unit": "件",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：年末有效发明专利7.29万件，增长14.3%"
+      "note": "公报原文：年末有效发明专利8.32万件，增长14.1%，每万人高价值发明专利拥有量达到25件"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 56,
+      "value": 56.0,
       "unit": "所",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：年末全市共有研究生培养机构25所，普通高校56所"
+      "note": "公报原文：年末全市共有研究生培养机构25所，普通高校56所，中等职业教育学校56所，普通中学605所，小学838所"
     },
     "university_students": {
-      "value": 60.54,
+      "value": 60.83,
       "unit": "万人",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：普通高校招生17.50万人，在校生60.54万人，毕业生16.01万人；另有研究生在校生10.32万人未合并"
+      "note": "公报原文：普通高校招生17.52万人，在校生60.83万人，毕业生16.62万人"
     },
     "grain_output": {
-      "value": 270.6,
+      "value": 279.22,
       "unit": "万吨",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：粮食总产量首次突破270万吨，达到270.6万吨，增长5.8%"
+      "note": "公报原文：粮食总产量达279.22万吨，增长3.2%，实现“二十二连丰”，其中小麦产量82.85万吨，增长3.6%"
     },
     "electricity": null,
     "mineral_output": null,
@@ -1630,120 +1687,150 @@
       "note": "公报未给出旅游总收入合计，仅披露全年全市共接待国内游客2.61亿人次，国内旅游收入2930.98亿元，分别比上年增长10.9%和32.3%。此处取国内旅游收入"
     },
     "port_throughput": {
-      "value": 57900,
+      "value": 59500.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：港口货物吞吐量5.79亿吨，增长3.7%（指天津港）"
+      "note": "公报原文：，新开通直达美西、黑海、印度集装箱航线，集装箱航线增至150条，集装箱吞吐量2403.29万标准箱，比上年增长3.2%，港口货物吞吐量5.95亿吨，增长2.7%"
     },
     "airport_passengers": null,
     "railway_km": null,
     "hsr_km": null,
     "road_km": null,
-    "forest_cover": null,
+    "forest_cover": {
+      "value": 28.5,
+      "unit": "%",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：持续开展绿色生态屏障建设，植树造林340亩，一级管控区内森林覆盖率达到28.5%，蓝绿空间占比达到66.4%"
+    },
     "water_resources": null,
     "urbanization_rate": {
-      "value": 86.01,
+      "value": 86.21,
       "unit": "%",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
-      "verified": true
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口总量1363万人，其中城镇常住人口1175万人，乡村常住人口188万人，城镇化率为86.21%，比上年末提高0.20个百分点"
     },
     "per_capita_income": {
-      "value": 53581,
+      "value": 55918.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：全年全市居民人均可支配收入55918元，比上年增长4.4%"
     },
     "hospital_beds": {
-      "value": 73200,
+      "value": 74900.0,
       "unit": "张",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：卫生机构床位7.32万张，比上年增长1.0%，其中医院床位6.72万张，增长0.8%"
+      "note": "公报原文：卫生机构床位7.49万张，其中医院床位6.92万张"
     }
   },
   "410100": {
     "population": {
-      "value": 1308.6,
+      "value": 1313.8,
       "unit": "万人",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：图12021-2025年郑州市三次产业增加值占地区生产总值比重（%）年末全市常住人口1313.8万人，其中城镇常住人口1071.04万人，乡村常住人口242.76万人"
     },
     "gdp": {
-      "value": 14532.1,
+      "value": 15244.6,
       "unit": "亿元",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年全市地区生产总值15244.6亿元，按不变价格计算，比上年增长5.4%"
     },
-    "gdp_per_capita": null,
+    "gdp_per_capita": {
+      "value": 116264.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：全年人均生产总值116264元，增长4.8%"
+    },
     "gdp_primary": {
-      "value": 191.1,
+      "value": 189.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值189.9亿元，增长3.7%"
     },
     "gdp_secondary": {
-      "value": 5483.1,
+      "value": 5576.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值5576.8亿元，增长5.4%"
     },
     "gdp_tertiary": {
-      "value": 8857.8,
+      "value": 9477.8,
       "unit": "亿元",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9477.8亿元，增长5.4%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 42500,
+      "value": 46900.0,
       "unit": "件",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "公报原文：截至年末，有效发明专利4.25万件"
+      "note": "公报原文：截至年末，有效发明专利4.69万件"
     },
     "rnd_spend": null,
     "universities": null,
     "university_students": {
-      "value": 143.22,
+      "value": 144.89,
       "unit": "万人",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "公报原文：普通本专科教育招生45.55万人，在校生143.22万人，毕业生40.71万人"
+      "note": "公报原文：普通本专科教育招生44.52万人，在校生144.89万人，毕业生41.74万人"
     },
     "grain_output": {
-      "value": 151.8,
+      "value": 151.11,
       "unit": "万吨",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "公报原文：全年粮食总产量151.8万吨，比上年增长7.1%"
+      "note": "公报原文：全年全市粮食总产量151.11万吨，比上年下降0.47%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 445.3,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：全年规模以上工业发电量445.3亿千瓦时，比上年增长1.9%"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2039.8,
@@ -1769,128 +1856,129 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 81,
+      "value": 81.52,
       "unit": "%",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率为81.52%，比上年末提高0.52个百分点"
     },
     "per_capita_income": {
-      "value": 45994.2,
+      "value": 48021.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、人民生活和社会保障全年全市居民人均可支配收入48021元，比上年增长4.4%"
     },
     "hospital_beds": {
-      "value": 118900,
+      "value": 118900.0,
       "unit": "张",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+      "year": 2025,
+      "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位11.89万张，其中医院10.27万张，乡镇卫生院0.68万张"
+      "note": "公报原文：医疗卫生机构床位11.89万张，其中医院10.24万张，乡镇卫生院0.65万张"
     }
   },
   "370200": {
     "population": {
-      "value": 1044.25,
+      "value": 1051.55,
       "unit": "万人",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：年末全市常住人口1044.25万人，比上年增加7.10万人。其中城镇常住人口823.58万人。公报正文附件为官方DOCX（http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/P020250408365239468569.docx）。"
+      "note": "公报原文：图1：2021-2025年地区生产总值及增速年末全市常住人口1051.55万人，比上年增加7.30万人，其中城镇常住人口839.03万人"
     },
     "gdp": {
-      "value": 16719.46,
+      "value": 17560.67,
       "unit": "亿元",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：初步核算，全年实现地区生产总值16719.46亿元，按可比价格计算，比上年增长5.7%。"
+      "note": "[2]地区生产总值、三次产业及相关行业增加值按现价计算，增长速度按不变价格计算 公报原文：一、综合初步核算，全年实现地区生产总值[2]17560.67亿元，比上年增长5.4%"
     },
     "gdp_per_capita": null,
     "gdp_primary": {
-      "value": 500.82,
+      "value": 516.21,
       "unit": "亿元",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "第一产业增加值500.82亿元，增长4.0%。"
+      "note": "公报原文：其中，第一产业增加值516.21亿元，比上年增长4.0%"
     },
     "gdp_secondary": {
-      "value": 5723.1,
+      "value": 5873.83,
       "unit": "亿元",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "第二产业增加值5723.10亿元，增长7.1%。"
+      "note": "公报原文：第二产业增加值5873.83亿元，增长4.9%"
     },
     "gdp_tertiary": {
-      "value": 10495.54,
+      "value": 11170.63,
       "unit": "亿元",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "第三产业增加值10495.54亿元，增长5.0%（取一、综合三次产业口径）。"
+      "note": "公报原文：第三产业增加值11170.63亿元，增长5.6%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 84359,
+      "value": 95606.0,
       "unit": "件",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：有效发明专利拥有量84359件，比上年增加10683件。"
+      "note": "公报原文：年末有效发明专利拥有量95606件，比上年末增加11247件"
     },
     "rnd_spend": null,
     "universities": {
-      "value": 27,
+      "value": 28.0,
       "unit": "所",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：年末全市共有各类高校（含民办高校）30所，其中普通高校27所（取普通高校口径）。"
+      "note": "公报原文：年末全市共有各类高校（含民办高校）30所，其中普通高校28所"
     },
     "university_students": {
-      "value": 43.85,
+      "value": 44.92,
       "unit": "万人",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：普通本专科招生13.47万人，在校生43.85万人，毕业生11.17万人（另有在校研究生7.78万人，公报未给合计数）。"
+      "note": "公报原文：普通本专科招生13.71万人，在校生44.92万人，毕业生12.04万人"
     },
     "grain_output": {
       "value": 321.4,
       "unit": "万吨",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：全年粮食产量321.4万吨，比上年增长0.9%。"
+      "note": "公报原文：全年粮食产量321.4万吨，比上年增长0.01%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 71000,
+      "value": 74000.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "公报原文：全年港口货物吞吐量7.1亿吨，增长4.2%，换算为71000万吨；其中外贸吞吐量5.0亿吨、集装箱吞吐量3087.4万标准箱（后者为另一指标）。"
+      "note": "公报原文：港口货物吞吐量7.4亿吨，比上年增长4.1%，其中外贸吞吐量5.3亿吨，增长6.3%"
     },
     "airport_passengers": {
       "value": 2618.1,
@@ -1907,31 +1995,31 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 78.87,
+      "value": 79.79,
       "unit": "%",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：常住人口城镇化率为78.87%，比上年末提高0.57个百分点。"
+      "note": "公报原文：常住人口城镇化率为79.79%，比上年末提高0.92个百分点"
     },
     "per_capita_income": {
-      "value": 59922,
+      "value": 62738.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：全年全市居民人均可支配收入59922元，比上年增长5.2%。 单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、人民生活和社会保障全年全市居民人均可支配收入62738元，比上年增长4.7%"
     },
     "hospital_beds": {
-      "value": 69300,
+      "value": 67700.0,
       "unit": "张",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "青岛市统计局、国家统计局青岛调查队《2025年青岛市国民经济和社会发展统计公报》",
+      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
-      "note": "原文：全市拥有医疗床位6.93万张，其中医院6.03万张、卫生院0.64万张，换算为69300张（不含养老机构备案床位4.3万张）。"
+      "note": "公报原文：全市拥有医疗床位6.77万张"
     }
   },
   "330200": {
@@ -2238,64 +2326,71 @@
   },
   "430100": {
     "population": {
-      "value": 1061.65,
+      "value": 1072.14,
       "unit": "万人",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：十二、人民生活和社会保障年末全市常住总人口1072.14万人，比上年末增长1.0%"
     },
     "gdp": {
-      "value": 15268.78,
+      "value": 15737.82,
       "unit": "亿元",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年地区生产总值15737.82亿元，比上年增长4.0%"
     },
     "gdp_per_capita": null,
     "gdp_primary": {
-      "value": 485.03,
+      "value": 491.75,
       "unit": "亿元",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值491.75亿元，比上年增长4.4%"
     },
     "gdp_secondary": {
-      "value": 5457.05,
+      "value": 5504.83,
       "unit": "亿元",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值5504.83亿元，增长3.1%"
     },
     "gdp_tertiary": {
-      "value": 9326.7,
+      "value": 9741.24,
       "unit": "亿元",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9741.24亿元，增长4.5%"
     },
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
     "universities": {
-      "value": 56,
+      "value": 58.0,
       "unit": "所",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：九、教育和科学技术年末全市有普通高校58所，普通高中133所，初中学校295所，普通小学797所"
     },
     "university_students": {
-      "value": 83.16,
+      "value": 84.79,
       "unit": "万人",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：在学研究生9.93万人，普通高校在校学生84.79万人，普通高中在校学生21.98万人，普通初中在校学生40.22万人，普通小学在校学生89.79万人，幼儿园在园幼儿29.0"
     },
     "grain_output": {
       "value": 213.49,
@@ -2309,13 +2404,13 @@
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": {
-      "value": 2423.41,
+      "value": 2580.47,
       "unit": "亿元",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
       "verified": true,
-      "note": "公报原文为旅游总花费2423.41亿元（对应接待国内外旅游者21501.85万人次），未使用旅游总收入字样。"
+      "note": "公报原文：旅游总花费2580.47亿元，增长6.8%"
     },
     "port_throughput": null,
     "airport_passengers": null,
@@ -2325,22 +2420,23 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 83.99,
+      "value": 84.51,
       "unit": "%",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
-      "verified": true
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
+      "verified": true,
+      "note": "公报原文：城镇化率为84.51%，比上年末提高0.52个百分点"
     },
     "per_capita_income": null,
     "hospital_beds": {
-      "value": 89900,
+      "value": 86400.0,
       "unit": "张",
-      "year": 2024,
-      "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
+      "year": 2025,
+      "source": "长沙市统计局、国家统计局长沙调查队《长沙市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
       "verified": true,
-      "note": "公报原文：卫生机构床位8.99万张。"
+      "note": "公报原文：卫生机构拥有床位8.64万张，其中医院7.01万张，乡镇卫生院0.85万张"
     }
   },
   "340100": {
@@ -2485,56 +2581,61 @@
   },
   "370100": {
     "population": {
-      "value": 951.5,
+      "value": 961.6,
       "unit": "万人",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：年末常住人口961.6万人，比上年增加10.1万人，增长1.1%，其中，城镇常住人口743.5万人，占总人口比重（常住人口城镇化率）77.3%，比"
     },
     "gdp": {
-      "value": 13527.6,
+      "value": 14210.0,
       "unit": "亿元",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "[2]全市地区生产总值、各产业增加值绝对数按现价计算，增长速度按不变价格计算，当年数据为初步核算数 公报原文：初步核算，全年实现地区生产总值[2]]14210亿元，比上年增长[3]5.4%"
     },
     "gdp_per_capita": null,
     "gdp_primary": {
-      "value": 440.0,
+      "value": 442.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值442.2亿元，增长3.6%"
     },
     "gdp_secondary": {
-      "value": 4519.2,
+      "value": 4605.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值4605.2亿元，增长4.4%"
     },
     "gdp_tertiary": {
-      "value": 8568.4,
+      "value": 9162.6,
       "unit": "亿元",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值9162.6亿元，增长6.0%"
     },
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": {
-      "value": 374.9,
+      "value": 405.2,
       "unit": "亿元",
-      "year": 2023,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2024,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报原文：全年研究与试验发展（R&D）经费投入374.9亿元，比上年增长8.1%；公报注释[9]明确 R&D 经费投入相关指标错年使用 2023 年数据，故 year 记为 2023。"
+      "note": "[10]研究与试验发展（R&D）经费投入相关指标错年使用2024年数据 公报原文：全年研究与试验发展（R&D）经费支出[[10]]405.2亿元，比上年增长8.1%，占GDP比重达到3.00%，比上年提高0.12个百分点"
     },
     "universities": {
       "value": 52,
@@ -2555,21 +2656,22 @@
       "note": "公报表9 驻济高等学校在校生 74.7 万人。"
     },
     "grain_output": {
-      "value": 305.7,
+      "value": 305.8,
       "unit": "万吨",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量305.8万吨，比上年增加0.1万吨"
     },
     "electricity": {
-      "value": 321.1,
+      "value": 303.1,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报表11《2024年规模以上企业能源生产情况》：发电量（亿千瓦时）321.1（同比-1.3%），其中火力289.7、垃圾焚烧12.6、生物质6.6、风力23.5、太阳能8.2。"
+      "note": "公报表格：发电量（亿千瓦时） | 303.1 | -6.9"
     },
     "mineral_output": {
       "value": 29.5,
@@ -2581,13 +2683,13 @@
       "note": "矿种：原煤。公报表11：原煤（万吨）29.5（同比-50.0%），为规模以上企业口径。"
     },
     "tourism_revenue": {
-      "value": 1263.8,
+      "value": 1399.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报原文：全年接待国内游客12098.9万人次，比上年增长13.8%；实现国内旅游收入1263.8亿元，增长11.6%。"
+      "note": "公报原文：全年接待国内游客1.3亿人次，实现国内旅游收入1399.9亿元，分别比上年增长10.4%、10.8%"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -2602,107 +2704,108 @@
     "railway_km": null,
     "hsr_km": null,
     "road_km": {
-      "value": 18425.4,
+      "value": 18401.8,
       "unit": "公里",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报原文：全市年末公路通车里程18425.4公里，其中高速公路里程890.0公里。"
+      "note": "公报原文：全市年末公路通车里程18401.8公里，其中，高速公路里程915.2公里，比上年增长2.7%"
     },
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 76.2,
+      "value": 77.3,
       "unit": "%",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
-      "verified": true
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "verified": true,
+      "note": "公报原文：年末常住人口961.6万人，比上年增加10.1万人，增长1.1%，其中，城镇常住人口743.5万人，占总人口比重（常住人口城镇化率）77.3%，比上年提高1.1个百分点"
     },
     "per_capita_income": {
-      "value": 54390,
+      "value": 56961.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：全市居民人均可支配收入56961元，比上年增长4.7%"
     },
     "hospital_beds": {
-      "value": 89000,
+      "value": 92000.0,
       "unit": "张",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位8.9万张，其中医院7.6万张，镇卫生院0.4万张。"
+      "note": "公报原文：医疗卫生机构床位9.2万张，其中，医院7.9万张，镇卫生院0.4万张"
     }
   },
   "530100": {
     "population": {
-      "value": 868.7,
+      "value": 874.4,
       "unit": "万人",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网统计公报栏目（https://tjj.km.gov.cn/zfxxgkpt/fdzdgknr/jjhshfztjxx/）列有《昆明市2024年国民经济和社会发展统计公报》，但文章详情页 URL 未被搜索引擎索引；本条取自该公报全文镜像，并与公报 PDF 全文核对一致。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：年末全市常住人口874.4万人[3]，其中城镇常住人口734.7万人，乡村常住人口139.7万人"
     },
     "gdp": {
-      "value": 8275.22,
+      "value": 8637.45,
       "unit": "亿元",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：一、综合根据地区生产总值统一核算初步结果，2025年昆明地区生产总值8637.45亿元，比上年增长4.2%"
     },
     "gdp_per_capita": {
-      "value": 95060,
+      "value": 98855.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "公报原文：人均地区生产总值95060元，增长3.5%。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：全市人均地区生产总值98855元，增长3.8%"
     },
     "gdp_primary": {
-      "value": 339.7,
+      "value": 355.75,
       "unit": "亿元",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：其中，第一产业增加值355.75亿元，增长2.9%"
     },
     "gdp_secondary": {
-      "value": 2441.19,
+      "value": 2478.21,
       "unit": "亿元",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：第二产业增加值2478.21亿元，增长2.3%"
     },
     "gdp_tertiary": {
-      "value": 5494.33,
+      "value": 5803.49,
       "unit": "亿元",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：第三产业增加值5803.49亿元，增长5.0%"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 25495,
+      "value": 28987.0,
       "unit": "件",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "公报原文：获专利授权20492件，有效发明专利拥有量25495件。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：获专利授权15284件，有效发明专利拥有量28987件"
     },
     "rnd_spend": null,
     "universities": {
@@ -2724,22 +2827,22 @@
       "note": "公报原文：年末全市共有普通高等院校52所，在校生78.49万人，专任教师3.45万人。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
     },
     "grain_output": {
-      "value": 110.19,
+      "value": 111.62,
       "unit": "万吨",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：全年粮食产量111.62万吨，比上年增加1.43万吨"
     },
     "electricity": {
-      "value": 456.08,
+      "value": 461.13,
       "unit": "亿千瓦时",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "公报原文：规模以上工业发电量456.08亿千瓦时，比上年增长8.1%（水电286.80、火电103.26、风电50.96、光伏15.06），为规模以上工业口径。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：规模以上工业发电量461.13亿千瓦时，比上年增长1.2%"
     },
     "mineral_output": {
       "value": 2597.71,
@@ -2759,22 +2862,22 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 83.54,
+      "value": 84.02,
       "unit": "%",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：年末全市城镇化率84.02%，比上年末提高0.48个百分点"
     },
     "per_capita_income": {
-      "value": 47301,
+      "value": 48754.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "昆明市统计局《昆明市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
+      "year": 2025,
+      "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "公报原文：全年居民人均可支配收入47301元，比上年增长3.9%（城镇57444元/农村23577元）。网页版因脚注标记粘连显示异常，已用公报 PDF 版核实。 昆明市统计局官网《昆明市2024年国民经济和社会发展统计公报》正文PDF附件（公报页：https://tjj.km.gov.cn/c/2025-07-18/5001531.shtml）。全部数值取自该官方PDF原文并逐项核对。 单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "[15]居民人均可支配收入指通过住户收支与生活状况调查取得的，调查户在调查期内获得的、可用于最终消费支出和储蓄的总和，即调查户可以用来自由支配的收入，除以家庭常住人口得到的人均收入 公报原文：十一、人民生活和社会保障全年居民人均可支配收入[15]48754元，比上年增长3.1%"
     },
     "hospital_beds": {
       "value": 69900,
@@ -2788,73 +2891,81 @@
   },
   "230100": {
     "population": {
-      "value": 985.8,
+      "value": 988.7,
       "unit": "万人",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2025年哈尔滨市国民经济和社会发展统计公报》",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
       "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "口径说明：常住人口。 《2024年哈尔滨市国民经济和社会发展统计公报》只公布户籍人口933.0万人，未公布常住人口，因此2024年常住人口取自下一年度公报的官方表述：'年末全市常住人口988.7万人，比上年末增加2.9万人'，即2024年末常住人口=988.7-2.9=985.8万人（分城乡城镇人口708.1万人、乡村人口277.7万人，与之和一致）。公报页：https://www.harbin.gov.cn/haerbin/c104569/202606/c01_1129059.shtml （发布日期2026-06-03）。"
+      "note": "公报原文：—2—年末全市常住人口988.7万人，比上年末增加2.9万人"
     },
     "gdp": {
-      "value": 6016.3,
+      "value": 6188.5,
       "unit": "亿元",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "公报落款为哈尔滨市统计局、国家统计局哈尔滨调查队（2025年6月11日）；未找到可直接抓取的 harbin.gov.cn 稳定详情页 URL，本条取自该公报全文镜像。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：一、综合初步核算，全年实现地区生产总值[2]6188.5亿元，按不变价格计算，比上年增长4.6%"
     },
     "gdp_per_capita": null,
     "gdp_primary": {
-      "value": 543.9,
+      "value": 567.1,
       "unit": "亿元",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：其中，第一产业增加值567.1亿元，增长3.6%"
     },
     "gdp_secondary": {
-      "value": 1423.9,
+      "value": 1420.3,
       "unit": "亿元",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：第二产业增加值1420.3亿元，增长4.0%"
     },
     "gdp_tertiary": {
-      "value": 4048.5,
+      "value": 4201.2,
       "unit": "亿元",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：第三产业增加值4201.2亿元，增长4.9%"
     },
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
     "universities": {
-      "value": 49,
+      "value": 50.0,
       "unit": "所",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "公报原文：共有普通高校49所（另有成人高校11所，未计入）。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：全市共有普通高校50所，在校学生81.5万人"
     },
     "university_students": {
       "value": 81.5,
       "unit": "万人",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "公报原文：共有普通高校49所，在校生81.5万人。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：全市共有普通高校50所，在校学生81.5万人"
     },
-    "grain_output": null,
+    "grain_output": {
+      "value": 1288.8,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
+      "verified": true,
+      "note": "公报原文：全年粮食产量1288.8万吨，比上年增长3.0%"
+    },
     "electricity": {
       "value": 260.8,
       "unit": "亿千瓦时",
@@ -2874,13 +2985,13 @@
       "note": "矿种：原煤。公报原文：规模以上企业原煤产量125.9万吨，增长52.9%。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
     },
     "tourism_revenue": {
-      "value": 2314.2,
+      "value": 2818.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "公报原文：实现旅游总花费2314.2亿元，增长36.7%（其中国内旅游花费2229.8亿元）。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：全年实现游客花费2818.4亿元，比上年增长21.8%"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -2897,16 +3008,32 @@
     "road_km": null,
     "forest_cover": null,
     "water_resources": null,
-    "urbanization_rate": null,
-    "per_capita_income": null,
-    "hospital_beds": {
-      "value": 94000,
-      "unit": "张",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+    "urbanization_rate": {
+      "value": 72.15,
+      "unit": "%",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
-      "note": "公报原文：卫生机构床位9.40万张，其中医院8.37万张。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "公报原文：城镇化率72.15%，比上年末提高0.32个百分点"
+    },
+    "per_capita_income": {
+      "value": 39817.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
+      "verified": true,
+      "note": "公报原文：2.93.7健康保险26.7-8.4意外伤害保险1.321.7—12—九、居民收入消费和社会保障据抽样调查测算，全年全体居民人均可支配收入39817元，比上年增长5.2%"
+    },
+    "hospital_beds": {
+      "value": 83200.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
+      "verified": true,
+      "note": "公报原文：卫生机构床位8.32万张，其中医院7.33万张"
     }
   }
 }

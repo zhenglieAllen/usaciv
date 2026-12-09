@@ -355,10 +355,12 @@ RULES: tuple[Rule, ...] = (
 
     # 发电量：「全社会发电量」与「规模以上工业发电量」是两个口径，
     # 哪个先写就是哪个（prefer_first）。「全社会用电量」不是发电量，
-    # 「新能源和清洁能源发电量」是这个省的一部分。
+    # 「新能源和清洁能源发电量」是这个省的一部分——「垃圾焚烧发电量」也是
+    # （济南 2025 年的公报里就只写了这一项：12.7 亿千瓦时）。
     Rule("electricity", r"发电量",
          units=("亿千瓦时", "亿千瓦小时", "万千瓦时"), window=12, year_guard=True, prefer_first=True,
-         forbid=("用电",), forbid_re=r"新能源|清洁能源|可再生|非化石|火电|火力|水电|水力|风电|风力|光伏|太阳能|核电",
+         forbid=("用电",),
+         forbid_re=r"新能源|清洁能源|可再生|非化石|火电|火力|水电|水力|风电|风力|光伏|太阳能|核电|垃圾焚烧|焚烧|余热|余压|生物质|燃气|煤气|煤电",
          table_labels=(r"^发电量",), table_value=(r"产量", r"绝对数", r"绝对值")),
 
     # 旅游收入：各省的叫法有六种——旅游总收入、旅游总花费、游客旅游总
@@ -435,11 +437,13 @@ RULES: tuple[Rule, ...] = (
          units=("万人次", "万人", "亿人次"), window=12, year_guard=True, prefer_first=True,
          require_re=r"机场|空港|民航|民用航空|航空|起降航班|航班起降|进出港",
          scopes=("province",),
-         # 公报的表里有的省只给「民航」这一行的旅客数（福建、四川）：
-         # 那是「各种运输方式完成旅客运输量」表里的民航客运量，与机场旅客
-         # 吞吐量是同一个口径（货运那一行单位是万吨，换算不过去，自会落选）。
-         table_labels=(r"^民航$", r"^航空旅客吞吐量$", r"^机场旅客吞吐量$"),
-         table_value=(r"绝对数", r"绝对值", r"运输量", r"本年")),
+         # 表里只有写着「吞吐量」的行才收。「各种运输方式完成旅客运输量」表的
+         # 「民航」那一行是**民航客运量**，不是机场旅客吞吐量——辽宁 2024 年
+         # 公报写「民航客运量1771万人次」，而全省各机场的旅客吞吐量是
+         # 4544.68 万人次；宁夏写「航空旅客运输总量438.2万人」，实际是
+         # 1031.77 万人次。两种口径混在一张图上，排名就是假的。
+         table_labels=(r"^航空旅客吞吐量$", r"^机场旅客吞吐量$"),
+         table_value=(r"绝对数", r"绝对值", r"本年")),
 )
 
 #: 公报里的单位 → 规范单位（与 core/stats.py 的 UNIT_SCALE 同一套口径）。
@@ -538,16 +542,19 @@ def plan() -> list[dict]:
 
     Which bulletin a province's figures come from is decided by
     `pipeline/config/bulletins.json` — the province's **current** bulletin,
-    the one this year's refresh reads. The metric records in
-    `pipeline/config/provinces.json` keep their own citation (which year,
-    which document): a figure the new bulletin does not mention keeps the old
-    bulletin and the old year, and says so.
+    the one this year's refresh reads. A city's comes from
+    `pipeline/config/city_bulletins.json`, which says the same thing for the
+    21 cities. The metric records in `pipeline/config/provinces.json` (and
+    `cities.json`) keep their own citation (which year, which document): a
+    figure the new bulletin does not mention keeps the old bulletin and the
+    old year, and says so.
     """
     provinces = load_config("provinces")
     cities = load_config("cities")
     if isinstance(cities.get("cities"), dict):
         cities = cities["cities"]
     bulletins = load_config("bulletins")
+    city_bulletins = load_config("city_bulletins")
     out: list[dict] = []
     by_url: dict[str, str] = {}
     for scope, rows in (("province", provinces), ("city", cities)):
@@ -555,10 +562,9 @@ def plan() -> list[dict]:
             if not isinstance(row, dict):
                 continue
             bulletin = None
-            if scope == "province":
-                pinned = bulletins.get(code)
-                if isinstance(pinned, dict) and pinned.get("url"):
-                    bulletin = pinned
+            pinned = bulletins.get(code) if scope == "province" else city_bulletins.get(code)
+            if isinstance(pinned, dict) and pinned.get("url"):
+                bulletin = pinned
             if bulletin is None:
                 bulletin = _dominant(row)
             if not bulletin:

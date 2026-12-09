@@ -37,6 +37,7 @@ from collections import Counter
 
 from ..core.geo import MapProjection
 from ..core.hexgrid import HexGrid
+from ..core.airports import province_map
 from ..core.stats import load_config
 from ..core.store import load_interim, write_web
 
@@ -204,6 +205,9 @@ def build() -> None:
     caac = load_interim("caac_airports")
     wd = load_interim("wikidata_poi")
     cfg = load_config("poi")
+    # 直辖市自己就是一个地级行政区（北京的机场归北京，不归它旁边的廊坊）。
+    roster = load_config("city_roster").get("cities", [])
+    municipalities = {c["code"] for c in roster if c.get("level") == "municipality"}
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])
@@ -332,6 +336,7 @@ def build() -> None:
     # --- airports ----------------------------------------------------------------------------------
 
     airport_idx = _airport_index(wd.get("airports", []))
+    airport_prov = province_map()
     airports: list[dict] = []
     for name, rec in caac.get("records", {}).items():
         city = rec.get("city") or ""
@@ -344,6 +349,33 @@ def build() -> None:
             lonlat = city_centre(city)
             location = "city_centroid" if lonlat else None
         pos = place_at(lonlat)
+        # 归属以 `config/airport_provinces.json` 为准：六边形的格子太粗，
+        # 边界上的机场会归错（北京大兴落在河北的格子里、铜仁凤凰落在湖南的
+        # 格子里），落不下格子的机场更会整个消失。格子只管位置，不管归属。
+        prov_code = airport_prov.get(name)
+        region = region_by_code.get(prov_code) if prov_code else None
+        state = (region or {}).get("abbr") or (region or {}).get("short")
+        province = (region or {}).get("name") or pos["province"]
+        prefecture = pos["prefecture"]
+        if prov_code:
+            # 格子判的市常常是隔壁的市（铜仁凤凰落在湖南凤凰县的格子里），
+            # 所以先按机场所在的城市查行政区，查不到再退回格子。
+            found = None
+            for key in (city, _norm_place(city)):
+                for r, _centre in places.get(key, []):
+                    if r.get("level") == "prefecture":
+                        found = r.get("code")
+                        break
+                if found:
+                    break
+            if found:
+                prefecture = found
+            elif prov_code and str(pos["prefecture"] or "").startswith(str(prov_code)[:2]):
+                # 格子判的市本来就在这个省里（行政区划代码的前两位就是省）。
+                prefecture = pos["prefecture"]
+            elif prov_code in municipalities:
+                # 直辖市（北京、上海、天津、重庆）自己就是一个地级行政区。
+                prefecture = prov_code
         passengers = (rec.get("passengers") or {}).get("value")
         airports.append(
             {
@@ -357,9 +389,9 @@ def build() -> None:
                 "cell": pos["cell"],
                 "x": pos["x"],
                 "y": pos["y"],
-                "state": pos["state"],
-                "province": pos["province"],
-                "prefecture": pos["prefecture"],
+                "state": state or pos["state"],
+                "province": province,
+                "prefecture": prefecture,
                 "county": pos["county"],
                 "county_name": pos.get("county_name"),
                 "location": location,

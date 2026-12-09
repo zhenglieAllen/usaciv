@@ -24,10 +24,11 @@ from ..core.stats import (
     load_config,
     merge_bulletins,
     merge_missing,
+    merge_newer,
 )
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
+REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins", "caac_airports"]
 PRODUCES = ["provinces.json", "states.json"]
 
 MIN_LABEL_KM, MAX_LABEL_KM = 14.0, 110.0  # suggested font height range, map km
@@ -170,6 +171,17 @@ def build() -> None:
         # 合并口径统一走 merge_bulletins：新年份顶掉旧年份，但公路/铁路里程
         # 一律用年鉴的分省口径，不采公报里的数。
         merge_bulletins(row, bulletins.get(code, {}))
+
+    # 机场旅客吞吐量：中国民用航空局《全国民用运输机场吞吐量排名》里逐个机场
+    # 的旅客吞吐量，按省加总。各省公报这一项的口径不统一（有的只给「民航
+    # 客运量」，那是另一个口径），所以这一项统一用民航局的口径。合并用
+    # merge_newer：config 里那个数是人工核对过的、与民航局口径一致的公报值，
+    # 同年不动；等民航局出了新一年的表，新数顶上来。
+    airport_totals = load_interim("caac_airports").get("province_totals", {})
+    for code in world["provinces"]:
+        rec = airport_totals.get(code)
+        if rec:
+            merge_newer(stat.setdefault(code, {}), {"airport_passengers": rec})
 
     provinces = []
     for i, code in enumerate(world["provinces"]):

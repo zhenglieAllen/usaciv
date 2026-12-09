@@ -307,7 +307,7 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
   **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **35 pass / 8 warn / 0 fail**；
-- `tests/`：**537 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+- `tests/`：**545 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
   **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，

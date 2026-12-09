@@ -24,10 +24,10 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from ..core.stats import canonical, load_config, merge_bulletins
+from ..core.stats import canonical, load_config, merge_bulletins, merge_newer
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "province_bulletins"]
+REQUIRES = ["_world", "province_bulletins", "caac_airports"]
 PRODUCES = ["lenses.json"]
 
 DOMAIN_NOTE = " 颜色覆盖有值格子的第 2–98 百分位，超出区间的按端点颜色绘制。"
@@ -98,6 +98,14 @@ def build() -> None:
         extra = bulletins.get(code)
         if extra:
             merge_bulletins(row, extra)
+
+    # 机场旅客吞吐量：民航局排名表里逐个机场的数按省加总（口径全国一个样）。
+    # 合并口径与 build/provinces.py 一样是 merge_newer。
+    airport_totals = load_interim("caac_airports").get("province_totals", {})
+    for code, row in prov_stats.items():
+        rec = airport_totals.get(code)
+        if rec:
+            merge_newer(row, {"airport_passengers": rec})
 
     owner = world["owner"]
     provinces = world["provinces"]

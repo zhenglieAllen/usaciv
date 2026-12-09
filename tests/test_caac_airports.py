@@ -17,7 +17,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from pipeline.core.airports import province_map, province_totals
 from pipeline.core.paths import RAW
+from pipeline.core.stats import load_config
 from pipeline.sources.caac_airports import (
     RANK_URL,
     YEAR,
@@ -271,6 +273,67 @@ class TestTheRealTables(unittest.TestCase):
         for a in self.airports:
             self.assertTrue(a["city"], f"{a['name']} 没有城市名")
             self.assertTrue(a["airport"], f"{a['name']} 没有机场名")
+
+
+@unittest.skipUnless(RANK_PATH.exists(), "还没有下载民航局的机场附表")
+class TestTheProvinceTotals(unittest.TestCase):
+    """各省的机场旅客吞吐量：民航局按省加总，要与各省公报公布的数一致。
+
+    这是这一项最硬的一道核对。13 个省在 2025 年统计公报里公布了机场旅客
+    吞吐量，把民航局表里这些省的机场加起来，要与公报一致到小数点后一位
+    以内（河北 1437.68 对 1437.7、贵州 2771.49 对 2771.49……）。对不上，
+    要么是归省表错了，要么两个口径根本不是一回事——两种都得查清。
+
+    归省表见 `pipeline/config/airport_provinces.json`：它替掉了六边形的格子
+    （格子太粗，北京大兴落在河北的格子里；落不下格子的机场会整个消失）。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.airports, cls.total = parse_rank(str(RANK_PATH))
+        cls.totals, cls.unassigned = province_totals(
+            cls.airports,
+            year=YEAR,
+            source="中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+        )
+
+    def test_every_airport_belongs_to_a_province(self):
+        self.assertEqual(self.unassigned, [], "有机场没归省：它们在省合计里就凭空消失了")
+
+    def test_the_provinces_sum_to_the_national_total(self):
+        total = sum(rec["value"] for rec in self.totals.values())
+        self.assertAlmostEqual(total, self.total["pax"] / 1e4, places=1)
+
+    def test_the_totals_match_the_figures_the_bulletins_give(self):
+        """13 个省在公报里公布了这一项——两处要对得上。"""
+        config = load_config("provinces")
+        checked = 0
+        for code, row in config.items():
+            rec = row.get("airport_passengers")
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            if "统计公报" not in (rec.get("source") or ""):
+                continue  # 这一项取自民航局，不是公报
+            mine = self.totals.get(code)
+            self.assertIsNotNone(mine, f"{code} 的机场数在民航局表里找不到对应的省")
+            self.assertAlmostEqual(
+                mine["value"], rec["value"], delta=rec["value"] * 0.005,
+                msg=f"{code}：民航局按省合计 {mine['value']} 与公报 {rec['value']} 对不上",
+            )
+            checked += 1
+        self.assertGreaterEqual(checked, 10, "能对上的省太少了，说明口径没对上")
+
+    def test_the_airports_on_a_border_are_not_left_to_the_hex_grid(self):
+        """两个格子判错的地方：归省表要改回来。"""
+        self.assertEqual(province_map().get("北京/大兴"), "110000")
+        self.assertEqual(province_map().get("铜仁/凤凰"), "520000")
+
+    def test_the_note_lists_the_airports_it_summed(self):
+        rec = self.totals["130000"]
+        for airport in self.airports:
+            if province_map().get(airport["name"]) != "130000":
+                continue
+            self.assertIn(f"{round(airport['pax'])} 人次", rec["note"])
 
 
 if __name__ == "__main__":
