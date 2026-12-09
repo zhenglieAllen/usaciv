@@ -640,6 +640,32 @@ def load_interim_records(interim_dir: Path) -> list[Record]:
                 if not isinstance(stats, dict):
                     continue
                 for metric, rec in stats.items():
+                    if (
+                        isinstance(rec, dict)
+                        and "value" not in rec
+                        and rec
+                        and all(isinstance(v, dict) for v in rec.values())
+                    ):
+                        # 往年那一批多一层年份：{年份: {指标: 记录}}。
+                        for metric2, r2 in rec.items():
+                            if not isinstance(r2, dict) or r2.get("value") is None:
+                                continue
+                            url = r2.get("url")
+                            if not url:
+                                continue
+                            recs.append(
+                                Record(
+                                    where=f"{group}/{name}",
+                                    metric=metric2,
+                                    value=float(r2["value"]),
+                                    unit=r2.get("unit", ""),
+                                    year=int(r2.get("year") or 0),
+                                    source=r2.get("source", ""),
+                                    url=url,
+                                    note=r2.get("note", ""),
+                                )
+                            )
+                        continue
                     if not isinstance(rec, dict) or rec.get("value") is None:
                         continue
                     url = rec.get("url")

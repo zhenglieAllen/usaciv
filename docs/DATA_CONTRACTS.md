@@ -205,6 +205,45 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 * **`specialization`**：由 `pipeline/config/specialization.json` 的规则算出来的城市特色；
   每一条都带着它成立时用的那个数（`evidence`），界面上逐条可查。
 
+## history.json
+
+**历年时间轴**：同一个指标，这几年各是多少。
+
+时间轴上的每一个点都是某一份《国民经济和社会发展统计公报》里的某一句话：
+2024 年的数从 2024 年那份公报里读出来（`pipeline/sources/history_bulletins.py`，
+与今年这一批**同一套规则**），2025 年的数是档案里复核过的那批。
+
+```jsonc
+{
+  "schema": "chinaciv-history/1", "lang": "zh",
+  "years": [2024, 2025],
+  "provinces": {
+    "110000": {
+      "gdp": [
+        {"year": 2024, "value": 49843.1, "unit": "亿元", "source": "北京市统计局…《北京市2024年…统计公报》",
+         "url": "https://…", "note": "公报原文：…", "label": "地区生产总值"},
+        {"year": 2025, "value": 52073.4, "unit": "亿元", "source": "…", "url": "https://…", "note": "…", "label": "地区生产总值"}
+      ]
+    }
+  },
+  "cities": { "110000": { … } }
+}
+```
+
+三条规矩：
+
+* **只有两年都有的指标才上时间轴**——一个点不叫时间轴。
+* **口径一致才有可比性**。往年与今年用同一套规则，同一个指标的护栏
+  （「民航客运量不是机场旅客吞吐量」「垃圾焚烧发电量不是全省发电量」……）
+  对两年同样生效；读不出来的年份就缺着，**不拿别的年份的数顶上去**。
+* **出处跟着点走**：每个点带自己的年份、单位、来源与链接，读者能一路点回
+  那份公报里的那一句。
+
+往年公报的地址记在 `pipeline/config/history_urls.json`（今年刷的那一份不在
+那里：各省在 `bulletins.json`、各城市在 `city_bulletins.json`）。现在有 2024
+年一年（2025 年那轮刷新之前用的就是它）；以后要加 2023、2022……把地址填进
+去就行——读数的规则与今年这一批是同一套。
+
 ## states.json 与 provinces.json
 
 **两个文件内容完全相同**（`pipeline check` 会核对这一点）——`states.json` 是上游 USACiv

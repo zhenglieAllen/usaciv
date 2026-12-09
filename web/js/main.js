@@ -54,9 +54,11 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
-  const [world, cities, nation, lenses, sources, statesData, manifest] = await Promise.all([
+  const [world, cities, nation, lenses, sources, statesData, manifest, history] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), loadJSON("states", true), loadJSON("manifest", true),
+    // 历年时间轴：有就显示，没有也不拦着别的数据。
+    loadJSON("history", true),
   ]);
   // 中国的地图没有美国的资源点图层（矿产点还没做成图层），所以不请求 resources.json。
   const resources = null;
@@ -546,7 +548,7 @@ async function main() {
   }
 
   const panelCtx = () => ({
-    w, nation, states, cities,
+    w, nation, states, cities, history,
     onClose: () => clearSelection(),
     onPedia: () => pedia.open("文明属性"),
     onState: (idx) => selectState(idx, { fly: true }),

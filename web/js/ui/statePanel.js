@@ -2,6 +2,7 @@ import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, countyTable } from "./infoPanel.js";
+import { historyFor } from "./history.js";
 
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
@@ -36,6 +37,8 @@ export function openStatePanel(idx, ctx) {
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
   const countyHtml = countyTable(counties, prefName);
+  // 历年：同一个指标这几年各是多少（history.json 里有两年的数才上）。
+  const histHtml = historyFor(ctx.history, "provinces", geo.fips);
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
@@ -46,6 +49,7 @@ export function openStatePanel(idx, ctx) {
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
       hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
+      histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },
       countyHtml && { title: `县级行政区 · 方格归属（${counties.length} 个县、区）`, html: countyHtml },
       !hasEcon && { title: "数据", html: `<p class="muted">本次数据构建尚未包含省级统计数据（provinces.json 缺失）。</p>` },

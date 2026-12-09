@@ -43,6 +43,7 @@ chinaciv/
 │   │   ├── mot_ports.py       #   交通运输部《港口货物、集装箱吞吐量》（PDF 按版面位置读）
 │   │   ├── caac_airports.py   #   民航局《机场吞吐量排名》《枢纽机场分航线吞吐量》（xlsx 按表头读）
 │   │   ├── wikidata_poi.py    #   Wikidata 港口/机场/铁路车站（公共 SPARQL 镜像，CC0）
+│   │   ├── history_bulletins.py # 往年省市统计公报（与今年同一套规则读数）
 │   │   └── natural_earth.py   #   Natural Earth 1:50m / 1:10m（裁剪到中国窗口）
 │   ├── build/                 # 构建器：interim → web/data
 │   │   ├── world.py           #   六边形网格、陆地/水域、地形、地表覆盖、省/市归属、河流
@@ -273,6 +274,9 @@ config/minerals.json（各省主导矿种）┴→ interim（正文与表格里�
         合并进 provinces.json：新年份顶掉旧年份，同一年不动）
 
 config/cities.json  ──→ build/cities.py  ───────────→ cities.json
+config/city_bulletins.json（各市今年那份公报的地址）┐
+config/history_urls.json（往年那些年的地址）┤
+sources/history_bulletins（往年那一批数）┴→ build/history.py ──→ history.json（历年时间轴）
 config/provinces.json┐                    ├─→ build/lenses.py ───→ lenses.json（23 个图层）
 config/nation.json  ┘                    └─→ build/nation.py  ──→ nation.json + civ_mapping.json
 config/specialization.json ──→ core/specialization.py（规则引擎，写进 cities.json 的 features）
