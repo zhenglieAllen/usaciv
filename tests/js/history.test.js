@@ -52,6 +52,18 @@ test("变化是最后一个点对第一个点", () => {
   assert.ok(html.includes("+5.0%"), `变化算错了：${html}`);
 });
 
+test("比率的变化看百分点，不看相对变化", () => {
+  // 城镇化率 4.5% → 4.6%：是「+0.1 个百分点」，写成「+2.2%」会把它讲反。
+  const html = historyTable({
+    rate: [
+      { year: 2024, value: 4.5, unit: "%", source: "某统计局", url: "https://example.gov.cn/2024", label: "城镇调查失业率" },
+      { year: 2025, value: 4.6, unit: "%", source: "某统计局", url: "https://example.gov.cn/2025", label: "城镇调查失业率" },
+    ],
+  });
+  assert.ok(html.includes("+0.1个百分点"), `比率的变化写错了：${html}`);
+  assert.ok(!html.includes("+2.2%"), "比率不该写相对变化");
+});
+
 test("historyFor 按范围与代码取", () => {
   const history = { provinces: { "320000": series }, cities: {} };
   assert.ok(historyFor(history, "provinces", "320000").includes("地区生产总值"));

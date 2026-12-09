@@ -24,6 +24,22 @@ export function historyTable(series) {
   const rows = metrics.map(([key, points]) => {
     const pts = points || [];
     const byYear = new Map(pts.map((p) => [p.year, p]));
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const lastYear = last?.year;
+    // 变化写在最后一年那一格下面——面板窄，另起一列会被挤出屏幕。
+    let change = "";
+    if (first && last && first.value) {
+      const d = (last.value - first.value) / Math.abs(first.value);
+      const cls = d > 0.0005 ? "up" : d < -0.0005 ? "down" : "";
+      // 比率（城镇化率、失业率）看的是**百分点**的变化：4.5%→4.6% 是
+      // 「+0.1 个百分点」，不是「+2.2%」——相对变化会把它讲反。
+      const isRate = first.unit === "%" || last.unit === "%";
+      const text = isRate
+        ? `${last.value - first.value > 0 ? "+" : ""}${(last.value - first.value).toFixed(1)}个百分点`
+        : `${d > 0 ? "+" : ""}${(d * 100).toFixed(1)}%`;
+      change = `<em class="hist-change ${cls}">${text}</em>`;
+    }
     const cells = years.map((y) => {
       const p = byYear.get(y);
       if (!p) return `<td class="muted">—</td>`;
@@ -32,20 +48,12 @@ export function historyTable(series) {
       const inner = p.url
         ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(text)}</a>`
         : esc(text);
-      return `<td>${inner}</td>`;
+      return `<td>${inner}${y === lastYear ? change : ""}</td>`;
     });
-    const first = pts[0];
-    const last = pts[pts.length - 1];
-    let change = "<td>—</td>";
-    if (first && last && first.value) {
-      const d = (last.value - first.value) / Math.abs(first.value);
-      const cls = d > 0.0005 ? "up" : d < -0.0005 ? "down" : "";
-      change = `<td class="hist-change ${cls}">${d > 0 ? "+" : ""}${(d * 100).toFixed(1)}%</td>`;
-    }
     const name = pts[0]?.label || key;
-    return `<tr><th scope="row">${esc(name)}</th>${cells.join("")}${change}</tr>`;
+    return `<tr><th scope="row">${esc(name)}</th>${cells.join("")}</tr>`;
   });
-  return `<div class="hist"><table class="hist-table"><thead><tr><th>指标</th>${head}<th>变化</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return `<div class="hist"><table class="hist-table"><thead><tr><th>指标</th>${head}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 /**
