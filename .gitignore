@@ -11,6 +11,8 @@ out/
 dist/
 usaciv.zip
 chinaciv.zip
+# 发布时打出来的源码包（python3 -m pipeline source-zip），不入库
+web/chinaciv-source.zip
 
 # 转换 USACiv 时隔离起来的美国专属源码；上游版本仍在 main 分支里，不入库
 .us-quarantine/

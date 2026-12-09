@@ -7,23 +7,24 @@
   <meta name="description" content="把真实的中国画成一张文明地图：六边形地形、省级区划、城市产出、数据图层，全部来自公开统计数据。">
   <meta name="theme-color" content="#131e2a">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
-  <!-- Social cards. Crawlers need absolute URLs: before deploying, replace https://example.com/chinaciv/ with your own
-       address (og:url, og:image, twitter:image, canonical). og-image.png is a 1200x630 render of the home view. -->
-  <link rel="canonical" href="https://example.com/chinaciv/">
+  <!-- 社交卡片。爬虫要的是绝对地址，所以这里写死线上域名：
+       站点发布在 https://zhenglieallen.github.io/usaciv/（GitHub Pages）。
+       og-image.png 是首屏的 1200x630 渲染图（用真实站点截图生成）。 -->
+  <link rel="canonical" href="https://zhenglieallen.github.io/usaciv/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ChinaCiv">
   <meta property="og:title" content="ChinaCiv — 中国数字文明地图">
-  <meta property="og:description" content="把真实的中国画成一张 4X 文明地图：六边形地形、省级区划、城市产出、数据图层，全部来自公开统计数据。">
-  <meta property="og:url" content="https://example.com/chinaciv/">
-  <meta property="og:image" content="https://example.com/chinaciv/og-image.png">
+  <meta property="og:description" content="把真实的中国画成一张可查可点的数据地图：六边形地形、省级区划、城市产出、23 个数据图层，全部来自公开统计公报，每一个数字都能追到出处。">
+  <meta property="og:url" content="https://zhenglieallen.github.io/usaciv/">
+  <meta property="og:image" content="https://zhenglieallen.github.io/usaciv/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="中国六边形地图，带城市旗帜，策略游戏风格">
+  <meta property="og:image:alt" content="中国六边形数据地图，格子上按省份着色的统计图层">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ChinaCiv — 中国数字文明地图">
-  <meta name="twitter:description" content="把真实的中国画成一张 4X 文明地图，数据来自公开统计公报。">
-  <meta name="twitter:image" content="https://example.com/chinaciv/og-image.png">
-  <meta name="twitter:image:alt" content="中国六边形地图，带城市旗帜，策略游戏风格">
+  <meta name="twitter:description" content="真实中国的可点数据地图：31 个省、21 座城市、23 个图层，全部来自公开统计公报。">
+  <meta name="twitter:image" content="https://zhenglieallen.github.io/usaciv/og-image.png">
+  <meta name="twitter:image:alt" content="中国六边形数据地图，格子上按省份着色的统计图层">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -46,6 +47,20 @@
   </header>
 
   <canvas id="map" role="img" aria-label="中国大陆六边形地图"></canvas>
+
+  <!-- 首屏导语：第一次来的人得知道这张图能点什么、能点出什么。点地图或关掉它就消失。 -->
+  <aside id="intro" class="intro panel" hidden aria-labelledby="intro-title">
+    <button type="button" class="icon-btn intro-close" aria-label="关闭导语" title="关闭">✕</button>
+    <h2 id="intro-title" class="intro-title">中国数字文明地图</h2>
+    <p class="intro-lede">31 个省级行政区、21 座城市的公开统计数据，画在 22,800 个六边形格子上。
+      <b>点格子看数、切图层换指标</b>——每一个数字都能追到它出自哪一份统计公报。</p>
+    <ul class="intro-hints">
+      <li><b>滚轮</b>缩放，<b>拖动</b>平移</li>
+      <li>点省份或城市看详情与排名</li>
+      <li>底部的图层条换指标，右上角「年鉴」看每个数的出处</li>
+    </ul>
+    <p class="intro-foot">数据年份 <b id="intro-year"></b> · 来源：国家统计局与各省、市统计局公布的统计公报</p>
+  </aside>
 
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="city-panel" class="panel" hidden role="region" aria-label="详情"></aside>

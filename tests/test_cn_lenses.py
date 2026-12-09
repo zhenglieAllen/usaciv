@@ -1,12 +1,15 @@
 """图层（Lens）与 Civilization 映射的配置契约。
 
 图层不是写死在渲染代码里的常量，而是 `pipeline/config/civ_mapping.json` 里的
-数据：16 个文明属性（yield）、19 个图层（lens）、5 个分组。这里检查三件事：
+数据：16 个文明属性（yield）、23 个图层（lens）、5 个分组。这里检查三件事：
 
   * 每个图层的指标是真实存在的统计指标，单位是规范单位；
   * 浏览器里的指标字典（web/js/ext/cn/metrics.js）与 Python 侧的 METRICS 是同一份，
     两边不会一个叫「常住人口」一个叫「人口」；
   * 构建产物 web/data/lenses.json 的形状正确，缺失的值是 null 而不是 0。
+
+还查一件事：**每个图层写明自己画的是哪一年的数**。各省公布的年份不一定相同，
+图例要把这件事写出来——否则读者会把 2024 与 2025 的数当成同一年比。
 """
 
 import json
@@ -14,6 +17,7 @@ import re
 import unittest
 from pathlib import Path
 
+from pipeline.build.lenses import year_note
 from pipeline.core.paths import CONFIG, WEB_DATA
 from pipeline.core.stats import CANONICAL_UNITS, METRICS
 
@@ -22,7 +26,7 @@ MAPPING = json.loads((CONFIG / "civ_mapping.json").read_text(encoding="utf-8"))
 #: 16 个文明属性里有两个是派生指标（没有对应的单一统计数字）。
 DERIVED_METRICS = {"industrial_clusters", "wellbeing", "specialization"}
 
-#: 19 个图层的 id——用户指定的那一套，一个不多一个不少。
+#: 23 个图层的 id——用户指定的那一套，一个不多一个不少。
 EXPECTED_LENSES = {
     "population", "gdp", "gdp_per_capita", "income", "industry", "science",
     "universities", "students", "agriculture", "energy", "ports", "airports",
@@ -99,6 +103,31 @@ class JsDictionaryTest(unittest.TestCase):
         self.assertIn('export const INSUFFICIENT = "当前数据不足，无法进行可靠判断。";', self.source)
 
 
+class YearNoteTest(unittest.TestCase):
+    """图层写明自己画的是哪一年的数——各省的统计年份不一定相同。"""
+
+    def test_no_years_means_no_note(self):
+        self.assertEqual(year_note([]), (None, ""))
+
+    def test_one_year_for_everyone(self):
+        latest, note = year_note([2025] * 31)
+        self.assertEqual(latest, 2025)
+        self.assertIn("31 个省", note)
+        self.assertIn("2025", note)
+
+    def test_mixed_years_are_all_listed(self):
+        latest, note = year_note([2025] * 20 + [2024] * 11)
+        self.assertEqual(latest, 2025)
+        self.assertIn("31 个省", note)
+        self.assertIn("20 个是 2025 年的", note)
+        self.assertIn("11 个是 2024 年的", note)
+
+    def test_the_note_says_how_many_provinces_have_the_figure(self):
+        # 只有 7 个省有高铁里程——这句话要写清楚是 7 个省，不能让人以为其余 24 个是 0。
+        _latest, note = year_note([2025] * 3 + [2024] * 4)
+        self.assertIn("7 个省有这一项", note)
+
+
 class BuiltLensesTest(unittest.TestCase):
     """构建产物 web/data/lenses.json（没构建过就跳过）。"""
 
@@ -124,6 +153,30 @@ class BuiltLensesTest(unittest.TestCase):
                 continue  # 文化图层大部分格子本来就没数据
             zeros = [v for v in lens["values"] if v == 0]
             self.assertEqual(zeros, [], "没有数据的格子必须是 null，不是 0")
+
+    def test_every_statistical_lens_says_which_year_it_draws(self):
+        # 省份的统计年份不一定相同，图例要写明这一层画的是哪一年的数。
+        for lens in self.doc["lenses"]:
+            if not lens.get("metric"):
+                continue  # 人口与地形是格级数据，不是逐年统计
+            self.assertIsInstance(lens.get("year"), int, f"{lens['id']} 没写年份")
+            self.assertTrue(lens.get("year_note"), f"{lens['id']} 没写年份说明")
+
+    def test_the_year_matches_the_provinces(self):
+        # 图层上的年份不能自己编：它必须等于省档案里这个指标最新的那一年。
+        # 省档案用的是同一套合并口径（merge_bulletins），所以两边必须一致。
+        path = WEB_DATA / "provinces.json"
+        if not path.exists():
+            self.skipTest("还没有构建 web/data/provinces.json")
+        prov = json.loads(path.read_text(encoding="utf-8"))
+        for lens in self.doc["lenses"]:
+            metric = lens.get("metric")
+            if not metric:
+                continue
+            years = [r[metric]["year"] for r in prov
+                     if isinstance(r.get(metric), dict) and isinstance(r[metric].get("year"), int)]
+            if years:
+                self.assertEqual(lens["year"], max(years), f"{lens['id']} 的年份与省档案对不上")
 
 
 if __name__ == "__main__":

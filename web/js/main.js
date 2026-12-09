@@ -19,6 +19,7 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
+import { initIntro } from "./ui/intro.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -830,7 +831,7 @@ async function main() {
     beforeCopy: () => url.flush(),
     fileName: () => {
       const sel = shareInfo().selection;
-      return `united-states-${state.lens?.id || "terrain"}${sel ? "-" + slug(sel.name) : ""}.png`;
+      return `chinaciv-${state.lens?.id || "terrain"}${sel ? "-" + slug(sel.name) : ""}.png`;
     },
     onToast: toast,
   });
@@ -1319,7 +1320,14 @@ async function main() {
   requestAnimationFrame(() => setTimeout(kickEager, 0));
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
-  installExtensions(app);
+  // 首屏导语：扩展装完才知道顶栏真的有哪些按钮，导语里那一条才好写。
+  const intro = initIntro({ nation });
+  installExtensions(app).then(() => {
+    const names = (app.extensions || [])
+      .filter((spec) => spec.includes("stories") || spec.includes("export"))
+      .map((spec) => (spec.includes("stories") ? "故事" : "导出"));
+    intro?.addExtensionHint(names);
+  });
 }
 
 main().catch((err) => {

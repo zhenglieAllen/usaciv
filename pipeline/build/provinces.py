@@ -18,7 +18,13 @@ from collections import deque
 
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, load_config, merge_missing, merge_newer
+from ..core.stats import (
+    METRICS,
+    canonical,
+    load_config,
+    merge_bulletins,
+    merge_missing,
+)
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
@@ -50,7 +56,7 @@ YIELD_METRICS = [
 #: 甘肃 5106.6 vs 5797）。若让公报的数按「新年份顶掉旧年份」顶上去，同一个
 #: 图层里就会两种口径并存——这正是要防的口径冲突。年鉴 2026 未发布前，这
 #: 两项各省都停在 2024 年底数，面板照实标年份。
-YEARBOOK_CALIBER = {"road_km", "railway_km"}
+#: 常量本身在 `core/stats.py`（YEARBOOK_CALIBER），合并口径是 `merge_bulletins`。
 
 
 def label_anchor(grid: HexGrid, owner: list[int], s: int, name: str) -> dict | None:
@@ -161,8 +167,9 @@ def build() -> None:
     bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
     for code in world["provinces"]:
         row = stat.setdefault(code, {})
-        merge_newer(row, {k: v for k, v in bulletins.get(code, {}).items()
-                          if k not in YEARBOOK_CALIBER})
+        # 合并口径统一走 merge_bulletins：新年份顶掉旧年份，但公路/铁路里程
+        # 一律用年鉴的分省口径，不采公报里的数。
+        merge_bulletins(row, bulletins.get(code, {}))
 
     provinces = []
     for i, code in enumerate(world["provinces"]):

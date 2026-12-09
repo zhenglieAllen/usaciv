@@ -22,8 +22,9 @@ so a single outlier province cannot flatten the whole map; the legend says so.
 from __future__ import annotations
 
 import math
+from collections import Counter
 
-from ..core.stats import canonical, load_config, merge_newer
+from ..core.stats import canonical, load_config, merge_bulletins
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world", "province_bulletins"]
@@ -64,20 +65,39 @@ def percentile_domain(values: list, log: bool) -> list[float] | None:
     return [lo, hi] if hi > lo else [lo, nice(vals[-1], True)]
 
 
+def year_note(years: list[int]) -> tuple[int | None, str]:
+    """这一层画的是哪一年的数，写成一句话。
+
+    省份的统计年份不一定相同：有的省还没公布今年的数据，那一格画的就是去年的。
+    图例要把这件事写出来——不然读者会把 2024 与 2025 的数当成同一年比。
+
+    返回 (最新年份, 给人看的一句话)。years 是**有这一项数据的那些省**的统计年份。
+    """
+    if not years:
+        return None, ""
+    counts = Counter(years)
+    latest = max(counts)
+    if len(counts) == 1:
+        return latest, f"{len(years)} 个省有这一项，都是 {latest} 年的数据"
+    parts = "，".join(f"{counts[y]} 个是 {y} 年的" for y in sorted(counts, reverse=True))
+    return latest, f"{len(years)} 个省有这一项：{parts}"
+
+
 def build() -> None:
     world = load_interim("_world")
     mapping = load_config("civ_mapping")
     prov_stats = load_config("provinces")  # {"<adcode>": {metric: record}}
     # 图层画的数要与省档案里的数是同一批：省档案是「人工转录 + 挖掘结果」合并出来的，
     # 图层也用同一套合并——否则「城镇新增就业」这类只存在于挖掘结果里的指标会画不出来。
-    # 合并口径与 build/provinces.py 一样是 merge_newer：新年份顶掉旧年份。
+    # 合并口径与 build/provinces.py 是**同一个函数** merge_bulletins：新年份顶掉旧年份，
+    # 公路/铁路里程仍用年鉴的分省口径（不采公报里的数）。
     # （原先这里用的是 merge_missing——只填空缺，于是图层停在 config 里的旧年份，
     #  省档案却已经是新年份，图与档案差了一年。）
     bulletins = load_interim("province_bulletins").get("records", {}).get("province", {})
     for code, row in prov_stats.items():
         extra = bulletins.get(code)
         if extra:
-            merge_newer(row, extra)
+            merge_bulletins(row, extra)
 
     owner = world["owner"]
     provinces = world["provinces"]
@@ -86,9 +106,15 @@ def build() -> None:
     # The value each province contributes, per metric.
     metrics = {L["metric"] for L in mapping["lenses"] if L.get("metric")}
     prov_value: dict[str, dict[str, float | None]] = {}
+    # 每个省每个指标的统计年份：图例要写明这一层画的是哪一年的数。
+    prov_year: dict[str, dict[str, int | None]] = {}
     for code in provinces:
         row = prov_stats.get(code, {})
         prov_value[code] = {m: canonical(row, m)[0] for m in metrics}
+        prov_year[code] = {
+            m: (row.get(m) or {}).get("year") if isinstance(row.get(m), dict) else None
+            for m in metrics
+        }
 
     lenses = []
     for L in mapping["lenses"]:
@@ -140,6 +166,18 @@ def build() -> None:
         }
         if domain:
             lens["domain"] = domain
+        # 这一层的数据是哪一年的：省份的统计年份可能不同（旧年份的是上一年的数）。
+        # 格级图层（人口/地形）不是逐年统计，没有年份可言。
+        if L.get("metric"):
+            yrs = [
+                y
+                for y in (prov_year.get(code, {}).get(L["metric"]) for code in provinces)
+                if isinstance(y, int)
+            ]
+            latest, note = year_note(yrs)
+            if latest is not None:
+                lens["year"] = latest
+                lens["year_note"] = note
         lenses.append(lens)
 
     years = set()

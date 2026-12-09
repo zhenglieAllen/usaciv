@@ -11,7 +11,14 @@ import json
 import unittest
 
 from pipeline.core.paths import CONFIG
-from pipeline.core.stats import CANONICAL_UNITS, METRICS, UNIT_SCALE, merge_newer
+from pipeline.core.stats import (
+    CANONICAL_UNITS,
+    METRICS,
+    UNIT_SCALE,
+    YEARBOOK_CALIBER,
+    merge_bulletins,
+    merge_newer,
+)
 
 THIS_YEAR = 2026
 
@@ -165,6 +172,47 @@ class MergeNewerTest(unittest.TestCase):
         row = {}
         merge_newer(row, {"population": self.rec(None, 2024)})
         self.assertNotIn("population", row)
+
+
+class MergeBulletinsTest(unittest.TestCase):
+    """从公报里读出来的数，怎么并进省档案。
+
+    与 merge_newer 的唯一区别：**公路里程与铁路营业里程不采公报里的数**。
+    这两项一律用《中国统计年鉴》的分省口径——各省公报在这两项上与年鉴不同
+    （辽宁公报 6405 公里 vs 年鉴 6915 公里）。让公报的数按「新年份顶掉旧年份」
+    顶上去，同一个图层里就会两种口径并存。
+
+    所以图与省档案必须走**同一个函数**：merge_bulletins。
+    """
+
+    def rec(self, value, year):
+        return {"value": value, "unit": "公里", "year": year, "source": "s", "url": "u"}
+
+    def test_the_yearbook_metrics_are_left_alone(self):
+        row = {"railway_km": self.rec(6915.0, 2024)}
+        merge_bulletins(row, {"railway_km": self.rec(6405.0, 2025)})
+        self.assertEqual(row["railway_km"]["value"], 6915.0)
+        self.assertEqual(row["railway_km"]["year"], 2024)
+
+    def test_road_km_is_left_alone_too(self):
+        row = {"road_km": self.rec(141000.0, 2024)}
+        merge_bulletins(row, {"road_km": self.rec(142000.0, 2025)})
+        self.assertEqual(row["road_km"]["value"], 141000.0)
+
+    def test_other_metrics_still_take_the_newer_year(self):
+        row = {"population": self.rec(3445.96, 2024)}
+        merge_bulletins(row, {"population": self.rec(3450.0, 2025)})
+        self.assertEqual(row["population"]["value"], 3450.0)
+        self.assertEqual(row["population"]["year"], 2025)
+
+    def test_a_hole_in_a_yearbook_metric_is_still_a_hole(self):
+        # 没有就不填：宁可空着，也不要一个口径不对的数。
+        row = {}
+        merge_bulletins(row, {"railway_km": self.rec(6405.0, 2025)})
+        self.assertNotIn("railway_km", row)
+
+    def test_the_constant_lives_in_one_place(self):
+        self.assertEqual(YEARBOOK_CALIBER, {"road_km", "railway_km"})
 
 
 if __name__ == "__main__":

@@ -35,13 +35,13 @@ import json
 import sys
 
 from .core.paths import CONFIG, ROOT
-from .core.stats import METRICS, canonical, load_config
+from .core.stats import METRICS, YEARBOOK_CALIBER, canonical, load_config
 
 INTERIM = ROOT / "data" / "interim" / "province_bulletins.json"
 PROVINCES = CONFIG / "provinces.json"
 
 #: 这两项用年鉴的分省口径，不采公报里的数——与 build/provinces.py 同一套。
-YEARBOOK_CALIBER = {"road_km", "railway_km"}
+#: 集合本身在 core/stats.py 里：免得三处各写一份、改一处漏一处。
 
 #: 每个省的指标字段都一样：core/stats.py 的 METRICS，除了 employed
 #: （就业人员数只有全国口径，各省公报的口径不统一，一律 null）。

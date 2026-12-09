@@ -54,6 +54,22 @@ def _zip(path: Path, files, base: Path, prefix: str) -> int:
     return path.stat().st_size
 
 
+def cmd_source_zip() -> None:
+    """把源代码打成 zip 放进站点目录：web/chinaciv-source.zip。
+
+    帮助页（web/js/app/help.js）链接到 `chinaciv-source.zip`，而发布出去的是
+    `web/` 目录本身——源码不在里面，那个链接就 404。发布流程
+    （.github/workflows/deploy.yml）在上传前跑这一步。
+
+    zip 里不能有它自己：源码清单里有 `web`，上一次留下的 zip 会被打进下一次
+    的包里，越滚越大。所以这里把目标文件本身排除掉。
+    """
+    dest = WEB / SOURCE_ZIP
+    files = [f for f in _files(ROOT, SOURCE_ITEMS) if f.name != dest.name]
+    size = _zip(dest, files, ROOT, NAME)
+    print(f"{dest.relative_to(ROOT)}  ({size / 1e6:.1f} MB)  ← 帮助页链接到它")
+
+
 def cmd_package() -> None:
     missing = [p for p in ("data/cities.json", "data/world.json", "index.html") if not (WEB / p).exists()]
     if missing:

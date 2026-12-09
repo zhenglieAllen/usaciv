@@ -236,6 +236,9 @@ export function initLensDock(opts) {
     return counts;
   };
   const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note)}</div>` : "");
+  // 这一层画的是哪一年的数。各省公布的年份不一定相同，有的省这一格还是去年的数——
+  // 不写出来，读者就会把 2024 与 2025 当成同一年比。句子是构建时算好的（build/lenses.py）。
+  const yearLine = (l) => (l.year_note ? `<div class="lg-year">数据年份：${esc(l.year_note)}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);
@@ -247,6 +250,7 @@ export function initLensDock(opts) {
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
+      ${yearLine(l)}
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="${esc(l.name)} categories: click one to show only it">${sw}</div>
       <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
@@ -302,6 +306,7 @@ export function initLensDock(opts) {
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
+      ${yearLine(l)}
       ${noteHtml(l)}
       <div class="lg-scale" role="slider" tabindex="0" aria-label="高亮 ${esc(l.name)} 的某个数值区间。悬停或拖动；方向键移动高亮区间，Esc 清除。"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">

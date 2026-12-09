@@ -14,6 +14,8 @@
   serve                  serve web/ on http://127.0.0.1:8765
   package                build chinaciv.zip: the site to upload, with the source code inside
                          as chinaciv-source.zip
+  source-zip             build just the source code as web/chinaciv-source.zip — the file the
+                         in-app help links to, which the publish step needs in web/
 
 --offline: never touch the network. core.fetch.OFFLINE is set, so download() of a
 cached file is a no-op and of a missing one (or any url_exists()) raises OfflineError,
@@ -210,7 +212,7 @@ def cmd_serve(port=8765):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="pipeline", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("command", choices=["fetch", "process", "build", "check", "verify", "all", "list", "serve", "package"])
+    p.add_argument("command", choices=["fetch", "process", "build", "check", "verify", "all", "list", "serve", "package", "source-zip"])
     p.add_argument("names", nargs="*")
     p.add_argument("--force", action="store_true", help="fetch: re-download even if cached; build: rebuild even if up to date")
     p.add_argument("--deps", action="store_true", help="build: also run upstream builders of the named ones")
@@ -245,6 +247,10 @@ def main(argv=None):
         from .package import cmd_package
 
         cmd_package()
+    elif a.command == "source-zip":
+        from .package import cmd_source_zip
+
+        cmd_source_zip()
 
 
 if __name__ == "__main__":

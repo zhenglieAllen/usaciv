@@ -41,6 +41,26 @@ svg.icon { display: inline-block; flex: none; }
 }
 .icon-btn:hover { color: var(--gold-bright); border-color: var(--gold); }
 
+/* ---------- 首屏导语 ---------- */
+/* 第一次来的人得知道这张图能点什么。点地图或关掉它就消失（web/js/ui/intro.js）。 */
+.intro {
+  position: fixed; left: 12px; top: calc(var(--topbar-h) + 12px); z-index: 12; width: 320px; max-width: calc(100vw - 24px);
+  padding: 13px 15px 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink);
+}
+.intro[hidden] { display: none; }
+.intro-title { margin: 0 0 6px; font-family: var(--serif); font-size: 16px; letter-spacing: .06em; color: var(--gold-bright); }
+.intro-close { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; font-size: 11px; }
+.intro-lede { margin: 0 0 8px; color: var(--ink); }
+.intro-lede b { color: var(--gold-bright); font-weight: 600; }
+.intro-hints { margin: 0 0 8px; padding-left: 17px; color: var(--ink-dim); }
+.intro-hints li { margin: 2px 0; }
+.intro-hints b { color: var(--ink); font-weight: 600; }
+.intro-foot { margin: 0; padding-top: 7px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 11.5px; }
+.intro-foot b { color: var(--ink); }
+@media (max-width: 700px) {
+  .intro { width: auto; right: 8px; left: 8px; top: calc(var(--topbar-h) + 8px); }
+}
+
 /* ---------- top bar ---------- */
 #topbar {
   position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h); z-index: 10;
@@ -356,6 +376,9 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 /* A lens's caveat (lens.note), e.g. what a religion count does and does not measure. Shown everywhere, even on phones. */
 .lg-note { margin: -2px 0 6px; padding: 4px 7px; border-left: 2px solid var(--gold); background: rgba(201,164,92,.08);
   color: var(--ink); font-size: 10.5px; line-height: 1.35; }
+/* Which statistical year this layer draws. The provinces do not all publish in the same year, so the
+   legend says so — otherwise a 2024 figure and a 2025 one look like the same year. */
+.lg-year { margin: -2px 0 5px; color: var(--ink-dim); font-size: 10.5px; line-height: 1.35; }
 /* Categorical lenses: swatches instead of the histogram; click one to show only it. */
 .lg-cats { display: flex; flex-wrap: wrap; gap: 3px 4px; }
 .lg-cat { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px 2px 4px; cursor: pointer; font-size: 11px;
@@ -391,7 +414,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   body.dock-open #legend:not(.expanded) { width: 230px; padding: 5px 8px 4px; }
   body.dock-open #legend:not(.expanded) .lg-ic { width: 20px; height: 20px; }
   body.dock-open #legend:not(.expanded) .title { font-size: 13px; }
-  body.dock-open #legend:not(.expanded) :is(.desc, .lg-hist, .lg-meta, .lg-hint) { display: none; }
+  body.dock-open #legend:not(.expanded) :is(.desc, .lg-hist, .lg-meta, .lg-hint, .lg-year) { display: none; }
   body.dock-open #legend:not(.expanded) .band-mark { top: -3px; }
   body.dock-open #legend:not(.expanded) .ticks span:nth-child(2n) { display: none; }
   body.dock-open #legend:not(.expanded) .lg-unit { display: block; }

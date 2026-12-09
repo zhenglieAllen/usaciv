@@ -64,6 +64,8 @@ chinaciv/
 │   │   ├── specialization.json#   城市特色规则（阈值写在数据文件里，不写在代码里）
 │   │   └── civ_mapping.json   #   Civilization 属性 ← 中国指标的映射
 │   ├── promote.py             # 把复核过的公报读数写回 config/provinces.json
+│   ├── package.py             # 打包：整站 zip 与源码 zip（帮助页链接到后者）
+│   ├── publish.py             # 手动触发自动发布（或走 gh-pages 灾备路径）
 │   └── check.py               # 数据质量检查（PASS/NOTE/WARN/FAIL）
 ├── web/                       # 静态站点（浏览器直接打开，无构建步骤）
 │   ├── index.html
@@ -75,7 +77,7 @@ chinaciv/
 │       ├── hex.js  camera.js  color.js  format.js  icons.js  terrain.js
 │       ├── app/               #   api.js（扩展 API）、search.js、share.js、help.js、urlstate.js
 │       ├── render/            #   map.js、overlays.js、banners.js、snapshot.js、art/*
-│       ├── ui/                #   topbar、lenses、tooltip、minimap、pedia、statePanel、cityPanel …
+│       ├── ui/                #   topbar、lenses、tooltip、minimap、pedia、statePanel、cityPanel、intro …
 │       └── ext/               #   扩展层
 │           ├── cn/metrics.js  #     中国指标字典（顾问与城市详情共用）
 │           ├── cityView/cn/   #     中国城市详情面板（6 个分页）
@@ -305,7 +307,7 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
 
 - `python3 -m pipeline check`：校验 `web/data/*.json`，输出 PASS/NOTE/WARN/FAIL 报告；
   **FAIL 才退出非零**，缺失的输出记为 NOTE（不算失败）。当前 **35 pass / 8 warn / 0 fail**；
-- `tests/`：**507 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
+- `tests/`：**523 项 Python 测试**（标准库 `unittest`），覆盖行政区层级判定、投影往返、
   方格归属、单位换算、**特色规则引擎**、手写数据文件完整性（每个数字都有
   单位 / 年份 / 来源；缺数据必须是 `null` 而不是 0）、图层与 Civilization 映射契约、
   **JS 指标字典与 Python 指标字典一致**、**GeoTIFF 读取器**（自写的 LZW 与水平预测器，
@@ -324,6 +326,9 @@ wikidata_poi    ┘   ↑ config/poi.json（分级阈值）
   （`tests/fixtures/hex_cases.json`，861 个 `cellAt` 样本）——
   这是 `pipeline/core/hexgrid.py` 与 `web/js/hex.js` 两份实现不跑偏的唯一保障；
 - `tests/test_js_suite.py` 把 JS 套件并入 Python 测试命令，一条命令跑完两侧；
+- `tests/test_package.py` 守发布物：源码 zip 打得出来、**包里不能有它自己**
+  （源码清单里有 `web/`，上一轮的 zip 会被打进下一轮的包里），以及发布工作流
+  「先打包源码、再上传发布目录」的顺序——帮助页那个下载链接线上不能是 404；
 - 每个阶段结束必须跑通全部测试并汇报。
 
 ## 9. 已知取舍与风险

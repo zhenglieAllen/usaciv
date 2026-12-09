@@ -94,6 +94,29 @@ def load_config(name: str) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+#: The two metrics that do **not** come from a province's own bulletin.
+#:
+#: The road and railway network figures are published per province in the
+#: 《中国统计年鉴》, and the province's bulletin reports a different figure for
+#: the same thing (its own administrative count). The yearbook figure is the
+#: one this project uses — so a number read out of a bulletin must never
+#: replace it.
+YEARBOOK_CALIBER = {"road_km", "railway_km"}
+
+
+def merge_bulletins(row: dict, extra: dict) -> list[str]:
+    """Merge the figures read out of a bulletin into `row` (see merge_newer).
+
+    The yearbook-caliber metrics are left out: 公路里程与铁路营业里程一律用
+    《中国统计年鉴》的分省口径，公报里的数不采信（各省公报在这两项上与年鉴不同）。
+
+    Every builder that shows these figures has to merge them the same way, or
+    the map and the province profile end up quoting two different numbers for
+    the same metric — so they all come through this one function.
+    """
+    return merge_newer(row, {k: v for k, v in extra.items() if k not in YEARBOOK_CALIBER})
+
+
 def merge_missing(row: dict, extra: dict) -> list[str]:
     """Fill the metrics `row` does not have from `extra`; returns what was filled.
 

@@ -9,6 +9,8 @@ on:
     branches: [chinaciv]
     paths:
       - "web/**"
+      - "pipeline/**"
+      - "README.md"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -58,6 +60,10 @@ jobs:
       # web/dev 是本地美术画廊，不进发布包（与 pipeline/package.py 的 SITE_SKIP_DIRS 一致）
       - name: 移除非发布目录
         run: rm -rf web/dev
+      # 帮助页（web/js/app/help.js）链接到 chinaciv-source.zip。发布出去的是 web/
+      # 目录本身，源码不在里面——不先打出来，那个链接线上就是 404。
+      - name: 打包源代码
+        run: python3 -m pipeline source-zip
       - uses: actions/configure-pages@v5
       # upload-pages-artifact 必须用 v4 及以上：v3 走的是旧的 artifact 接口，
       # 传上去的产物 deploy-pages 在新接口里查不到（"Found 0 artifact(s)"），
