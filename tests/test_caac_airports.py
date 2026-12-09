@@ -339,6 +339,7 @@ class TestTheProvinceTotals(unittest.TestCase):
             self.assertIn(f"{round(airport['pax'])} 人次", rec["note"])
 
 
+@unittest.skipUnless(RANK_PATH.exists(), "还没有下载民航局的机场附表")
 class TestTheCityTotals(unittest.TestCase):
     """图上那 21 座城市的机场旅客吞吐量：同一张表、同一把尺子。
 
