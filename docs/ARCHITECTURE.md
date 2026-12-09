@@ -223,7 +223,7 @@ ChinaCiv 使用 **CGCS2000 Albers 等积圆锥投影**（中国国家测绘产�
 - 新增 `counties`（数组，每项 `{code, name, parent, province, cells, pop}`）：
   `cells` 是该县占到的方格数，`pop` 是这些方格的人口合计（万人）；
   没有方格的县 `pop` 为 `null`——**不用 0 顶替**，0 会被读成「这个县没有人」；
-- `cover` / `pct`（土地覆盖）**暂缺**，留待引入土地覆盖数据源后补齐（计划：阶段 5）；
+- `cover` / `pct`（土地覆盖）**已接上**：ESA WorldCover 2021 v200（CC BY 4.0），3°×3° 瓦片的 1/32 概览 → 0.1° 网格 → 方格；`pct` 是各方格各地表类型的占比；
 - 新增 `projection`（供浏览器复算经纬度）。
 
 ## 6. 前端改造（沿用 USACiv 架构）
