@@ -858,13 +858,13 @@
     "railway_km": null,
     "hsr_km": null,
     "road_km": {
-      "value": 1303,
+      "value": 29322.0,
       "unit": "公里",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+      "year": 2022,
+      "source": "成都市统计局、国家统计局成都调查队《2022年成都市国民经济和社会发展统计公报》",
+      "url": "https://cdstats.chengdu.gov.cn/cdstjj/c154795/2023-03/25/c2016a5d71b24884835ddb8ea0bfbe1a/files/c7452204c5c448a085ab89e73e5de399.pdf",
       "verified": true,
-      "note": "口径提示：公报未给“公路通车里程”，只给“全年新改建公路171.3公里，高速公路通车里程1303公里”，此值取自高速公路通车里程。"
+      "note": "公报原文：全年新改建公路471公里，年末公路总里程29322公里，等级公路28062公里，其中高速公路通车里程1240公里。口径提示：2023—2025 年的公报只给「高速公路通车里程」，与公路总里程不是一个口径，不作数；故此值记 2022 年。"
     },
     "forest_cover": null,
     "water_resources": null,
