@@ -104,7 +104,15 @@
       "note": "公报原文：实现旅游总花费7159.3亿元，增长6.5%。该指标在本市公报 2024 年称作「旅游总收入」、2025 年改称「旅游总花费」，数值连续可比。"
     },
     "port_throughput": null,
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 12436.17,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "北京/首都 70742712 人次、北京/大兴 53618949 人次；全市 2 个机场旅客吞吐量合计 12436.17 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
     "railway_km": null,
     "hsr_km": null,
     "road_km": {
@@ -268,13 +276,13 @@
       "note": "公报原文：全年完成港口货物吞吐量88538.18万吨，比上年增长2.5%"
     },
     "airport_passengers": {
-      "value": 12473.11,
+      "value": 13514.56,
       "unit": "万人次",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：上海浦东、虹桥两大国际机场实现进出港旅客12473.11万人次"
+      "note": "上海/浦东 84994548 人次、上海/虹桥 50151025 人次；全市 2 个机场旅客吞吐量合计 13514.56 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -399,13 +407,13 @@
       "note": "公报原文：港口货物吞吐量33402.23万吨，比上年增长5.1%"
     },
     "airport_passengers": {
-      "value": 6291.24,
+      "value": 6648.52,
       "unit": "万人次",
-      "year": 2024,
-      "source": "深圳市统计局、国家统计局深圳调查队《深圳市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12190/post_12190509.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报未单列机场旅客吞吐量，取表5「2024年各种运输方式完成旅客运输量及增长速度」中「民航 万人次 6291.24」一行（全市民航旅客运输量）"
+      "note": "深圳/宝安 66485213 人次；该市 1 个机场旅客吞吐量合计 6648.52 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -546,12 +554,13 @@
       "note": "公报原文：港口货物吞吐量69859.59万吨，增长1.6%"
     },
     "airport_passengers": {
-      "value": 7636.93,
+      "value": 8358.3,
       "unit": "万人次",
-      "year": 2024,
-      "source": "广州市统计局、国家统计局广州调查队《2024年广州市国民经济和社会发展统计公报》",
-      "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_10203564.html",
-      "verified": true
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "广州/白云 83582952 人次；该市 1 个机场旅客吞吐量合计 8358.3 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -691,13 +700,13 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 4805,
+      "value": 5045.9,
       "unit": "万人次",
-      "year": 2024,
-      "source": "杭州市统计局、国家统计局杭州调查队《2024年杭州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.hangzhou.gov.cn/art/2025/3/20/art_1229279682_4338665.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：民航旅客吞吐量4805万人次，增长16.7%（数据来自萧山机场）"
+      "note": "杭州/萧山 50459018 人次；该市 1 个机场旅客吞吐量合计 5045.9 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -750,54 +759,58 @@
   },
   "510100": {
     "population": {
-      "value": 2147.4,
+      "value": 2153.5,
       "unit": "万人",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
       "verified": true,
-      "note": "公报原文：年末常住人口2147.4万人，比上年末增加7.1万人。原文经成都日报数字报刊（https://www.cdrb.com.cn/epaper/cdrbpc/202503/28/c146893.html）同源全文逐字交叉核对一致；成都市统计局官网对本抓取工具返回 403/412。"
+      "note": "公报原文：年末常住人口2153.5万人，比上年末增加6.1万人"
     },
     "gdp": {
-      "value": 23511.3,
+      "value": 24763.6,
       "unit": "亿元",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：一、综合根据地区生产总值（GDP）统一核算初步结果，2025年成都市地区生产总值24763.6亿元，按不变价格计算，比上年增长5.8%"
     },
     "gdp_per_capita": {
-      "value": 109669,
+      "value": 115155.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
       "verified": true,
-      "note": "公报原文：按常住人口计算，人均地区生产总值109669元，增长5.1%。"
+      "note": "公报原文：按常住人口计算，人均地区生产总值115155元，增长5.5%"
     },
     "gdp_primary": {
-      "value": 540.1,
+      "value": 541.1,
       "unit": "亿元",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值541.1亿元，增长3.3%"
     },
     "gdp_secondary": {
-      "value": 6752.9,
+      "value": 6903.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值6903.9亿元，增长5.4%"
     },
     "gdp_tertiary": {
-      "value": 16218.3,
+      "value": 17318.6,
       "unit": "亿元",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值17318.6亿元，增长6.1%"
     },
     "gdp_tertiary_culture": null,
     "patents": null,
@@ -821,25 +834,26 @@
       "note": "公报原文：在蓉高校在校学生130.7万人，其中本专科学生115.7万人，硕士研究生12.4万人，博士研究生2.5万人（在校生数不含成人教育、网络教育）。"
     },
     "grain_output": {
-      "value": 234.6,
+      "value": 237.1,
       "unit": "万吨",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
-      "verified": true
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食产量237.1万吨，比上年增长1.1%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 8733.6,
+      "value": 9020.57,
       "unit": "万人次",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：机场旅客、货邮吞吐量分别达8733.6万人次、102.8万吨，其中双流国际机场旅客吞吐量3243.0万人次，天府国际机场旅客吞吐量5490.6万人次。"
+      "note": "成都/天府 56686738 人次、成都/双流 33518945 人次；全市 2 个机场旅客吞吐量合计 9020.57 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -855,23 +869,31 @@
     "forest_cover": null,
     "water_resources": null,
     "urbanization_rate": {
-      "value": 80.8,
+      "value": 81.46,
       "unit": "%",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
       "verified": true,
-      "note": "公报原文：常住人口城镇化率80.8%。"
+      "note": "公报原文：其中，城镇常住人口1754.2万人，常住人口城镇化率81.46%，比上年末提高0.65个百分点"
     },
-    "per_capita_income": null,
-    "hospital_beds": {
-      "value": 179000,
-      "unit": "张",
-      "year": 2024,
-      "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》",
-      "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
+    "per_capita_income": {
+      "value": 54363.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位数17.9万张（其中医院、妇幼保健院床位数15.2万张）。"
+      "note": "公报原文：九、居民收入消费和社会保障全年全体居民人均可支配收入54363元，比上年增长4.5%"
+    },
+    "hospital_beds": {
+      "value": 171000.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "成都市统计局、国家统计局成都调查队《2025年成都市国民经济和社会发展统计公报》",
+      "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位数17.1万张，其中医院、妇幼保健院床位数14.7万张"
     }
   },
   "500000": {
@@ -988,13 +1010,13 @@
       "note": "公报原文：全年内河港口货物吞吐量24516.32万吨，增长6.9%"
     },
     "airport_passengers": {
-      "value": 4991.86,
+      "value": 5013.67,
       "unit": "万人次",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：空港旅客吞吐量4991.86万人，增长8.8%"
+      "note": "重庆/江北 50094770 人次、重庆/巫山 31458 人次、重庆/仙女山 10488 人次；全市 3 个机场旅客吞吐量合计 5013.67 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": {
       "value": 3130.0,
@@ -1142,7 +1164,15 @@
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 3133.93,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "武汉/天河 31339277 人次；该市 1 个机场旅客吞吐量合计 3133.93 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
     "railway_km": null,
     "hsr_km": null,
     "road_km": null,
@@ -1282,13 +1312,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 3117.97,
+      "value": 3137.82,
       "unit": "万人次",
-      "year": 2024,
-      "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：机场旅客吞吐量3117.97万人，增长14.0%。"
+      "note": "南京/禄口 31378166 人次；该市 1 个机场旅客吞吐量合计 3137.82 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -1584,13 +1614,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 4703.04,
+      "value": 4853.56,
       "unit": "万人次",
-      "year": 2024,
-      "source": "西安市统计局、国家统计局西安调查队《2024年西安市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报表3「2024年客货运输量及其增长速度」中民航 4703.04万人次（公报注明民航客货运量数据来自西安咸阳国际机场股份有限公司）；公报未单列机场旅客吞吐量"
+      "note": "西安/咸阳 48535594 人次；该市 1 个机场旅客吞吐量合计 4853.56 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -1738,7 +1768,15 @@
       "verified": true,
       "note": "公报原文：，新开通直达美西、黑海、印度集装箱航线，集装箱航线增至150条，集装箱吞吐量2403.29万标准箱，比上年增长3.2%，港口货物吞吐量5.95亿吨，增长2.7%"
     },
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 1986.22,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "天津/滨海 19862196 人次；该市 1 个机场旅客吞吐量合计 1986.22 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
     "railway_km": null,
     "hsr_km": null,
     "road_km": null,
@@ -1886,12 +1924,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2851.09,
+      "value": 2919.2,
       "unit": "万人次",
-      "year": 2024,
-      "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
-      "verified": true
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "郑州/新郑 29191990 人次；该市 1 个机场旅客吞吐量合计 2919.2 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -2024,13 +2063,13 @@
       "note": "公报原文：港口货物吞吐量7.4亿吨，比上年增长4.1%，其中外贸吞吐量5.3亿吨，增长6.3%"
     },
     "airport_passengers": {
-      "value": 2618.1,
+      "value": 2689.65,
       "unit": "万人次",
-      "year": 2024,
-      "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》",
-      "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "原文：全年航空旅客吞吐量2618.1万人次，增长22.2%。"
+      "note": "青岛/胶东 26896534 人次；该市 1 个机场旅客吞吐量合计 2689.65 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -2171,13 +2210,13 @@
       "note": "口径说明：取宁波市域内的“宁波港域吞吐量6.9亿吨，增长3.2%”，换算为69000万吨；公报另称“全年宁波舟山港货物吞吐量13.8亿吨”（含舟山，非宁波港域口径），不作本市 port_throughput。"
     },
     "airport_passengers": {
-      "value": 1473.3,
+      "value": 1612.55,
       "unit": "万人次",
-      "year": 2024,
-      "source": "宁波市统计局、国家统计局宁波调查队《2024年宁波市国民经济和社会发展统计公报》",
-      "url": "http://epaper.cnnb.com.cn/nbrb/pc/content/202503/20/content_204785.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "原文为全社会客运量中的“民航客运量1473.3万人次，增长14.2%”（公报未单列“机场旅客吞吐量”指标名）。"
+      "note": "宁波/栎社 16125459 人次；该市 1 个机场旅客吞吐量合计 1612.55 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": {
       "value": 474.1,
@@ -2334,13 +2373,13 @@
       "note": "公报原文：全年港口货物吞吐量2.11亿吨，增长0.3%"
     },
     "airport_passengers": {
-      "value": 2790.69,
+      "value": 2919.37,
       "unit": "万人次",
-      "year": 2024,
-      "source": "厦门市统计局、国家统计局厦门调查队《2024年厦门市国民经济和社会发展统计公报》",
-      "url": "https://tjj.xm.gov.cn/tjzl/ndgb/202503/t20250326_2924164.htm",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "原文：空港旅客吞吐量2790.69万人次，比上年增长15.8%。"
+      "note": "厦门/高崎 29193712 人次；该市 1 个机场旅客吞吐量合计 2919.37 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -2464,7 +2503,15 @@
       "note": "公报原文：旅游总花费2580.47亿元，增长6.8%"
     },
     "port_throughput": null,
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 3025.37,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "长沙/黄花 30253675 人次；该市 1 个机场旅客吞吐量合计 3025.37 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
     "railway_km": null,
     "hsr_km": null,
     "road_km": null,
@@ -2501,12 +2548,13 @@
       "note": "经合肥日报全文转载（署名合肥市统计局、国家统计局合肥调查队，2025年3月28日），并与公报官方 PDF 全文交叉核对一致。"
     },
     "gdp": {
-      "value": 13507.69,
+      "value": 14210.0,
       "unit": "亿元",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "[2]地区生产总值及其分类项目增加值绝对量按现价计算，增长速度按不变价格计算 公报原文：一、综合初步核算，全年生产总值（GDP）[2]14210亿元，按不变价格计算，比上年增长6.1%"
     },
     "gdp_per_capita": {
       "value": 136063,
@@ -2518,38 +2566,41 @@
       "note": "公报原文：按常住人口计算，人均GDP136063元（折合19105美元），比上年增长4.1%。"
     },
     "gdp_primary": {
-      "value": 343.26,
+      "value": 338.4,
       "unit": "亿元",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值338.4亿元，增长3.4%"
     },
     "gdp_secondary": {
-      "value": 4961.25,
+      "value": 5221.9,
       "unit": "亿元",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值5221.9亿元，增长8.7%"
     },
     "gdp_tertiary": {
-      "value": 8203.18,
+      "value": 8649.7,
       "unit": "亿元",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值8649.7亿元，增长4.4%[3]"
     },
     "gdp_tertiary_culture": null,
     "patents": {
-      "value": 81400,
+      "value": 97500.0,
       "unit": "件",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
-      "note": "公报原文：年末全市有效发明专利8.14万件，比上年末增加1.34万件。"
+      "note": "公报原文：年末全市有效发明专利9.75万件，比上年末增加1.62万件"
     },
     "rnd_spend": null,
     "universities": {
@@ -2562,41 +2613,43 @@
       "note": "公报口径为：年末全市各类高等院校59所（含成人高校、不含军事院校），未单列普通高等学校数。"
     },
     "university_students": {
-      "value": 66.65,
+      "value": 69.18,
       "unit": "万人",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
-      "note": "公报原文：普通本专科招生21.45万人，在校生66.65万人，毕业生21.07万人；在校研究生8.73万人未计入。"
+      "note": "公报原文：普通本专科招生22.06万人，在校生69.18万人，毕业生18.68万人"
     },
     "grain_output": {
-      "value": 302.32,
+      "value": 303.2,
       "unit": "万吨",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量303.2万吨，比上年增长0.3%"
     },
     "electricity": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 5415.4,
+      "value": 5707.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
-      "verified": true
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
+      "verified": true,
+      "note": "公报原文：全年港口货物吞吐量5707.0万吨，增长5.4%，其中外贸货物吞吐量126.9万吨，增长67.1%"
     },
     "airport_passengers": {
-      "value": 1248.14,
+      "value": 1264.5,
       "unit": "万人次",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：合肥新桥机场旅客吞吐量1248.14万人次，增长11.7%。"
+      "note": "合肥/新桥 12644989 人次；该市 1 个机场旅客吞吐量合计 1264.5 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -2612,22 +2665,22 @@
       "verified": true
     },
     "per_capita_income": {
-      "value": 55832,
+      "value": 58930.0,
       "unit": "元/人",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
-      "note": "单位换算：公报原文单位为“元”（居民人均可支配收入），此处按人均口径记为“元/人”，数值不变。"
+      "note": "公报原文：九、人民生活和社会保障全年常住居民人均可支配收入58930元，比上年增长5.5%"
     },
     "hospital_beds": {
-      "value": 76600,
+      "value": 75300.0,
       "unit": "张",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
-      "note": "公报原文：医疗卫生机构床位7.66万张，其中医院6.75万张、基层医疗卫生机构0.65万张。"
+      "note": "公报原文：医疗卫生机构床位7.53万张，其中医院6.75万张、基层医疗卫生机构0.63万张"
     }
   },
   "370100": {
@@ -2744,13 +2797,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2001.2,
+      "value": 2033.0,
       "unit": "万人次",
-      "year": 2024,
-      "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》",
-      "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：全年累计完成航班起降14.6万架次，旅客吞吐量2001.2万人次，增长14.0%。"
+      "note": "济南/遥墙 20329972 人次；该市 1 个机场旅客吞吐量合计 2033.0 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,
@@ -2906,7 +2959,15 @@
     },
     "tourism_revenue": null,
     "port_throughput": null,
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 4970.57,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "昆明/长水 49705725 人次；该市 1 个机场旅客吞吐量合计 4970.57 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
     "railway_km": null,
     "hsr_km": null,
     "road_km": null,
@@ -3046,13 +3107,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2379.8,
+      "value": 2465.07,
       "unit": "万人次",
-      "year": 2024,
-      "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
-      "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
       "verified": true,
-      "note": "公报原文：哈尔滨太平国际机场进出港旅客2379.8万人次。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "note": "哈尔滨/太平 24650717 人次；该市 1 个机场旅客吞吐量合计 2465.07 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
     },
     "railway_km": null,
     "hsr_km": null,

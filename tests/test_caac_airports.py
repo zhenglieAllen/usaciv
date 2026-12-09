@@ -10,6 +10,8 @@
 真表（如果已经下载）再验一遍：读出来的机场名和吞吐量必须是表里写的。
 """
 
+import json
+import re
 import sys
 import tempfile
 import unittest
@@ -17,8 +19,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pipeline.core.airports import province_map, province_totals
+from pipeline.core.airports import city_totals, province_map, province_totals
 from pipeline.core.paths import RAW
+from pipeline.core.verify import page_text
 from pipeline.core.stats import load_config
 from pipeline.sources.caac_airports import (
     RANK_URL,
@@ -334,6 +337,106 @@ class TestTheProvinceTotals(unittest.TestCase):
             if province_map().get(airport["name"]) != "130000":
                 continue
             self.assertIn(f"{round(airport['pax'])} 人次", rec["note"])
+
+
+class TestTheCityTotals(unittest.TestCase):
+    """图上那 21 座城市的机场旅客吞吐量：同一张表、同一把尺子。
+
+    城市公报里这一项的口径并不统一（宁波、广州、深圳、西安写的是运输
+    方式表里的「民航客运量」，那是另一个口径），所以统一取自民航局：一个
+    一座城市的几个机场加起来就是这座城市的机场旅客吞吐量。
+
+    对得上的是城市公报自己写的那个数：成都公报「机场旅客、货邮吞吐量分别
+    达9020.6万人次」、合肥公报「合肥新桥机场旅客吞吐量1264.5万人次」。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.airports, _total = parse_rank(str(RANK_PATH))
+        cls.totals, cls.without = city_totals(
+            cls.airports,
+            year=YEAR,
+            source="中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+        )
+
+    def test_every_city_on_the_map_has_its_total(self):
+        roster = load_config("city_roster")["cities"]
+        for entry in roster:
+            if entry["code"] in self.without:
+                continue
+            self.assertIn(entry["code"], self.totals, f"{entry['name']} 没有机场合计")
+
+    def test_a_city_without_an_airport_has_no_figure(self):
+        """苏州没有机场：民航局表里没有它，那就没有这一项——不拿别的机场顶上去。"""
+        self.assertIn("320500", self.without)
+        self.assertNotIn("320500", self.totals)
+
+    def test_the_total_is_the_sum_of_the_city_s_airports(self):
+        for code, rec in self.totals.items():
+            airports = [a for a in self.airports if a["city"] in _city_names(code)]
+            self.assertTrue(airports, f"{code} 的合计没有对应的机场")
+            self.assertAlmostEqual(
+                rec["value"], sum(a["pax"] for a in airports) / 1e4, places=2
+            )
+
+    def test_the_city_totals_match_what_the_city_bulletins_say(self):
+        """成都与合肥的公报自己写了这个数——要对得上。"""
+        for code, stated in (("510100", "9020.6"), ("340100", "1264.5")):
+            rec = self.totals.get(code)
+            self.assertIsNotNone(rec, f"{code} 没有机场合计")
+            self.assertAlmostEqual(
+                rec["value"], float(stated), delta=0.06,
+                msg=f"{code}：民航局合计 {rec['value']} 与公报 {stated} 对不上",
+            )
+            path = _bulletin_path(code)
+            if path is None:
+                continue
+            text, _faithful = page_text(path.name, path.read_bytes(), "")
+            flat = re.sub(r"\s+", "", text)
+            self.assertIn(stated, flat, f"{code} 的公报里找不到 {stated}")
+
+    def test_a_municipality_is_the_same_number_as_its_province(self):
+        """直辖市只有一份公报、一个机场合计：市与省必须是同一个数。"""
+        for code, province in (("110000", "110000"), ("310000", "310000"), ("120000", "120000")):
+            self.assertEqual(self.totals[code]["value"], self.province_totals[province]["value"])
+
+    @property
+    def province_totals(self):
+        if not hasattr(self.__class__, "_prov"):
+            self.__class__._prov = province_totals(
+                self.airports,
+                year=YEAR,
+                source="中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+            )[0]
+        return self.__class__._prov
+
+
+def _city_names(code: str) -> set[str]:
+    """The CAAC's own name for the city of a roster code."""
+    roster = load_config("city_roster")["cities"]
+    for entry in roster:
+        if entry["code"] == code:
+            return {entry["name"]}
+    return set()
+
+
+def _bulletin_path(code: str) -> Path | None:
+    """The city's **this year's** bulletin, if it is on this machine.
+
+    Which document that is is decided by `pipeline/config/city_bulletins.json`;
+    the manifest says which file it was saved as (the same city has older
+    bulletins cached under the same folder).
+    """
+    url = load_config("city_bulletins").get(code, {}).get("url")
+    manifest = RAW / "province_bulletins" / "manifest.json"
+    if not url or not manifest.exists():
+        return None
+    for rel, entry in json.loads(manifest.read_text(encoding="utf-8")).items():
+        if entry.get("url") == url:
+            path = RAW / "province_bulletins" / rel
+            if path.exists():
+                return path
+    return None
 
 
 if __name__ == "__main__":

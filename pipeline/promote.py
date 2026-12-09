@@ -167,10 +167,41 @@ def _fmt(rec: dict | None) -> str:
     return f"{rec['value']} {rec.get('unit') or ''}（{rec.get('year')}）"
 
 
+def apply_airports(config: dict) -> list[dict]:
+    """把民航局的机场合计写进城市的档案。
+
+    城市公报里「机场旅客吞吐量」那一项的口径并不统一：宁波、广州、深圳、
+    西安写的是运输方式表里的「民航客运量」（另一个口径），成都写的是全市
+    两个机场加起来的数。民航局那张表全国一个样——每个机场一个数，一座
+    城市的几个机场加起来就是这座城市的机场旅客吞吐量，与各省的合计同一把
+    尺子。
+
+    所以这一项整条换过来：旧的人工转录值（2024 年）作废，换成民航局 2025
+    年的数，note 里写着每个机场各自的数，读者能一条条对。
+    """
+    from .core.airports import city_roster_map  # noqa: F401  (记录归属来源)
+    from .core.store import load_interim
+
+    totals = load_interim("caac_airports").get("city_totals", {})
+    changes: list[dict] = []
+    rows = config.get("cities", config)
+    for code, rec in sorted(totals.items()):
+        row = rows.get(code)
+        if not isinstance(row, dict):
+            continue
+        old = row.get("airport_passengers")
+        if isinstance(old, dict) and old.get("value") == rec.get("value") and old.get("year") == rec.get("year"):
+            continue
+        row["airport_passengers"] = dict(rec)
+        changes.append({"code": code, "metric": "airport_passengers", "old": old, "new": rec})
+    return changes
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     write = "--apply" in argv
     cities = "--cities" in argv
+    airports = "--airports" in argv
     take_mined = set()
     skip = set()
     for arg in argv:
@@ -208,10 +239,22 @@ def main(argv: list[str] | None = None) -> int:
     if conflicts:
         print("有同年冲突，先判清楚再写（判完了用 --take-mined=省:指标 指定以读出来的为准）。")
         return 1
+    if airports and not cities:
+        print("！--airports 只对城市用（加 --cities）")
+        return 1
     if not write:
+        if airports:
+            swaps = apply_airports(config)
+            for swap in swaps:
+                print(f"  {swap['code']} {swap['metric']}: {_fmt(swap['old'])} → {_fmt(swap['new'])}"
+                      "（民航局口径）")
+            print(f"机场旅客吞吐量换口径 {len(swaps)} 条")
         print("（dry run：加 --apply 才写）")
         return 0
     apply(config, changes, metrics)
+    if airports:
+        swaps = apply_airports(config)
+        print(f"机场旅客吞吐量换口径 {len(swaps)} 条")
     path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"已写回 {path}（{len(changes)} 条）")
     return 0

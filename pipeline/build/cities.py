@@ -24,7 +24,7 @@ from ..core.specialization import specialize
 from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing, merge_newer
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins"]
+REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins", "caac_airports"]
 PRODUCES = ["cities.json"]
 
 # The Civilization attributes a city reports on, and the statistic behind each.
@@ -117,6 +117,18 @@ def build() -> None:
         if not row:
             row = stats.setdefault(entry["code"], {})
         merge_newer(row, bulletins.get(entry["code"], {}))
+
+    # 机场旅客吞吐量：民航局《全国民用运输机场吞吐量排名》里每个机场一个数，
+    # 一座城市的几个机场加起来就是这座城市的机场旅客吞吐量——与各省的合计
+    # 同一把尺子。城市公报里那一项的口径并不统一（宁波写的是「民航客运
+    # 量」，广州、深圳写的是运输方式表里的「民航」一行），所以这一项统一
+    # 取自民航局。它比 config 里人工转录的 2024 年数新，因此覆盖之。
+    caac = load_interim("caac_airports").get("city_totals", {})
+    for entry in roster:
+        row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
+        if not row:
+            row = stats.setdefault(entry["code"], {})
+        merge_newer(row, {"airport_passengers": caac[entry["code"]]} if entry["code"] in caac else {})
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])

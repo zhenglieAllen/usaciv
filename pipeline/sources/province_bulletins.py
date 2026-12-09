@@ -296,6 +296,15 @@ RULES: tuple[Rule, ...] = (
                         "突破", "超过", "迈过", "站上", "跨过", "大关", "关口", "里程碑"),
          require_re=r"(?:全区|全省|全市|我省|本省|本市|本区)"),
 
+    # 合肥 2025 年的公报写「初步核算，全年生产总值（GDP）[2] 14210亿元」——
+    # 既没有「地区」两个字，也没有「实现」，只有「全年」三个字。
+    Rule("gdp", r"全年生产总值",
+         units=("万亿元", "亿元", "万元"), window=14, year_guard=True, prefer_first=True,
+         forbid=("人均",),
+         forbid_after=("能耗", "比重", "增长", "率",
+                       "突破", "超过", "迈过", "站上", "跨过", "大关", "关口", "里程碑"),
+         require_re=r"(?:全区|全省|全市|我省|本省|本市|本区|初步核算)"),
+
     # 人均地区生产总值：有的省写「23.9万元」，有的写「239000元」。
     Rule("gdp_per_capita", r"人均(?:地区)?生产总值(?:为)?",
          units=("万元", "元"), window=14, year_guard=True, prefer_first=True,
@@ -1127,7 +1136,16 @@ class ProvinceBulletins(Source):
     def fetch(self, force: bool = False) -> None:
         for entry in plan():
             binary = _ext(entry["url"]) in (".pdf", ".doc", ".docx")
-            self.download(entry["url"], entry["path"], force=force, expect_binary=binary)
+            try:
+                self.download(entry["url"], entry["path"], force=force, expect_binary=binary)
+            except Exception as exc:
+                # 一份公报抓不到，不该让整条流水线停下——合肥统计局的站挂着
+                # 人机校验，它那一份就抓不动。记一笔，继续下一份；这一份今年
+                # 的数只能留在旧年份，界面上照旧写着「2024 年的」。
+                print(
+                    f"    ! {entry['scope']} {entry['code']} 的公报抓不到（{exc}）；"
+                    "这一份今年不刷新"
+                )
 
     def process(self) -> dict:
         records: dict[str, dict[str, dict]] = {"province": {}, "city": {}}
@@ -1137,6 +1155,7 @@ class ProvinceBulletins(Source):
         for entry in plan():
             path = self.raw_dir / entry["path"]
             if not path.exists():
+                print(f"    ! 没有 {entry['scope']} {entry['code']} 的公报文件；这一份今年不刷新")
                 continue
             if path.name not in used:
                 used.append(path.name)

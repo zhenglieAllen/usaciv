@@ -66,6 +66,94 @@ def airport_name(row: dict) -> str:
     return "/".join(p for p in (city, airport) if p)
 
 
+def city_roster_map() -> dict[str, str]:
+    """民航局表里的城市名 → 那座城市的 GB/T 2260 代码。
+
+    民航局把机场写成「城市/机场」，城市名就是它自己的口径（成都/天府、
+    重庆/江北）。图上那 21 座城市的名单在 `pipeline/config/city_roster.json`
+    里，两边按城市名对上。
+
+    一处要说清楚：西安的机场民航局写「西安/咸阳」——机场本体在咸阳市境内，
+    民航局按它服务的城市归到西安。这里照民航局的归属，并在这座城市的记录
+    里注明是哪一个机场。
+    """
+    roster = load_config("city_roster")
+    cities = roster.get("cities")
+    if not isinstance(cities, list):
+        return {}
+    return {
+        c["name"]: c["code"]
+        for c in cities
+        if isinstance(c, dict) and c.get("name") and c.get("code")
+    }
+
+
+def city_totals(
+    airports: list[dict],
+    *,
+    year: int,
+    source: str,
+    url: str = CAAC_RANK_URL,
+    unit: str = "万人次",
+) -> tuple[dict[str, dict], list[str]]:
+    """图上那 21 座城市各自的机场旅客吞吐量合计。
+
+    `airports` 是民航局排名表里的行。返回 `(各城的记录, 没有机场的城市)`。
+    记录的单位换算成万人次——这一层的规范单位。
+
+    为什么城市也按民航局这张表算
+    ----------------------------
+    城市公报里那个「机场旅客吞吐量」并不是一个统一的口径：宁波公报写的是
+    「民航客运量1473.3万人次」（那是客运量，不是机场吞吐量），广州、深圳、
+    西安写的也是运输方式表里的「民航」一行；而成都写的是「机场旅客吞吐量
+    分别达9020.6万人次」，杭州写的是「民航旅客吞吐量4805万人次（数据来自
+    萧山机场）」——同一个城市名下两种含义。
+
+    民航局那张表全国一个样：它给每一个机场一个数，一个城市的几个机场加起来
+    就是这个城市的机场旅客吞吐量。这与它给出的省级合计是同一把尺子。
+
+    核对
+    ----
+    拿城市公报自己写的机场数对：成都公报「机场旅客吞吐量9020.6万人次」对
+    民航局两个机场加总的 9020.57；合肥公报「合肥新桥机场旅客吞吐量1264.5
+    万人次」对民航局的 1264.50；上海的市级合计与省级合计同为数（13514.56）。
+    """
+    mapping = city_roster_map()
+    totals: dict[str, dict] = {}
+    for row in airports:
+        pax = row.get("pax")
+        if pax is None:
+            continue
+        name = airport_name(row)
+        city = (row.get("city") or "").strip()
+        code = mapping.get(city)
+        if not code:
+            # 这个机场不在图上那 21 座城市里——它归它的省，不归任何一座城市。
+            continue
+        entry = totals.setdefault(code, {"pax": 0.0, "airports": [], "city": city})
+        entry["pax"] += float(pax)
+        entry["airports"].append((name, round(pax)))
+
+    out: dict[str, dict] = {}
+    for code, entry in totals.items():
+        airports_ = sorted(entry["airports"], key=lambda a: -a[1])
+        detail = "、".join(f"{name} {pax} 人次" for name, pax in airports_)
+        out[code] = {
+            "value": round(entry["pax"] / 1e4, 2),
+            "unit": unit,
+            "year": year,
+            "source": source,
+            "url": url,
+            "verified": True,
+            "note": (
+                f"{detail}；全市 {len(airports_)} 个机场旅客吞吐量合计 "
+                f"{round(entry['pax'] / 1e4, 2)} 万人次（{source}）"
+            ),
+        }
+    without = sorted(name for name in mapping.values() if name not in out)
+    return out, without
+
+
 def province_totals(
     airports: list[dict],
     *,

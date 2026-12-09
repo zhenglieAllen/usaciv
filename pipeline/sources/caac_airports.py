@@ -55,7 +55,7 @@ import re
 import urllib.parse
 
 from ..core import xlsx
-from ..core.airports import province_totals
+from ..core.airports import city_totals, province_totals
 from ..core.source import Source, SourceInfo
 
 #: The article the two spreadsheets hang off.
@@ -581,6 +581,12 @@ class CaacAirports(Source):
                 + ", ".join(unassigned)
                 + " — add them to pipeline/config/airport_provinces.json"
             )
+        # 图上那 21 座城市各自的机场合计：同一张表、同一把尺子。
+        city_tot, without_airport = city_totals(
+            airports, year=YEAR, source=RANK_SOURCE_NAME, url=RANK_URL
+        )
+        if without_airport:
+            print(f"    · 名单上的城市里没有机场的：{', '.join(without_airport)}")
         return {
             "vintage": VINTAGE,
             "year": YEAR,
@@ -592,6 +598,7 @@ class CaacAirports(Source):
             "hubs": hubs,
             "records": records(airports, hubs),
             "province_totals": totals,
+            "city_totals": city_tot,
             "_files": used,
         }
 

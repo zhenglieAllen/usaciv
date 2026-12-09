@@ -5,186 +5,434 @@
       "2024": {
         "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
         "source": "北京市统计局 国家统计局北京调查总队《北京市2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202403/t20240321_3595860.html",
+        "source": "北京市统计局、国家统计局北京调查总队《北京市2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202303/t20230321_2940951.html",
+        "source": "北京市统计局、国家统计局北京调查总队《北京市2022年国民经济和社会发展统计公报》"
       }
     },
     "120000": {
       "2024": {
         "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
         "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202403/t20240318_6563697.html",
+        "source": "天津市统计局、国家统计局天津调查总队《2023年天津市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202303/t20230317_6142668.html",
+        "source": "天津市统计局、国家统计局天津调查总队《2022年天津市国民经济和社会发展统计公报》"
       }
     },
     "130000": {
       "2024": {
         "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
         "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101703556533408.html",
+        "source": "河北省统计局、国家统计局河北调查总队《河北省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101702088631023.html",
+        "source": "河北省统计局、国家统计局河北调查总队《河北省2022年国民经济和社会发展统计公报》"
       }
     },
     "140000": {
       "2024": {
         "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
         "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202303/t20230323_8207321.shtml",
+        "source": "山西省统计局、国家统计局山西调查总队《山西省2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202403/t20240320_9522751.shtml",
+        "source": "山西省统计局、国家统计局山西调查总队《山西省2023年国民经济和社会发展统计公报》"
       }
     },
     "150000": {
       "2024": {
         "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202504/t20250402_2692478.html",
         "source": "内蒙古自治区统计局《内蒙古自治区2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202403/t20240321_2483646.html",
+        "source": "内蒙古自治区统计局《内蒙古自治区2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tj.nmg.gov.cn/tjyw/tjgb/ndtjgb/202303/t20230316_2274533.html",
+        "source": "内蒙古自治区统计局《内蒙古自治区2022年国民经济和社会发展统计公报》"
       }
     },
     "210000": {
       "2024": {
         "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
         "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2023-03/16/4ae7831462ed458382572011201cce94/2023032015473750471.pdf",
+        "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2024-03/28/7cc8a1bcb0e04c5683602ae03fed3406/2024032815431143514.pdf",
+        "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2023年国民经济和社会发展统计公报》"
       }
     },
     "220000": {
       "2024": {
         "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
         "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202304/t20230401_8687326.html",
+        "source": "吉林省统计局、国家统计局吉林调查总队《吉林省2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202403/t20240326_3128572.html",
+        "source": "吉林省统计局、国家统计局吉林调查总队《吉林省2023年国民经济和社会发展统计公报》"
       }
     },
     "230000": {
       "2024": {
         "url": "https://tjj.hlj.gov.cn/tjj/c106779/202504/c00_31830865.shtml",
         "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2024年黑龙江省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.hlj.gov.cn/tjj/c106779/202303/c00_31558382.shtml",
+        "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2022年黑龙江省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.hlj.gov.cn/tjj/c106779/202406/c00_31742252.shtml",
+        "source": "黑龙江省统计局、国家统计局黑龙江调查总队《2023年黑龙江省国民经济和社会发展统计公报》"
       }
     },
     "310000": {
       "2024": {
         "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
         "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.sh.gov.cn/tjgb/20240321/f66c5b25ce604a1f9af755941d5f454a.html",
+        "source": "上海市统计局、国家统计局上海调查总队《2023年上海市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.sh.gov.cn/tjgb/20230317/6bb2cf0811ab41eb8ae397c8f8577e00.html",
+        "source": "上海市统计局、国家统计局上海调查总队《2022年上海市国民经济和社会发展统计公报》"
       }
     },
     "320000": {
       "2024": {
         "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
         "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tj.jiangsu.gov.cn/art/2024/3/5/art_85764_11264412.html",
+        "source": "江苏省统计局、国家统计局江苏调查总队《江苏省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tj.jiangsu.gov.cn/art/2023/3/3/art_85764_10849554.html",
+        "source": "江苏省统计局、国家统计局江苏调查总队《江苏省2022年国民经济和社会发展统计公报》"
       }
     },
     "330000": {
       "2024": {
         "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
         "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.zj.gov.cn/art/2023/3/16/art_1229129205_5080307.html",
+        "source": "浙江省统计局、国家统计局浙江调查总队《2022年浙江省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.zj.gov.cn/art/2024/3/4/art_1229129205_5271123.html",
+        "source": "浙江省统计局、国家统计局浙江调查总队《2023年浙江省国民经济和社会发展统计公报》"
       }
     },
     "340000": {
       "2024": {
         "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
         "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565313471.html",
+        "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/564232991.html",
+        "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2022年国民经济和社会发展统计公报》"
       }
     },
     "350000": {
       "2024": {
         "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
         "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202303/t20230313_6130081.htm",
+        "source": "福建省统计局、国家统计局福建调查总队《2022年福建省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202403/t20240313_6413971.htm",
+        "source": "福建省统计局、国家统计局福建调查总队《2023年福建省国民经济和社会发展统计公报》"
       }
     },
     "360000": {
       "2024": {
         "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1906326758628446208.html",
         "source": "江西省统计局、国家统计局江西调查总队《江西省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.jiangxi.gov.cn/jxstjj/col/col38773/content/content_1869741096279662592.html",
+        "source": "江西省统计局、国家统计局江西调查总队《江西省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.jiangxi.gov.cn/jxstjj/col38773/1869739756279226368/NJnOujta.pdf",
+        "source": "江西省统计局、国家统计局江西调查总队《江西省2022年国民经济和社会发展统计公报》"
       }
     },
     "370000": {
       "2024": {
         "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
         "source": "山东省统计局、国家统计局山东调查总队《山东省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.shandong.gov.cn/art/2024/3/3/art_104039_10311525.html",
+        "source": "山东省统计局、国家统计局山东调查总队《2023年山东省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.shandong.gov.cn/art/2023/3/2/art_104039_10303465.html",
+        "source": "山东省统计局、国家统计局山东调查总队《2022年山东省国民经济和社会发展统计公报》"
       }
     },
     "410000": {
       "2024": {
         "url": "https://tjj.henan.gov.cn/2025/04-02/3143962.html",
         "source": "河南省统计局、国家统计局河南调查总队《2024年河南省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.henan.gov.cn/2024/04-02/2972887.html",
+        "source": "河南省统计局、国家统计局河南调查总队《2023年河南省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.henan.gov.cn/2023/03-22/2711851.html",
+        "source": "河南省统计局、国家统计局河南调查总队《2022年河南省国民经济和社会发展统计公报》"
       }
     },
     "420000": {
       "2024": {
         "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
         "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202403/t20240327_5135863.shtml",
+        "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202303/t20230316_4587528.shtml",
+        "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2022年国民经济和社会发展统计公报》"
       }
     },
     "430000": {
       "2024": {
         "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202503/t20250321_33619135.html",
         "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202403/t20240322_33260459.html",
+        "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/jjfzgb/202303/t20230323_29289710.html",
+        "source": "湖南省统计局、国家统计局湖南调查总队《湖南省2022年国民经济和社会发展统计公报》"
       }
     },
     "440000": {
       "2024": {
         "url": "http://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
         "source": "广东省统计局、国家统计局广东调查总队《2024年广东省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://stats.gd.gov.cn/attachment/0/517/517175/4146083.pdf",
+        "source": "广东省统计局、国家统计局广东调查总队《2022年广东省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://stats.gd.gov.cn/attachment/0/546/546370/4399023.pdf",
+        "source": "广东省统计局、国家统计局广东调查总队《2023年广东省国民经济和社会发展统计公报》"
       }
     },
     "450000": {
       "2024": {
         "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
         "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t18207923.shtml",
+        "source": "广西壮族自治区统计局、国家统计局广西调查总队《2023年广西壮族自治区国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t16223280.shtml",
+        "source": "广西壮族自治区统计局、国家统计局广西调查总队《2022年广西壮族自治区国民经济和社会发展统计公报》"
       }
     },
     "460000": {
       "2024": {
         "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
         "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023/202402/t20240220_3598617.html",
+        "source": "海南省统计局、国家统计局海南调查总队《2023年海南省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/n_84743/202302/t20230217_3361879.html",
+        "source": "海南省统计局、国家统计局海南调查总队《2022年海南省国民经济和社会发展统计公报》"
       }
     },
     "500000": {
       "2024": {
         "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
         "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202403/t20240326_13084652.html",
+        "source": "重庆市统计局、国家统计局重庆调查总队《2023年重庆市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202303/t20230317_11775723.html",
+        "source": "重庆市统计局、国家统计局重庆调查总队《2022年重庆市国民经济和社会发展统计公报》"
       }
     },
     "510000": {
       "2024": {
         "url": "https://tjj.sc.gov.cn/scstjj/c112126/2025/3/17/35d7e3f9f0c34555a09c002535c26842.shtml",
         "source": "四川省统计局、国家统计局四川调查总队《2024年四川省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.sc.gov.cn/scstjj/c111701/2024/3/14/f403a921ad204ecfaecde2866aec3aac.shtml",
+        "source": "四川省统计局、国家统计局四川调查总队《四川省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.sc.gov.cn/scstjj/c111701/2023/3/22/fe161b0109d64d588d62f3e0947b389d.shtml",
+        "source": "四川省统计局、国家统计局四川调查总队《四川省2022年国民经济和社会发展统计公报》"
       }
     },
     "520000": {
       "2024": {
         "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
         "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202404/t20240430_86399865.html",
+        "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202305/t20230517_86399947.html",
+        "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2022年国民经济和社会发展统计公报》"
       }
     },
     "530000": {
       "2024": {
         "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
         "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/tjgb/202403/P020251011365064988336.docx",
+        "source": "云南省统计局、国家统计局云南调查总队《云南省2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/tjgb/202304/P020251011365056338652.doc",
+        "source": "云南省统计局、国家统计局云南调查总队《云南省2022年国民经济和社会发展统计公报》"
       }
     },
     "540000": {
       "2024": {
         "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202504/t20250410_472331.html",
         "source": "西藏自治区统计局、国家统计局西藏调查总队《2024年西藏自治区国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202405/t20240509_415635.html",
+        "source": "西藏自治区统计局、国家统计局西藏调查总队《2023年西藏自治区国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.xizang.gov.cn/xxgk/tjxx/tjgb/202304/t20230427_352840.html",
+        "source": "西藏自治区统计局、国家统计局西藏调查总队《2022年西藏自治区国民经济和社会发展统计公报》"
       }
     },
     "610000": {
       "2024": {
         "url": "https://www.shaanxi.gov.cn/xw/sxyw/202503/t20250318_3463160.html",
         "source": "陕西省统计局、国家统计局陕西调查总队《2024年陕西省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/qs_444/202403/t20240327_2324303.html",
+        "source": "陕西省统计局、国家统计局陕西调查总队《2023年陕西省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/qs_444/202304/t20230414_2282492.html",
+        "source": "陕西省统计局、国家统计局陕西调查总队《2022年陕西省国民经济和社会发展统计公报》"
       }
     },
     "620000": {
       "2024": {
         "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
         "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.gsei.com.cn/html/1288/2024-04-07/content-495958.html",
+        "source": "甘肃省统计局、国家统计局甘肃调查总队《2023年甘肃省国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.gsei.com.cn/html/1288/2023-04-06/content-422263.html",
+        "source": "甘肃省统计局、国家统计局甘肃调查总队《2022年甘肃省国民经济和社会发展统计公报》"
       }
     },
     "630000": {
       "2024": {
         "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202502/P020250407740273242231.doc",
         "source": "青海省统计局 国家统计局青海调查总队《青海省2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202303/P020250407740150757403.doc",
+        "source": "青海省统计局、国家统计局青海调查总队《青海省2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.qinghai.gov.cn/tjData/yearBulletin/202402/P020250407740210075962.doc",
+        "source": "青海省统计局、国家统计局青海调查总队《青海省2023年国民经济和社会发展统计公报》"
       }
     },
     "640000": {
       "2024": {
         "url": "https://szb.nxrb.cn/nxrb/pc/con/202504/25/content_157253.html",
         "source": "宁夏回族自治区统计局 国家统计局宁夏调查总队《宁夏回族自治区2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202404/t20240429_4526210.html",
+        "source": "宁夏回族自治区统计局、国家统计局宁夏调查总队《宁夏回族自治区2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tj.nx.gov.cn/tjsj_htr/tjgb_htr/202304/t20230426_4046882.html",
+        "source": "宁夏回族自治区统计局、国家统计局宁夏调查总队《宁夏回族自治区2022年国民经济和社会发展统计公报》"
       }
     },
     "650000": {
       "2024": {
         "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202503/f0578f74e4e04369af0ee82566586397.shtml",
         "source": "新疆维吾尔自治区统计局 国家统计局新疆调查总队《新疆维吾尔自治区2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.xinjiang.gov.cn/tjj/tjgn/202303/6fc01f2b37a84efaa38fd34363c0a84e.shtml",
+        "source": "新疆维吾尔自治区统计局、国家统计局新疆调查总队《新疆维吾尔自治区2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.xinjiang.gov.cn/xinjiang/tjgb/202404/78f1b33dcaa94a9b83a8d291d0ff0461.shtml",
+        "source": "新疆维吾尔自治区统计局、国家统计局新疆调查总队《新疆维吾尔自治区2023年国民经济和社会发展统计公报》"
       }
     }
   },
@@ -193,126 +441,294 @@
       "2024": {
         "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
         "source": "北京市统计局、国家统计局北京调查总队《2024年北京市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202303/t20230321_2940951.html",
+        "source": "北京市统计局、国家统计局北京调查总队《北京市2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202403/t20240321_3595860.html",
+        "source": "北京市统计局、国家统计局北京调查总队《北京市2023年国民经济和社会发展统计公报》"
       }
     },
     "120000": {
       "2024": {
         "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
         "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202303/t20230317_6142668.html",
+        "source": "天津市统计局、国家统计局天津调查总队《2022年天津市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202403/t20240318_6563697.html",
+        "source": "天津市统计局、国家统计局天津调查总队《2023年天津市国民经济和社会发展统计公报》"
       }
     },
     "230100": {
       "2024": {
         "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
         "source": "哈尔滨市统计局《哈尔滨市2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.harbin.gov.cn/haerbin/c104569/202305/730626/files/f0f97fadd18044b2959c96988319862e.pdf",
+        "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2022年哈尔滨市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.harbin.gov.cn/haerbin/c104569/202407/997199/files/2023%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5%EF%BC%88%E5%AE%9A%E7%A8%BF%EF%BC%89_20240708140538.pdf",
+        "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2023年哈尔滨市国民经济和社会发展统计公报》"
       }
     },
     "310000": {
       "2024": {
         "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
         "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.sh.gov.cn/tjgb/20240321/f66c5b25ce604a1f9af755941d5f454a.html",
+        "source": "上海市统计局、国家统计局上海调查总队《2023年上海市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.sh.gov.cn/tjgb/20230317/6bb2cf0811ab41eb8ae397c8f8577e00.html",
+        "source": "上海市统计局、国家统计局上海调查总队《2022年上海市国民经济和社会发展统计公报》"
       }
     },
     "320100": {
       "2024": {
         "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202504/t20250401_5108490.html",
         "source": "南京市统计局、国家统计局南京调查队《南京市2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202405/t20240511_4663449.html",
+        "source": "南京市统计局、国家统计局南京调查队《南京市2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.nanjing.gov.cn/bmfw/njsj/202303/t20230324_3871176.html",
+        "source": "南京市统计局、国家统计局南京调查队《南京市2022年国民经济和社会发展统计公报》"
       }
     },
     "320500": {
       "2024": {
         "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
         "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202303/833db17f2d15479791c1e3077579bb74.shtml",
+        "source": "苏州市统计局、国家统计局苏州调查队《2022年苏州市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202403/44c648294e5e4275aa371908e6b199bc.shtml",
+        "source": "苏州市统计局、国家统计局苏州调查队《2023年苏州市国民经济和社会发展统计公报》"
       }
     },
     "330100": {
       "2024": {
         "url": "https://tjj.hangzhou.gov.cn/art/2025/3/20/art_1229279682_4338665.html",
         "source": "杭州市统计局、国家统计局杭州调查队《2024年杭州市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.hangzhou.gov.cn/art/2024/3/15/art_1229063404_4246617.html",
+        "source": "杭州市统计局、国家统计局杭州调查队《2023年杭州市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.hangzhou.gov.cn/art/2023/3/22/art_1229063404_4150909.html",
+        "source": "杭州市统计局、国家统计局杭州调查队《2022年杭州市国民经济和社会发展统计公报》"
       }
     },
     "330200": {
       "2024": {
         "url": "http://epaper.cnnb.com.cn/nbrb/pc/content/202503/20/content_204785.html",
         "source": "宁波市统计局、国家统计局宁波调查队《2024年宁波市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.ningbo.gov.cn/art/2024/3/6/art_1229042825_58919751.html",
+        "source": "宁波市统计局、国家统计局宁波调查队《2023年宁波市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.ningbo.gov.cn/cms_files/jcms1/web3426/site/nbtjj/tjnj1/20232/html/gb.htm",
+        "source": "宁波市统计局、国家统计局宁波调查队《2022年宁波市国民经济和社会发展统计公报》"
       }
     },
     "340100": {
       "2024": {
         "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
         "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.ah.gov.cn/zfsj/tjgb/sjtjgbao/2023n/565325511.html",
+        "source": "合肥市统计局、国家统计局合肥调查队《合肥市2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.ah.gov.cn/zfsj/tjgb/sjtjgbao/2022n/564239621.html",
+        "source": "合肥市统计局、国家统计局合肥调查队《合肥市2022年国民经济和社会发展统计公报》"
       }
     },
     "350200": {
       "2024": {
         "url": "https://tjj.xm.gov.cn/tjzl/ndgb/202503/t20250326_2924164.htm",
         "source": "厦门市统计局、国家统计局厦门调查队《2024年厦门市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://tjj.xm.gov.cn/tjzl/ndgb/202303/t20230321_2726562.htm",
+        "source": "厦门市统计局、国家统计局厦门调查队《厦门市2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://tjj.xm.gov.cn/tjzl/ndgb/202403/t20240320_2829912.htm",
+        "source": "厦门市统计局、国家统计局厦门调查队《厦门市2023年国民经济和社会发展统计公报》"
       }
     },
     "370100": {
       "2024": {
         "url": "https://jntj.jinan.gov.cn/col18254/art/2025/art_18254_4754709.html",
         "source": "济南市统计局、国家统计局济南调查队《2024年济南市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://jntj.jinan.gov.cn/col18254/art/2024/art_18254_4750937.html",
+        "source": "济南市统计局、国家统计局济南调查队《2023年济南市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://jntj.jinan.gov.cn/col18254/art/2023/art_18254_4748571.html",
+        "source": "济南市统计局、国家统计局济南调查队《2022年济南市国民经济和社会发展统计公报》"
       }
     },
     "370200": {
       "2024": {
         "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202504/t20250408_9261863.shtml",
         "source": "青岛市统计局、国家统计局青岛调查队《2024年青岛市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202404/P020240418803385327451.docx",
+        "source": "青岛市统计局、国家统计局青岛调查队《2023年青岛市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202303/P020230331415943015412.docx",
+        "source": "青岛市统计局、国家统计局青岛调查队《2022年青岛市国民经济和社会发展统计公报》"
       }
     },
     "410100": {
       "2024": {
         "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
         "source": "郑州市统计局、国家统计局郑州调查队《2024年郑州市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.zhengzhou.gov.cn/tjgb/7051390.jhtml",
+        "source": "郑州市统计局、国家统计局郑州调查队《2022年郑州市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.zhengzhou.gov.cn/tjgb/8324080.jhtml",
+        "source": "郑州市统计局、国家统计局郑州调查队《2023年郑州市国民经济和社会发展统计公报》"
       }
     },
     "420100": {
       "2024": {
         "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml",
         "source": "武汉市统计局、国家统计局武汉调查队《2024年武汉市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202404/t20240405_2384677.shtml",
+        "source": "武汉市统计局、国家统计局武汉调查队《2023年武汉市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202303/t20230330_2177979.shtml",
+        "source": "武汉市统计局、国家统计局武汉调查队《2022年武汉市国民经济和社会发展统计公报》"
       }
     },
     "430100": {
       "2024": {
         "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
         "source": "长沙市统计局、国家统计局长沙调查队《长沙市2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202404/t20240426_11427939.html",
+        "source": "长沙市统计局《长沙市2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202304/t20230403_11049463.html",
+        "source": "长沙市统计局《长沙市2022年国民经济和社会发展统计公报》"
       }
     },
     "440100": {
       "2024": {
         "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_10203564.html",
         "source": "广州市统计局、国家统计局广州调查队《2024年广州市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_9570687.html",
+        "source": "广州市统计局、国家统计局广州调查队《2023年广州市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_8922708.html",
+        "source": "广州市统计局《2022年广州市国民经济和社会发展统计公报》"
       }
     },
     "440300": {
       "2024": {
         "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12190/post_12190509.html",
         "source": "深圳市统计局、国家统计局深圳调查队《深圳市2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/content/post_10577661.html",
+        "source": "深圳市统计局、国家统计局深圳调查队《深圳市2022年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/content/post_11264245.html",
+        "source": "深圳市统计局、国家统计局深圳调查队《深圳市2023年国民经济和社会发展统计公报》"
       }
     },
     "500000": {
       "2024": {
         "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
         "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202403/t20240326_13084652.html",
+        "source": "重庆市统计局、国家统计局重庆调查总队《2023年重庆市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202303/t20230317_11775723.html",
+        "source": "重庆市统计局、国家统计局重庆调查总队《2022年重庆市国民经济和社会发展统计公报》"
       }
     },
     "510100": {
       "2024": {
         "url": "https://finance.sina.com.cn/jjxw/2025-03-28/doc-inercrkc7695049.shtml",
         "source": "成都市统计局、国家统计局成都调查队《2024年成都市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://cdstats.chengdu.gov.cn/cdstjj/c154795/2024-03/30/68e47282894d4e47a77e59f5592808ab/files/a5a8441f314b4f3ba70f2dc98c9b7398.pdf",
+        "source": "成都市统计局、国家统计局成都调查队《2023年成都市国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://cdstats.chengdu.gov.cn/cdstjj/c154795/2023-03/25/c2016a5d71b24884835ddb8ea0bfbe1a/files/c7452204c5c448a085ab89e73e5de399.pdf",
+        "source": "成都市统计局、国家统计局成都调查队《2022年成都市国民经济和社会发展统计公报》"
       }
     },
     "530100": {
       "2024": {
         "url": "https://tjj.km.gov.cn/upload/resources/file/2025/07/18/4118400.pdf",
         "source": "昆明市统计局、国家统计局昆明调查队《昆明市2024年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.km.gov.cn/upload/resources/file/2023/12/20/3919202.pdf",
+        "source": "昆明市统计局《2022年昆明市国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.km.gov.cn/upload/resources/file/2024/06/19/3982398.pdf",
+        "source": "昆明市统计局《2023年昆明市国民经济和社会发展统计公报》"
       }
     },
     "610100": {
       "2024": {
         "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2025/04/15/202504150918368381892.pdf",
         "source": "西安市统计局、国家统计局西安调查队《西安市2024年国民经济和社会发展统计公报》"
+      },
+      "2023": {
+        "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2024/04/08/202404080948532613896.pdf",
+        "source": "西安市统计局、国家统计局西安调查队《西安市2023年国民经济和社会发展统计公报》"
+      },
+      "2022": {
+        "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2023/03/31/202303312020511568812.pdf",
+        "source": "西安市统计局、国家统计局西安调查队《西安市2022年国民经济和社会发展统计公报》"
       }
     }
   }
