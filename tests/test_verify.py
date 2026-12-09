@@ -109,6 +109,54 @@ class TestPdfText(unittest.TestCase):
         )
         self.assertEqual(len(pdftext.extract_pages(data)), 1)
 
+    def test_a_cmap_of_ranges_and_characters_is_read_block_by_block(self):
+        # The 2022 Xi'an communiqué writes its CMap like this: a bfchar block,
+        # then a bfrange, then more bfchars. The two kinds look alike —
+        # `<code> <character>` against `<first> <last> <character>` — and when
+        # they are scanned as one flat run of hex numbers, the *last* code of
+        # the range gets glued to the *character* of the next block. That entry
+        # then claims the whole range and fills thousands of codes with junk,
+        # which is how the communiqué came out as gibberish.
+        cmap = (
+            b"/CIDInit /ProcSet findresource begin\n"
+            b"begincmap\n"
+            b"1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n"
+            b"2 beginbfchar\n<00FC> <2014>\n<01C3> <3001>\nendbfchar\n"
+            b"1 beginbfrange\n<02C4> <02C5> <FF08>\nendbfrange\n"
+            b"3 beginbfchar\n<02D6> <FF1A>\n<0437> <4E07>\n<043A> <4E0A>\nendbfchar\n"
+            b"endcmap\n"
+        )
+        data = _pdf(
+            {
+                1: b"<< /Type /Catalog /Pages 2 0 R >>",
+                2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                3: b"<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >>"
+                b" /Contents 5 0 R >>",
+                4: b"<< /Type /Font /Subtype /Type0 /BaseFont /SimSun /Encoding /Identity-H"
+                b" /DescendantFonts [7 0 R] /ToUnicode 6 0 R >>",
+                5: b"<< >>\nstream\nBT /F1 12 Tf <0437 02D6 043A> Tj ET\nendstream",
+                6: b"<< >>\nstream\n" + cmap + b"endstream",
+                7: b"<< /Type /Font /Subtype /CIDFontType0 /BaseFont /SimSun >>",
+            }
+        )
+        text = pdftext.extract_text(data)
+        self.assertIn("万：上", text)
+        # Nothing else: the range must not have swallowed the codes around it.
+        self.assertEqual(text.strip(), "万：上")
+
+    def test_the_2022_xian_communique_reads_as_prose(self):
+        # The real thing: 17 pages of Chinese that came out as "ၥАൾ" before the
+        # CMap reader stopped mixing the two kinds of block up.
+        path = (
+            Path(__file__).resolve().parents[1]
+            / "data/raw/history_bulletins/city_2022_610100.pdf"
+        )
+        if not path.exists():
+            self.skipTest("还没有下载西安 2022 年的公报")
+        text = pdftext.extract_text(path.read_bytes())
+        self.assertIn("西安市2022年国民经济和社会发展统计公报", text)
+        self.assertIn("西安市统计局", text)
+
 
 class TestDocRead(unittest.TestCase):
     def test_reads_a_docx_exactly(self):

@@ -134,20 +134,54 @@ def _stream(body: bytes) -> bytes | None:
 # ------------------------------------------------------------------------ fonts
 
 
+def _utf16be(hexstr: bytes) -> str:
+    """The character a CMap's `<XXXX>` destination stands for."""
+    try:
+        return bytes.fromhex(hexstr.decode()).decode("utf-16-be")
+    except (ValueError, UnicodeDecodeError):
+        return ""
+
+
+#: One CMap block: `beginbfchar … endbfchar` or `beginbfrange … endbfrange`.
+#: The backreference matters — the two kinds must not be mixed, or the tail of
+#: a range and the head of the next block get read as one entry.
+_CMAP_BLOCK = re.compile(rb"begin(bfchar|bfrange)\b(.*?)\bend\1", re.S)
+
+
 def _parse_cmap(data: bytes) -> dict[int, str]:
-    """The code → unicode mapping of a ToUnicode CMap."""
+    """The code → unicode mapping of a ToUnicode CMap.
+
+    Read block by block. The two kinds of block look alike — a bfchar holds
+    `<code> <character>`, a bfrange holds `<first> <last> <character>` — and
+    when they are scanned as one flat run of three hex numbers, the *last* code
+    of a range gets glued to the *character* of the next bfchar. That entry
+    then claims the whole range and fills thousands of codes with junk, which
+    is how the Xi'an and Chengdu communiqués came out as gibberish.
+    """
     mp: dict[int, str] = {}
-    for block in re.findall(rb"beginbfchar(.*?)endbfchar", data, re.S):
-        for src, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", block):
-            mp[int(src, 16)] = bytes.fromhex(dst.decode()).decode("utf-16-be", "ignore")
-    for block in re.findall(rb"beginbfrange(.*?)endbfchar|beginbfrange(.*?)endbfrange", data, re.S):
-        for sub in block:
-            if not sub:
+    for kind, body in _CMAP_BLOCK.findall(data):
+        if kind == b"bfchar":
+            for src, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", body):
+                mp[int(src, 16)] = _utf16be(dst)
+            continue
+        for lo, hi, dst, arr in re.findall(
+            rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[(.*?)\])",
+            body,
+            re.S,
+        ):
+            first, last = int(lo, 16), int(hi, 16)
+            if arr:
+                # `<first> <last> [<c1> <c2> …]` — one destination per code.
+                for i, item in enumerate(re.findall(rb"<([0-9A-Fa-f]+)>", arr)):
+                    if first + i > last:
+                        break
+                    mp[first + i] = _utf16be(item)
                 continue
-            for lo, hi, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", sub):
-                lo_i, hi_i, base = int(lo, 16), int(hi, 16), int(dst, 16)
-                for i in range(lo_i, hi_i + 1):
-                    mp[i] = chr(base + (i - lo_i))
+            base = int(dst, 16)
+            for i in range(first, last + 1):
+                if base + (i - first) > 0x10FFFF:
+                    break
+                mp[i] = chr(base + (i - first))
     return mp
 
 
