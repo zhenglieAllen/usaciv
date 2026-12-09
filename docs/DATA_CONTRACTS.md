@@ -32,7 +32,7 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
   short data-quality summary (counts, coverage) as PASS/NOTE lines.
 ## 省市统计公报正文（`pipeline/sources/province_bulletins.py`）
 
-各省、各市的《国民经济和社会发展统计公报》被下载、读成文字，**从正文和表格里读出 25 类指标**。
+各省、各市的《国民经济和社会发展统计公报》被下载、读成文字，**从正文和表格里读出 27 类指标**。
 每个读出来的数是一条统计记录，字段与 `pipeline/config/provinces.json` 里的完全一样：
 
 ```jsonc
@@ -52,6 +52,12 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
 * **主导矿种逐省不同**（山西是煤、海南是铁矿、广东是石油），记在
   `pipeline/config/minerals.json`：`{code: {"product": "原煤", "name": "煤炭"}}`。
   公报里别的矿种的产量不算这个省的「主要矿产品产量」。
+* **港口与机场的口径是「全省合计」**：港口算的是全省各港之和（宁波舟山港那样
+  的单个港不算），机场算的是全省各机场之和（上海的「进出港旅客」、浙江的
+  「全年旅客吞吐量」都是它）。**机场那条只对省适用**——城市公报里说的是
+  某一个机场（成都的「双流国际机场旅客吞吐量3243.0万人次」只是全市
+  8733.6万人次的一半），口径不同；城市的这两项仍由人工转录，口径写在
+  `pipeline/config/cities.json` 的 `note` 里。
 * **各省今年刷哪一份公报**，记在 `pipeline/config/bulletins.json`：
   `{code: {"url": …, "year": 2025, "source": …}}`。`provinces.json` 里的每条
   指标记录**各自记着自己那一年**的出处（有的还是 2024 年的公报），两者不是
@@ -62,11 +68,11 @@ Per-cell arrays have length `grid.cols * grid.rows`, with index `row * cols + co
      产业结构、在校生、床位、发电量）。
   2. **人工转录层**：`pipeline/config/provinces.json` 里核对过的数是验收标准，
      规则读同一份公报，读出来的数必须一模一样。**2025 年那批已写回 config**，
-     这一层现在逐条对照 **335 个数**（30 个省）；读不出来的那 39 条写在那份
+     这一层现在逐条对照 **364 个数**（30 个省）；读不出来的那 40 条写在那份
      测试的 `KNOWN_GAPS` 里，各有原因（公报没给这个数、只给了增长率或占比、
      给的是另一个口径、或者那个数本来就是人工加总的）。
   3. **快照层**：`tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报
-     读出来的 **461 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
+     读出来的 **490 个数**（30 个省），规则一改、缓存一换，这个文件就与代码
      对不上，测试失败——要人看着 diff 改。用 `tests/make_mined_bulletins_fixture.py`
      重新生成。广东 2025 年的公报是扫描件 PDF，没有文字层，一个数也读不出来。
 * **写回 config**（`python3 -m pipeline.promote`）：一年的刷新走完

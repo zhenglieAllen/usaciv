@@ -1,16 +1,16 @@
-"""省市统计公报里的省情指标：15 条新规则与「读出来的数要和人读的一样」。
+"""省市统计公报里的省情指标：17 条新规则与「读出来的数要和人读的一样」。
 
 这个文件守两件事：
 
 * **规则读的是哪个数**——造的句子说清楚什么该读、什么不该读。口径容易串的
-  指标（人口、GDP、产业结构、在校生、床位、发电量）尤其要紧：读错一个，
-  地图上就是另一个事实。
+  指标（人口、GDP、产业结构、在校生、床位、发电量、港口、机场）尤其要紧：
+  读错一个，地图上就是另一个事实。
 * **规则读出来的数，和人工转录的一样**——`pipeline/config/provinces.json`
   里的数是一个字一个字从公报里抄下来、核对过的。规则读同一个公报，读出来
   必须是同一个数。读不出来的那几个也写清楚为什么读不出来（数字画在图里、
   公报是整页图片、或者那个数本来就是人工加总的）。
 * **规则读出来的数，和复核过的那一批是同一批**——人工转录只覆盖 config 里
-  那几年，其余各省由 `tests/fixtures/mined_bulletins.json` 守着：461 个数，
+  那几年，其余各省由 `tests/fixtures/mined_bulletins.json` 守着：490 个数，
   变了就失败，变了要人看着改。
 
 数据没下载时（CI 里 `data/raw` 不入库）整个文件跳过。
@@ -34,7 +34,8 @@ from pipeline.sources.province_bulletins import (
 
 RAW_DIR = RAW / "province_bulletins"
 
-#: 这 15 个指标以前只能人工转录。
+#: 这 15 个指标以前只能人工转录；后两个（港口、机场）原来也只有人工转录的
+#: 2024 年数，2025 年的数由规则从公报里读出来。
 METRICS = [
     "population",
     "gdp",
@@ -51,6 +52,8 @@ METRICS = [
     "tourism_revenue",
     "urbanization_rate",
     "hospital_beds",
+    "port_throughput",
+    "airport_passengers",
 ]
 
 
@@ -288,6 +291,77 @@ class TestTheNewRules(unittest.TestCase):
         cands = one("每千人口拥有医疗卫生机构床位数6.02张。", "hospital_beds")
         self.assertEqual(cands, [])
 
+    # --- 港口货物吞吐量 ---
+
+    def test_the_port_throughput_is_read(self):
+        cands = one("港口货物吞吐量5.95亿吨，增长2.7%。", "port_throughput")
+        self.assertEqual([c["value"] for c in cands], [59500.0])
+
+    def test_the_port_throughput_written_in_ten_thousand_tons_is_read(self):
+        cands = one("全年完成港口货物吞吐量88538.18万吨，比上年增长2.5%。", "port_throughput")
+        self.assertEqual([c["value"] for c in cands], [88538.18])
+
+    def test_the_throughput_of_one_port_is_not_the_province_throughput(self):
+        # 宁波舟山港是浙江的一个港，不是全省（全省是22.2亿吨）。
+        cands = one("宁波舟山港货物吞吐量14.3亿吨，连续17年居全球第一。", "port_throughput")
+        self.assertEqual(cands, [])
+
+    def test_the_foreign_trade_throughput_is_not_the_port_throughput(self):
+        cands = one("全省港口货物吞吐量37.2亿吨，比上年增长3.0%。其中，外贸货物吞吐量7.1亿吨，增长5.3%。", "port_throughput")
+        self.assertEqual([c["value"] for c in cands], [372000.0])
+
+    def test_the_port_throughput_with_a_footnote_marker_is_read(self):
+        # 浙江的公报把脚注号写在「港口」与「货物吞吐量」中间。
+        cands = one("全省港口[6]货物吞吐量22.2亿吨，增长5.8%。", "port_throughput")
+        self.assertEqual([c["value"] for c in cands], [222000.0])
+
+    def test_the_container_throughput_is_not_the_port_throughput(self):
+        cands = one("集装箱吞吐量4387万标箱，稳居全球第三。", "port_throughput")
+        self.assertEqual(cands, [])
+
+    # --- 机场旅客吞吐量 ---
+
+    def test_the_airport_passengers_are_read(self):
+        cands = one("机场旅客吞吐量1437.7万人，增长5.0%。", "airport_passengers")
+        self.assertEqual([c["value"] for c in cands], [1437.7])
+
+    def test_the_civil_aviation_passengers_are_read(self):
+        cands = one("民航旅客吞吐量2142.8万人次，增长2.1%。", "airport_passengers")
+        self.assertEqual([c["value"] for c in cands], [2142.8])
+
+    def test_the_airport_passengers_of_the_previous_sentence_are_read(self):
+        # 江苏把「机场」写在分句的前半句：全省机场飞机起降56.3万架次；旅客
+        # 吞吐量6568.3万人次。
+        cands = one("全省机场飞机起降56.3万架次，比上年增长2.6%；旅客吞吐量6568.3万人次，增长4.9%。", "airport_passengers")
+        self.assertEqual([c["value"] for c in cands], [6568.3])
+
+    def test_the_passengers_of_one_airport_are_not_the_province_passengers(self):
+        # 安徽：全省是1568.9万人次，合肥新桥机场只是其中一家。
+        cands = one("民航机场旅客吞吐量1568.9万人次，下降1.4%，其中合肥新桥机场旅客吞吐量1264.5万人次，增长1.3%。", "airport_passengers")
+        self.assertEqual([c["value"] for c in cands], [1568.9])
+
+    def test_a_passenger_figure_without_an_airport_is_not_read(self):
+        cands = one("旅客吞吐量100万人次，增长1.0%。", "airport_passengers")
+        self.assertEqual(cands, [])
+
+    def test_the_passenger_transport_is_not_the_airport_passengers(self):
+        cands = one("旅客运输量10.03亿人次，增长1.5%。", "airport_passengers")
+        self.assertEqual(cands, [])
+
+    def test_the_airport_rule_does_not_read_a_city_bulletin(self):
+        # 城市的公报里说的是某一个机场（成都的「双流国际机场旅客吞吐量
+        # 3243.0万人次」只是全市8733.6万人次的一半），口径与省不同。
+        cands = mine(
+            "机场旅客、货邮吞吐量分别达8733.6万人次、102.8万吨，其中双流国际机场旅客吞吐量3243.0万人次。",
+            2025,
+            scope="city",
+        ).get("airport_passengers", [])
+        self.assertEqual(cands, [])
+
+    def test_the_port_rule_does_read_a_city_bulletin(self):
+        cands = mine("全年港口货物吞吐量31789.62万吨，比上年增长10.9%。", 2025, scope="city").get("port_throughput", [])
+        self.assertEqual([c["value"] for c in cands], [31789.62])
+
 
 class TestTheTableFigures(unittest.TestCase):
     """公报的表格里也有数——发电量、粮食、矿产品常常只写在表里。"""
@@ -390,7 +464,7 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
         ("650000", "hospital_beds"): "只有「医院、卫生院实有床位161603张」，比医疗卫生机构床位窄一层",
     }
 
-    #: 广东的公报是扫描件 PDF，没有文字层——15 个指标一个都读不出来。
+    #: 广东的公报是扫描件 PDF，没有文字层——这些指标一个都读不出来。
     KNOWN_GAPS.update({("440000", m): "公报是扫描件 PDF，没有文字层" for m in METRICS})
 
     @classmethod
@@ -498,7 +572,7 @@ class TestTheMinedFiguresHaveNotMoved(unittest.TestCase):
     """机器读出来的数，和复核过的那一批是同一批。
 
     `tests/fixtures/mined_bulletins.json` 记着 2025 年这批公报读出来的
-    461 个数（30 个省）。上面那一层守的是「读出来的数等于人工转录的数」，
+    490 个数（30 个省）。上面那一层守的是「读出来的数等于人工转录的数」，
     但人工转录只覆盖到 config 里那几年；这一层守住全部：规则改了、公报换了
     一版、下载的缓存变了，这个数就会变，测试会失败——那时候人看着 diff 改，
     而不是让变化悄悄发生。

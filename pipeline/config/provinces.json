@@ -284,13 +284,13 @@
       "verified": true
     },
     "port_throughput": {
-      "value": 57900,
+      "value": 59500.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
-      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
+      "year": 2025,
+      "source": "天津市统计局、国家统计局天津调查总队《2025年天津市国民经济和社会发展统计公报》",
+      "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
-      "note": "公报原文：港口货物吞吐量5.79亿吨，增长3.7%"
+      "note": "公报原文：，新开通直达美西、黑海、印度集装箱航线，集装箱航线增至150条，集装箱吞吐量2403.29万标准箱，比上年增长3.2%，港口货物吞吐量5.95亿吨，增长2.7%"
     },
     "airport_passengers": null,
     "railway_km": {
@@ -481,22 +481,22 @@
       "note": "公报原文：全年接待国内游客9.37亿人次，实现旅游总花费11148.3亿元"
     },
     "port_throughput": {
-      "value": 140000,
+      "value": 145000.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "year": 2025,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101773197987906.html",
       "verified": true,
-      "note": "公报原文：沿海港口货物吞吐量14.0亿吨，增长3.1%"
+      "note": "公报原文：沿海港口货物吞吐量14.5亿吨，增长3.1%"
     },
     "airport_passengers": {
-      "value": 1369.5,
+      "value": 1437.7,
       "unit": "万人次",
-      "year": 2024,
-      "source": "河北省统计局、国家统计局河北调查总队《河北省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101740196320725.html",
+      "year": 2025,
+      "source": "河北省统计局、国家统计局河北调查总队《河北省2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hebei.gov.cn/hbstjj/sj/tjgb/101773197987906.html",
       "verified": true,
-      "note": "公报原文：机场旅客吞吐量1369.5万人，增长12.5%"
+      "note": "公报原文：机场旅客吞吐量1437.7万人，增长5.0%"
     },
     "railway_km": {
       "value": 8520,
@@ -663,13 +663,13 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2098.2,
+      "value": 2142.8,
       "unit": "万人次",
-      "year": 2024,
-      "source": "山西省统计局、国家统计局山西调查总队《山西省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202503/t20250327_9797517.shtml",
+      "year": 2025,
+      "source": "山西省统计局、国家统计局山西调查总队《山西省2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.shanxi.gov.cn/tjsj/tjgb/ndtjgb/202603/t20260325_10086634.shtml",
       "verified": true,
-      "note": "公报原文：民航旅客吞吐量2098.2万人次，增长14.7%"
+      "note": "公报原文：民航旅客吞吐量2142.8万人次，增长2.1%"
     },
     "railway_km": {
       "value": 6548,
@@ -1016,13 +1016,13 @@
     },
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 75000,
+      "value": 73000.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2025-03/31/bae83098acf046c6b17ae436c644660e/2025033115090391807.pdf",
+      "year": 2025,
+      "source": "辽宁省统计局、国家统计局辽宁调查总队《辽宁省2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.ln.gov.cn/tjj/articleFileDir/2026-03/31/7d0ebeac0ed3499da6e4aa0f94acf972/2026033115100327617.pdf",
       "verified": true,
-      "note": "公报原文：全年港口货物吞吐量7.5亿吨，比上年下降0.2%。"
+      "note": "公报原文：全年港口货物吞吐量7.3亿吨，比上年下降2.4%"
     },
     "airport_passengers": {
       "value": 1771,
@@ -1190,13 +1190,13 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2066.47,
+      "value": 2033.71,
       "unit": "万人次",
-      "year": 2024,
-      "source": "吉林省统计局《吉林省2024年国民经济和社会发展统计公报》",
-      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202503/t20250324_3419691.html",
+      "year": 2025,
+      "source": "吉林省统计局《吉林省2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.jl.gov.cn/tjsj/tjgb/ndgb/202604/t20260427_3627028.html",
       "verified": true,
-      "note": "公报原文：全年共保障运输起降航班14.44万架次，完成旅客吞吐量2066.47万人次。"
+      "note": "公报原文：23.762.1民航亿吨公里0.6117.3管道亿吨公里169.15-3.9全年共保障运输起降航班13.74万架次，完成旅客吞吐量2033.71万人次"
     },
     "railway_km": {
       "value": 5181,
@@ -1519,21 +1519,22 @@
       "note": "公报原文：国内旅游收入5666.81亿元，增长14.0%"
     },
     "port_throughput": {
-      "value": 86394.75,
+      "value": 88538.18,
       "unit": "万吨",
-      "year": 2024,
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：全年完成港口货物吞吐量88538.18万吨，比上年增长2.5%"
     },
     "airport_passengers": {
-      "value": 12473.11,
+      "value": 13514.5,
       "unit": "万人次",
-      "year": 2024,
-      "note": "公报原文：上海浦东、虹桥两大国际机场全年共实现进出港旅客12473.11万人次",
-      "source": "上海市统计局、国家统计局上海调查总队《2024年上海市国民经济和社会发展统计公报》",
-      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
-      "verified": true
+      "year": 2025,
+      "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
+      "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+      "verified": true,
+      "note": "公报原文：实现进出港旅客13514.5万人次，增长8.3%"
     },
     "railway_km": {
       "value": 557,
@@ -1691,22 +1692,22 @@
       "note": "公报原文：实现旅游业总收入14773.5亿元，增长10.2%"
     },
     "port_throughput": {
-      "value": 361000,
+      "value": 372000.0,
       "unit": "万吨",
-      "year": 2024,
-      "note": "公报原文：全省港口货物吞吐量36.1亿吨",
-      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
-      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
-      "verified": true
+      "year": 2025,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2025年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2026/3/19/art_85764_11744302.html",
+      "verified": true,
+      "note": "公报原文：全省港口货物吞吐量37.2亿吨，比上年增长3.0%"
     },
     "airport_passengers": {
-      "value": 6258.7,
+      "value": 6568.3,
       "unit": "万人次",
-      "year": 2024,
-      "note": "公报原文：全省机场旅客吞吐量6258.7万人次",
-      "source": "江苏省统计局、国家统计局江苏调查总队《2024年江苏省国民经济和社会发展统计公报》",
-      "url": "https://tj.jiangsu.gov.cn/art/2025/3/15/art_85764_11514117.html",
-      "verified": true
+      "year": 2025,
+      "source": "江苏省统计局、国家统计局江苏调查总队《2025年江苏省国民经济和社会发展统计公报》",
+      "url": "https://tj.jiangsu.gov.cn/art/2026/3/19/art_85764_11744302.html",
+      "verified": true,
+      "note": "公报原文：旅客吞吐量6568.3万人次，增长4.9%"
     },
     "railway_km": {
       "value": 4816,
@@ -1872,22 +1873,22 @@
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 210000,
+      "value": 222000.0,
       "unit": "万吨",
-      "year": 2024,
-      "note": "公报原文：全省港口货物吞吐量21.0亿吨",
-      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
-      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
-      "verified": true
+      "year": 2025,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2025年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/col/col1229129205/art/2026/art_724c5ad52b8c4ac89def939cb9dee18c.html",
+      "verified": true,
+      "note": "[6]统计范围是全部港口 公报原文：全省港口[6]货物吞吐量22.2亿吨，增长5.8%，其中沿海港口17.8亿吨，增长4.9%"
     },
     "airport_passengers": {
-      "value": 8453,
+      "value": 8992.0,
       "unit": "万人次",
-      "year": 2024,
-      "note": "公报原文：有民航机场7个，全年旅客吞吐量8453万人",
-      "source": "浙江省统计局、国家统计局浙江调查总队《2024年浙江省国民经济和社会发展统计公报》",
-      "url": "https://tjj.zj.gov.cn/art/2025/3/1/art_1229129205_5469690.html",
-      "verified": true
+      "year": 2025,
+      "source": "浙江省统计局、国家统计局浙江调查总队《2025年浙江省国民经济和社会发展统计公报》",
+      "url": "https://tjj.zj.gov.cn/col/col1229129205/art/2026/art_724c5ad52b8c4ac89def939cb9dee18c.html",
+      "verified": true,
+      "note": "公报原文：有民航机场8个，全年旅客吞吐量8992万人，其中发送量4554万人"
     },
     "railway_km": {
       "value": 4174,
@@ -2085,21 +2086,22 @@
     },
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 69000,
+      "value": 73000.0,
       "unit": "万吨",
-      "year": 2024,
-      "note": "公报原文：港口货物吞吐量6.9亿吨",
-      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
-      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
-      "verified": true
+      "year": 2025,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2025年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565504431.html",
+      "verified": true,
+      "note": "公报原文：港口货物吞吐量7.3亿吨，增长5.7%"
     },
     "airport_passengers": {
-      "value": 1591.5,
+      "value": 1568.9,
       "unit": "万人次",
-      "year": 2024,
-      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2024年国民经济和社会发展统计公报》",
-      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565410691.html",
-      "verified": true
+      "year": 2025,
+      "source": "安徽省统计局、国家统计局安徽调查总队《安徽省2025年国民经济和社会发展统计公报》",
+      "url": "https://www.ah.gov.cn/zfsj/tjgblmdz/sjtjgb/565504431.html",
+      "verified": true,
+      "note": "公报原文：民航机场旅客吞吐量1568.9万人次，下降1.4%，其中合肥新桥机场旅客吞吐量1264.5万人次，增长1.3%"
     },
     "railway_km": {
       "value": 5766,
@@ -2289,22 +2291,22 @@
       "verified": true
     },
     "port_throughput": {
-      "value": 74408.63,
+      "value": 75612.07,
       "unit": "万吨",
-      "year": 2024,
-      "note": "公报原文：全年沿海港口完成货物吞吐量74408.63万吨",
-      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
-      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
-      "verified": true
+      "year": 2025,
+      "source": "福建省统计局、国家统计局福建调查总队《2025年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202603/t20260313_7109476.htm",
+      "verified": true,
+      "note": "公报原文：公里418.342.5公路亿人公里116.86-1.6水运亿人公里1.2613.9民航亿人公里722.308.5全年沿海港口完成货物吞吐量75612.07万吨，比上年增长1.6%"
     },
     "airport_passengers": {
-      "value": 3790.61,
+      "value": 4078.85,
       "unit": "万人次",
-      "year": 2024,
-      "note": "公报表5“2024年各种运输方式完成旅客运输量及其增长速度”：民航3790.61万人次（公报未单列“机场旅客吞吐量”口径）",
-      "source": "福建省统计局、国家统计局福建调查总队《2024年福建省国民经济和社会发展统计公报》",
-      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202503/t20250313_6779048.htm",
-      "verified": true
+      "year": 2025,
+      "source": "福建省统计局、国家统计局福建调查总队《2025年福建省国民经济和社会发展统计公报》",
+      "url": "https://tjj.fujian.gov.cn/xxgk/tjgb/202603/t20260313_7109476.htm",
+      "verified": true,
+      "note": "公报表格：民航 | 万人 | 4078.85 | 7.6"
     },
     "railway_km": {
       "value": 4573,
@@ -2627,13 +2629,13 @@
       "note": "公报原文：全年接待国内外游客10.1亿人次，实现旅游总收入1.2万亿元，比上年分别增长10.6%和11.3%"
     },
     "port_throughput": {
-      "value": 207000,
+      "value": 219000.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "山东省统计局、国家统计局山东调查总队《2024年山东省国民经济和社会发展统计公报》",
-      "url": "http://tjj.shandong.gov.cn/art/2025/3/5/art_104039_10316728.html",
+      "year": 2025,
+      "source": "山东省统计局、国家统计局山东调查总队《山东省2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.shandong.gov.cn/art/2026/3/3/art_6196_10322526.html",
       "verified": true,
-      "note": "公报原文：沿海港口货物吞吐量20.7亿吨，比上年增长5.1%（1亿吨=10000万吨）"
+      "note": "公报原文：沿海港口货物吞吐量21.9亿吨，比上年增长5.7%"
     },
     "airport_passengers": null,
     "railway_km": {
@@ -2941,13 +2943,13 @@
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 75300,
+      "value": 80800.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2024年国民经济和社会发展统计公报》",
-      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202503/t20250321_5585085.shtml",
+      "year": 2025,
+      "source": "湖北省统计局、国家统计局湖北调查总队《湖北省2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/qstjgb/202603/t20260318_5894639.shtml",
       "verified": true,
-      "note": "公报原文：港口完成货物吞吐量7.53亿吨，增长8.6%（1亿吨=10000万吨）"
+      "note": "公报原文：港口完成货物吞吐量8.08亿吨，增长7.3%"
     },
     "airport_passengers": null,
     "railway_km": {
@@ -3476,13 +3478,13 @@
       "note": "公报原文：全年共接待国内外游客10.79亿人次，比上年增长12.1%，实现旅游总收入（花费）1.15万亿元，增长12.5%"
     },
     "port_throughput": {
-      "value": 71100,
+      "value": 77200.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2024年广西壮族自治区国民经济和社会发展统计公报》",
-      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t19769919.shtml",
+      "year": 2025,
+      "source": "广西壮族自治区统计局、国家统计局广西调查总队《2025年广西壮族自治区国民经济和社会发展统计公报》",
+      "url": "http://tjj.gxzf.gov.cn/tjsj/tjgb/qqgb/t27449418.shtml",
       "verified": true,
-      "note": "公报原文：港口完成货物吞吐量7.11亿吨，比上年增长7.3%"
+      "note": "公报原文：港口完成货物吞吐量7.72亿吨，比上年增长8.6%，其中外贸货物吞吐量2.31亿吨，增长10.0%"
     },
     "airport_passengers": null,
     "railway_km": {
@@ -3649,13 +3651,13 @@
       "note": "公报原文：游客总花费2254.32亿元，同比增长10.5%"
     },
     "port_throughput": {
-      "value": 21738.92,
+      "value": 23300.0,
       "unit": "万吨",
-      "year": 2024,
-      "source": "海南省统计局、国家统计局海南调查总队《2024年海南省国民经济和社会发展统计公报》",
-      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_87039/202503/t20250313_3832017.html",
+      "year": 2025,
+      "source": "海南省统计局、国家统计局海南调查总队《2025年海南省国民经济和社会发展统计公报》",
+      "url": "https://stats.hainan.gov.cn/tjj/tjgb/fzgb/2023_88252/202602/t20260226_4032927.html",
       "verified": true,
-      "note": "公报原文：表4 主要港口货物吞吐量 万吨 21738.92（正文表述：全年主要港口货物吞吐量2.17亿吨）"
+      "note": "公报原文：全年主要港口货物吞吐量2.33亿吨，比上年增长7.0%"
     },
     "airport_passengers": null,
     "railway_km": {
@@ -3822,22 +3824,22 @@
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
-      "value": 22980.36,
+      "value": 24516.32,
       "unit": "万吨",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：全年内河港口货物吞吐量22980.36万吨，增长2.9%"
+      "note": "公报原文：全年内河港口货物吞吐量24516.32万吨，增长6.9%"
     },
     "airport_passengers": {
-      "value": 4991.86,
+      "value": 5112.69,
       "unit": "万人次",
-      "year": 2024,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2024年重庆市国民经济和社会发展统计公报》",
-      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+      "year": 2025,
+      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
-      "note": "公报原文：空港旅客吞吐量4991.86万人，增长8.8%"
+      "note": "公报原文：空港旅客吞吐量5112.69万人，增长2.4%"
     },
     "railway_km": {
       "value": 2852,
@@ -4209,13 +4211,13 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2793.29,
+      "value": 2771.49,
       "unit": "万人次",
-      "year": 2024,
-      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2024年国民经济和社会发展统计公报》",
-      "url": "https://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202503/t20250322_87236410.html",
+      "year": 2025,
+      "source": "贵州省统计局、国家统计局贵州调查总队《贵州省2025年国民经济和社会发展统计公报》",
+      "url": "http://stjj.guizhou.gov.cn/tjsj/tjfbyjd/202604/t20260415_90011027.html",
       "verified": true,
-      "note": "公报原文：民航旅客吞吐量2793.29万人次，比上年增长12.3%"
+      "note": "公报原文：民航旅客吞吐量2771.49万人次，比上年下降0.8%"
     },
     "railway_km": {
       "value": 4273,
@@ -4390,13 +4392,13 @@
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
-      "value": 7143.98,
+      "value": 7589.87,
       "unit": "万人次",
-      "year": 2024,
-      "source": "云南省统计局、国家统计局云南调查总队《云南省2024年国民经济和社会发展统计公报》",
-      "url": "https://www.ynxc.gov.cn/html/2025/focus_0408/3022430.html",
+      "year": 2025,
+      "source": "云南省统计局、国家统计局云南调查总队《云南省2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/tjgb/202603/t20260331_3052712.html",
       "verified": true,
-      "note": "公报原文：民用航空旅客吞吐量7143.98万人，增长11.6%"
+      "note": "公报原文：民用航空旅客吞吐量7589.87万人，增长6.2%"
     },
     "railway_km": {
       "value": 5225,
@@ -4735,7 +4737,15 @@
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
-    "airport_passengers": null,
+    "airport_passengers": {
+      "value": 5331.2,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "陕西省统计局、国家统计局陕西调查总队《2025年陕西省国民经济和社会发展统计公报》",
+      "url": "https://tjj.shaanxi.gov.cn/tjsj/ndsj/tjgb/qs_444/202604/t20260415_3630186.html",
+      "verified": true,
+      "note": "公报原文：全省民航机场旅客吞吐量5331.2万人次，比上年增长4.4%，货邮吞吐量35.39万吨，增长15.8%"
+    },
     "railway_km": {
       "value": 5600,
       "unit": "公里",
@@ -4893,13 +4903,13 @@
     },
     "port_throughput": null,
     "airport_passengers": {
-      "value": 2073.2,
+      "value": 2196.0,
       "unit": "万人次",
-      "year": 2024,
-      "source": "甘肃省统计局、国家统计局甘肃调查总队《2024年甘肃省国民经济和社会发展统计公报》",
-      "url": "https://www.gsei.com.cn/html/1288/2025-03-18/content-612004.html",
+      "year": 2025,
+      "source": "甘肃省统计局、国家统计局甘肃调查总队《2025年甘肃省国民经济和社会发展统计公报》",
+      "url": "https://www.gsei.com.cn/html/1288/2026-03-30/content-659637.html",
       "verified": true,
-      "note": "公报原文：甘肃省民航机场集团完成旅客吞吐量2073.2万人次，比上年增长10.7%"
+      "note": "公报原文：甘肃省民航机场集团完成旅客吞吐量2196.0万人次，比上年增长5.9%"
     },
     "railway_km": {
       "value": 5797,

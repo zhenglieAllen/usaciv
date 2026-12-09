@@ -200,7 +200,7 @@
       "metric": "port_throughput",
       "national": true,
       "summable": true,
-      "description": "港口货物吞吐量，单位万吨。来源：交通运输部《交通运输行业发展统计公报》。",
+      "description": "港口货物吞吐量，单位万吨。取自各省《国民经济和社会发展统计公报》。",
       "higher_is": "more",
       "unit_label": "万吨"
     },
@@ -215,7 +215,7 @@
       "metric": "railway_km",
       "national": true,
       "summable": true,
-      "description": "铁路营业里程（公里），其中高速铁路里程单列。来源：交通运输部统计公报。",
+      "description": "铁路营业里程（公里），其中高速铁路里程单列。来源：《中国统计年鉴》分地区运输线路长度表（年鉴口径，不采公报里的数）。",
       "higher_is": "more",
       "unit_label": "公里"
     },
@@ -521,7 +521,7 @@
       "scale": "log",
       "higher_is": "more",
       "group": "connectivity",
-      "description": "港口货物吞吐量，单位万吨。来源：交通运输部《交通运输行业发展统计公报》。",
+      "description": "港口货物吞吐量，单位万吨。取自各省《国民经济和社会发展统计公报》。",
       "ramp": [
         "#0b1f0f",
         "#14401c",
@@ -544,7 +544,7 @@
       "scale": "log",
       "higher_is": "more",
       "group": "connectivity",
-      "description": "机场旅客吞吐量，单位万人次。来源：民航局统计公报。",
+      "description": "机场旅客吞吐量，单位万人次。取自各省《国民经济和社会发展统计公报》。",
       "ramp": [
         "#0d1a12",
         "#1f3d2a",
@@ -567,7 +567,7 @@
       "scale": "log",
       "higher_is": "more",
       "group": "connectivity",
-      "description": "铁路营业里程（公里）。来源：交通运输部统计公报。",
+      "description": "铁路营业里程（公里）。来源：《中国统计年鉴》分地区运输线路长度表（年鉴口径，不采公报里的数）。",
       "ramp": [
         "#121218",
         "#2c2c3c",
@@ -613,7 +613,7 @@
       "scale": "log",
       "higher_is": "more",
       "group": "connectivity",
-      "description": "高速铁路营业里程（公里）。来源：交通运输部统计公报。",
+      "description": "高速铁路营业里程（公里）。取自各省《国民经济和社会发展统计公报》。",
       "ramp": [
         "#3a1c0b",
         "#7a4413",

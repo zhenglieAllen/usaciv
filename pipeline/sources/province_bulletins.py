@@ -32,6 +32,13 @@ phrase and an explicit unit — in the running text **and in the tables**
   旅游总收入、城镇化率、医疗床位数 —— **这 12 类原本只能人工转录**
   （15 个指标连同三次产业拆开算是 15 条规则）。它们是每年都要重付的那笔
   人工费：15 个指标 × 31 个省 ≈ 465 个数。
+* 港口货物吞吐量 → `port_throughput` (万吨)、机场旅客吞吐量 →
+  `airport_passengers` (万人次) —— **这 2 类是 2025 年那轮刷新时加的**：
+  港口的口径是「全省合计」（宁波舟山港、九江港那样的单个港不算），机场的
+  口径是「全省各机场合计」（上海写「进出港旅客」，浙江写「全年旅客吞吐量」，
+  江苏把「机场」两个字写在分句的前半句）。机场那条只对省适用：城市公报里
+  说的是某一个机场（成都的「双流国际机场旅客吞吐量3243.0万人次」只是全市
+  8733.6万人次的一半），口径不同。
 
 How the figures are checked
 ---------------------------
@@ -211,6 +218,13 @@ class Rule:
     table_value: tuple[str, ...] = ()
     #: The several names one metric has; the one that matched is recorded.
     variants: tuple[str, ...] = ()
+    #: The scopes this rule may read ("province" / "city").
+    #:
+    #: 港口与机场的数字，省级是「全省合计」，市级常常是「某一个港」「某一个
+    #: 机场」——成都的公报写「双流国际机场旅客吞吐量3243.0万人次」，那只是
+    #: 全市 8733.6万人次的一半（双流 + 天府）。所以机场那条只对省适用；
+    #: 城市公报里的这两项仍由人工转录，口径写在 config/cities.json 的 note 里。
+    scopes: tuple[str, ...] = ("province", "city")
 
 
 #: The mining rules, in the words the bulletins use.
@@ -396,6 +410,36 @@ RULES: tuple[Rule, ...] = (
          units=("亿吨", "万吨"), window=12, year_guard=True, forbid_after=("加工",),
          table_labels=(r"^原煤$", r"^原油$", r"^天然原油$", r"^铁矿石原矿$", r"^铁矿石（原矿）$", r"^原铝$"),
          table_value=(r"产量", r"绝对数", r"绝对值")),
+
+    # 港口货物吞吐量：全省（全港）的合计，不是某一个港口的。
+    # 指标词里必须有「港口」两个字——「宁波舟山港货物吞吐量14.3亿吨」
+    # （浙江）、「九江港完成货物吞吐量2.4亿吨」（江西）是单个港口，不是全省。
+    # 「其中，外贸货物吞吐量7.1亿吨」（江苏）是外贸那一半，也不是：指标词
+    # 连着「货物吞吐量」，中间没有「港口」，自然落选。
+    # 「港口[6]货物吞吐量」里的脚注号在两个词中间（浙江），要容得下。
+    Rule("port_throughput", r"(?:完成)?港口(?:\[\d{1,3}\])?(?:完成)?货物吞吐量",
+         units=("亿吨", "万吨"), window=12, year_guard=True, prefer_first=True),
+
+    # 机场旅客吞吐量：各省的叫法有六种——机场旅客吞吐量、民航旅客吞吐量、
+    # 空港旅客吞吐量、民用航空旅客吞吐量、进出港旅客（上海）、「全年旅客
+    # 吞吐量」（浙江：「有民航机场8个，全年旅客吞吐量8992万人」）。
+    # 「旅客吞吐量」这个词本身不说明是机场的，得看它前面有没有机场、民航、
+    # 空港、航空这些词——江苏的写法是「全省机场飞机起降56.3万架次…；旅客
+    # 吞吐量6568.3万人次」，机场两个字在前一个分句里，所以要求这个词在指标
+    # 前面 40 个字之内出现。
+    # 上海的「进出港旅客13514.5万人次」后面还有「境内航线…9373.5万人次」
+    # 「境外…4141.1万人次」两个分项：取第一个（prefer_first），两个分项
+    # 留在中间文件里供人工核对。
+    Rule("airport_passengers", r"旅客吞吐量",
+         variants=(r"旅客吞吐量", r"进出港旅客"),
+         units=("万人次", "万人", "亿人次"), window=12, year_guard=True, prefer_first=True,
+         require_re=r"机场|空港|民航|民用航空|航空|起降航班|航班起降|进出港",
+         scopes=("province",),
+         # 公报的表里有的省只给「民航」这一行的旅客数（福建、四川）：
+         # 那是「各种运输方式完成旅客运输量」表里的民航客运量，与机场旅客
+         # 吞吐量是同一个口径（货运那一行单位是万吨，换算不过去，自会落选）。
+         table_labels=(r"^民航$", r"^航空旅客吞吐量$", r"^机场旅客吞吐量$"),
+         table_value=(r"绝对数", r"绝对值", r"运输量", r"本年")),
 )
 
 #: 公报里的单位 → 规范单位（与 core/stats.py 的 UNIT_SCALE 同一套口径）。
@@ -430,6 +474,10 @@ SCALES = {
     "hospital_beds": {"万张": 1e4, "张": 1.0},
     # 矿产品：新疆写「原煤产量5.53亿吨」。
     "mineral_output": {"亿吨": 1e4, "万吨": 1.0},
+    # 港口货物吞吐量：1亿吨 = 10000万吨。
+    "port_throughput": {"亿吨": 1e4, "万吨": 1.0},
+    # 机场旅客吞吐量：1亿人次 = 10000万人次。
+    "airport_passengers": {"万人次": 1.0, "万人": 1.0, "亿人次": 1e4},
 }
 
 #: A number, with or without a decimal part.
@@ -630,7 +678,12 @@ def _year_scope(sent: str, start: int) -> str:
     return head[max(earlier) + 1 :] if earlier else head
 
 
-def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
+def mine(
+    text: str,
+    year: int | None = None,
+    rejects: dict | None = None,
+    scope: str = "province",
+) -> dict[str, list[dict]]:
     """Every candidate figure the text states, by metric.
 
     Returns `{metric: [{"value", "unit", "quote", "footnotes", "year"}, …]}` —
@@ -642,11 +695,16 @@ def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dic
     bulletin) and the ones that state another caliber of the same metric
     (the 民营经济's 第一产业增加值). They can be looked at by hand instead of
     vanishing.
+
+    `scope` says whose bulletin this is ("province" / "city"): a rule that
+    reads a figure only for the province as a whole is skipped for a city.
     """
     flat = flatten(text)
     notes = footnotes(flat)
     out: dict[str, list[dict]] = {}
     for rule in RULES:
+        if scope not in rule.scopes:
+            continue
         found: list[tuple[int, dict]] = []
         unit_alt = "|".join(re.escape(u) for u in rule.units)
         indicators = rule.variants if rule.variants else (rule.indicator,)
@@ -695,8 +753,8 @@ def mine(text: str, year: int | None = None, rejects: dict | None = None) -> dic
                     # The words that disqualify a figure: in the sentence
                     # around it, or (for figures that come in a list) only
                     # in the clause the figure is in.
-                    scope = (clause + m.group("ind")) if rule.forbid_in_clause else near
-                    if rule.forbid_re and (not qualified or rule.strict_forbid) and re.search(rule.forbid_re, scope):
+                    forbid_scope = (clause + m.group("ind")) if rule.forbid_in_clause else near
+                    if rule.forbid_re and (not qualified or rule.strict_forbid) and re.search(rule.forbid_re, forbid_scope):
                         continue
                     if rule.forbid_near_re and re.search(rule.forbid_near_re, near):
                         continue
@@ -799,7 +857,12 @@ def _cell_number(text: str) -> float | None:
     return float(cleaned)
 
 
-def mine_tables(grids, year: int | None = None, rejects: dict | None = None) -> dict[str, list[dict]]:
+def mine_tables(
+    grids,
+    year: int | None = None,
+    rejects: dict | None = None,
+    scope: str = "province",
+) -> dict[str, list[dict]]:
     """Every candidate figure the bulletin's **tables** state, by metric.
 
     A provincial bulletin often prints a figure only in a table: the 发电量,
@@ -828,6 +891,8 @@ def mine_tables(grids, year: int | None = None, rejects: dict | None = None) -> 
             tight = re.sub(r"[（(][^）)]*[）)]$", "", tight)
             for rule in RULES:
                 if not rule.table_labels:
+                    continue
+                if scope not in rule.scopes:
                     continue
                 if not any(re.match(p, tight) for p in rule.table_labels):
                     continue
@@ -941,6 +1006,7 @@ def mine_bulletin(
     year: int | None,
     code: str | None = None,
     rejects: dict | None = None,
+    scope: str = "province",
 ) -> dict[str, list[dict]]:
     """Every candidate figure one bulletin states, from its text and its tables.
 
@@ -950,10 +1016,12 @@ def mine_bulletin(
     `code` is the province's code: it says which mineral that province
     publishes (山西 mines coal, 海南 mines iron ore), so the coal of another
     province is not its 主要矿产品产量.
+
+    `scope` says whose bulletin this is ("province" / "city").
     """
     products = load_config("minerals")
-    found = mine(text, year, rejects) if text.strip() else {}
-    for metric_name, candidates in mine_tables(grids, year, rejects).items():
+    found = mine(text, year, rejects, scope) if text.strip() else {}
+    for metric_name, candidates in mine_tables(grids, year, rejects, scope).items():
         found.setdefault(metric_name, []).extend(candidates)
     # 主导矿种每个省不同，所以按各省的矿种挑：这个省报的是煤，那原油的
     # 产量就不算它的「主要矿产品产量」。
@@ -1023,15 +1091,20 @@ class ProvinceBulletins(Source):
         homepage="https://www.stats.gov.cn/",
         license="政府公开发布的统计资料（可自由引用）",
         description=(
-            "各省、各市《国民经济和社会发展统计公报》全文。公报正文里明写的十类指标"
-            "（铁路营业里程、高速铁路里程、公路里程、森林覆盖率、水资源总量、"
-            "有效发明专利、居民人均可支配收入、城镇新增就业、城镇调查失业率、"
-            "文化及相关产业增加值）由本数据源从正文中读出：指标词后面必须跟着"
+            "各省、各市《国民经济和社会发展统计公报》全文。公报正文与表里明写的指标"
+            "由本数据源读出（铁路营业里程、高速铁路里程、公路里程、森林覆盖率、"
+            "水资源总量、有效发明专利、居民人均可支配收入、城镇新增就业、"
+            "城镇调查失业率、文化及相关产业增加值，以及人口、经济总量、产业结构、"
+            "科技、教育、粮食、发电量、矿产品、旅游、城镇化率、医疗床位、"
+            "港口货物吞吐量、机场旅客吞吐量）：指标词后面必须跟着"
             "带单位的数字，单位决定数值口径（万公里换算成公里、万件换算成件，"
             "百分比与亿立方米照抄）；高速公路里程、等级公路总里程、新增公路通车里程"
             "都不算作公路总里程，高速铁路里程也不算作铁路营业里程；"
             "「每万人口有效发明专利拥有量」不是专利总量，「城镇/农村/中位数/分区」的"
             "人均可支配收入不是全体居民的数字；"
+            "港口货物吞吐量是全省合计（宁波舟山港那样的单个港不算），"
+            "机场旅客吞吐量是全省各机场合计（上海的「进出港旅客」、"
+            "浙江的「全年旅客吞吐量」都是它）；"
             "**别年的数字不记在本年名下**（「2023年，……增加值7806亿元」出现在 2024 年的"
             "公报里会被挡下，候选值留在中间文件里供人工核对）。"
             "每条记录都带着它被读出来的那一句原文，以及该省该市公报的链接；"
@@ -1041,7 +1114,7 @@ class ProvinceBulletins(Source):
         used_for=[
             "铁路营业里程", "高速铁路里程", "公路里程", "森林覆盖率", "水资源总量",
             "有效发明专利", "居民人均可支配收入", "城镇新增就业", "城镇调查失业率",
-            "文化及相关产业增加值",
+            "文化及相关产业增加值", "港口货物吞吐量", "机场旅客吞吐量",
         ],
     )
 
@@ -1065,7 +1138,7 @@ class ProvinceBulletins(Source):
             grids = _read_tables(path, entry["url"])
             if not text.strip() and not grids:
                 continue
-            found = mine_bulletin(text, grids, entry.get("year"), entry.get("code"), rejects)
+            found = mine_bulletin(text, grids, entry.get("year"), entry.get("code"), rejects, entry["scope"])
             row = {}
             for metric_name, candidates in found.items():
                 picked = resolve(candidates)
