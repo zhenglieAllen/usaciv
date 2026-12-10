@@ -10,6 +10,12 @@
                          there (--only metric1,metric2 to check a subset; --no-cache to
                          re-fetch instead of using the cached pages)
   all                    fetch + process + build everything, then check
+  refresh                一次刷新：fetch + process + build + check，然后报出哪些数
+                         要写回 config（找地址那一步仍要人或子代理，见 docs/REFRESH.md）
+  promote                把挖出来的数写回 config：默认只报不改，--apply 才写，
+                         --cities 处理城市档案（默认是省档案）
+  publish                触发一次自动发布，并等它跑完（手动发布不比自动宽松：
+                         本地先跑同样的三道闸门）
   list                   show sources and builders
   serve                  serve web/ on http://127.0.0.1:8765
   package                build chinaciv.zip: the site to upload, with the source code inside
@@ -212,7 +218,10 @@ def cmd_serve(port=8765):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="pipeline", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("command", choices=["fetch", "process", "build", "check", "verify", "all", "list", "serve", "package", "source-zip"])
+    p.add_argument("command", choices=[
+        "fetch", "process", "build", "check", "verify", "all", "list", "serve",
+        "package", "source-zip", "promote", "publish", "refresh",
+    ])
     p.add_argument("names", nargs="*")
     p.add_argument("--force", action="store_true", help="fetch: re-download even if cached; build: rebuild even if up to date")
     p.add_argument("--deps", action="store_true", help="build: also run upstream builders of the named ones")
@@ -221,6 +230,8 @@ def main(argv=None):
     p.add_argument("--only", default="", help="verify: check only these metrics (comma separated)")
     p.add_argument("--jobs", type=int, default=8, help="verify: how many pages to fetch at once")
     p.add_argument("--no-cache", action="store_true", help="verify: ignore the cached pages and fetch again")
+    p.add_argument("--apply", action="store_true", help="promote: 真的写回 config（默认只报不改）")
+    p.add_argument("--cities", action="store_true", help="promote: 处理城市档案（默认是省档案）")
     a = p.parse_args(argv)
     fetch.OFFLINE = a.offline
     if a.command == "fetch":
@@ -251,6 +262,31 @@ def main(argv=None):
         from .package import cmd_source_zip
 
         cmd_source_zip()
+    elif a.command == "promote":
+        from .promote import main as promote_main
+
+        argv = []
+        if a.apply:
+            argv.append("--apply")
+        if a.cities:
+            argv.append("--cities")
+        sys.exit(promote_main(argv))
+    elif a.command == "publish":
+        from .publish import publish
+
+        publish()
+    elif a.command == "refresh":
+        # 一年的刷新：下载 → 读数 → 构建 → 检查，然后报出哪些数需要人复核。
+        # 找地址那一步仍要人或子代理（见 docs/REFRESH.md）。
+        cmd_fetch([], a.force)
+        cmd_process([])
+        cmd_build([], a.force)
+        if cmd_check():  # WARNs are reported but don't fail the run; FAILs do
+            sys.exit(1)
+        from .promote import main as promote_main
+
+        print("\n接下来是人的活：报出要写回 config 的那些条目（默认只报不改）。")
+        sys.exit(promote_main([]))
 
 
 if __name__ == "__main__":

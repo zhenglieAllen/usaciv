@@ -676,7 +676,7 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
 ### poi.json (eager)
 
 ChinaCiv's three point layers: **ports, airports and railway hubs**. Built by `pipeline/build/poi.py` from
-`mot_ports` (交通运输部《2024年12月港口货物、集装箱吞吐量》), `caac_airports` (中国民用航空局《2025年全国民用运输机场
+`mot_ports` (交通运输部《2025年港口货物、集装箱吞吐量》), `caac_airports` (中国民用航空局《2025年全国民用运输机场
 吞吐量排名》《2025年全国枢纽机场分航线吞吐量》) and `wikidata_poi` (Wikidata: Chinese names, coordinates, IATA codes,
 connecting lines). The front end reads it as the `hubs` layer of `web/js/ext/layers/`.
 

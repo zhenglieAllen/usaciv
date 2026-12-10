@@ -25,7 +25,7 @@
 | 行政区划 | 31 个省级行政区（大陆），边界来自阿里云 DataV.GeoAtlas 行政区划服务，按 GB/T 2260 行政区划代码组织 |
 | 23 个图层 | 人口、GDP、人均 GDP、人均可支配收入、工业、科技、高校、在校大学生、农业、能源、港口、机场、铁路、公路、高铁、旅游、医疗床位、文化、地形、森林、水资源、城镇化、城镇新增就业——切换图层时地图着色、图例、指标条、格子提示、城市排名同时更新 |
 | 地表覆盖 | 每个方格的地面是什么：森林、草地、耕地、城镇、裸地、湿地……来自 ESA WorldCover 2021（CC BY 4.0），按方格内占比最高的类别上色，混合作物与森林的比例会调色 |
-| 港口·机场·铁路枢纽 | 「地图」菜单里的一层：**港口**（交通运输部 2024 年主要港口吞吐量）、**机场**（民航局 2025 年吞吐量排名与枢纽名单）、**铁路枢纽**（按维基数据声明的连接线路数判定）。符号大小按本项目自己的阈值分级，提示框写明数字的单位、年份与来源 |
+| 港口·机场·铁路枢纽 | 「地图」菜单里的一层：**港口**（交通运输部 2025 年主要港口吞吐量）、**机场**（民航局 2025 年吞吐量排名与枢纽名单）、**铁路枢纽**（按维基数据声明的连接线路数判定）。符号大小按本项目自己的阈值分级，提示框写明数字的单位、年份与来源 |
 | 21 座城市 | 北京、上海、深圳、广州、杭州、成都、重庆、武汉、南京、苏州、西安、天津、郑州、青岛、宁波、厦门、长沙、合肥、济南、昆明、哈尔滨。每座城市有完整档案与**城市详情面板**（概览 / 经济 / 产业与科技 / 城市特色 / 交通·能源·生态 / 城市对比） |
 | 城市对比 | 任选 2–5 座城市并排比较人口、GDP、人均 GDP、第二产业、有效发明专利、普通高校、粮食产量、港口吞吐量、铁路里程 |
 | 九位顾问 | 经济、人口、科技、产业、农业、能源、交通、文化、地理。顾问只根据地图上的真实数字说话；数字不够时原样输出 **「当前数据不足，无法进行可靠判断。」** |
@@ -71,6 +71,9 @@ python3 -m pipeline build --force  # 重新构建 web/data/*.json
 python3 -m pipeline check          # 数据质量检查（有 FAIL 才退出非零）
 python3 -m pipeline fetch          # 下载原始数据（需要联网）
 python3 -m pipeline all            # fetch + process + build + check
+python3 -m pipeline refresh        # 一次刷新：all + 报出哪些数要写回 config
+python3 -m pipeline promote        # 把挖出来的数写回 config（默认只报不改）
+python3 -m pipeline publish        # 手动触发一次自动发布，并等它跑完
 python3 -m pipeline list           # 有哪些数据源和构建步骤
 ```
 
@@ -79,8 +82,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 550 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
-node --test tests/js/*.test.js           # 113 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 568 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 120 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
@@ -93,6 +96,31 @@ node --test tests/js/*.test.js           # 113 项 JavaScript 测试（需要 no
 各县的方格人口合计必须与图上合计一致）、
 **图层数值的排版**（整数不显示小数，四舍五入后为 0 的整数不许写成 0）、
 `pipeline check` 端到端无 FAIL。
+
+### 克隆下来能做什么、不能做什么
+
+**能**：
+
+- 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
+  （`web/` 目录就是成品，纯静态，没有后端）。
+- 跑测试：568 项 Python + 120 项 JavaScript，不需要联网。
+- 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
+  `web/api/` 里有同一批数据的 API 形状。
+- 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。
+- 改规则与数据：`pipeline/` 是纯标准库的管线，见下面的「数据的三条规矩」。
+
+**不能**（除非先把原始数据下载回来）：
+
+- **重建 `web/data/*.json`**：`data/raw/` 有 342 MB、没入库，所以
+  `python3 -m pipeline build` 在新克隆的仓库里会缺东西。
+  要重建，先 `python3 -m pipeline fetch`（要联网、要有耐心），
+  再 `python3 -m pipeline process`、`build`。
+- **重建那些依赖 raw 的测试数据**：CI 上有 37 项测试会 skip，因为它们要读
+  下载下来的原始文件。
+- **跑 `pipeline verify`**：它要实抓每一个引用的页面去核对那个数。
+
+一年一次的刷新该怎么做（顺序、每一步的命令、这三个月踩过的坑）写在
+**[`docs/REFRESH.md`](docs/REFRESH.md)**。
 
 ---
 
@@ -345,11 +373,16 @@ chinaciv/
   9,089 个中国方格**全部**有地表类型：森林 2,908、裸地·荒漠 2,713、草地 2,104、
   耕地 1,297、城镇 41、冰雪 24、湿地 2。逐年逐瓦片记录了来源 URL、时间戳与
   sha256（`web/data/sources.json` 里可查），12 张外海瓦片 ESA 未发布，如实留空。
-- 港口货物吞吐量（交通运输部《2024年12月港口货物、集装箱吞吐量》）：
+- 港口货物吞吐量（交通运输部《2025年港口货物、集装箱吞吐量》）：
   省级 21/31，城市 15/21。该表是**主要港口口径**（依据《全国港口与航道布局规划》），
-  沿海与内河两块都出现的省份，其总数无人公布，故留空而不是相加。
+  是全国一把尺子：各省公报报的是另一个口径（有的只报沿海港口、有的报全省所有
+  港口），一律不采信，注记里留着公报自己报的那个数。沿海与内河两块都出现的
+  省份，全省合计取原文那两行相加（两个操作数都写进注记）。
+- 水资源总量（水利部《中国水资源公报2025》表6）：**31/31 个省齐全**，全国
+  合计 27229.3 亿立方米也在同一张表里，所以分省与全国同源。各省公报报的
+  水资源总量不采信——浙江的公报报的是**多年平均**，不是那一年的数。
 - 地图上的「港口·机场·铁路枢纽」层（`web/data/poi.json`）：
-  - **港口**：交通运输部 2024 年**主要港口**的货物吞吐量、外贸货物吞吐量、
+  - **港口**：交通运输部 2025 年**主要港口**的货物吞吐量、外贸货物吞吐量、
     集装箱吞吐量（万吨 / 万TEU）；
   - **机场**：中国民用航空局《2025年全国民用运输机场吞吐量排名》逐机场的
     旅客吞吐量、货邮吞吐量、起降架次（含名次与上年同期）与《2025年全国枢纽机场
@@ -399,10 +432,10 @@ chinaciv/
   今年刷哪一份，`pipeline/config/city_bulletins.json` 记着各市的）→ 读数
   （`pipeline process province_bulletins`）→ **人复核
   一遍**（读出来的数与上一年人工转录的值逐条比，不合常理的挑出来查清）→
-  **写回**（`python3 -m pipeline.promote --apply`：同一年不动，与 config 里
+  **写回**（`python3 -m pipeline promote --apply`：同一年不动，与 config 里
   那个数同年却不一样的是冲突、要人判；省档案里公路/铁路里程用年鉴口径、不写回）。
   写回之后 config 里 30 个省、27 个指标字段，字段各省一律一样，没有的记 null；
-  城市用 `python3 -m pipeline.promote --cities --apply`（口径判错的那几条用
+  城市用 `python3 -m pipeline promote --cities --apply`（口径判错的那几条用
   `--skip=城市:指标` 跳过，理由写在 `tests/test_bulletin_metrics.py` 的
   `KNOWN_GAPS` 里）。
 - **31 个省 2025 年的公报地址都找齐了**，记在 `pipeline/config/bulletins.json`
@@ -491,20 +524,20 @@ python3 -m pipeline source-zip
 跑完三道闸门才发布。
 
 ```bash
-python3 -m pipeline.build      # 先把数据构建成 web/data/*.json
+python3 -m pipeline build      # 先把数据构建成 web/data/*.json
 git commit && git push         # 推上去，Actions 自动发布
 
-python3 -m pipeline.publish    # 临时要发一次：手动触发同一个工作流，并等它跑完
+python3 -m pipeline publish    # 临时要发一次：手动触发同一个工作流，并等它跑完
 ```
 
-三道闸门是 Python 测试（550 项）、JavaScript 测试（120 项）与数据闸门
+三道闸门是 Python 测试（568 项）、JavaScript 测试（120 项）与数据闸门
 （`pipeline check`，**FAIL 就不发布**）。自动与手动跑的是**同三道**——
 手动发布不比自动发布宽松；这一点由 `tests/test_publish.py` 守着，改一处
 忘了另一处会挂测试。`web/dev/` 是本地美术画廊，不进发布包。
 
-**灾备路径**：`python3 -m pipeline.publish --legacy` 绕开 Actions，直接把
-`web/` 推成 `gh-pages` 分支（Pages 现在不从这个分支取内容，它是留给
-Actions 用不了时的）。这条路在本地先跑同样的三道闸门。
+只有这一条发布路径。早先留过一个「灾备」（绕开 Actions 直接推 `gh-pages`
+分支），已经删掉：Pages 的发布源是 Actions，那个分支当前不被服务，留着只
+会让人以为站点还能从那儿更新。
 
 推 git 用 SSH（`git@github.com:zhenglieAllen/usaciv.git`）：这台机器到
 `github.com` 的 HTTPS 时通时不通，而 OAuth token 没有 `workflow` 权限时
@@ -528,4 +561,4 @@ Actions 用不了时的）。这条路在本地先跑同样的三道闸门。
 - 统计数据：各省市《国民经济和社会发展统计公报》，逐条记录在
   `pipeline/config/cities.json`、`pipeline/config/provinces.json` 里（含单位、年份、来源链接）；
   省级那 27 个指标字段是**核对过的数**——2025 年那批由规则读出、逐条与上一年
-  人工转录的值比对复核后写回（`python3 -m pipeline.promote`）。
+  人工转录的值比对复核后写回（`python3 -m pipeline promote`）。

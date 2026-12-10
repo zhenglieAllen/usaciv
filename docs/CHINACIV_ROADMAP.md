@@ -449,8 +449,9 @@
 - [x] 部署：纯静态托管，`README.md`「部署」一节 + `python3 -m pipeline package`。
       线上站点 <https://zhenglieallen.github.io/usaciv/>，发布源是 **GitHub Actions**
       （`.github/workflows/deploy.yml`）：`chinaciv` 分支的 `web/` 一有变动就跑三道闸门，
-      过了才发布。手动发布 `python3 -m pipeline.publish` 跑的是同三道闸门；
-      `--legacy` 是绕开 Actions 的灾备路径（推 `gh-pages` 分支）。
+      过了才发布。手动发布 `python3 -m pipeline publish` 跑的是同三道闸门
+      （本地也先跑一遍）。早先的 `--legacy` 灾备路径（推 `gh-pages` 分支）已删：
+      Pages 的发布源是 Actions，那个分支当前不被服务。
 
 ---
 

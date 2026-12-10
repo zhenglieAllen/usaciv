@@ -42,6 +42,7 @@ chinaciv/
 │   │   ├── worldcover.py      #   ESA WorldCover 2021 v200 土地覆盖（3°×3° 瓦片的 1/32 概览）
 │   │   ├── mot_ports.py       #   交通运输部《港口货物、集装箱吞吐量》（PDF 按版面位置读）
 │   │   ├── caac_airports.py   #   民航局《机场吞吐量排名》《枢纽机场分航线吞吐量》（xlsx 按表头读）
+│   │   ├── water_bulletin.py #   水利部《中国水资源公报》表6 分省水资源总量（只铺开那一页）
 │   │   ├── wikidata_poi.py    #   Wikidata 港口/机场/铁路车站（公共 SPARQL 镜像，CC0）
 │   │   ├── history_bulletins.py # 往年省市统计公报（与今年同一套规则读数）
 │   │   └── natural_earth.py   #   Natural Earth 1:50m / 1:10m（裁剪到中国窗口）
@@ -64,9 +65,9 @@ chinaciv/
 │   │   ├── poi.json           #   POI 分级阈值与人工核对的位置对照
 │   │   ├── specialization.json#   城市特色规则（阈值写在数据文件里，不写在代码里）
 │   │   └── civ_mapping.json   #   Civilization 属性 ← 中国指标的映射
-│   ├── promote.py             # 把复核过的公报读数写回 config/provinces.json
+│   ├── promote.py             # 把复核过的公报读数写回 config/provinces.json（默认只报不改）
 │   ├── package.py             # 打包：整站 zip 与源码 zip（帮助页链接到后者）
-│   ├── publish.py             # 手动触发自动发布（或走 gh-pages 灾备路径）
+│   ├── publish.py             # 手动触发自动发布（本地先跑同样的三道闸门）
 │   └── check.py               # 数据质量检查（PASS/NOTE/WARN/FAIL）
 ├── web/                       # 静态站点（浏览器直接打开，无构建步骤）
 │   ├── index.html
@@ -96,7 +97,11 @@ chinaciv/
 │   ├── ARCHITECTURE.md        #   本文
 │   ├── DATA_SOURCE_PLAN.md    #   数据源计划
 │   ├── CHINACIV_ROADMAP.md    #   路线图与验收
+│   ├── REFRESH.md             #   一年一次的刷新：顺序、命令、踩过的坑
 │   └── images/                #   文档配图
+├── tools/                     #   一年一次用得上的小工具（不是管线的一部分）
+│   ├── find_history_urls.md   #   找往年公报地址的提示词模板（给子代理用）
+│   └── check_history_urls.py  #   逐条实抓校验那些地址，合格的才进 config
 ├── tests/                     # 单元测试（Python unittest + JavaScript node --test）
 │   ├── fixtures/              #   黄金样本（hex_cases.json 等）
 │   └── js/                    #   JS 测试（node --test）
