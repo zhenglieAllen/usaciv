@@ -46,6 +46,7 @@ export async function install(app) {
   let kind = "all";
   let savedHighlight = null; // 打开面板时地图上原来的高亮
   let ourHighlight = null; // 我们自己设的那个（关面板时只还原这个）
+  let activeId = null; // 正在演的那张发现（进 URL，别人打开就是这一张）
 
   const btn = app.ui.addTopButton({
     id: "btn-discover",
@@ -64,6 +65,7 @@ export async function install(app) {
   /** 切图层 + 点亮涉及的省 + 打开主要那个省的详情。 */
   function activate(d) {
     if (!d) return;
+    activeId = d.id || null;
     // 只在那个图层画的确实是这个指标时才切。借了别人图层的（borrowed）不切——
     // 让读者以为地图上的颜色就是这个数，是骗人。
     if (d.lens && !d.borrowed) app.setLens(d.lens);
@@ -120,6 +122,12 @@ export async function install(app) {
       const chip = e.target.closest(".dc-chip");
       if (chip) {
         focusProvince(chip.dataset.code);
+        return;
+      }
+      const share = e.target.closest(".dc-share");
+      if (share) {
+        e.stopPropagation();
+        shareCard(model.byId.get(share.dataset.share));
         return;
       }
       const card = e.target.closest(".dc-card");
@@ -188,6 +196,67 @@ export async function install(app) {
     },
   });
 
+  // 发现本身也进 URL：#card=<发现 id>。粘回来的链接会把那张发现重新演一遍
+  // ——切图层、点亮涉及的省、打开详情。URL 的核心键（lens/state/at）表达不了
+  // 「点亮哪几个省」，所以这一段要靠这张卡自己。
+  app.hash.register("card", {
+    get: () => activeId,
+    set(v) {
+      if (!v) return;
+      const d = model.byId.get(v);
+      if (!d) return;
+      activeId = null; // 让 activate() 自己设，免得写两遍
+      if (d.kind && kinds.has(d.kind)) kind = d.kind;
+      if (app.mode !== MODE) app.setMode(MODE, { kind });
+      activate(d);
+    },
+  });
+
+  /** 复制一张发现的链接。相机停下来之后地址栏才是那一视图，所以要等它。 */
+  async function shareCard(d) {
+    if (!d) return;
+    activate(d);
+    const want = `card=${encodeURIComponent(d.id || "")}`;
+    const url = await settledUrl(want);
+    const ok = await copyText(url);
+    app.ui.toast?.(ok ? "链接已复制" : "复制不了，地址栏里就是这一页");
+  }
+
+  /** 等地址栏把这一视图写完（相机停下来才写），最多等三秒。 */
+  function settledUrl(want) {
+    return new Promise((resolve) => {
+      const deadline = Date.now() + 3000;
+      const tick = () => {
+        const href = location.href;
+        if (href.includes(want) || Date.now() > deadline) resolve(href);
+        else setTimeout(tick, 120);
+      };
+      tick();
+    });
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* 落到下面那条老路 */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   // 给控制台与测试用。
-  app.discover = { model, activate, get kind() { return kind; } };
+  app.discover = { model, activate, shareCard, get kind() { return kind; }, get activeId() { return activeId; } };
 }

@@ -74,6 +74,9 @@ export function cardHtml(d, labelOf = (k) => k) {
     <div class="dc-head">
       <span class="dc-kind">${esc(labelOf(kind))}</span>
       ${meta.join("")}
+      <button type="button" class="dc-share" data-share="${esc(d.id || "")}"
+        title="复制这张发现的链接（粘给别人，他打开就是这一张）"
+        aria-label="复制这张发现的链接">🔗</button>
     </div>
     <h3 class="dc-title">${esc(d.title || "")}</h3>
     <p class="dc-text">${esc(d.text || "")}</p>

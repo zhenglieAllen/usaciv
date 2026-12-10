@@ -54,6 +54,14 @@
 }
 .dc-meta { font-size: 10.5px; color: var(--ink-dim); opacity: .8; }
 .dc-meta + .dc-meta::before { content: "·"; margin-right: 6px; opacity: .6; }
+/* 卡片右上角的「复制链接」：平时淡出，悬停这张卡片才显出来。 */
+.dc-share {
+  margin-left: auto; background: none; border: 0; padding: 0 2px; cursor: pointer;
+  font-size: 12px; line-height: 1; color: var(--ink-dim); opacity: .35;
+  transition: opacity .15s ease;
+}
+.dc-card:hover .dc-share, .dc-share:focus-visible { opacity: .95; }
+.dc-share:hover { color: var(--gold-bright); }
 .dc-title { margin: 0 0 4px; font-family: var(--serif); font-weight: normal; font-size: 16.5px; line-height: 1.25; color: var(--gold-bright); letter-spacing: .02em; }
 .dc-text { margin: 0 0 7px; color: var(--ink); font-size: 12.5px; line-height: 1.5; }
 
