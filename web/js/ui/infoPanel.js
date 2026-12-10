@@ -115,20 +115,6 @@ export const gdpRow = (o) => {
     pc != null ? `<span class="cmp">人均 ${int(pc)} 元</span>` : ""}</span></div>`;
 };
 
-// " · ▲ 3.4% 自 2021 年"：来自 growth / growth_years（城市与省份共用），悬停时与全国对比。
-// growth 缺失时返回空串（null 表示「未统计」，不是 0）。
-export function growthSpan(o, n = null) {
-  if (!Number.isFinite(o?.growth)) return "";
-  const yrs = Array.isArray(o.growth_years) && o.growth_years.length === 2 ? o.growth_years : null;
-  const p = (g) => `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(1)}%`;
-  const period = yrs ? `${yrs[0]}–${yrs[1]} 年` : "近些年";
-  const nat = Number.isFinite(n?.growth) ? `（全国 ${p(n.growth)}）` : "";
-  const tip = `${period}人口变化：${p(o.growth)}${nat}`;
-  const cls = o.growth >= 0 ? "good" : "bad";
-  return ` · <span class="growth ${cls}" title="${esc(tip)}">${o.growth >= 0 ? "▲" : "▼"} ${Math.abs(o.growth * 100).toFixed(1)}%${
-    yrs ? ` <span class="since">自 ${yrs[0]} 年</span>` : ""}</span>`;
-}
-
 // 人口行：带单位；未获取时写「未获取」，不写 0。
 export const popLine = (o, extra = "") =>
   `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${

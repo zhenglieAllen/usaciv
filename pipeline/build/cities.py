@@ -24,7 +24,14 @@ from ..core.specialization import specialize
 from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing, merge_newer
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins", "caac_airports"]
+REQUIRES = [
+    "_world",
+    "china_admin",
+    "mot_ports",
+    "province_bulletins",
+    "caac_airports",
+    "history_bulletins",
+]
 PRODUCES = ["cities.json"]
 
 # The Civilization attributes a city reports on, and the statistic behind each.
@@ -96,8 +103,10 @@ def build() -> None:
     admin = load_interim("china_admin")
     roster = load_config("city_roster").get("cities", [])
     stats = load_config("cities")
+    # 往年那批公报读出来的数（历年时间轴的数据源）。
+    hist_city = load_interim("history_bulletins").get("records", {}).get("city", {})
 
-    # 港口货物吞吐量：交通运输部《2024年12月港口货物、集装箱吞吐量》里逐行列出的
+    # 港口货物吞吐量：交通运输部《2025年港口货物、集装箱吞吐量》里逐行列出的
     # 主要港口。直辖市在表里是省一级的行，地级市是缩进的港口行，两边分开取。
     # 只补 config 里没有的城市——已经人工核对过的数字不覆盖。
     mot = load_interim("mot_ports").get("records", {})
@@ -178,6 +187,16 @@ def build() -> None:
 
         pop, _ = canonical(row, "population")
         gdp, _ = canonical(row, "gdp")
+        # 历年常住人口：往年那批公报里读出来的（history_bulletins 的中间文件），
+        # 加上档案里复核过的今年那个。城市详情面板里那条小折线画的就是它。
+        pop_series: dict[str, float] = {}
+        for year, metrics_by_year in (hist_city.get(code) or {}).items():
+            rec = metrics_by_year.get("population")
+            if isinstance(rec, dict) and rec.get("value") is not None:
+                pop_series[str(int(year))] = rec["value"]
+        pop_rec = metrics.get("population") or {}
+        if pop_rec.get("value") is not None and isinstance(pop_rec.get("year"), int):
+            pop_series[str(pop_rec["year"])] = pop_rec["value"]
         pop_rec = metrics.get("population") or {}
         gdp_rec = metrics.get("gdp") or {}
 
@@ -230,7 +249,7 @@ def build() -> None:
                 "home_value": None,
                 "rent_burden": None,
                 "unemployment": None,
-                "pop_series": {},
+                "pop_series": pop_series,
                 "peers": [],
                 "ranks": {},
                 # The full records: value, unit, statistical year, source, url.

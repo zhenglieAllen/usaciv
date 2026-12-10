@@ -27,19 +27,28 @@ const ROWS = [
 
 export function initHelp() {
   const modal = document.getElementById("help");
-  if (!modal) return { open() {}, close() {}, get isOpen() { return false; } };
+  if (!modal) return { open() {}, close() {}, addExtensions() {}, get isOpen() { return false; } };
   const card = modal.querySelector(".help-card");
   let restore = null;
-  card.innerHTML = `
+  // 扩展装上的那些顶栏按钮：装上了才写进帮助页——没装的不写。
+  let extras = [];
+
+  const render = () => {
+    card.innerHTML = `
     <button class="icon-btn help-close" data-close aria-label="关闭帮助">${icon("close", "✕", { size: 13 })}</button>
     <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>操作说明</span></h2>
     <div class="help-cols">${ROWS.map(([title, rows]) => `
       <section><h3>${title}</h3>${rows.map(([keys, what]) => `
         <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
-      </section>`).join("")}</div>
+      </section>`).join("")}${extras.length ? `
+      <section><h3>更多</h3>${extras.map(([keys, what]) => `
+        <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
+      </section>` : ""}</div>
     <p class="help-foot">每一个数字都可追溯到公开数据：打开<b>年鉴</b>查看来源。
       地址栏中的链接会精确还原当前视图。
       源代码：<a href="chinaciv-source.zip" download>chinaciv-source.zip</a>（MIT 许可）。</p>`;
+  };
+  render();
 
   const close = () => {
     if (modal.hidden) return;
@@ -65,6 +74,14 @@ export function initHelp() {
     },
     close,
     toggle() { modal.hidden ? this.open() : close(); },
+    /**
+     * 扩展装好了：把顶栏那几个按钮能做什么写进帮助页。
+     * rows: [[键, 说明], …]——键就是按钮上写的那个词。
+     */
+    addExtensions(rows) {
+      extras = rows || [];
+      render();
+    },
     get isOpen() { return !modal.hidden; },
   };
 }

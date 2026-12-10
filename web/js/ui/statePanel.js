@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, countyTable } from "./infoPanel.js";
+import { yieldGrid, amenities, industries, gdpRow, popLine, showPanel, countyTable } from "./infoPanel.js";
 import { historyFor } from "./history.js";
 
 /**
@@ -44,7 +44,7 @@ export function openStatePanel(idx, ctx) {
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
     title: name,
     sub: `${esc(abbr)}${geo.fips ? ` · 行政区划代码 ${esc(geo.fips)}` : ""}`,
-    headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
+    headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
       hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) },

@@ -4,7 +4,8 @@ import { statDefs, fmtStat } from "./yieldReport.js";
 
 // The national stats are buttons: each opens its report (ui/yieldReport.js, wired in main.js).
 export function renderTopbar(nation) {
-  const items = statDefs(nation).map((d) => {
+  // 全国没有这个数的属性不占顶栏的位置（从前它们渲染成一个光秃秃的「–」）。
+  const items = statDefs(nation).filter((d) => d.value != null).map((d) => {
     const ic = d.yield ? glyph(d.yield, 17) : icon(d.iconId, d.emoji, { size: 17 });
     const value = fmtStat(d, d.value);
     const tip = `${d.name}：${d.description} 点击查看报告。`;

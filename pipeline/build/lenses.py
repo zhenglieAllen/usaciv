@@ -1,4 +1,4 @@
-"""lenses.json — the 19 China map lenses, as data.
+"""lenses.json — the 23 China map lenses, as data.
 
 A lens is a per-hex overlay: the same colours the map draws, the same legend,
 the same tooltip number, the same ranking in the city panel. Which statistic a

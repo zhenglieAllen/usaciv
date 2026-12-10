@@ -1325,10 +1325,20 @@ async function main() {
   // 首屏导语：扩展装完才知道顶栏真的有哪些按钮，导语里那一条才好写。
   const intro = initIntro({ nation });
   installExtensions(app).then(() => {
-    const names = (app.extensions || [])
-      .filter((spec) => spec.includes("stories") || spec.includes("export"))
-      .map((spec) => (spec.includes("stories") ? "故事" : "导出"));
-    intro?.addExtensionHint(names);
+    // 扩展装上的顶栏按钮：装上了才写进导语与帮助页。
+    const EXT = {
+      advisors: ["顾问", "九位顾问，读懂地图背后的数据"],
+      discover: ["发现", "从数据里挑出的、值得一看的发现"],
+      stories: ["故事", "几段一步步走完的追问"],
+      export: ["导出", "把当前图层的数导成 CSV"],
+    };
+    const keyOf = (spec) => (spec.match(/\.\/(\w+)\//) || [])[1];
+    const installed = (app.extensions || [])
+      .map(keyOf)
+      .filter((k) => EXT[k])
+      .map((k) => EXT[k]);
+    intro?.addExtensionHint(installed.map(([name]) => name));
+    help?.addExtensions(installed);
   });
 }
 
