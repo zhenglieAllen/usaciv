@@ -129,6 +129,22 @@ def _key(text: str) -> str:
     return "".join(ch for ch in text if ch.isalnum())
 
 
+#: 这些字样出现在页面里，说明这一回读到的是**人机校验或访问拦截页**，不是公报
+#: 本身。那种页面上当然没有那个数——但那是「这一次没读到」，不是「这个数错了」。
+#: 写成 mismatch 会冤枉对的数，所以单列出来。
+CHALLENGE_MARKERS = (
+    "请开启javascript",
+    "请开启java",
+    "安全验证",
+    "访问验证",
+    "人机验证",
+    "请输入验证码",
+    "captcha",
+    "checkingyourbrowser",
+    "enablejavascript",
+)
+
+
 def _number_variants(value: float) -> list[str]:
     """The ways a number may be written in a Chinese official text."""
     out: list[str] = []
@@ -550,6 +566,15 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             "needs manual confirmation",
             "number",
         )
+    for doc in docs:
+        flat = _key(doc.text)
+        if flat and any(marker in flat for marker in CHALLENGE_MARKERS):
+            return (
+                "unreadable",
+                "这一回读到的是人机校验或访问拦截页，不是公报本身——那个数没有被否证，"
+                "只是这一次没有读到",
+                "",
+            )
     return "mismatch", "neither the quoted sentence nor the number appears", ""
 
 

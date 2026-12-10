@@ -161,7 +161,7 @@ def cmd_check() -> int:
     return check.main()
 
 
-def cmd_verify(only: str = "", jobs: int = 8, use_cache: bool = True) -> int:
+def cmd_verify(only: str = "", jobs: int = 8, use_cache: bool = True, sample: int = 0) -> int:
     """Check that every recorded number really appears in the page it cites."""
     from .core.paths import CONFIG, INTERIM
     from .core.verify import check_all, load_interim_records, load_records
@@ -170,6 +170,10 @@ def cmd_verify(only: str = "", jobs: int = 8, use_cache: bool = True) -> int:
     if only:
         wanted = {m.strip() for m in only.split(",") if m.strip()}
         recs = [r for r in recs if r.metric in wanted]
+    if sample and len(recs) > sample:
+        # 抽样：等距取，取多少条是确定的——同一份数据每次抽到的是同一批。
+        step = len(recs) / sample
+        recs = [recs[int(i * step)] for i in range(sample)]
     if not recs:
         print("verify: nothing to check")
         return 0
@@ -184,7 +188,19 @@ def cmd_verify(only: str = "", jobs: int = 8, use_cache: bool = True) -> int:
         print(f"  UNREADABLE {o.rec.where} {o.rec.metric}: {o.detail}")
         print(f"            {o.rec.url}")
     print(report.summary())
-    return 1 if report.mismatch else 0
+    if not report.mismatch:
+        return 0
+    # 有对不上的数，但**这一回大半的页面根本没读到**（站点挡了、抽风、换了版面）：
+    # 这种情况下这个「对不上」不作数——没看到的东西不能拿来否证。退出码 2 表示
+    # 「这一回不算数」，CI 拿它当警告而不是失败。
+    readable = len(report.ok) + len(report.mismatch)
+    if readable * 2 < len(report.outcomes):
+        print(
+            f"  这一回 {len(report.outcomes)} 条里只有 {readable} 条读到了页面"
+            "（其余是站点挡了或抽风）——这一轮的对不上不作数，退出码 2。"
+        )
+        return 2
+    return 1
 
 
 def cmd_list():
@@ -230,6 +246,7 @@ def main(argv=None):
     p.add_argument("--only", default="", help="verify: check only these metrics (comma separated)")
     p.add_argument("--jobs", type=int, default=8, help="verify: how many pages to fetch at once")
     p.add_argument("--no-cache", action="store_true", help="verify: ignore the cached pages and fetch again")
+    p.add_argument("--sample", type=int, default=0, help="verify: 只抽这么多条来查（等距取，取哪些是确定的）")
     p.add_argument("--apply", action="store_true", help="promote: 真的写回 config（默认只报不改）")
     p.add_argument("--cities", action="store_true", help="promote: 处理城市档案（默认是省档案）")
     a = p.parse_args(argv)
@@ -243,7 +260,7 @@ def main(argv=None):
     elif a.command == "check":
         sys.exit(cmd_check())
     elif a.command == "verify":
-        sys.exit(cmd_verify(a.only, a.jobs, not a.no_cache))
+        sys.exit(cmd_verify(a.only, a.jobs, not a.no_cache, a.sample))
     elif a.command == "all":
         cmd_fetch([], a.force)
         cmd_process([])

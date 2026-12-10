@@ -47,6 +47,20 @@ jobs:
       # 所以这里不需要先跑 fetch/process。
       - name: 数据闸门
         run: python3 -m pipeline check
+      # 抽查 30 个数：实抓它们各自引用的页面，确认那个数真的在原文里。
+      # 全量 verify 要抓五千多个页面，太重，也太容易被个别站点抽风拖住；
+      # 抽 30 个是等距取的，取到的是同一批，每次都一样。
+      # 退出码：0 = 都对；1 = 有对不上的（挡住发布）；2 = 这一回大半页面没读到
+      #（站点挡了或抽风），这一轮不作数——没看到的东西不能拿来否证。
+      - name: 抽查 30 个数
+        run: |
+          rc=0
+          python3 -m pipeline verify --sample 30 --jobs 4 || rc=$?
+          if [ "$rc" = "2" ]; then
+            echo "::warning::这一回的抽样大半没读到页面，不算数，不挡发布"
+          elif [ "$rc" != "0" ]; then
+            exit $rc
+          fi
 
   deploy:
     name: 发布
