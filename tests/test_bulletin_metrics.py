@@ -200,6 +200,26 @@ class TestTheNewRules(unittest.TestCase):
         cands = one("年末全省普通小学5941所，在校生390.28万人。", "university_students")
         self.assertEqual(cands, [])
 
+    def test_the_total_of_all_the_schools_is_not_the_students_of_the_colleges(self):
+        # 苏州 2025 年：「…在校学生197.9万人，其中普通高等学校在校学生33.0万人…」
+        # 197.9 万是各级各类学校的在校生合计，普通高校的在校生是 33.0 万。
+        cands = one(
+            "年末拥有各级各类学校868所（不含幼儿园），其中普通高等学校27所；"
+            "在校学生197.9万人，其中普通高等学校在校学生33.0万人；毕业生44.9万人。",
+            "university_students",
+        )
+        self.assertEqual([c["value"] for c in cands], [33.0])
+
+    def test_the_students_still_come_out_when_the_qualifier_is_before_the_comma(self):
+        # 北京 2025 年：「普通高等学校（含高等职业学校）本专科招生19.7万人，
+        # 在校生66.6万人」——限定词在逗号前，那一句里没有第二个候选，
+        # 66.6 万要照样读出来。
+        cands = one(
+            "普通高等学校（含高等职业学校）本专科招生19.7万人，在校生66.6万人。",
+            "university_students",
+        )
+        self.assertEqual([c["value"] for c in cands], [66.6])
+
     # --- 粮食、发电、矿产 ---
 
     def test_the_grain_output_is_read(self):
@@ -636,13 +656,12 @@ class TestTheMinedCityFigures(unittest.TestCase):
     """
 
     #: 读出来但**不写回**的那些：口径不对，或与人工转录的老数不是一回事。
-    KNOWN_GAPS = {
-        # 苏州 2025 年的公报写「在校学生197.9万人，其中普通高等学校在校学生
-        # 33.0万人」——197.9万是各级各类学校的在校生合计，不是高等教育在校生
-        # （2024 年人工转录的是 30.4 万人）。规则挡不住这一条，写回时跳过，
-        # 档案里留的还是人工转录的那个数。
-        ("320500", "university_students"): "公报的「在校学生197.9万人」是各级各类学校合计，不是高等教育在校生",
-    }
+    #:
+    #: 苏州这一条已经修好了：2025 年的公报写「在校学生197.9万人，其中普通
+    #: 高等学校在校学生33.0万人」——197.9 万是各级各类学校的在校生合计，
+    #: 不是高等教育在校生。规则现在认得这两种写法了（同一句里带限定词的
+    #: 那个胜出），读到的是 33.0 万，与档案里的一致。
+    KNOWN_GAPS: dict[tuple[str, str], str] = {}
 
     @classmethod
     def setUpClass(cls):

@@ -1429,13 +1429,13 @@
       "note": "公报原文：年末拥有各级各类学校868所（不含幼儿园），其中普通高等学校27所"
     },
     "university_students": {
-      "value": 30.4,
+      "value": 33.0,
       "unit": "万人",
-      "year": 2024,
-      "source": "苏州市统计局、国家统计局苏州调查队《2024年苏州市国民经济和社会发展统计公报》",
-      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
+      "year": 2025,
+      "source": "苏州市统计局、国家统计局苏州调查队《2025年苏州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
       "verified": true,
-      "note": "公报原文：在校学生191.9万人，其中普通高等学校在校学生30.4万人"
+      "note": "公报原文：在校学生197.9万人，其中普通高等学校在校学生33.0万人"
     },
     "grain_output": {
       "value": 96.1,

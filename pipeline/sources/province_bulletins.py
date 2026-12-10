@@ -203,6 +203,13 @@ class Rule:
     forbid_window: int = 8
     #: The sentence must contain this string, or the figure is not read.
     require: str = ""
+    #: When a sentence holds both a qualified figure ("普通高等学校在校学生
+    #: 33.0万人") and an unqualified one ("在校学生197.9万人"), the
+    #: unqualified one is the **total**, not the qualified thing: 苏州 2025
+    #: 年的公报写「各级各类学校868所……在校学生197.9万人，其中普通高等学校
+    #: 在校学生33.0万人」——197.9 万是各级各类学校的总数，不是普通高校的
+    #: 在校生。With this on, the qualified figure wins inside its sentence.
+    prefer_qualified: bool = False
     #: Keep the first figure when the bulletin states the metric several times.
     prefer_first: bool = False
     #: When several figures are stated, the ones whose wording matches these
@@ -350,7 +357,7 @@ RULES: tuple[Rule, ...] = (
          forbid_re=r"(?<!普通、)(?<!高等)本科(?!专科)|(?<!普通、)(?<!高等)职业(?!本专科)|研究生|硕士|博士|特殊教育|小学|初中|高中|中等职业|成人|网络|民办",
          forbid_near_re=r"(?<!普通、)职业本专科",
          require_re=r"(?:本专科|普通高校|普通(?:、)?(?:职业)?高等学校|普通大学|普通(?:、职业)?高等教育)",
-         strict_forbid=True, forbid_in_clause=True,
+         strict_forbid=True, forbid_in_clause=True, prefer_qualified=True,
          table_labels=(r"在校(?:生|学生)", r"普通高等教育", r"普通.*本?专科"),
          table_value=(r"在校生", r"在校学生")),
 
@@ -651,6 +658,23 @@ def _clause_before(sent: str, start: int) -> str:
     return sent[cut + 1 : start]
 
 
+def _keep_qualified(cands: list[dict]) -> list[dict]:
+    """Drop the unqualified figures of a sentence that has a qualified one.
+
+    "在校学生197.9万人，其中普通高等学校在校学生33.0万人" — the first
+    figure is the total of every school in the city, the second one the
+    students of the higher education schools. Only the second one is what
+    the metric means, so inside a sentence that has one, the unqualified
+    figure goes.
+    """
+    qualified = {c.get("_sentence") for c in cands if c.get("_qualified")}
+    return [
+        c
+        for c in cands
+        if c.get("_qualified") or c.get("_sentence") not in qualified
+    ]
+
+
 def _keep_first(rule: Rule, cands: list[dict], rejects: dict | None) -> list[dict]:
     """Keep the first figure when the bulletin states the metric more than once.
 
@@ -836,6 +860,12 @@ def mine(
                         "quote": quote,
                         "footnotes": foot,
                         "year": out_year,
+                        # Whether the figure's own clause named the thing it is
+                        # about, and which sentence it stands in — both are
+                        # needed by `prefer_qualified`, and both are dropped
+                        # before the candidates leave this function.
+                        "_qualified": qualified,
+                        "_sentence": sent_at,
                     }
                     if rule.variants:
                         cand["variant"] = m.group("ind")
@@ -854,8 +884,13 @@ def mine(
             continue
         found.sort(key=lambda p: (p[0], p[1]) if rule.prefer_order else p[1])
         cands = [c for _, _, c in found]
+        if rule.prefer_qualified:
+            cands = _keep_qualified(cands)
         if rule.prefer_first:
             cands = _keep_first(rule, cands, rejects)
+        for c in cands:
+            c.pop("_qualified", None)
+            c.pop("_sentence", None)
         out[rule.metric] = cands
     return out
 
