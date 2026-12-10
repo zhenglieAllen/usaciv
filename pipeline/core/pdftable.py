@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .pdftext import extract_page_cells
+from .pdftext import extract_page_cells, page_cells
 
 
 @dataclass
@@ -95,6 +95,17 @@ def read_fields(data: bytes, ytol: float = 2.0, gap: float = 20.0) -> list[list[
     for cells in extract_page_cells(data):
         lines.extend(_lines_of_page(cells, ytol, gap))
     return lines
+
+
+def read_page_lines(
+    data: bytes, page: int, ytol: float = 2.0, gap: float = 20.0
+) -> list[list[Field]]:
+    """The lines of one page (1-based), each a list of fields.
+
+    For a document too big to lay out page by page: only the page that
+    holds the table is read.
+    """
+    return _lines_of_page(page_cells(data, page), ytol, gap)
 
 
 def _is_number(text: str) -> bool:

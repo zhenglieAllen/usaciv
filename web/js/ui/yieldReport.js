@@ -30,16 +30,16 @@ const LENS_FOR = {
 const ADVISOR_FOR = {
   population: [{ id: "people", label: "人口顾问" }],
   gold: [{ id: "economy", label: "经济顾问" }],
-  food: [{ id: "land", label: "土地顾问" }, { id: "economy", label: "经济顾问（农业）", industry: "agriculture" }],
-  production: [{ id: "economy", label: "经济顾问（工业）", industry: "manufacturing" }, { id: "energy", label: "能源顾问" }],
-  science: [{ id: "knowledge", label: "科技顾问" }],
+  food: [{ id: "agriculture", label: "农业顾问" }, { id: "economy", label: "经济顾问（农业）", industry: "agriculture" }],
+  production: [{ id: "industry", label: "工业顾问" }, { id: "energy", label: "能源顾问" }],
+  science: [{ id: "science", label: "科技顾问" }],
   culture: [{ id: "economy", label: "经济顾问（文旅）", industry: "arts" }],
   energy: [{ id: "energy", label: "能源顾问" }],
   tourism: [{ id: "culture", label: "文旅顾问" }],
-  trade: [{ id: "commerce", label: "商贸顾问" }],
-  connectivity: [{ id: "commerce", label: "商贸顾问" }],
-  campus: [{ id: "knowledge", label: "科技顾问" }],
-  unemployment: [{ id: "prosperity", label: "民生顾问" }],
+  trade: [{ id: "transport", label: "交通顾问" }],
+  connectivity: [{ id: "transport", label: "交通顾问" }],
+  campus: [{ id: "science", label: "科技顾问" }],
+  unemployment: [{ id: "people", label: "人口顾问" }],
 };
 const advisorApp = () => (typeof window !== "undefined" && window.__app?.hasMode?.("advisor") ? window.__app : null);
 

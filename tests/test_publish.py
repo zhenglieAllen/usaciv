@@ -1,14 +1,13 @@
 """发布路径的契约。
 
-站点有两条发布路径：
+站点只有一条发布路径：GitHub Actions（`.github/workflows/deploy.yml`），
+往 chinaciv 推 web/ 的改动就触发。手动发布 `python3 -m pipeline publish`
+触发的是同一个工作流、同一套闸门。
 
-  * 自动 —— `.github/workflows/deploy.yml`，往 chinaciv 推 web/ 的改动就触发；
-  * 手动 —— `python3 -m pipeline.publish`，临时要发一次时用；`--legacy`
-    是绕开 Actions 的灾备路径。
-
-两条路必须跑**同一套三道闸门**。手动发布不比自动发布宽松 —— 这是当初
-定下的规矩，也是这里要守住的东西：闸门命令在两处各写了一遍，改一处忘了
-另一处，最先出事的正是那条没人盯着的路。
+早先还有一条「灾备」路径（`--legacy`，直接推 gh-pages 分支），已经删掉：
+Pages 的发布源是 Actions，那个分支不被服务。这里守的是「手动发布不比自动
+发布宽松」——手动触发前本地也先跑一遍同样的三道闸门，命令在两处各写了一遍，
+改一处忘了另一处，最先出事的正是那条没人盯着的路。
 
 还守两条：发布的是仓库里的版本，所以没提交的 web/ 改动发不出去；
 自动发布只在 web/ 有变动时跑。
@@ -83,13 +82,25 @@ class ManualPathTest(unittest.TestCase):
             for part in parts:
                 self.assertIn(part, publish_tokens, f"手动发布里少了闸门「{name}」的 {part}")
 
-    def test_the_manual_path_has_both_an_actions_route_and_a_legacy_fallback(self):
-        self.assertIn("publish_via_actions", self.text)
-        self.assertIn("publish_via_branch", self.text)
+    def test_the_manual_path_has_only_the_actions_route(self):
+        """灾备路径已经删掉了：Pages 的发布源是 Actions，那个分支不被服务。
 
-    def test_it_pushes_over_ssh(self):
-        """这台机器到 github.com 的 HTTPS 时通时不通。"""
-        self.assertIn("git@github.com:", self.text)
+        留着它只会让人以为站点还能从那儿更新——真要用它的人也不会看文档。
+        """
+        self.assertIn("publish_via_actions", self.text)
+        self.assertNotIn("publish_via_branch", self.text)
+        # 常量与子进程调用都查；散文里提一句「以前有过 gh-pages」不算。
+        self.assertNotIn('"gh-pages"', self.text)
+        self.assertNotIn('"git", "push"', self.text)
+
+    def test_the_ssh_remote_is_written_down_where_the_push_actually_happens(self):
+        """这台机器到 github.com 的 HTTPS 时通时不通——推仓库要用 SSH。
+
+        推仓库是人的动作（README 里那两步），不是发布脚本的动作，所以这条
+        约定守在 README 上。
+        """
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("git@github.com:", readme)
 
     def test_it_refuses_to_publish_uncommitted_web_changes(self):
         """自动发布发的是仓库里的版本——没提交的改动发不出去，手动路径也一样。"""

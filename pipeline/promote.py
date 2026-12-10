@@ -21,9 +21,9 @@
 
 * **同一年不动**。config 里那个数是核对过的；读出来的数与它同年却不一样，
   是**冲突**，报出来，不覆盖（多半是某一边的口径错了，人来判）。
-* **公路里程与铁路营业里程不写回**。这两项用年鉴的分省口径，不采公报里的
-  数（各省公报取整，且与年鉴口径本就不同）——见 `build/provinces.py` 的
-  `YEARBOOK_CALIBER`。
+* **不由公报说了算的几项不写回**。公路里程与铁路营业里程用年鉴的分省口径，
+  港口货物吞吐量用交通运输部的口径，公报里的数不采信（各省公报在这几项上
+  取整或口径本就不同）——见 `core/stats.py` 的 `CALIBER_GUARD`。
 * 写回去的数**带着它被读出来的那一句原文**，出处与年份逐条记着。
 
 默认只报不改（dry run），看过再说 `--apply`。
@@ -35,7 +35,7 @@ import json
 import sys
 
 from .core.paths import CONFIG, ROOT
-from .core.stats import METRICS, YEARBOOK_CALIBER, canonical, load_config
+from .core.stats import CALIBER_GUARD, METRICS, canonical, load_config
 
 INTERIM = ROOT / "data" / "interim" / "province_bulletins.json"
 PROVINCES = CONFIG / "provinces.json"
@@ -87,7 +87,7 @@ def _same_value(old: dict, new: dict, metric: str) -> bool:
 
 def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = None,
          metrics: list[str] | None = None, skip: set[tuple[str, str]] | None = None,
-         skip_yearbook: bool = True) -> tuple[list[dict], list[dict]]:
+         skip_caliber: bool = True) -> tuple[list[dict], list[dict]]:
     """要写回的那些，以及写回前得由人判的那些（同年的冲突）。
 
     `take_mined` 是人判过的那些「同年却不一样」：以读出来的数为准。山西的
@@ -99,10 +99,11 @@ def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = 
     `skip` 是人判过的那些「读出来的数是另一个口径」：不写回，config 里那个
     核对过的数留着（城市档案里那些）。`metrics` 是这一份档案的指标字段表。
 
-    `skip_yearbook` 是公路里程与铁路营业里程那一道护栏：省档案里这两项用
-    《中国统计年鉴》的分省口径，公报里的数不采信（各省公报取整，与年鉴口
-    径本就不同）。**城市档案里这两项本来就是公报口径**（没有分市年鉴数据），
-    所以城市不跳过它们——写回的是同一个口径，不会混。
+    `skip_caliber` 是「不由公报说了算」那一道护栏（core/stats.py 的
+    CALIBER_GUARD）：省档案里公路里程与铁路营业里程用《中国统计年鉴》的分省
+    口径，港口货物吞吐量用交通运输部的口径，公报里的数不采信（各省公报在这
+    几项上取整或口径本就不同）。**城市档案里公路与铁路本来就是公报口径**
+    （没有分市年鉴数据），所以城市不跳过它们——写回的是同一个口径，不会混。
     """
     take_mined = take_mined or set()
     skip = skip or set()
@@ -113,7 +114,7 @@ def plan(config: dict, records: dict, take_mined: set[tuple[str, str]] | None = 
             continue
         got = records.get(code) or {}
         for metric in _sorted_metrics(got):
-            if skip_yearbook and metric in YEARBOOK_CALIBER:
+            if skip_caliber and metric in CALIBER_GUARD:
                 continue
             if metrics is not None and metric not in metrics:
                 continue
@@ -228,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
         scope = "province"
         what = "省"
     records, processed = mined(scope)
-    changes, conflicts = plan(config, records, take_mined, metrics, skip, skip_yearbook=not cities)
+    changes, conflicts = plan(config, records, take_mined, metrics, skip, skip_caliber=not cities)
     print(f"中间文件处理于 {processed}；{what}要写回 {len(changes)} 条，同年冲突 {len(conflicts)} 条")
     for conflict in conflicts:
         print(f"  ⚠ 冲突 {conflict['code']} {conflict['metric']}："

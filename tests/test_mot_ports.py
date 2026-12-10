@@ -2,12 +2,13 @@
 
 这个数据源守的是两条硬规矩：
 
-* 表里写了的数才录——一个省在沿海和内河两块里都出现，它的总数是两块相加，
-  那不是任何人公布的数，就不录；
+* 录下来的数都能追到原文：只在一块里出现的省，录那一行；两块里都出现的省，
+  录原文那两行**相加**（两个操作数都写进注记，并标 `derived`）——表本身就是
+  把全国港口系统分成沿海、内河两块，同一个省的两行是它自己的两半；
 * 每条记录都要带单位、年份、来源和可点开的链接，而且数字必须真的在原文里。
 
 所以测试分两层：一层用造出来的表格行测解析规则（分块、缩进、"其中："、
-两块都有的名字被排除），一层用真实的那份 PDF 测录下来的数字确实在原文里。
+两块都有的省相加），一层用真实的那份 PDF 测录下来的数字确实在原文里。
 """
 
 import unittest
@@ -146,8 +147,20 @@ class TestRecords(unittest.TestCase):
         self.assertNotIn("大连", self.records["province"])
         self.assertNotIn("辽宁", self.records["port"])
 
-    def test_a_name_in_both_blocks_gets_no_record(self):
-        self.assertNotIn("江苏", self.records["province"])
+    def test_a_name_in_both_blocks_is_added_up(self):
+        """两块里都有的省：全省数是原文那两行相加，两个操作数都写进注记。"""
+        rec = self.records["province"]["江苏"]["port_throughput"]
+        self.assertEqual(rec["value"], 563796 + 12345)
+        self.assertIs(rec["derived"], True)
+        self.assertIn("563796", rec["note"])
+        self.assertIn("12345", rec["note"])
+
+    def test_a_name_in_one_block_is_not_added_up(self):
+        rec = self.records["province"]["辽宁"]["port_throughput"]
+        self.assertEqual(rec["value"], 75167.0)
+        self.assertIs(rec["derived"], False)
+
+    def test_a_province_is_not_taken_for_a_port(self):
         self.assertNotIn("江苏", self.records["port"])
 
 
@@ -162,8 +175,8 @@ class TestTheRealTable(unittest.TestCase):
         cls.flat = _key(extract_text(cls.data))
 
     def test_the_national_total_is_the_one_the_table_prints(self):
-        self.assertEqual(self.table.national["cargo"], 1759501.0)
-        self.assertIn("1759501", self.flat)
+        self.assertEqual(self.table.national["cargo"], 1833806.0)
+        self.assertIn("1833806", self.flat)
 
     def test_the_two_blocks_add_up_to_the_national_total(self):
         coastal = self.table.sections["沿海"]["cargo"]
@@ -176,6 +189,17 @@ class TestTheRealTable(unittest.TestCase):
         for group in ("province", "port"):
             for name, row in recs[group].items():
                 rec = row["port_throughput"]
+                if rec.get("derived"):
+                    # 全省合计是原文两行相加——两个操作数各自都该在 PDF 里，
+                    # 那个和本身当然不在。
+                    for part in rec["note"].split("=")[1].split("（")[0].split("+"):
+                        figure = part.split()[-1]
+                        self.assertIn(
+                            _key(f"{name} {figure}"),
+                            self.flat,
+                            f"{name} 的 {figure} 万吨在 PDF 里找不到",
+                        )
+                    continue
                 # The name and the figure stand next to each other in the table;
                 # the brackets a name may carry ("南通(沿海)") are punctuation
                 # and do not count when the two are compared.

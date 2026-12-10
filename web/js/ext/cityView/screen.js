@@ -328,7 +328,7 @@ function footer(m) {
   const nat = m.nation;
   return `<div class="cv-foot">Sources: ${esc(nat.vintage)}${nat.gdp_vintage ? `; GDP: ${esc(nat.gdp_vintage)}` : ""}; Census population
     estimates; ACS 5-year county estimates; EIA, MSHA and USGS sites. Ranks are among all ${m.cityList.length} metro and micro areas on the map.
-    <a href="#" data-pedia>Almanac ›</a></div>`;
+    <a href="#" data-pedia>年鉴 ›</a></div>`;
 }
 
 /**

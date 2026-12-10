@@ -707,9 +707,9 @@ async function main() {
     if (b) b.innerHTML = html;
     return b;
   };
-  setBtn("btn-share", `${icon("share", "🔗", { size: 15 })}<span class="lbl">Share</span>`);
+  setBtn("btn-share", `${icon("share", "🔗", { size: 15 })}<span class="lbl">分享</span>`);
   setBtn("btn-help", icon("help", "?", { size: 15 }));
-  setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">Almanac</span>`);
+  setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">年鉴</span>`);
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "🔍", { size: 14 });
   document.querySelector(".search-kbd")?.setAttribute("title", "按 / 或 Ctrl K 搜索");
@@ -1130,7 +1130,7 @@ async function main() {
   // Focus on a control (a button, the legend slider) should keep arrow keys for that control.
   const ownsArrows = (t) => t && t !== document.body && (t.getAttribute?.("role") === "slider" || t.closest?.("#lens-picker, #share-pop, #yield-report"));
 
-  // Esc closes the topmost thing: help, search, share, a top-bar report, lens picker, Almanac, then the panel.
+  // Esc closes the topmost thing: help, search, share, a top-bar report, lens picker, 年鉴, then the panel.
   function escape() {
     if (help.isOpen) return help.close();
     if (search.isOpen) return search.close();

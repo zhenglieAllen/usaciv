@@ -662,6 +662,27 @@ def extract_page_cells(data: bytes) -> list[list[Cell]]:
     return pages
 
 
+def page_cells(data: bytes, page: int) -> list[Cell]:
+    """The cells of one page (1-based), in no particular order.
+
+    A document can be big — the Ministry of Water Resources' bulletin is
+    112 MiB — and most of the time one table on one page is all that is
+    wanted, so the other pages are never laid out.
+    """
+    objs = _objects(data)
+    cmap_objs = _font_maps(objs)
+    order = _page_order(objs)
+    if not 1 <= page <= len(order):
+        raise IndexError(f"这个 PDF 有 {len(order)} 页，没有第 {page} 页")
+    cells: list[Cell] = []
+    for block in _extract_runs(objs, objs.get(order[page - 1], b""), cmap_objs):
+        text = "".join(run.text for run in block)
+        if not text.strip():
+            continue
+        cells.append(Cell(min(run.x for run in block), block[0].y, text))
+    return cells
+
+
 def extract_rows(data: bytes, ytol: float = 3.0) -> list[list[tuple[float, str]]]:
     """The pages' text as rows: (x, text) cells, top row first.
 

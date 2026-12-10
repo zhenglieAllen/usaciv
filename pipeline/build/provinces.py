@@ -23,12 +23,18 @@ from ..core.stats import (
     canonical,
     load_config,
     merge_bulletins,
-    merge_missing,
     merge_newer,
 )
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "china_admin", "mot_ports", "province_bulletins", "caac_airports"]
+REQUIRES = [
+    "_world",
+    "china_admin",
+    "mot_ports",
+    "province_bulletins",
+    "caac_airports",
+    "water_bulletin",
+]
 PRODUCES = ["provinces.json", "states.json"]
 
 MIN_LABEL_KM, MAX_LABEL_KM = 14.0, 110.0  # suggested font height range, map km
@@ -151,13 +157,26 @@ def build() -> None:
     meta = {r["code"]: r for r in admin["regions"]}
     stat = load_config("provinces")  # {"<adcode>": {metric: record}}
 
-    # 港口货物吞吐量：交通运输部《2024年12月港口货物、集装箱吞吐量》里逐省列出的
-    # 主要港口口径。只补 config 里没有的省份——已经人工核对过的数字不覆盖。
+    # 港口货物吞吐量：交通运输部《2025年港口货物、集装箱吞吐量》里逐省列出的
+    # 主要港口口径。这一项全国一把尺子——各省公报报的是另一个口径（有的只
+    # 报沿海港口、有的报全省所有港口），所以公报里的数不采信（见
+    # core/stats.py 的 MINISTRY_CALIBER）。合并用 merge_newer：config 里那个数是
+    # 人工核对过的、与交通部同口径的数，同年不动；等交通部出了新一年的表，
+    # 新数顶上来。
     ports = load_interim("mot_ports").get("records", {}).get("province", {})
     for code in world["provinces"]:
         row = stat.setdefault(code, {})
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
-        merge_missing(row, ports.get(name, {}))
+        merge_newer(row, ports.get(name, {}))
+
+    # 水资源总量：水利部《中国水资源公报2025》表6「2025年省级行政区水资源
+    # 总量」，31 个省齐全，全国统一口径。这一项也不采各省公报（浙江的公报报
+    # 的是多年平均，不是那一年的数），所以同样走 merge_newer。
+    water = load_interim("water_bulletin").get("records", {}).get("province", {})
+    for code in world["provinces"]:
+        row = stat.setdefault(code, {})
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        merge_newer(row, water.get(name, {}))
 
     # 统计公报正文与表格里读出来的指标：交通、生态、科技、民生，以及人口、
     # 经济总量、产业结构这些原本只能人工转录的。数字是从该省自己的公报里

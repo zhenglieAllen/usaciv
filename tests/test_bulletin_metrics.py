@@ -22,7 +22,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.core.paths import RAW
-from pipeline.core.stats import CANONICAL_UNITS, canonical, load_config
+from pipeline.core.stats import CALIBER_GUARD, CANONICAL_UNITS, canonical, load_config
 from pipeline.sources.province_bulletins import (
     RULES,
     flatten,
@@ -584,6 +584,11 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
                 continue
             found = mine_bulletin(text, grids, year, code, {})
             for metric in METRICS:
+                # 港口吞吐量与水资源总量不由公报说了算（config 里放的是交通运输部
+                # 与水利部的数），这一层比的是「挖出来的数」与「人工转录的数」，
+                # 这两项不在它的对照范围里。
+                if metric in CALIBER_GUARD:
+                    continue
                 rec = row.get(metric)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue

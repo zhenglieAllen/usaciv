@@ -27,7 +27,14 @@ from collections import Counter
 from ..core.stats import canonical, load_config, merge_bulletins, merge_newer
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "province_bulletins", "caac_airports"]
+REQUIRES = [
+    "_world",
+    "china_admin",
+    "mot_ports",
+    "province_bulletins",
+    "caac_airports",
+    "water_bulletin",
+]
 PRODUCES = ["lenses.json"]
 
 DOMAIN_NOTE = " 颜色覆盖有值格子的第 2–98 百分位，超出区间的按端点颜色绘制。"
@@ -98,6 +105,28 @@ def build() -> None:
         extra = bulletins.get(code)
         if extra:
             merge_bulletins(row, extra)
+
+    # 港口货物吞吐量：交通运输部《2025年港口货物、集装箱吞吐量》逐省的主要港口
+    # 口径。这一项与 build/provinces.py 走的是同一套合并（merge_newer），
+    # 省档案与图层因此是同一批数——原先这里根本没并它，图上只有 14 个省有港口
+    # 这一层，档案里却有 21 个，两边的数还各是各的口径。
+    admin = load_interim("china_admin")
+    meta = {r["code"]: r for r in admin["regions"]}
+    ports = load_interim("mot_ports").get("records", {}).get("province", {})
+    for code, row in prov_stats.items():
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        rec = ports.get(name)
+        if rec:
+            merge_newer(row, rec)
+
+    # 水资源总量：水利部《中国水资源公报2025》表6，31 个省齐全，全国统一口径。
+    # 与 build/provinces.py 走同一套合并（merge_newer），所以图与档案是同一批数。
+    water = load_interim("water_bulletin").get("records", {}).get("province", {})
+    for code, row in prov_stats.items():
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        rec = water.get(name)
+        if rec:
+            merge_newer(row, rec)
 
     # 机场旅客吞吐量：民航局排名表里逐个机场的数按省加总（口径全国一个样）。
     # 合并口径与 build/provinces.py 一样是 merge_newer。

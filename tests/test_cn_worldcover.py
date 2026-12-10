@@ -417,9 +417,10 @@ class QualityCheckTest(unittest.TestCase):
         lines = self.report(*self.ctx(50, 45))
         self.assertEqual([lv for lv, _ in lines], ["NOTE"])
 
-    def test_a_huge_gap_is_a_warning(self):
+    def test_a_huge_gap_is_only_a_note_too(self):
+        """差得很多也不再是质量闸门——两者的口径本来就不一样。"""
         lines = self.report(*self.ctx(90, 10))
-        self.assertEqual([lv for lv, _ in lines], ["WARN"])
+        self.assertEqual([lv for lv, _ in lines], ["NOTE"])
 
     def test_nothing_to_compare_means_nothing_to_say(self):
         from pipeline import check

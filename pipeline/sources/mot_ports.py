@@ -2,10 +2,14 @@
 
 The document
 ------------
-交通运输部综合规划司 publishes 《港口货物、集装箱吞吐量》 every month; the
-December issue is the year's total. This module reads the 2024 issue:
+交通运输部综合规划司 publishes 《港口货物、集装箱吞吐量》 monthly; the issue
+that closes the year is the annual one. This module reads the 2025 issue:
 
-    https://xxgk.mot.gov.cn/jigou/zhghs/202503/P020250326508512684765.pdf
+    https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf
+
+(The 2024 issue was still called 《2024年12月…》 and came out in March 2025;
+from 2025 on the annual issue is simply 《2025年…》 and comes out in January.
+The monthly issues from January to November are spreadsheets, not PDFs.)
 
 The table has two blocks — 沿海 (coastal) and 内河 (inland). Each block opens
 with its 合计 (the block total) and then lists the provinces; the indented
@@ -15,9 +19,22 @@ lines under a province are that province's ports (the first of them is marked
 * a province's port throughput is its 沿海 figure plus its 内河 figure;
 * a province that appears in only one block is fully described by that one
   figure — and that figure is written in the source, which is what this module
-  records. A province that appears in both blocks is *not* recorded: its total
-  would be a sum of two published numbers, and a figure nobody published is
-  not a figure this project may publish.
+  records;
+* a province that appears in both blocks has no total written anywhere in the
+  table, but its total is fully determined by the two rows the table does
+  print for it: the same province's coastal ports and its inland ports. The
+  table itself is a partition of the national port system into those two
+  blocks — its own 全国总计 is the two block totals added up — so the two
+  rows are the two halves of one figure, and their sum is the province's
+  throughput under the source's own caliber.
+
+That last sum is recorded, and marked `derived: true`, with both operands
+written into the note. The province's own bulletin reports a different figure
+for the same thing (its own administrative count, and for some provinces only
+its coastal ports) — this project uses the ministry's figure, so that all
+provinces are on one ruler. The two agree to within a fraction of a percent
+everywhere except 重庆, whose bulletin counts all inland wharves while the
+ministry counts only the major ports.
 
 The note at the foot of the table states the caliber:
 
@@ -50,13 +67,13 @@ from ..core.pdftable import number, read_table
 from ..core.source import Source, SourceInfo
 
 #: The PDF of the December issue — the whole year's figures.
-PDF_URL = "https://xxgk.mot.gov.cn/jigou/zhghs/202503/P020250326508512684765.pdf"
-FILE_NAME = "port_cargo_2024.pdf"
+PDF_URL = "https://xxgk.mot.gov.cn/jigou/zhghs/202601/P020260130498887936897.pdf"
+FILE_NAME = "port_cargo_2025.pdf"
 
 #: The statistical year the table covers, and how it is named.
-YEAR = 2024
-VINTAGE = "2024年1-12月"
-SOURCE_NAME = "交通运输部综合规划司《2024年12月港口货物、集装箱吞吐量》"
+YEAR = 2025
+VINTAGE = "2025年"
+SOURCE_NAME = "交通运输部综合规划司《2025年港口货物、集装箱吞吐量》"
 
 #: The caliber, as the table's own note states it.
 CALIBER = "主要港口口径，依据《全国港口与航道布局规划》"
@@ -188,9 +205,9 @@ def parse_table(data: bytes) -> PortTable:
 def single_section_rows(table: PortTable) -> dict[str, PortRow]:
     """The lines a name appears exactly once in.
 
-    A province that is listed in both blocks has a total that the table does
-    not state (it is the sum of two published figures); such a name is left
-    out, so every figure this module publishes is a figure the source states.
+    A province listed in both blocks is *not* among them — its two lines are
+    read together by `province_totals`. A port belongs to one block or the
+    other, never both, so for ports this keeps every line the table prints.
     """
     seen: dict[str, list[PortRow]] = {}
     for row in table.rows:
@@ -198,16 +215,56 @@ def single_section_rows(table: PortTable) -> dict[str, PortRow]:
     return {name: rows[0] for name, rows in seen.items() if len(rows) == 1}
 
 
+def province_totals(table: PortTable) -> dict[str, dict]:
+    """每个省的港口货物吞吐量（全省合计），按原文读出的数。
+
+    一个省只在一块里出现时，那一行就是它的全部，原文印着，note 里照抄。
+    两块里都出现时，全省数是原文那两行相加 —— 两个操作数都是表里印着的，
+    note 里两个都写出来，并标 `derived: true`。
+    """
+    by_name: dict[str, dict[str, float]] = {}
+    for row in table.rows:
+        if row.level != "province" or row.cargo is None:
+            continue
+        by_name.setdefault(row.name, {})[row.section] = row.cargo
+
+    out: dict[str, dict] = {}
+    for name, parts in by_name.items():
+        if len(parts) == 1:
+            section, cargo = next(iter(parts.items()))
+            derived = False
+            note = f"{section}口径；原文：{name} {cargo:g}"
+        else:
+            cargo = sum(parts.values())
+            derived = True
+            detail = " + ".join(f"{sec} {val:g}" for sec, val in parts.items())
+            note = f"全省合计 = {detail}（表分沿海、内河两块列，原文两行相加）"
+        out[name] = {
+            "value": cargo,
+            "unit": "万吨",
+            "year": YEAR,
+            "source": f"{SOURCE_NAME}（{CALIBER}）",
+            "url": PDF_URL,
+            "verified": True,
+            "derived": derived,
+            "note": note,
+        }
+    return out
+
+
 def records(table: PortTable) -> dict[str, dict]:
-    """The port throughput of every name the table states once, as records.
+    """The port throughput of every province and every port, as records.
 
     The result is keyed by the table's own groups — "province" for the
     省-level lines, "port" for the individual ports — so a builder can tell a
-    province's figure from a city's.
+    province's figure from a city's. A province's figure is its 全省合计
+    (`province_totals`); a port's figure is the line the table prints.
     """
     out: dict[str, dict] = {"province": {}, "port": {}}
+    for name, rec in province_totals(table).items():
+        out["province"][name] = {"port_throughput": rec}
     for name, row in single_section_rows(table).items():
-        if row.cargo is None:
+        if row.level != "port" or row.cargo is None:
             continue
         rec = {
             "value": row.cargo,
@@ -216,9 +273,9 @@ def records(table: PortTable) -> dict[str, dict]:
             "source": f"{SOURCE_NAME}（{CALIBER}）",
             "url": PDF_URL,
             "verified": True,
-            "note": f"{row.section}口径；原文：{name} {row.cargo:g}",
+            "note": f"原文：{name} {row.cargo:g}",
         }
-        out[row.level][name] = {"port_throughput": rec}
+        out["port"][name] = {"port_throughput": rec}
     return out
 
 
@@ -230,12 +287,13 @@ class MotPorts(Source):
         homepage="https://xxgk.mot.gov.cn/jigou/zhghs/",
         license="政府公开发布的统计资料（可自由引用）",
         description=(
-            "交通运输部综合规划司《2024年12月港口货物、集装箱吞吐量》PDF 表。"
+            "交通运输部综合规划司《2025年港口货物、集装箱吞吐量》PDF 表。"
             "表分沿海、内河两块，逐省列出港口货物吞吐量、外贸货物吞吐量与集装箱吞吐量，"
             "省下缩进行是该省的主要港口。表中注明：自2024年起发布全国主要港口数据，"
             "主要港口来源于《全国港口与航道布局规划》。"
             "本数据源按版面位置读取该表（数字各占一段、千分位带空格、增速紧跟数字，"
             "无法按字符流读取），得到各省与各港的港口货物吞吐量，单位万吨。"
+            "一个省在两块里都出现时，全省合计取原文那两行相加（两个操作数都写进注记）。"
         ),
         used_for=["港口货物吞吐量", "外贸货物吞吐量", "集装箱吞吐量"],
     )
@@ -260,6 +318,7 @@ class MotPorts(Source):
             "sections": table.sections,
             "rows": [r.to_dict() for r in table.rows],
             "records": records(table),
-            "names": len(single_section_rows(table)),
+            "names": len(province_totals(table)),
+            "ports": len(single_section_rows(table)),
             "_files": [FILE_NAME],
         }

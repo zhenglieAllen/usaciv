@@ -103,18 +103,33 @@ def load_config(name: str) -> dict:
 #: replace it.
 YEARBOOK_CALIBER = {"road_km", "railway_km"}
 
+#: 部委口径：这两项不由各省自己的公报说了算，全国一把尺子。
+#:
+#: 港口货物吞吐量用交通运输部《港口货物、集装箱吞吐量》的口径（主要港口，
+#: 依据《全国港口与航道布局规划》）。各省公报报的是另一个口径——有的只报沿海
+#: 港口（河北、福建、山东），有的报全省所有港口（重庆），有的报主要港口
+#: （海南）——混在一张图上比是假的。
+#:
+#: 水资源总量用水利部《中国水资源公报》表6的口径。浙江的公报报的是**多年
+#: 平均**（2024 年那份是 1209 亿立方米），公报的水资源总量根本不是那一年的数。
+MINISTRY_CALIBER = {"port_throughput", "water_resources"}
+
+#: 这些指标不由公报说了算：公报里读出来的数一律不采信。
+CALIBER_GUARD = YEARBOOK_CALIBER | MINISTRY_CALIBER
+
 
 def merge_bulletins(row: dict, extra: dict) -> list[str]:
     """Merge the figures read out of a bulletin into `row` (see merge_newer).
 
-    The yearbook-caliber metrics are left out: 公路里程与铁路营业里程一律用
-    《中国统计年鉴》的分省口径，公报里的数不采信（各省公报在这两项上与年鉴不同）。
+    The caliber-guarded metrics are left out: 公路里程与铁路营业里程一律用
+    《中国统计年鉴》的分省口径，港口货物吞吐量一律用交通运输部的口径，公报里的
+    数不采信（各省公报在这几项上与它们各自的口径不同）。
 
     Every builder that shows these figures has to merge them the same way, or
     the map and the province profile end up quoting two different numbers for
     the same metric — so they all come through this one function.
     """
-    return merge_newer(row, {k: v for k, v in extra.items() if k not in YEARBOOK_CALIBER})
+    return merge_newer(row, {k: v for k, v in extra.items() if k not in CALIBER_GUARD})
 
 
 def merge_missing(row: dict, extra: dict) -> list[str]:

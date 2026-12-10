@@ -6,12 +6,12 @@
 web/ 的改动 → 工作流跑三道闸门（Python 测试 / JS 测试 / 数据闸门）→ 全过了
 才发布到 GitHub Pages。Pages 的发布源已经设成 Actions。
 
-    python3 -m pipeline.publish           # 触发一次自动发布，并等它跑完
-    python3 -m pipeline.publish --legacy  # 兜底：绕开 Actions，直接推 gh-pages 分支
+    python3 -m pipeline publish           # 触发一次自动发布，并等它跑完
+    python3 -m pipeline.publish           # 同上（模块仍可单独运行）
 
-为什么要留兜底：Actions 要消耗 runner 额度，仓库哪天转私有、或者 Actions 自己
-出问题时，站点还得能更新。兜底这条路在本地先跑同样的三道闸门——手动发布不比
-自动发布宽松。
+只有这一条发布路径。早先留过一个「兜底」：绕开 Actions 直接把 web/ 推成
+gh-pages 分支。它已经删掉了——Pages 的发布源是 Actions，那个分支当前不被
+服务，留着只是让人以为站点还能从那儿更新；真要用它的人也不会去看文档。
 
 注意 git push 用 SSH（ssh.github.com:443）。这台机器到 github.com 的 HTTPS
 时通时不通，OAuth token 又没有 workflow 权限推不了工作流文件，SSH 密钥不受
@@ -24,20 +24,13 @@ import json
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 BRANCH = "chinaciv"
-#: 兜底发布用的分支（Pages 现在不从这里取内容了，纯粹是灾备）
-LEGACY_BRANCH = "gh-pages"
-#: SSH 形式的远程地址 —— 见模块开头的说明
-REMOTE = "git@github.com:zhenglieAllen/usaciv.git"
 REPO = "zhenglieAllen/usaciv"
-#: 本地美术画廊，不进发布包（与 pipeline/package.py 的 SITE_SKIP_DIRS 一致）
-SKIP_DIRS = {"dev"}
 
 
 def _run(args: list[str], cwd: Path | None = None) -> str:
@@ -121,7 +114,8 @@ def gates() -> None:
 def publish_via_actions() -> None:
     """触发自动发布，并等它跑完。
 
-    闸门在 CI 里跑——那是同一套三道，不是另一套。
+    闸门在 CI 里跑——那是同一套三道，不是另一套。手动发布前本地也先跑一遍
+    同样的三道：这样不过就不用等 CI 跑完才知道不过。
     """
     if not WEB.exists():
         raise SystemExit("没有 web/ 目录，先跑 `python3 -m pipeline build`")
@@ -133,6 +127,8 @@ def publish_via_actions() -> None:
     behind = _unpushed()
     if behind:
         raise SystemExit(behind + "，先 `git push` 再发布")
+
+    gates()
 
     commit = _head()
     for attempt in (1, 2):
@@ -195,53 +191,19 @@ def _wait_for_run(commit: str, timeout: float = 900) -> dict | None:
     return None
 
 
-def publish_via_branch() -> None:
-    """兜底发布：绕开 Actions，直接把 web/ 推成 gh-pages 分支。
-
-    Pages 现在不从这个分支取内容了（发布源是 Actions），所以这条路只在
-    Actions 用不了时用：它把站点内容留在一个分支上，等 Pages 源切回去
-    或 Actions 恢复后能立刻顶上。
-    """
-    if not WEB.exists():
-        raise SystemExit("没有 web/ 目录，先跑 `python3 -m pipeline build`")
-    dirty = _dirty_web()
-    if dirty:
-        raise SystemExit("web/ 里有未提交的改动，先提交再发布：\n" + dirty)
-
-    commit = _head()
-    gates()
-    with tempfile.TemporaryDirectory() as tmp:
-        site = Path(tmp)
-        for item in WEB.iterdir():
-            if item.name in SKIP_DIRS:
-                continue
-            target = site / item.name
-            if item.is_dir():
-                shutil.copytree(item, target)
-            else:
-                shutil.copy2(item, target)
-        # 让 GitHub Pages 直接按原样发布，不跑 Jekyll
-        (site / ".nojekyll").touch()
-
-        _run(["git", "init", "-q", "-b", LEGACY_BRANCH], cwd=site)
-        _run(["git", "config", "user.name", "Allen"], cwd=site)
-        _run(["git", "config", "user.email", "139029575+zhenglieAllen@users.noreply.github.com"], cwd=site)
-        _run(["git", "remote", "add", "origin", REMOTE], cwd=site)
-        _run(["git", "add", "-A"], cwd=site)
-        _run(["git", "commit", "-q", "-m", f"ChinaCiv 站点（{commit} 的 web/ 目录）"], cwd=site)
-        _run(["git", "push", "--force", "-q", "origin", LEGACY_BRANCH], cwd=site)
-
-    print(f"  已推 {LEGACY_BRANCH} 分支（内容取自 {commit[:10]}）")
-    print("  注意：Pages 的发布源现在是 Actions，这个分支当前不被服务。")
-    print("  要让线上换版本，得把 Pages 源切回分支模式，或改用自动发布。")
-
-
 def publish(*, legacy: bool = False) -> None:
+    """触发一次自动发布。
+
+    `legacy` 这个形参留着是为了让旧代码不至于炸掉，但它已经不起作用：
+    灾备路径（直接推 gh-pages 分支）已经删掉，Pages 的发布源是 Actions。
+    """
     if legacy:
-        publish_via_branch()
-    else:
-        publish_via_actions()
+        raise SystemExit(
+            "--legacy 兜底发布路径已经删除：Pages 的发布源是 GitHub Actions，"
+            "那个分支当前不被服务。用 `python3 -m pipeline publish` 走自动发布。"
+        )
+    publish_via_actions()
 
 
 if __name__ == "__main__":
-    publish(legacy="--legacy" in sys.argv)
+    publish()
