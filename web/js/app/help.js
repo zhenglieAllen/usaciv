@@ -25,6 +25,15 @@ const ROWS = [
   ]],
 ];
 
+// 一行帮助。键可以是一串（["L", "Shift L"]），也可以只是一个词（扩展的顶栏按钮）。
+// 两种都要吃得下：扩展那边传过来的是 [["顾问", "…"]] 这样的**词**，不是键数组——
+// 不认这个形状，帮助页一装扩展就抛异常（"keys.map is not a function"），
+// 那一版的帮助页再也渲染不出来。
+export const helpRow = ([keys, what]) => {
+  const ks = Array.isArray(keys) ? keys : [keys];
+  return `<div class="help-row"><span class="keys">${ks.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`;
+};
+
 export function initHelp() {
   const modal = document.getElementById("help");
   if (!modal) return { open() {}, close() {}, addExtensions() {}, get isOpen() { return false; } };
@@ -38,11 +47,9 @@ export function initHelp() {
     <button class="icon-btn help-close" data-close aria-label="关闭帮助">${icon("close", "✕", { size: 13 })}</button>
     <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>操作说明</span></h2>
     <div class="help-cols">${ROWS.map(([title, rows]) => `
-      <section><h3>${title}</h3>${rows.map(([keys, what]) => `
-        <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
+      <section><h3>${title}</h3>${rows.map(helpRow).join("")}
       </section>`).join("")}${extras.length ? `
-      <section><h3>更多</h3>${extras.map(([keys, what]) => `
-        <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
+      <section><h3>更多</h3>${extras.map(helpRow).join("")}
       </section>` : ""}</div>
     <p class="help-foot">每一个数字都可追溯到公开数据：打开<b>年鉴</b>查看来源。
       地址栏中的链接会精确还原当前视图。
