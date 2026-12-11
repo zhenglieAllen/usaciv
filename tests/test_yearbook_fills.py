@@ -1,0 +1,77 @@
+"""年鉴补上的那两个数：普通高等学校数与发电量。
+
+这一轮用《中国统计年鉴2025》的两张分省表补了空缺：
+
+  * **表21-15「分地区普通、职业高等学校情况（2024年）」**——学校数（所），
+    13 个省（公报里没有这一项的）。口径=普通高等学校数（含独立学院与
+    高职（专科），不含成人高等学校），与各省公报报的是同一件事，只是
+    年份早一年。
+  * **表9-19「分地区主要能源产品产量」**——发电量（亿千瓦时），12 个省。
+    口径=**全社会发电量**（全国 100868.81 亿千瓦时），与各省公报里多为
+    「规模以上工业发电量」的口径**不同**——这一层的数不可直接横向比，
+    所以每条记录都写明了口径，图层的说明里也写着。
+
+表是**图片**（年鉴以 .jpg 发布，没有文本层），数字是人工逐行核对的。
+核对的办法是拿同一张表里别的列与别的来源对照：表21-15 的学校数与各省
+2024 年公报逐个吻合，表9-19 的发电量与全国合计对得上。
+
+这里守三件事：填的省是对的、值是对的、口径写清楚了。
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from pipeline.core.provenance import level_of, vintage
+from pipeline.core.stats import load_config
+
+
+class TestTheYearbookFills(unittest.TestCase):
+    """这一轮用年鉴的分省表补上的数：口径对得上，标记是「年鉴口径」。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_config("provinces")
+
+    def test_the_universities_we_took_from_the_yearbook(self):
+        """表21-15「分地区普通、职业高等学校情况（2024年）」。"""
+        expect = {
+            "110000": 92, "210000": 114, "220000": 67, "350000": 88, "370000": 161,
+            "410000": 174, "420000": 133, "440000": 165, "450000": 89, "540000": 7,
+            "620000": 50, "630000": 13, "650000": 63,
+        }
+        for code, value in expect.items():
+            rec = self.rows[code]["universities"]
+            self.assertEqual(rec["value"], value, f"{code} 的高校数不对")
+            self.assertEqual(rec["unit"], "所")
+            self.assertEqual(rec["year"], 2024)
+            self.assertIn("表21-15", rec["source"])
+            self.assertEqual(level_of(rec, vintage()), "yearbook")
+
+    def test_the_electricity_we_took_from_the_yearbook(self):
+        """表9-19「分地区主要能源产品产量」，全社会发电量（2024年）。"""
+        expect = {
+            "110000": 455.64, "120000": 879.95, "130000": 4334.58, "210000": 2379.37,
+            "310000": 1078.02, "320000": 6807.37, "370000": 6773.25, "420000": 3498.65,
+            "460000": 515.29, "500000": 1210.10, "520000": 2556.10, "620000": 2271.50,
+        }
+        for code, value in expect.items():
+            rec = self.rows[code]["electricity"]
+            self.assertEqual(rec["value"], value, f"{code} 的发电量不对")
+            self.assertEqual(rec["unit"], "亿千瓦时")
+            self.assertEqual(rec["year"], 2024)
+            self.assertIn("表9-19", rec["source"])
+            self.assertEqual(level_of(rec, vintage()), "yearbook")
+            # 口径不齐，这一层写清楚：全社会发电量 ≠ 规模以上工业发电量。
+            self.assertIn("全社会", rec["note"])
+
+    def test_no_province_is_left_without_these_two(self):
+        for metric in ("universities", "electricity"):
+            missing = [
+                code
+                for code, row in self.rows.items()
+                if not (isinstance(row.get(metric), dict) and row[metric].get("value") is not None)
+            ]
+            self.assertEqual(missing, [], f"这些省还没有{metric}：{missing}")
+
+

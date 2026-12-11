@@ -65,7 +65,15 @@
       "note": "公报原文：年末拥有有效发明专利74.8万件，增长12.7%。"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 92,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 66.6,
       "unit": "万人",
@@ -84,7 +92,15 @@
       "verified": true,
       "note": "公报原文：粮食总产量59.6万吨、增长3.5%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 455.64,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 7159.3,
@@ -281,7 +297,15 @@
       "verified": true,
       "note": "公报原文：粮食总产量达279.22万吨，增长3.2%，实现“二十二连丰”，其中小麦产量82.85万吨，增长3.6%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 879.95,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2930.98,
@@ -477,7 +501,15 @@
       "verified": true,
       "note": "公报原文：粮食总产量3919.8万吨，比上年增加11.1万吨，增长0.3%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 4334.58,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": {
       "value": 44180.6,
       "unit": "万吨",
@@ -1001,7 +1033,15 @@
       "note": "公报原文：十一、科学技术和教育年末有效发明专利总量95725件，比上年末增长12.3%"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 114,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 120.0,
       "unit": "万人",
@@ -1020,7 +1060,15 @@
       "verified": true,
       "note": "公报原文：全年粮食产量2577.8万吨，创历史新高，比上年增加77.5万吨，增产3.1%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 2379.37,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": {
       "value": 957.2,
       "unit": "万吨",
@@ -1166,7 +1214,15 @@
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 67,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 83.4,
       "unit": "万人",
@@ -1523,7 +1579,15 @@
       "verified": true,
       "note": "公报原文：全年粮食产量104.93万吨，比上年增长6.8%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 1078.02,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 5666.81,
@@ -1696,7 +1760,15 @@
       "verified": true,
       "note": "公报原文：全年粮食总产量3815.3万吨，比上年增加5.2万吨"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 6807.37,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 14773.5,
@@ -2260,7 +2332,15 @@
       "note": "公报原文：截至年末，有效发明专利125161件，比上年末增长17.6%，每万人口高价值发明拥有量11.4件"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 88,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 119.23,
       "unit": "万人",
@@ -2630,7 +2710,15 @@
       "note": "公报原文：教育全年全省专利授权量206110件，发明专利授权57461件，PCT国际专利申请量1737件、比上年增长0.5%，年末有效发明专利拥有量327603件、比上年末增长14.4%，每万人口有效发明专利量32.36件、比上年末增加4.19件"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 161,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": null,
     "grain_output": {
       "value": 5710.6,
@@ -2641,7 +2729,15 @@
       "verified": true,
       "note": "公报原文：粮食生产总体稳定，粮食总产量5710.6万吨，比上年增加0.4万吨"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 6773.25,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 12000.0,
@@ -2795,7 +2891,15 @@
       "note": "公报原文：截至年末，有效发明专利101141件"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 174,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 318.92,
       "unit": "万人",
@@ -2952,7 +3056,15 @@
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 133,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 196.75,
       "unit": "万人",
@@ -2971,7 +3083,15 @@
       "verified": true,
       "note": "公报原文：全年粮食产量2791.16万吨，比上年增长0.2%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 3498.65,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -3298,7 +3418,15 @@
       "note": "公报原文：截至年末，全省发明专利有效量89.86万件，每万人口高价值发明专利拥有量32.15件"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 165,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 275.46,
       "unit": "万人",
@@ -3479,7 +3607,15 @@
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 89,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 151.51,
       "unit": "万人",
@@ -3687,7 +3823,15 @@
       "note": "公报原文：在校学生34.86万人，减少2697人"
     },
     "grain_output": null,
-    "electricity": null,
+    "electricity": {
+      "value": 515.29,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": {
       "value": 536.51,
       "unit": "万吨",
@@ -3884,7 +4028,15 @@
       "verified": true,
       "note": "公报原文：全年粮食总产量1112.47万吨，比上年增长1.1%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 1210.1,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -4262,7 +4414,15 @@
       "verified": true,
       "note": "公报原文：全年粮食产量1168.04万吨，比上年增产1.9%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 2556.1,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": {
       "value": 188.18,
       "unit": "万吨",
@@ -4597,7 +4757,15 @@
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 7,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 4.3916,
       "unit": "万人",
@@ -4943,7 +5111,15 @@
       "note": "公报原文：有效发明专利20495件，每万人口发明专利拥有量8.34件"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 50,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 67.97,
       "unit": "万人",
@@ -4962,7 +5138,15 @@
       "verified": true,
       "note": "公报原文：全年粮食产量1309.3万吨，比上年增产1.0%"
     },
-    "electricity": null,
+    "electricity": {
+      "value": 2271.5,
+      "unit": "亿千瓦时",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=全社会发电量（全国 100868.81 亿千瓦时）；各省公报给的这一项有多半是规模以上工业口径，两者不总是同一把尺子——本层的数不可直接横向比，每个数旁边都写着它的出处。"
+    },
     "mineral_output": null,
     "tourism_revenue": {
       "value": 4036.0,
@@ -5108,7 +5292,15 @@
     "gdp_tertiary_culture": null,
     "patents": null,
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 13,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 11.6,
       "unit": "万人",
@@ -5526,7 +5718,15 @@
       "note": "公报原文：年末有效专利102733件，其中有效发明专利11966件。"
     },
     "rnd_spend": null,
-    "universities": null,
+    "universities": {
+      "value": 63,
+      "unit": "所",
+      "year": 2024,
+      "source": "国家统计局《中国统计年鉴2025》表21-15 分地区普通、职业高等学校情况（2024年）",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-15.jpg",
+      "verified": false,
+      "note": "表是图片，机器读不出文字，人工逐行核对。口径=普通高等学校数（含独立学院与高职（专科），不含成人高等学校），与各省公报报的是同一件事；年份是 2024 年，比公报早一年——面板上标着年份。"
+    },
     "university_students": {
       "value": 70.66,
       "unit": "万人",
