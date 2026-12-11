@@ -86,6 +86,77 @@
     "120000": {
       "tourism_revenue": "口径不同：外部报道的「旅游花费 3200 亿」与公报的「国内旅游收入」不是一个口径"
     },
+    "130100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "tourism_revenue": "公报里没有给出旅游总收入",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量"
+    },
+    "150100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "water_resources": "地市级公报不载水资源总量",
+      "hospital_beds": "公报里没有给出医疗卫生机构床位"
+    },
+    "210100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "tourism_revenue": "公报里没有给出旅游总收入",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量"
+    },
+    "210200": {
+      "population": "公报里给的是户籍人口607.8万人，不是常住人口",
+      "gdp_per_capita": "公报里没有给出人均地区生产总值",
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "tourism_revenue": "公报里没有给出旅游总收入",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量",
+      "urbanization_rate": "公报里没有给出常住人口城镇化率"
+    },
+    "220100": {
+      "population": "公报里给的是全市总人口910.50万人，不是常住人口",
+      "gdp_per_capita": "公报里没有给出人均地区生产总值",
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "university_students": "公报里没有给出普通高等学校在校生",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量"
+    },
     "230100": {
       "electricity": "2025 年的公报删掉了这一项",
       "mineral_output": "2025 年的公报删掉了这一项"
@@ -97,6 +168,14 @@
       "gdp_per_capita": "官方没有披露人均地区生产总值（网上流传的是推算值）",
       "universities": "2025 年的公报里没有给出这一项"
     },
+    "350100": {
+      "gdp_per_capita": "公报里没有给出人均地区生产总值",
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "water_resources": "地市级公报不载水资源总量"
+    },
     "370100": {
       "mineral_output": "2025 年公报的规模以上工业产品产量表里没有这一项"
     },
@@ -106,15 +185,108 @@
     "430100": {
       "grain_output": "2025 年的公报里没有给出粮食产量"
     },
+    "450100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "university_students": "公报里没有给出普通高等学校在校生",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "forest_cover": "地市级公报不载森林覆盖率"
+    },
     "510100": {
       "road_km": "2023 年起只给「高速公路通车里程」，公路总里程只到 2022 年"
+    },
+    "520100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "water_resources": "地市级公报不载水资源总量",
+      "per_capita_income": "公报里没有给出居民人均可支配收入"
+    },
+    "540100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "university_students": "公报里没有给出普通高等学校在校生",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量",
+      "per_capita_income": "公报里没有给出居民人均可支配收入",
+      "new_jobs": "公报里没有给出城镇新增就业"
+    },
+    "620100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量",
+      "per_capita_income": "公报里没有给出居民人均可支配收入"
+    },
+    "630100": {
+      "gdp_per_capita": "公报里没有给出人均地区生产总值",
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "universities": "公报里没有给出普通高等学校数",
+      "university_students": "公报里没有给出普通高等学校在校生",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量"
+    },
+    "640100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "electricity": "公报里没有给出发电量",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "road_km": "地市级公报不载公路总里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量",
+      "per_capita_income": "公报里没有给出居民人均可支配收入",
+      "hospital_beds": "公报里没有给出医疗卫生机构床位"
+    },
+    "650100": {
+      "gdp_tertiary_culture": "公报里没有给出文化产业增加值",
+      "patents": "公报里没有给出有效发明专利",
+      "rnd_spend": "公报里没有给出研究与试验发展经费",
+      "mineral_output": "公报里没有给出主要矿产品产量",
+      "port_throughput": "公报里没有给出港口货物吞吐量",
+      "railway_km": "地市级公报不载铁路营业里程",
+      "hsr_km": "地市级公报不载高速铁路里程",
+      "forest_cover": "地市级公报不载森林覆盖率",
+      "water_resources": "地市级公报不载水资源总量",
+      "per_capita_income": "公报里没有给出居民人均可支配收入",
+      "new_jobs": "公报里没有给出城镇新增就业"
     }
   },
   "absent_cities": {
-    "140100": "太原：统计局站上那一份是图片版（正文是 18～20 张图），抽不出一个字",
-    "360100": "南昌：统计局站上那一份是图片版（正文是 18～20 张图），抽不出一个字",
-    "460100": "海口：统计局站上那一份是图片版（正文是 18～20 张图），抽不出一个字",
-    "620100": "兰州：统计局站挂着人机校验，普通抓取一律 412，整个甘肃的政府站都这样"
+    "140100": "太原：统计局站上那一份是图片版（正文是 18～20 张图），统计公报库的转载也一样是图片——抽不出一个字",
+    "360100": "南昌：统计局站上那一份是图片版（正文是 18～20 张图），统计公报库的转载也一样是图片——抽不出一个字",
+    "460100": "海口：统计局站上那一份是图片版（正文是 18～20 张图），统计公报库的转载也一样是图片——抽不出一个字"
   },
   "exceptions": {
     "provinces": {

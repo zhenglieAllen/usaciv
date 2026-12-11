@@ -1,27 +1,278 @@
 {
   "version": "1.0",
-  "description": "第一批上图的 21 座城市。code 是 GB/T 2260 行政区划代码，province 是所属省级行政区的代码。坐标不手写——来自 pipeline/sources/china_admin.py 抓取的行政区几何质心，build 时反算到六边形格子的行列。",
+  "description": "上图的 33 座城市：首批 21 座，加上 2026-12-10 补的 12 座省会（石家庄、呼和浩特、沈阳、大连、长春、福州、南宁、贵阳、拉萨、西宁、银川、乌鲁木齐）。code 是 GB/T 2260 行政区划代码，province 是所属省级行政区的代码。坐标不手写——来自 pipeline/sources/china_admin.py 抓取的行政区几何质心，build 时反算到六边形格子的行列。\n\n名册与公报地址必须同时落地：只有名册没有地址的城市，界面上会是一个什么都没有的空壳，比没有更糟。四座省会（太原、南昌、海口、兰州）的统计局站上那份是图片版或挂着人机校验，2026-12-11 改读统计公报库的转载全文——地址见`city_bulletins.json` 里那几条的说明。",
   "cities": [
-    { "code": "110000", "name": "北京", "full": "北京市", "province": "110000", "capital": true,  "level": "municipality" },
-    { "code": "310000", "name": "上海", "full": "上海市", "province": "310000", "capital": false, "level": "municipality" },
-    { "code": "440300", "name": "深圳", "full": "深圳市", "province": "440000", "capital": false, "level": "prefecture" },
-    { "code": "440100", "name": "广州", "full": "广州市", "province": "440000", "capital": false, "level": "prefecture" },
-    { "code": "330100", "name": "杭州", "full": "杭州市", "province": "330000", "capital": false, "level": "prefecture" },
-    { "code": "510100", "name": "成都", "full": "成都市", "province": "510000", "capital": false, "level": "prefecture" },
-    { "code": "500000", "name": "重庆", "full": "重庆市", "province": "500000", "capital": false, "level": "municipality" },
-    { "code": "420100", "name": "武汉", "full": "武汉市", "province": "420000", "capital": false, "level": "prefecture" },
-    { "code": "320100", "name": "南京", "full": "南京市", "province": "320000", "capital": false, "level": "prefecture" },
-    { "code": "320500", "name": "苏州", "full": "苏州市", "province": "320000", "capital": false, "level": "prefecture" },
-    { "code": "610100", "name": "西安", "full": "西安市", "province": "610000", "capital": false, "level": "prefecture" },
-    { "code": "120000", "name": "天津", "full": "天津市", "province": "120000", "capital": false, "level": "municipality" },
-    { "code": "410100", "name": "郑州", "full": "郑州市", "province": "410000", "capital": false, "level": "prefecture" },
-    { "code": "370200", "name": "青岛", "full": "青岛市", "province": "370000", "capital": false, "level": "prefecture" },
-    { "code": "330200", "name": "宁波", "full": "宁波市", "province": "330000", "capital": false, "level": "prefecture" },
-    { "code": "350200", "name": "厦门", "full": "厦门市", "province": "350000", "capital": false, "level": "prefecture" },
-    { "code": "430100", "name": "长沙", "full": "长沙市", "province": "430000", "capital": false, "level": "prefecture" },
-    { "code": "340100", "name": "合肥", "full": "合肥市", "province": "340000", "capital": false, "level": "prefecture" },
-    { "code": "370100", "name": "济南", "full": "济南市", "province": "370000", "capital": false, "level": "prefecture" },
-    { "code": "530100", "name": "昆明", "full": "昆明市", "province": "530000", "capital": false, "level": "prefecture" },
-    { "code": "230100", "name": "哈尔滨", "full": "哈尔滨市", "province": "230000", "capital": false, "level": "prefecture" }
+    {
+      "code": "110000",
+      "name": "北京",
+      "full": "北京市",
+      "province": "110000",
+      "capital": true,
+      "level": "municipality"
+    },
+    {
+      "code": "310000",
+      "name": "上海",
+      "full": "上海市",
+      "province": "310000",
+      "capital": false,
+      "level": "municipality"
+    },
+    {
+      "code": "440300",
+      "name": "深圳",
+      "full": "深圳市",
+      "province": "440000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "440100",
+      "name": "广州",
+      "full": "广州市",
+      "province": "440000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "330100",
+      "name": "杭州",
+      "full": "杭州市",
+      "province": "330000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "510100",
+      "name": "成都",
+      "full": "成都市",
+      "province": "510000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "500000",
+      "name": "重庆",
+      "full": "重庆市",
+      "province": "500000",
+      "capital": false,
+      "level": "municipality"
+    },
+    {
+      "code": "420100",
+      "name": "武汉",
+      "full": "武汉市",
+      "province": "420000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "320100",
+      "name": "南京",
+      "full": "南京市",
+      "province": "320000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "320500",
+      "name": "苏州",
+      "full": "苏州市",
+      "province": "320000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "610100",
+      "name": "西安",
+      "full": "西安市",
+      "province": "610000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "120000",
+      "name": "天津",
+      "full": "天津市",
+      "province": "120000",
+      "capital": false,
+      "level": "municipality"
+    },
+    {
+      "code": "410100",
+      "name": "郑州",
+      "full": "郑州市",
+      "province": "410000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "370200",
+      "name": "青岛",
+      "full": "青岛市",
+      "province": "370000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "330200",
+      "name": "宁波",
+      "full": "宁波市",
+      "province": "330000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "350200",
+      "name": "厦门",
+      "full": "厦门市",
+      "province": "350000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "430100",
+      "name": "长沙",
+      "full": "长沙市",
+      "province": "430000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "340100",
+      "name": "合肥",
+      "full": "合肥市",
+      "province": "340000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "370100",
+      "name": "济南",
+      "full": "济南市",
+      "province": "370000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "530100",
+      "name": "昆明",
+      "full": "昆明市",
+      "province": "530000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "230100",
+      "name": "哈尔滨",
+      "full": "哈尔滨市",
+      "province": "230000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "130100",
+      "name": "石家庄",
+      "full": "石家庄市",
+      "province": "130000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "150100",
+      "name": "呼和浩特",
+      "full": "呼和浩特市",
+      "province": "150000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "210100",
+      "name": "沈阳",
+      "full": "沈阳市",
+      "province": "210000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "210200",
+      "name": "大连",
+      "full": "大连市",
+      "province": "210000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "220100",
+      "name": "长春",
+      "full": "长春市",
+      "province": "220000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "350100",
+      "name": "福州",
+      "full": "福州市",
+      "province": "350000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "450100",
+      "name": "南宁",
+      "full": "南宁市",
+      "province": "450000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "520100",
+      "name": "贵阳",
+      "full": "贵阳市",
+      "province": "520000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "540100",
+      "name": "拉萨",
+      "full": "拉萨市",
+      "province": "540000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "630100",
+      "name": "西宁",
+      "full": "西宁市",
+      "province": "630000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "640100",
+      "name": "银川",
+      "full": "银川市",
+      "province": "640000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "650100",
+      "name": "乌鲁木齐",
+      "full": "乌鲁木齐市",
+      "province": "650000",
+      "capital": false,
+      "level": "prefecture"
+    },
+    {
+      "code": "620100",
+      "name": "兰州",
+      "full": "兰州市",
+      "province": "620000",
+      "capital": false,
+      "level": "prefecture"
+    }
   ]
 }

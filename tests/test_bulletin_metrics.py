@@ -742,5 +742,42 @@ class TestTheMinedFiguresHaveNotMoved(unittest.TestCase):
         self.assertGreater(n, 400, "快照里的数太少，这一层等于没跑")
 
 
+class TestTheFootnoteYearIsTheFiguresOwnYear(unittest.TestCase):
+    """脚注里的年份，只有说清「这个数是那一年（那个年末）的」时才算这个数的年份。
+
+    西宁 2025 年公报的 GDP 脚注写「按国家统计局2018年修订的《三次产业划分规定》
+    口径统计」——2018 是**口径的来历**，不是这个数的年份。原来脚注里出现的第一个
+    年份一律当数据的年份，那个数因此被记成 2018 年。
+    """
+
+    def _mine(self, text: str) -> dict:
+        return mine_bulletin(flatten(text), [], 2025, "630100", {}, scope="city")
+
+    def test_a_footnote_naming_a_standard_keeps_the_bulletins_year(self):
+        text = (
+            "一、综合根据地区生产总值统一核算结果，全市地区生产总值[2]为1914.8亿元，"
+            "按不变价格计算，比上年增长3.3%。\n"
+            "[2]生产总值、各产业增加值按国家统计局2018年修订的《三次产业划分规定》"
+            "口径统计，绝对数按现价计算。"
+        )
+        gdp = self._mine(text).get("gdp")
+        self.assertIsNotNone(gdp, "这一句里的 GDP 没读出来")
+        self.assertEqual(
+            gdp[0]["year"], 2025, "脚注里的 2018 是口径的来历，不是这个数的年份"
+        )
+
+    def test_a_footnote_that_dates_the_figure_moves_it_to_that_year(self):
+        text = (
+            "一、综合全省森林面积[14]348.1万公顷，森林覆盖率为45.1%。\n"
+            "[14]森林面积、森林覆盖率为2024年末数据，来源于2024年度全国森林草原"
+            "湿地荒漠化普查。"
+        )
+        rec = self._mine(text).get("forest_cover")
+        self.assertIsNotNone(rec, "这一句里的森林覆盖率没读出来")
+        self.assertEqual(
+            rec[0]["year"], 2024, "脚注说清是 2024 年末的数据，那个数就该记在 2024 年"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

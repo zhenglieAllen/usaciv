@@ -16,6 +16,7 @@ from pipeline.core.stats import (
     METRICS,
     UNIT_SCALE,
     YEARBOOK_CALIBER,
+    load_config,
     merge_bulletins,
     merge_newer,
 )
@@ -108,11 +109,24 @@ class StructureTest(unittest.TestCase):
         self.assertEqual(len(load("provinces")), 31)
 
     def test_population_and_gdp_are_present_for_every_city(self):
+        """每座城市都要有 GDP；常住人口要么有，要么写明为什么没有。
+
+        大连与长春的公报给的是户籍人口/总人口，不是常住人口——那是**另一个
+        口径**，不能拿来充数。这两座（以及往后任何一座）必须在
+        `pipeline/config/known_gaps.json` 里写明原因：页面上会显示
+        「未获取：原因」，读者看得见为什么空着。
+        """
+        gaps = load_config("known_gaps").get("cities", {})
         for code, row in load("cities").items():
-            for key in ("population", "gdp"):
-                rec = row.get(key)
-                self.assertIsNotNone(rec, f"{code} 缺少 {key}")
-                self.assertIsNotNone(rec["value"], f"{code} 的 {key} 是未获取")
+            gdp = row.get("gdp")
+            self.assertIsNotNone(gdp, f"{code} 缺少 gdp")
+            self.assertIsNotNone(gdp["value"], f"{code} 的 gdp 是未获取")
+            pop = row.get("population")
+            if pop is None or pop.get("value") is None:
+                self.assertIn(
+                    "population", gaps.get(code, {}),
+                    f"{code} 没有常住人口，也没有写明为什么",
+                )
 
     def test_population_and_gdp_are_present_for_every_province(self):
         for code, row in load("provinces").items():

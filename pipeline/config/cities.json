@@ -3149,5 +3149,1788 @@
       "verified": true,
       "note": "公报原文：卫生机构床位8.32万张，其中医院7.33万张"
     }
+  },
+  "130100": {
+    "population": {
+      "value": 1124.69,
+      "unit": "万人",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口1124.69万人，比上年末增加0.03万人"
+    },
+    "gdp": {
+      "value": 8651.7,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年地区生产总值8651.7亿元，按不变价格计算，比上年增长6.0%"
+    },
+    "gdp_per_capita": {
+      "value": 76926.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：全年人均地区生产总值76926元，比上年增长5.9%"
+    },
+    "gdp_primary": {
+      "value": 573.6,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值573.6亿元，增长3.7%"
+    },
+    "gdp_secondary": {
+      "value": 2406.2,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值2406.2亿元，增长5.9%"
+    },
+    "gdp_tertiary": {
+      "value": 5671.9,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值5671.9亿元，增长6.3%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 24794.0,
+      "unit": "件",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：全年全市专利授权15539件，有效发明专利24794件，每万人发明专利拥有量23.25件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 46.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：九、教育、科学技术和文化体育年末高等学校50所（其中普通高校46所，成人高校4所），毕业生21.6万人，招生24.3万人，在校生75.29万人"
+    },
+    "university_students": {
+      "value": 75.29,
+      "unit": "万人",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：、教育、科学技术和文化体育年末高等学校50所（其中普通高校46所，成人高校4所），毕业生21.6万人，招生24.3万人，在校生75.29万人"
+    },
+    "grain_output": {
+      "value": 441.9,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量441.9万吨，比上年增长0.4%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1201.43,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "石家庄/正定 12014301 人次；全市 1 个机场旅客吞吐量合计 1201.43 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 73.57,
+      "unit": "%",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口827.44万人，比上年末增加10.24万人，占总人口比重（常住人口城镇化率）为73.57%，比上年末提高0.91个百分点"
+    },
+    "per_capita_income": {
+      "value": 42085.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：十二、居民收入和社会保障全年全市居民人均可支配收入42085元，比上年增长5.6%"
+    },
+    "hospital_beds": {
+      "value": 77122.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "石家庄市统计局 国家统计局石家庄调查队《石家庄市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
+      "verified": true,
+      "note": "公报原文：年末卫生机构实有床位77122张"
+    }
+  },
+  "150100": {
+    "population": {
+      "value": 366.1,
+      "unit": "万人",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口366.1万人，比上年末增加2.2万人"
+    },
+    "gdp": {
+      "value": 4278.3,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年地区生产总值完成4278.3亿元，按不变价计算，比上年增长5.2%"
+    },
+    "gdp_per_capita": {
+      "value": 117212.9,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：人均生产总值达到117212.9元，比上年增长4.3%"
+    },
+    "gdp_primary": {
+      "value": 181.3,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值181.3亿元，增长4.6%"
+    },
+    "gdp_secondary": {
+      "value": 1288.5,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1288.5亿元，增长4.7%"
+    },
+    "gdp_tertiary": {
+      "value": 2808.5,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值2808.5亿元，增长5.4%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 24.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：年末全市共有普通高校24所，招生人数8.7万人，比上年增加0.3万人，在校生人数28.6万人，增长1.3%，毕业生人数7.9万人，增长3.0%"
+    },
+    "university_students": {
+      "value": 28.6,
+      "unit": "万人",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：年末全市共有普通高校24所，招生人数8.7万人，比上年增加0.3万人，在校生人数28.6万人，增长1.3%，毕业生人数7.9万人，增长3.0%"
+    },
+    "grain_output": {
+      "value": 194.0,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：粮食总产量194.0万吨，比上年下降0.5%"
+    },
+    "electricity": {
+      "value": 735.7,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：从主要工业产品产量看，发电量735.7亿千瓦时，比上年下降2.8%"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 920.2,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：全年全市累计接待国内旅游人数6001.2万人次，实现旅游收入920.2亿元"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1272.27,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "呼和浩特/白塔 12722692 人次；全市 1 个机场旅客吞吐量合计 1272.27 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 16.6,
+      "unit": "%",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：全市森林面积427.7万亩，森林覆盖率16.6%"
+    },
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 82.4,
+      "unit": "%",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率达82.4%，比上年提高0.5个百分点"
+    },
+    "per_capita_income": {
+      "value": 51189.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
+      "verified": true,
+      "note": "公报原文：八、居民收入消费和社会保障全年全体居民人均可支配收入51189元，比上年增长4.0%，全体居民人均消费支出35237元，增长4.0%"
+    },
+    "hospital_beds": null
+  },
+  "210100": {
+    "population": {
+      "value": 927.6,
+      "unit": "万人",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：—2—图12021-2025年地区生产总值图22021-2025年地区生产总值构成—3—年末常住人口927.6万人，比上年末增加3.3万人"
+    },
+    "gdp": {
+      "value": 9100.3,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "[2]地区生产总值、各产业增加值按现价计算，增长速度按不变价格计算 公报原文：一、综合初步核算，全年地区生产总值（GDP）[2]9100.3亿元，比上年增长2.0%"
+    },
+    "gdp_per_capita": {
+      "value": 98281.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值98281元，增长1.6%"
+    },
+    "gdp_primary": {
+      "value": 376.1,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值376.1亿元，增长3.6%"
+    },
+    "gdp_secondary": {
+      "value": 2981.0,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值2981.0亿元，下降4.5%"
+    },
+    "gdp_tertiary": {
+      "value": 5743.2,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值5743.2亿元，增长5.0%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 45.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：普通高等院校45所（含独立学院2所），招收本、专科学生13.1万人，在校生46.5万人，本、专科毕业生11.9万人"
+    },
+    "university_students": {
+      "value": 46.5,
+      "unit": "万人",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：普通高等院校45所（含独立学院2所），招收本、专科学生13.1万人，在校生46.5万人，本、专科毕业生11.9万人"
+    },
+    "grain_output": {
+      "value": 420.0,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：全年粮食产量420.0万吨，比上年增加19.5万吨，增产4.9%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2493.81,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "沈阳/桃仙 24938062 人次；全市 1 个机场旅客吞吐量合计 2493.81 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 85.87,
+      "unit": "%",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：城镇化率为85.87%"
+    },
+    "per_capita_income": {
+      "value": 51827.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：十一、人民生活和社会保障全年全市居民人均可支配收入51827元，比上年增长4.2%"
+    },
+    "hospital_beds": {
+      "value": 78728.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "沈阳市统计局 国家统计局沈阳调查队《2025年沈阳市国民经济和社会发展统计公报》",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位78728张，其中，医院73846张，社区卫生服务中心1172张，乡镇卫生院3126张，专业公共卫生机构484张"
+    }
+  },
+  "210200": {
+    "population": null,
+    "gdp": {
+      "value": 10002.1,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "[2]地区生产总值、各产业增加值绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合经辽宁省统计局统一核算，全年地区生产总值[2]10002.1亿元，比上年增长5.7%"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 665.4,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值665.4亿元，增长3.6%"
+    },
+    "gdp_secondary": {
+      "value": 3532.5,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值3532.5亿元，增长7.7%"
+    },
+    "gdp_tertiary": {
+      "value": 5804.2,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值5804.2亿元，增长4.8%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 31.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全市共有普通高等学校31所，本、专科在校生34.0万人"
+    },
+    "university_students": {
+      "value": 34.0,
+      "unit": "万人",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全市共有普通高等学校31所，本、专科在校生34.0万人"
+    },
+    "grain_output": {
+      "value": 136.3,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量136.3万吨，比上年增长4.0%"
+    },
+    "electricity": {
+      "value": 801.9,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全年规模以上工业发电量801.9亿千瓦时，比上年增长0.7%，其中核能发电量522.8亿千瓦时，占65.2%，增长1.8%"
+    },
+    "mineral_output": null,
+    "tourism_revenue": null,
+    "port_throughput": {
+      "value": 30000.0,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全年港口货物吞吐量3.0亿吨，比上年下降6.2%"
+    },
+    "airport_passengers": {
+      "value": 1978.77,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "大连/周水子 19787716 人次；全市 1 个机场旅客吞吐量合计 1978.77 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": null,
+    "per_capita_income": {
+      "value": 52007.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：十一、人民生活和社会保障全年全体居民人均可支配收入52007元，比上年增长4.1%"
+    },
+    "hospital_beds": {
+      "value": 53522.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/69004.html",
+      "verified": true,
+      "note": "公报原文：全市医疗卫生机构实有床位53522张"
+    }
+  },
+  "220100": {
+    "population": null,
+    "gdp": {
+      "value": 8005.59,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年全市实现地区生产总值8005.59亿元，按可比价格计算，比上年增长4.9%"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 529.04,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值529.04亿元，增长4.5%"
+    },
+    "gdp_secondary": {
+      "value": 2766.17,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值2766.17亿元，增长5.1%"
+    },
+    "gdp_tertiary": {
+      "value": 4710.37,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值4710.37亿元，增长4.7%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": null,
+    "grain_output": {
+      "value": 1329.15,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量1329.15万吨，比上年增长2.3%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 3609.9,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：全年游客出游总花费3609.9亿元人民币，比上年增长19.3%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1775.93,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "长春/龙嘉 17759299 人次；全市 1 个机场旅客吞吐量合计 1775.93 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 69.15,
+      "unit": "%",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口629.65万人，占总人口比重（常住人口城镇化率）为69.15%，比上年提高0.72个百分点"
+    },
+    "per_capita_income": {
+      "value": 35399.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：十四、居民收入社会保障全年全市居民人均可支配收入35399元，增长5.2%"
+    },
+    "hospital_beds": {
+      "value": 68800.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：拥有医疗床位6.88万张，增长0.6%"
+    }
+  },
+  "350100": {
+    "population": {
+      "value": 852.1,
+      "unit": "万人",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：图12021-2025年地区生产总值及其增长速度图22021-2025年三次产业增加值占地区生产总值比重2025年末常住人口852.1万人，比上年末增加2.0万人"
+    },
+    "gdp": {
+      "value": 15112.32,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：2025年福州市国民经济和社会发展统计公报福州市统计局国家统计局福州调查队2026年3月31日一、综合初步核算，全年实现地区生产总值15112.32亿元，比上年增长5.6%"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 748.72,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值748.72亿元，增长4.1%"
+    },
+    "gdp_secondary": {
+      "value": 5453.63,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：第二产业增加值5453.63亿元，增长5.6%"
+    },
+    "gdp_tertiary": {
+      "value": 8909.96,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：第三产业增加值8909.96亿元，增长5.6%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 37429.0,
+      "unit": "件",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：截至年末，有效发明专利37429件，比上年末增长16.4%，每万人口发明专利拥有量45.96件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 46.0542,
+      "unit": "万人",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：普通高等教育招生140877人，在校生460542人"
+    },
+    "grain_output": {
+      "value": 50.49,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：粮食产量50.49万吨，比上年增加0.57万吨，增长1.1%"
+    },
+    "electricity": {
+      "value": 1412.54,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报表格：发电量 | 亿千瓦时 | 1412.54 | 13.8"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 1416.4,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：游客旅游总花费1416.40亿元，比上年增长19.4%，入境游客旅游花费18.03亿美元，增长149.8%"
+    },
+    "port_throughput": {
+      "value": 24496.45,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：旅客到发量万人次6549.54108.3民航货邮吞吐量万吨12.2520.9旅客吞吐量万人次1611.725.3全年沿海港口完成货物吞吐量24496.45万吨，比上年下降2.7%"
+    },
+    "airport_passengers": {
+      "value": 1611.72,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "福州/长乐 16117180 人次；全市 1 个机场旅客吞吐量合计 1611.72 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": {
+      "value": 599.29,
+      "unit": "公里",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：年末铁路总里程599.29公里（干线533.2公里、支线66.09公里），其中高速铁路总里程466.6公里"
+    },
+    "hsr_km": {
+      "value": 466.6,
+      "unit": "公里",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：年末铁路总里程599.29公里（干线533.2公里、支线66.09公里），其中高速铁路总里程466.6公里"
+    },
+    "road_km": {
+      "value": 11779.0,
+      "unit": "公里",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：年末公路里程（不含平潭）11779公里，其中高速公路总里程764公里"
+    },
+    "forest_cover": {
+      "value": 55.0,
+      "unit": "%",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：全市森林覆盖率55%"
+    },
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 74.63,
+      "unit": "%",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口635.9万人，占总人口比重（常住人口城镇化率）为74.63%，比上年末提高0.35个百分点"
+    },
+    "per_capita_income": {
+      "value": 54007.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：九、居民收入消费和社会保障全年居民人均可支配收入54007元，比上年增长4.9%"
+    },
+    "hospital_beds": {
+      "value": 51379.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
+      "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
+      "verified": true,
+      "note": "公报原文：年末卫生机构床位51379张"
+    }
+  },
+  "450100": {
+    "population": {
+      "value": 901.66,
+      "unit": "万人",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "[3]常住人口指在南宁居住半年以上的人口，以及户口在南宁、外出南宁不满半年或在境外工作学习的人口 公报原文：年末常住人口[3]901.66万人，比上年末增加4.47万人"
+    },
+    "gdp": {
+      "value": 6212.46,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "[2]地区生产总值、三次产业及相关行业增加值、人均地区生产总值绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合初步核算，全年全市生产总值[2]（GDP）6212.46亿元，按可比价格计算，比上年增长4.7%"
+    },
+    "gdp_per_capita": {
+      "value": 69071.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，全年人均地区生产总值69071元，比上年增长4.2%"
+    },
+    "gdp_primary": {
+      "value": 655.84,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值655.84亿元，增长4.2%"
+    },
+    "gdp_secondary": {
+      "value": 1200.63,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1200.63亿元，增长5.2%"
+    },
+    "gdp_tertiary": {
+      "value": 4355.99,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值4355.99亿元，增长4.6%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 15595.0,
+      "unit": "件",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：有效发明专利数15595件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": null,
+    "grain_output": {
+      "value": 213.61,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量213.61万吨，比上年增加0.21万吨，增产0.1%"
+    },
+    "electricity": {
+      "value": 137.86,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：全年“四上”企业发电量137.86亿千瓦时，比上年下降0.6%"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 2215.94,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：实现游客总花费（旅游总收入）2215.94亿元，同比增长12.5%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1350.23,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "南宁/吴圩 13502293 人次；全市 1 个机场旅客吞吐量合计 1350.23 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 19545.52,
+      "unit": "公里",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：年末公路总里程19545.52公里，比上年末新增82.66公里"
+    },
+    "forest_cover": null,
+    "water_resources": {
+      "value": 135.3,
+      "unit": "亿立方米",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：全年水资源总量135.3亿立方米，降水量1325毫米"
+    },
+    "urbanization_rate": {
+      "value": 72.4,
+      "unit": "%",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口652.82万人，占常住人口比重（常住人口城镇化率）为72.4%，提高0.52个百分点"
+    },
+    "per_capita_income": {
+      "value": 39659.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：九、居民生活和社会保障全年居民人均可支配收入39659元，比上年名义增长5.1%"
+    },
+    "hospital_beds": {
+      "value": 72500.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构床位7.25万张，其中医院床位5.46万张，乡镇卫生院1.33万张"
+    }
+  },
+  "520100": {
+    "population": {
+      "value": 666.89,
+      "unit": "万人",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：全市年末常住人口666.89万人，比上年末增加6.64万人，增长1.0%，其中，城镇常住人口542.84万人，占年末常住人口的比重为81.4%"
+    },
+    "gdp": {
+      "value": 6038.15,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：一、综合根据市（州）生产总值统一核算结果，全年全市生产总值[2]6038.15亿元，比上年增长5.1%"
+    },
+    "gdp_per_capita": {
+      "value": 90995.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：人均地区生产总值90995元，比上年增长3.0%"
+    },
+    "gdp_primary": {
+      "value": 219.28,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值219.28亿元，增长4.7%"
+    },
+    "gdp_secondary": {
+      "value": 1783.14,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1783.14亿元，增长4.9%"
+    },
+    "gdp_tertiary": {
+      "value": 4035.72,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值4035.72亿元，增长5.2%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 38.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：2所），高中86所（民办32所），中等职业学校56所（民办19所），特殊教育学校10所，工读学校1所，成人高等学校2所，普通高等学校38所，科研机构1所"
+    },
+    "university_students": {
+      "value": 48.9,
+      "unit": "万人",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：全年全市普通高等教育招生15.31万人，在校生48.90万人，毕业生14.16万人"
+    },
+    "grain_output": {
+      "value": 44.76,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量44.76万吨，比上年增加1.03万吨，增长2.4%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 2444.75,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：旅游总收入2444.75亿元，增长9.2%，其中旅游外汇收入4132.86万美元，下降49.8%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2273.17,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "贵阳/龙洞堡 22731681 人次；全市 1 个机场旅客吞吐量合计 2273.17 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 55.5,
+      "unit": "%",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：全年全市森林管护面积654.40万亩，森林覆盖率55.5%"
+    },
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 81.4,
+      "unit": "%",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：全市年末常住人口666.89万人，比上年末增加6.64万人，增长1.0%，其中，城镇常住人口542.84万人，占年末常住人口的比重为81.4%"
+    },
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 48615.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "贵阳市统计局 国家统计局贵阳调查队《2025年贵阳市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/djs/70165.html",
+      "verified": true,
+      "note": "公报原文：床位总计48615张，其中公立医院床位29173张，社会办医院14027张，中医类医院6646张，公立专科医院5238张，基层医疗卫生机构3"
+    }
+  },
+  "540100": {
+    "population": {
+      "value": 88.3,
+      "unit": "万人",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：图1：2021—2025年地区生产总值增速根据人口抽样调查推算，年末全市常住人口总数为88.30万人"
+    },
+    "gdp": {
+      "value": 1090.99,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：初步核算，全年实现地区生产总值1090.99亿元，按不变价格计算，比上年增长6.7%"
+    },
+    "gdp_per_capita": {
+      "value": 124018.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：全市人均地区生产总值124018元"
+    },
+    "gdp_primary": {
+      "value": 37.04,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值37.04亿元，增长9.3%"
+    },
+    "gdp_secondary": {
+      "value": 468.48,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值468.48亿元，增长9.9%"
+    },
+    "gdp_tertiary": {
+      "value": 585.47,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值585.47亿元，增长4.6%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": null,
+    "grain_output": {
+      "value": 17.52,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：全年粮食总产量17.52万吨，比上年增长1.2%"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 606.23,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：旅游总收入606.23亿元，比上年增长14.5%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 628.48,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "拉萨/贡嘎 6284823 人次；全市 1 个机场旅客吞吐量合计 628.48 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 73.8,
+      "unit": "%",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：其中，城镇人口65.20万人，占总人口的73.8%"
+    },
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 4444.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "拉萨市统计局 国家统计局拉萨调查队《2025年拉萨市国民经济和社会发展统计公报》",
+      "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
+      "verified": true,
+      "note": "公报原文：全市实际开放床位数4444张，各类卫生技术人员11098人，其中，执业（助理）医师4800人"
+    }
+  },
+  "630100": {
+    "population": {
+      "value": 247.56,
+      "unit": "万人",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：—2—年末常住人口247.56万人，比上年末减少0.13万人"
+    },
+    "gdp": {
+      "value": 1914.8,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "[2]生产总值、各产业增加值按国家统计局2018年修订的《三次产业划分规定》口径统计，绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合根据地区生产总值统一核算结果，全市地区生产总值[2]为1914.8亿元，按不变价格计算，比上年增长3.3%，较上年提高0.2个百分点"
+    },
+    "gdp_per_capita": null,
+    "gdp_primary": {
+      "value": 63.7,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：分产业看，第一产业增加值63.7亿元，增长6.1%"
+    },
+    "gdp_secondary": {
+      "value": 728.2,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：第二产业增加值728.2亿元，增长2.3%"
+    },
+    "gdp_tertiary": {
+      "value": 1122.9,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：第三产业增加值1122.9亿元，增长3.7%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": null,
+    "grain_output": {
+      "value": 24.1,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：全年粮食产量24.1万吨，比上年增加0.6万吨"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 406.1,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：实现旅游总花费406.1亿元，比上年增长20.1%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 787.79,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "西宁/曹家堡 7877903 人次；全市 1 个机场旅客吞吐量合计 787.79 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 81.18,
+      "unit": "%",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：城镇人口占常住人口比重（常住人口城镇化率）为81.18%，比上年末提高0.39个百分点"
+    },
+    "per_capita_income": {
+      "value": 38727.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：八、居民收入消费和社会保障全年全体居民人均可支配收入38727元，比上年增长4.8%"
+    },
+    "hospital_beds": {
+      "value": 22000.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：年末有医疗卫生机构2186个，床位2.2万张"
+    }
+  },
+  "640100": {
+    "population": {
+      "value": 294.26,
+      "unit": "万人",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口294.26万人，比上年末增加2.79万人"
+    },
+    "gdp": {
+      "value": 3033.52,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年全市生产总值3033.52亿元，按不变价格计算，比上年增长5.3%[2]"
+    },
+    "gdp_per_capita": {
+      "value": 103579.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，人均地区生产总值103579元，比上年增长4.6%"
+    },
+    "gdp_primary": {
+      "value": 103.5,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值103.50亿元，增长4.9%"
+    },
+    "gdp_secondary": {
+      "value": 1384.86,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1384.86亿元，增长5.2%"
+    },
+    "gdp_tertiary": {
+      "value": 1545.15,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值1545.15亿元，增长5.3%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 6238.0,
+      "unit": "件",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：有效发明专利量6238件，万人发明专利量21.03件"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 17.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：十一、教育和科学技术年末全市共有普通高等院校17所，招生5.73万人，增长20.3%"
+    },
+    "university_students": {
+      "value": 16.22,
+      "unit": "万人",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：在校生16.22万人，增长15.3%"
+    },
+    "grain_output": {
+      "value": 69.9,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：全年全市粮食产量69.90万吨，比上年减产0.4％"
+    },
+    "electricity": null,
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 485.01,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：国内旅游总收入485.01亿元，增长10.3%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 986.05,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "银川/河东 9860514 人次；全市 1 个机场旅客吞吐量合计 986.05 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 84.18,
+      "unit": "%",
+      "year": 2025,
+      "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+      "verified": true,
+      "note": "公报原文：常住人口城镇化率（城镇人口占常住人口比重）为84.18%，比上年末提高0.83个百分点"
+    },
+    "per_capita_income": null,
+    "hospital_beds": null
+  },
+  "650100": {
+    "population": {
+      "value": 415.39,
+      "unit": "万人",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口415.39万人，比上年末增加2.55万人"
+    },
+    "gdp": {
+      "value": 4658.19,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：一、综合根据地区生产总值统一核算结果，2025年实现地区生产总值（GDP）4658.19亿元，按可比价计算，比上年增长4.5%"
+    },
+    "gdp_per_capita": {
+      "value": 112485.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，全市人均地区生产总值112485元，比上年增长3.6%"
+    },
+    "gdp_primary": {
+      "value": 36.13,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：其中：第一产业增加值36.13亿元，增长6.0%"
+    },
+    "gdp_secondary": {
+      "value": 1297.46,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1297.46亿元，增长1.4%"
+    },
+    "gdp_tertiary": {
+      "value": 3324.6,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值3324.6亿元，增长5.6%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 24.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：九、教育和科学技术年末共有普通高等学校24所"
+    },
+    "university_students": {
+      "value": 29.55,
+      "unit": "万人",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：在校生29.55万人"
+    },
+    "grain_output": {
+      "value": 6.57,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：粮食产量6.57万吨，减产7.6%"
+    },
+    "electricity": {
+      "value": 409.22,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报表格：发电量 | 亿千瓦时 | 409.22 | 9.1"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 1345.76,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：全年实现旅游总收入1345.76亿元，增长9.5%，其中实现国内过夜旅游收入918.46亿元，增长7.3%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 2917.97,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "乌鲁木齐/天山 29179737 人次；全市 1 个机场旅客吞吐量合计 2917.97 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 3090.26,
+      "unit": "公里",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：年末全市公路总里程3090.26公里"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 97.4,
+      "unit": "%",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：其中，城镇常住人口404.66万人，全市常住人口城镇化率97.4%，比上年末提高0.4个百分点"
+    },
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 38200.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
+      "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
+      "verified": true,
+      "note": "公报原文：卫生机构床位数3.82万张，其中：医院3.6万张，基层医疗卫生机构0.21万张"
+    }
+  },
+  "620100": {
+    "population": {
+      "value": 445.14,
+      "unit": "万人",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：年末全市常住人口445.14万人，比上年末增加1.49万人"
+    },
+    "gdp": {
+      "value": 3903.61,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：一、综合初步核算，全年全市地区生产总值3903.61亿元，比上年增长5.5%"
+    },
+    "gdp_per_capita": {
+      "value": 87841.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：按常住人口计算，兰州市人均地区生产总值87841元，比上年增长5.1%"
+    },
+    "gdp_primary": {
+      "value": 75.29,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值75.29亿元，增长5.3%"
+    },
+    "gdp_secondary": {
+      "value": 1269.24,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1269.24亿元，增长5.9%"
+    },
+    "gdp_tertiary": {
+      "value": 2559.08,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：第三产业增加值2559.08亿元，增长5.2%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 14305.0,
+      "unit": "件",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：有效发明专利14305件，每万人口发明专利拥有量32.24件"
+    },
+    "rnd_spend": null,
+    "universities": null,
+    "university_students": {
+      "value": 45.47,
+      "unit": "万人",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：普通本专科招生13.17万人，在校生45.47万人，毕业生12.46万人"
+    },
+    "grain_output": {
+      "value": 36.48,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：全年粮食产量36.48万吨，比上年增产1.85%"
+    },
+    "electricity": {
+      "value": 227.08,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报表格：发电量 | 亿千瓦时 | 227.08 | 7.66"
+    },
+    "mineral_output": null,
+    "tourism_revenue": {
+      "value": 1000.12,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：国内旅游收入1000.12亿元，增长22.48%"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1773.49,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "兰州/中川 17734885 人次；全市 1 个机场旅客吞吐量合计 1773.49 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": {
+      "value": 8114000.0,
+      "unit": "公里",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：年末全市铁路营业里程811.4万公里，增速与上年持平"
+    },
+    "hsr_km": null,
+    "road_km": {
+      "value": 9671.38,
+      "unit": "公里",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：公路里程(不含新区)9671.38公里，增长2.1%"
+    },
+    "forest_cover": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 86.37,
+      "unit": "%",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：其中，城镇人口384.45万人，占常住人口比重（常住人口城镇化率）为86.37%，比上年末提高0.54个百分点"
+    },
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 36000.0,
+      "unit": "张",
+      "year": 2025,
+      "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
+      "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
+      "verified": true,
+      "note": "公报原文：医疗卫生机构拥有床位数3.6万张，其中医院3.07万张、卫生院0.09万张"
+    }
   }
 }
