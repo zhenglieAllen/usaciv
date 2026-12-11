@@ -143,6 +143,19 @@ def build() -> None:
             row = stats.setdefault(entry["code"], {})
         merge_newer(row, {"airport_passengers": caac[entry["code"]]} if entry["code"] in caac else {})
 
+    # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2「分地区国内
+    # 发明专利有效量」。那张表里有 15 个计划单列市与重点城市——广州、长春、
+    # 武汉、南京、杭州、西安、济南、沈阳、成都、大连、厦门、哈尔滨、深圳、
+    # 青岛、宁波——正好是本项目名册里那些城市。这是唯一一份官方的分市专利数。
+    # 合并用 merge_newer：同年不动（config 里那个数是人工核对过的），只补
+    # config 里没有或还没更新到 2025 年的。
+    cnipa = load_interim("cnipa_patents").get("records", {})
+    for entry in roster:
+        row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
+        if not row:
+            row = stats.setdefault(entry["code"], {})
+        merge_newer(row, cnipa.get(entry["name"], {}))
+
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])
     regions = {r["code"]: r for r in admin["regions"]}

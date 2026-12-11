@@ -182,6 +182,17 @@ def build() -> None:
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
         merge_newer(row, water.get(name, {}))
 
+    # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2「分地区国内
+    # 发明专利有效量」，31 个省齐全，全国一把尺子——各省公报报的是同一件事
+    # （北京公报说「年末拥有有效发明专利74.8万件」，表里是 748036 件，公报取整
+    # 到万件）。合并用 merge_newer：同年不动（config 里那个数是人工核对过的），
+    # 只在这一项还没更新到 2025 年的省上补上。
+    patents = load_interim("cnipa_patents").get("records", {})
+    for code in world["provinces"]:
+        row = stat.setdefault(code, {})
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        merge_newer(row, patents.get(name, {}))
+
     # 统计公报正文与表格里读出来的指标：交通、生态、科技、民生，以及人口、
     # 经济总量、产业结构这些原本只能人工转录的。数字是从该省自己的公报里
     # 读出来的，附了原文。

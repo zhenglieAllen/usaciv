@@ -136,6 +136,16 @@ def build() -> None:
         if rec:
             merge_newer(row, {"airport_passengers": rec})
 
+    # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2 的分省表。
+    # 与 build/provinces.py 走同一套合并（merge_newer）——少了这一段，图上的
+    # 科技层会少 12 个省，而省档案里那 12 个省是有数的：图与档案不是同一批数。
+    patents = load_interim("cnipa_patents").get("records", {})
+    for code, row in prov_stats.items():
+        name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
+        rec = patents.get(name)
+        if rec:
+            merge_newer(row, rec)
+
     owner = world["owner"]
     provinces = world["provinces"]
     size = len(owner)

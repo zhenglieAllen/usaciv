@@ -1,0 +1,154 @@
+"""专利这一层：国家知识产权局的分地区表。
+
+这一层原来只有 19/31 个省有数（从各省公报里读的），12 个省空着；城市只有
+19/34。《2025知识产权统计年报》表3-2「分地区国内发明专利有效量」把 31 个省、
+15 个计划单列市与重点城市都列了出来——口径与公报报的是同一件事（北京公报说
+「年末拥有有效发明专利74.8万件」，表里是 748036 件，公报取整到万件）。
+
+这里守三件事：
+
+  * **读得对**：那张表是 HTML，程序读出来的是 2025 年那一列，31 个省齐全。
+  * **口径对得上**：专利是**存量**（年末仍在有效），不是当年的申请量或授权量
+    ——年鉴表20-20 给的是申请与授权，不能拿来填这个格子。
+  * **补的是空格**：公报里已经有的数不被替换（merge_newer 同年不动）。
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.core.gaps import metric_reasons
+from pipeline.core.provenance import level_of, vintage
+from pipeline.core.stats import load_config
+from pipeline.core.store import load_interim
+from pipeline.sources.cnipa_patents import URL, YEAR, parse_table, records
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_DATA = ROOT / "web" / "data"
+RAW_PAGE = ROOT / "data" / "raw" / "cnipa_patents" / "cnipa_patents_2025_3-2.html"
+
+#: 那 15 个计划单列市与重点城市——本项目名册里正好都有这 15 座。
+CNIPA_CITIES = (
+    "广州", "长春", "武汉", "南京", "杭州", "西安", "济南", "沈阳", "成都",
+    "大连", "厦门", "哈尔滨", "深圳", "青岛", "宁波",
+)
+
+PROVINCES = (
+    "北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江",
+    "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南",
+    "湖北", "湖南", "广东", "广西", "海南", "重庆", "四川", "贵州",
+    "云南", "西藏", "陕西", "甘肃", "青海", "宁夏", "新疆",
+)
+
+
+class TestTheTable(unittest.TestCase):
+    """那张表本身：读出来的是哪一年、哪些地区。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = RAW_PAGE.read_text(encoding="utf-8", errors="replace")
+        cls.table = parse_table(cls.html)
+
+    def test_the_page_is_the_one_we_cite(self):
+        self.assertIn("分地区国内发明专利有效量", self.html)
+        self.assertEqual(load_interim("cnipa_patents")["url"], URL)
+
+    def test_the_three_columns_are_2020_2024_and_2025(self):
+        self.assertEqual(sorted(self.table["北京"].keys()), [2020, 2024, 2025])
+
+    def test_every_province_is_in_the_table(self):
+        missing = [n for n in PROVINCES if n not in self.table]
+        self.assertEqual(missing, [], f"表里没有这些省：{missing}")
+
+    def test_the_fifteen_cities_are_in_the_table(self):
+        missing = [c for c in CNIPA_CITIES if c not in self.table]
+        self.assertEqual(missing, [], f"表里没有这些城市：{missing}")
+
+    def test_the_figures_are_the_published_ones(self):
+        """几个可核对的数：公报与这张表说的是同一件事。"""
+        # 北京 2025 年公报：年末拥有有效发明专利 74.8 万件 = 748000，表里是 748036。
+        self.assertEqual(self.table["北京"][YEAR], 748036)
+        self.assertEqual(self.table["广东"][YEAR], 898648)
+        self.assertEqual(self.table["西藏"][YEAR], 1542)
+
+    def test_the_records_carry_the_metric_and_the_source(self):
+        rec = records(self.table)["北京"]["patents"]
+        self.assertEqual(rec["value"], 748036)
+        self.assertEqual(rec["unit"], "件")
+        self.assertEqual(rec["year"], YEAR)
+        self.assertIn("国家知识产权局", rec["source"])
+        self.assertEqual(rec["url"], URL)
+        self.assertIn("有效发明专利", rec["note"])
+
+
+class TestTheLayer(unittest.TestCase):
+    """这一层在地图上：补上了空格，没有替换核对过的数。"""
+
+    @classmethod
+    def setUpClass(cls):
+        # 读的是**构建产物**：那张表是在构建时并进去的（config 里没有它）。
+        cls.provinces = {
+            row["code"]: row
+            for row in json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))
+        }
+        cls.cities = {
+            row.get("name"): row
+            for row in json.loads((WEB_DATA / "cities.json").read_text(encoding="utf-8"))
+        }
+
+    def test_every_province_has_patents_now(self):
+        missing = [
+            code
+            for code, row in self.provinces.items()
+            if not (
+                isinstance((row.get("metrics") or {}).get("patents"), dict)
+                and row["metrics"]["patents"].get("value") is not None
+            )
+        ]
+        self.assertEqual(missing, [], f"这些省还没有专利数：{missing}")
+
+    def test_the_figures_we_took_from_that_table_are_marked_as_ministry(self):
+        """部委的表：全国一把尺子，标记是「部委口径」，不是「机器读出」。"""
+        source = "国家知识产权局《2025知识产权统计年报》"
+        found = 0
+        for row in self.provinces.values():
+            rec = (row.get("metrics") or {}).get("patents")
+            if not isinstance(rec, dict) or source not in (rec.get("source") or ""):
+                continue
+            found += 1
+            self.assertEqual(level_of(rec, vintage()), "ministry")
+            self.assertEqual(rec["year"], YEAR)
+        self.assertGreaterEqual(found, 12, "至少要有 12 个省是从那张表补上的")
+
+    def test_the_bulletin_figures_are_kept(self):
+        """公报里人工核对过的数不被替换——merge_newer 同年不动。"""
+        beijing = self.provinces["110000"]["metrics"]["patents"]
+        self.assertIn("北京市统计局", beijing["source"])
+        self.assertEqual(beijing["value"], 748000)
+
+    def test_the_fifteen_cities_are_filled(self):
+        empty = [
+            c
+            for c in CNIPA_CITIES
+            if not (
+                isinstance((self.cities.get(c) or {}).get("metrics", {}).get("patents"), dict)
+                and self.cities[c]["metrics"]["patents"].get("value") is not None
+            )
+        ]
+        self.assertEqual(empty, [], f"这些城市还没有专利数：{empty}")
+
+
+class TestWhatTheTableCannotFill(unittest.TestCase):
+    """那张表没有的城市：说清楚为什么，不用猜。"""
+
+    def test_the_cities_not_in_the_table_say_so(self):
+        """长沙、贵阳等 6 座不在表里的城市，面板上写着为什么。"""
+        reason = metric_reasons("cities").get("patents", "")
+        self.assertIn("15 个计划单列市", reason)
+        self.assertIn("没有这座城市", reason)
+
+
+if __name__ == "__main__":
+    unittest.main()
