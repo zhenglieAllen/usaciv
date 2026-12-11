@@ -1,0 +1,130 @@
+"""为什么有些数没有：读不出来的那些，以及原因。
+
+一个指标缺了，页面上要么是空的，要么写着「未获取」——光这样，读者只能猜。
+真正有用的答案是**为什么**：是公报里根本没给这个数，还是给的是另一个口径，
+还是那个数本来就得人工加总。
+
+这些原因一直记着，但记在 `tests/test_bulletin_metrics.py` 的 `KNOWN_GAPS`
+里——也就是说只有测试知道，页面上看不见。现在它们搬到了
+`pipeline/config/known_gaps.json`：挖掘器拿它当例外清单（读出来但口径不对的
+那些，写在明处），界面拿它说明「未获取」的原因。
+
+一张表，两处用：
+
+  * 挖掘器：读出来的数与人工转录的数对不上时，答案写在这张表里；
+  * 界面：某个省那一项是空的，旁边写清楚为什么空。
+"""
+
+from __future__ import annotations
+
+from .stats import load_config
+
+#: 两张表：省与市。
+SCOPES = ("provinces", "cities")
+
+
+def load_known_gaps() -> dict[str, dict[str, dict[str, str]]]:
+    """{范围: {行政区代码: {指标: 为什么读不出来}}}。文件不在就当没有。"""
+    doc = load_config("known_gaps")
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    for scope in SCOPES:
+        rows = doc.get(scope)
+        if isinstance(rows, dict):
+            out[scope] = {
+                code: {m: r for m, r in metrics.items() if isinstance(r, str) and r}
+                for code, metrics in rows.items()
+                if isinstance(metrics, dict)
+            }
+    return out
+
+
+def load_exceptions() -> dict[str, dict[str, dict[str, str]]]:
+    """{范围: {代码: {指标: 为什么读出来的与档案里的不是一回事}}}。
+
+    与缺口分开：那一类的数是**有的**，只是不是从这份公报里读的（例如机场
+    旅客吞吐量改由民航局的表提供）。它们的等级标记已经说了「部委口径」，
+    这里记的是给规则验收用的说明。
+    """
+    doc = load_config("known_gaps")
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    rows = doc.get("exceptions")
+    if isinstance(rows, dict):
+        for scope, scope_rows in rows.items():
+            if not isinstance(scope_rows, dict):
+                continue
+            out[scope] = {
+                code: {m: r for m, r in metrics.items() if isinstance(r, str) and r}
+                for code, metrics in scope_rows.items()
+                if isinstance(metrics, dict)
+            }
+    return out
+
+
+def manual_documents() -> dict[str, dict[str, str]]:
+    """{范围: {代码: 为什么这份文件程序读不出来}}。
+
+    广东 2025 年那一份是 10 MB 的矢量 PDF，没有文字层——程序一个字也读不
+    出来，档案里广东那一批 2025 年的数只能是人抄的。这类地方要写在这里，
+    否则账本会以为那些数是机器读出来的（出处文件是本轮的那一份，就够让
+    判定「机器读出」了——可程序压根没读过它）。
+    """
+    doc = load_config("known_gaps")
+    rows = doc.get("manual_documents")
+    out: dict[str, dict[str, str]] = {}
+    if isinstance(rows, dict):
+        for scope, scope_rows in rows.items():
+            if not isinstance(scope_rows, dict):
+                continue
+            out[scope] = {
+                code: reason
+                for code, reason in scope_rows.items()
+                if isinstance(reason, str) and reason
+            }
+    return out
+
+
+def is_manual_document(scope: str, code: str) -> bool:
+    """这一份文件程序读不出来吗？（那么档案里的数就是人抄的。）"""
+    return code in manual_documents().get(scope, {})
+    doc = load_config("known_gaps")
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    rows = doc.get("exceptions")
+    if isinstance(rows, dict):
+        for scope, scope_rows in rows.items():
+            if not isinstance(scope_rows, dict):
+                continue
+            out[scope] = {
+                code: {m: r for m, r in metrics.items() if isinstance(r, str) and r}
+                for code, metrics in scope_rows.items()
+                if isinstance(metrics, dict)
+            }
+    return out
+
+
+def gaps_for(scope: str, code: str) -> dict[str, str]:
+    """这座省/市缺的那些指标，各是因为什么。"""
+    return load_known_gaps().get(scope, {}).get(code, {})
+
+
+def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0) -> dict[str, str]:
+    """只留**这一项没有本轮新数**的那些。
+
+    表里有三类条目：
+
+    * 值是 null 的（真缺口）——页面上写「未获取：原因」；
+    * 值是更早年份的（沿用旧值）——说明为什么本轮没更新（例：2025 年的公报
+      只给乡村旅游接待人次，不给旅游总收入）；
+    * 值有、而且就是本轮的（口径例外，例如机场旅客吞吐量改由民航局提供）
+      ——那不是缺口，页面上那个数就在那儿，不该标「未获取」。
+
+    按档案里的实际值筛一遍，读者看到的就是实话。
+    """
+    out: dict[str, str] = {}
+    for metric, reason in gaps_for(scope, code).items():
+        rec = row.get(metric) if isinstance(row, dict) else None
+        if isinstance(rec, dict) and rec.get("value") is not None:
+            year = rec.get("year")
+            if isinstance(year, int) and vintage and year >= vintage:
+                continue  # 本轮的新数，不是缺口
+        out[metric] = reason
+    return out

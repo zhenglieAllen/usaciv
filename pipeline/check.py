@@ -38,7 +38,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .core.paths import INTERIM, WEB_DATA
+from .core.paths import CONFIG, INTERIM, WEB_DATA
+from .core.stats import load_config
 
 # A lens that has no data at all yet is reported, not warned about: the data
 # sources are still being collected. A lens that is *partly* filled is a WARN,
@@ -137,6 +138,9 @@ GROWTH_MAX = 0.25  # the pipeline nulls |growth| above this
 PEERS = 5
 # A statistics record: what every published figure must carry.
 STAT_KEYS = ["value", "unit", "year", "source", "url", "verified"]
+# The provenance levels a published figure must carry: how it was obtained and
+# whose ruler it follows. See pipeline/core/provenance.py.
+STAT_LEVELS = {"mined", "manual", "carried", "ministry", "yearbook"}
 
 
 # ---------------------------------------------------------------- reporting
@@ -469,12 +473,61 @@ def check_world(r: Report, w) -> dict | None:
     }
 
 
+def check_city_roster(r: Report) -> None:
+    """名册里的城市必须同时有今年的公报地址。
+
+    名册与地址必须同时落地：只有名册没有地址的城市，在界面上是一个什么都
+    没有的空壳，比没有更糟。名册先加了 12 座、地址还没跟上——工作区就那样
+    停了半天——所以这条写成闸门，不写成注释。
+
+    例外只有一处：`known_gaps.json` 的 `absent_cities` 里写明了原因的城市
+    （那一座暂时进不来，例如公报只发图片版）。
+    """
+    roster = load_config("city_roster").get("cities", [])
+    if not roster:
+        return
+    bulletins = load_config("city_bulletins")
+    absent = load_config("known_gaps").get("absent_cities", {})
+    vintage = max(
+        (b.get("year") for b in bulletins.values() if isinstance(b, dict) and isinstance(b.get("year"), int)),
+        default=None,
+    )
+    no_addr, stale = [], []
+    for entry in roster:
+        code = str(entry.get("code") or "")
+        rec = bulletins.get(code)
+        if not isinstance(rec, dict) or not rec.get("url"):
+            if code not in absent:
+                no_addr.append(f"{entry.get('name') or code}")
+            continue
+        year = rec.get("year")
+        if vintage and isinstance(year, int) and year < vintage:
+            stale.append(f"{entry.get('name') or code}（{year}）")
+    if no_addr:
+        r.fail(
+            f"名册里有 {len(no_addr)} 座城市没有今年的公报地址：{', '.join(no_addr[:8])}"
+            "——名册与地址必须同时落地（例外写进 known_gaps.json 的 absent_cities）"
+        )
+    if stale:
+        r.fail(
+            f"名册里有 {len(stale)} 座城市指向的不是今年的公报：{', '.join(stale[:8])}"
+        )
+    if not no_addr and not stale:
+        r.ok(
+            f"名册里的 {len(roster)} 座城市都有今年的公报地址"
+            f"（{', '.join(e.get('name', '') for e in roster[:3])} …）"
+        )
+
+
 def check_stats_record(r: Report, what: str, key: str, rec) -> None:
     """One statistics record.
 
     A null value means "not obtained" and is fine. A number that is present must
     carry its unit, its statistical year and its source — otherwise nobody can
-    cite it and it must not be on the map.
+    cite it and it must not be on the map. It must also say **how it was
+    obtained** (`level`): machine-read, checked by hand, carried over from last
+    year, a ministry's own figure or the yearbook's. A reader who cannot tell
+    those apart has to guess how much to trust the number.
     """
     if not isinstance(rec, dict):
         r.fail(f"{what} {key}: expected a statistics record, got {type(rec).__name__}")
@@ -495,6 +548,11 @@ def check_stats_record(r: Report, what: str, key: str, rec) -> None:
         r.fail(f"{what} {key}: a published value needs a source")
     if not isinstance(rec.get("verified"), bool):
         r.fail(f"{what} {key}: 'verified' must be true/false")
+    if rec.get("level") not in STAT_LEVELS:
+        r.fail(
+            f"{what} {key}: a published value needs its provenance level"
+            f"（{', '.join(sorted(STAT_LEVELS))}）, got {rec.get('level')!r}"
+        )
 
 
 def _check_econ(r: Report, what: str, obj: dict, yield_keys) -> None:
@@ -1203,6 +1261,8 @@ def run(
         r.fail("states.json and provinces.json must carry the same provinces")
     if docs["lenses.json"] is not None:
         check_lenses(r, docs["lenses.json"], ctx, source_ids)
+    # 配置之间的约束：名册里的城市必须同时有今年的公报地址。
+    check_city_roster(r)
 
     r.section("data quality")
     if ctx is None:

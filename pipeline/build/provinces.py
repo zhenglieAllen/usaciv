@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 from collections import deque
 
+from ..core import gaps, provenance
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
 from ..core.stats import (
@@ -156,6 +157,8 @@ def build() -> None:
     owner = world["owner"]
     meta = {r["code"]: r for r in admin["regions"]}
     stat = load_config("provinces")  # {"<adcode>": {metric: record}}
+    # 本轮刷新的年份：用来分「机器读出」与「沿用旧值」。
+    vintage = provenance.vintage()
 
     # 港口货物吞吐量：交通运输部《2025年港口货物、集装箱吞吐量》里逐省列出的
     # 主要港口口径。这一项全国一把尺子——各省公报报的是另一个口径（有的只
@@ -211,6 +214,15 @@ def build() -> None:
         gdp, _ = canonical(row, "gdp")
         pop_rec = row.get("population") or {}
         gdp_rec = row.get("gdp") or {}
+        # 每条记录都带上它的来源等级；这一省这一批数的小结也是构建时算好的。
+        # 这一份文件程序读不出来的话（广东 2025 年那版是矢量 PDF），档案里的
+        # 数就是人抄的——不能标成「机器读出」。
+        manual = gaps.is_manual_document("provinces", code)
+        metrics = {
+            k: provenance.attach(v, vintage, manual=manual)
+            for k, v in row.items()
+            if isinstance(v, dict) and "value" in v
+        }
         provinces.append(
             {
                 "code": code,
@@ -231,11 +243,12 @@ def build() -> None:
                 "gdp_per_capita": canonical(row, "gdp_per_capita")[0],
                 "yields": yields,
                 "ranks": {},
-                "metrics": {
-                    k: v
-                    for k, v in row.items()
-                    if isinstance(v, dict) and "value" in v
-                },
+                "metrics": metrics,
+                # 这一省这一批数的小结：面板底部那一行（构建时算好的句子）。
+                "ledger": provenance.summarize(metrics),
+                # 缺的那些指标为什么缺：页面上写「未获取：原因」，而不是一个
+                # 让人猜的空格。
+                "gaps": gaps.missing_gaps("provinces", code, row, vintage),
                 "label": label_anchor(grid, owner, i, m.get("short") or m.get("name") or code),
             }
         )

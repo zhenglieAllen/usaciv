@@ -111,6 +111,23 @@ export function initPedia(data) {
           <td>${esc(t.description || "")}<br><span class="muted">来源：${esc(srcName(t.source))}</span></td>
           <td class="num">${count.get(t.id) || 0}</td></tr>`).join("")}</table>`).join("")}`;
     },
+    "数据怎么来的": () => {
+      const p = data.provenance;
+      if (!p || !p.summary)
+        return `${h2("pedia", "📖", "数据怎么来的")}<p class="muted">本次数据构建没有带上这本账。</p>`;
+      return `${h2("pedia", "📖", "数据怎么来的")}
+      <p>${esc(p.summary_line || "")}</p>
+      <p>页面上每个数后面都挂着一枚小标记，写明这个数是谁读出来的、用的是哪把尺子。
+      标记是构建时算好的，前端不自己判断：</p>
+      <table>${(p.levels || [])
+        .map((l) => `<tr><td class="nm"><span class="lv lv-${esc(l.id)}">${esc(l.label)}</span></td>
+        <td>${esc(l.blurb || "")}</td></tr>`)
+        .join("")}</table>
+      <p>没拿到的指标不是 0，也不该是一个让人猜的空格——面板上写着「未获取」和原因
+      （为什么这一项没有：公报没给、给的是另一个口径、还是那个数本来就要人工加总）。
+      逐省逐市的明细在 <code>data/provenance.json</code> 里；每个省自己的那一本，
+      在面板底部。</p>`;
+    },
     "数据来源": () => `
       ${h2("pedia", "📖", "数据来源")}
       ${data.sources.map((s) => `

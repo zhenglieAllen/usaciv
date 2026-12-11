@@ -3,6 +3,7 @@ import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, showPanel, countyTable } from "./infoPanel.js";
 import { historyFor } from "./history.js";
+import { ledgerLine } from "./provenance.js";
 
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
@@ -54,7 +55,9 @@ export function openStatePanel(idx, ctx) {
       countyHtml && { title: `县级行政区 · 方格归属（${counties.length} 个县、区）`, html: countyHtml },
       !hasEcon && { title: "数据", html: `<p class="muted">本次数据构建尚未包含省级统计数据（provinces.json 缺失）。</p>` },
     ],
-    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在有该指标的省级行政区之间比较（1 为最大），所以每项的分母不同——没统计到这一项的省不参与排名。`,
+    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。排名在有该指标的省级行政区之间比较（1 为最大），所以每项的分母不同——没统计到这一项的省不参与排名。${
+      ledgerLine(st) ? `<br>${esc(ledgerLine(st))}。` : ""
+    }`,
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

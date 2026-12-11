@@ -54,11 +54,13 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
-  const [world, cities, nation, lenses, sources, statesData, manifest, history] = await Promise.all([
+  const [world, cities, nation, lenses, sources, statesData, manifest, history, provenance] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), loadJSON("states", true), loadJSON("manifest", true),
     // 历年时间轴：有就显示，没有也不拦着别的数据。
     loadJSON("history", true),
+    // 这批数是怎么来的：一本账（构建时算好）。有就显示，没有也不拦着别的数据。
+    loadJSON("provenance", true),
   ]);
   // 中国的地图没有美国的资源点图层（矿产点还没做成图层），所以不请求 resources.json。
   const resources = null;
@@ -104,7 +106,7 @@ async function main() {
     requestDraw();
     url.schedule();
   });
-  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states });
+  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states, provenance });
   const help = initHelp();
 
   // --- static layer cache ----------------------------------------------------------------------------------------

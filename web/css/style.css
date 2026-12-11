@@ -287,6 +287,14 @@ button.chip:hover { background: rgba(201,164,92,.2); }
 .stat-row > span:last-child { text-align: right; }
 .stat-row .cmp { font-size: 11px; color: var(--ink-dim); margin-left: 6px; white-space: nowrap; }
 .good { color: #9fd76a !important; } .bad { color: #f08a6a !important; }
+/* 来源等级：数后面那一枚小标记（机器读出 / 人工核对 / 沿用旧值 / 部委口径 / 年鉴口径）。
+   颜色只是用来分开「哪一类」，不是好坏的排序——人工核对不比机器读出差。 */
+.lv { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid rgba(201,164,92,.35); border-radius: 3px; font-size: 10px; line-height: 15px; color: var(--ink-dim); white-space: nowrap; vertical-align: 1px; }
+.lv-mined { border-color: rgba(201,164,92,.38); }
+.lv-manual { border-color: rgba(240,170,120,.45); color: #edb894; }
+.lv-carried { border-color: rgba(236,208,142,.5); color: var(--gold-bright); }
+.lv-ministry { border-color: rgba(140,180,220,.45); color: #a9cbe8; }
+.lv-yearbook { border-color: rgba(180,160,220,.45); color: #c3b3e6; }
 /* 历年时间轴：同一个指标这几年各是多少。数字本身就是链接——点一下回到那份公报。 */
 .hist { overflow-x: auto; }
 .hist-table { width: 100%; border-collapse: collapse; font-size: 11px; }

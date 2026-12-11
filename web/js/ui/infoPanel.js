@@ -1,6 +1,7 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
 import { compact, dollars, esc, int, money, pct, pctRaw, yieldCell } from "../format.js";
 import { icon, glyph } from "./icon.js";
+import { levelBlurb, levelLabel, levelTag } from "./provenance.js";
 
 // Industry → a "district" glyph: SVG icons i-<key> from icons.js; these emoji are only the fallback.
 export const DISTRICT_ICON = {
@@ -53,17 +54,27 @@ export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {
 }
 
 // 一个统计指标行：直接读统计记录，带单位与统计年份；未获取的数据显示「未获取」，绝不显示 0。
+//
+// 数后面挂一枚来源等级的小标记（机器读出 / 人工核对 / 沿用旧值 / 部委口径 /
+// 年鉴口径）——标记是构建时算好的，这里只负责显示。这一项没拿到时，把原因
+// 写出来：空着不说，读者只能猜。
 export function metricRow(ic, fallback, label, o, key) {
   const rec = o?.metrics?.[key];
   const v = rec && rec.value != null ? rec.value : null;
   const unit = rec?.unit || "";
   const yr = rec?.year;
   const src = rec?.source || "";
-  const tip = src ? `来源：${src}` : "尚未获取公开数据";
+  const gap = o?.gaps?.[key];
+  const notes = [];
+  if (src) notes.push(`来源：${src}`);
+  if (rec?.note) notes.push(`原文：${rec.note}`);
+  if (rec?.level) notes.push(`${levelLabel(rec.level)}——${levelBlurb(rec.level)}`);
+  if (gap) notes.push(gap);
+  const tip = notes.length ? notes.join("\n") : "尚未获取公开数据";
   const body = v == null
-    ? `<b class="muted">未获取</b>`
+    ? `<b class="muted">未获取</b>${gap ? `<span class="muted">（${esc(gap)}）</span>` : ""}`
     : `<b>${unit === "%" ? pctRaw(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
-        yr ? ` <span class="muted">（${yr} 年）</span>` : ""}`;
+        yr ? ` <span class="muted">（${yr} 年）</span>` : ""}${levelTag(rec?.level)}`;
   return `<div class="stat-row" title="${esc(tip)}"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span>${body}</span></div>`;
 }
 

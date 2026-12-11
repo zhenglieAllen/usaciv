@@ -208,7 +208,11 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   "ranks": {"population": {"rank": 1, "value": 3190.47, "of": 21},
             "science": {"rank": 10, "value": 73200.0, "of": 13}},
   "metrics": {"population": {"value": 3190.47, "unit": "万人", "year": 2024, "source": "…",
-                             "url": "…", "verified": true, "note": "公报原文：…"}, "…": {}},
+                             "url": "…", "verified": true, "note": "公报原文：…",
+                             "level": "mined"}, "…": {}},
+  "gaps": {"tourism_revenue": "只给乡村旅游接待人次，不给旅游总收入"},
+  "ledger": {"total": 22, "by_level": {"mined": 16, "carried": 1, "ministry": 3, "yearbook": 2},
+             "line": "22 项指标：16 项机器读出、1 项沿用旧值、3 项部委口径、2 项年鉴口径"},
   "lonlat": [107.8839, 30.0673],
   "specialization": {"labels": [{"id": "university_city", "label": "高校之城", "civ": "Campus",
                                  "description": "普通高等学校数排在首批 21 个城市的前 25%",
@@ -219,6 +223,11 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 
 * **`metrics`** 是这座城市的档案本体：每个指标一条记录，带单位、统计年份、来源与原文。
   **拿不到的指标不进这个字典**（不是 0）——面板上显示「未获取」。
+* **`level`**（每条指标记录）：这个数怎么来的——见下面「来源等级与缺口」一节。
+* **`gaps`**：这一项**为什么没有**（没拿到，或本轮没更新）——面板上写在「未获取」
+  后面，不再是一个让人猜的空格。理由记在 `pipeline/config/known_gaps.json` 里。
+* **`ledger`**：这一批数的小结，**构建时算好**（前端不自己编）；面板底部显示
+  `ledger.line` 那一行。
 * **`yields`** 是把指标映射成「文明属性」之后的那一份，供顶栏与产出方块用；
   一个属性对应哪个指标，写在 `pipeline/config/civ_mapping.json` 里。
 * **`ranks`**：在 21 座城市里的名次，1 为最大。**分母 `of` 是真正有这一项数据的城市数**
@@ -295,6 +304,63 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 * **`label`**：省名标注的建议锚点与字号（`size` 是建议的字体高度，图上 km）；
   没有格子的省份是 `null`。
 * **`ranks`**：在 31 个省级单位里的名次，分母是真正有这一项数据的省数。
+
+## 来源等级与缺口（level / gaps / ledger）
+
+一条统计记录本来就带着 `year`（哪一年的）、`source`（出自哪份文件）、`url`（原文链接）
+与 `note`（原文那一句）。`level` 补上的是**最后一块拼图**：这个数是谁读出来的、
+用的是哪把尺子。判定写在 `pipeline/core/provenance.py`，规矩只有两条，都得是铁证：
+
+| 档 | 判据 | 含义 |
+|---|---|---|
+| `mined` | 出处是本轮那份文件，且程序读过它 | 机器从公报正文或表格里读出来的，附了原文 |
+| `manual` | `note` 里写着「人工」，或**那份文件程序读不出来** | 人一行行核对出来的（广东 2025 年那版是矢量 PDF，没有文字层） |
+| `carried` | 出处是更早的那一份 | 上一轮读出来的数，本轮没更新（年份在后面写着） |
+| `ministry` | `source` 点名的是部委的表 | 交通运输部、水利部、中国民用航空局——全国一把尺子 |
+| `yearbook` | `source` 点名的是《中国统计年鉴》 | 分省表；各省公报在这两项上与年鉴不同 |
+
+**判的是出处文件的年份，不是记录自己的年份**：2025 年的公报里写着「森林覆盖率为 2024 年末
+数据」（脚注写明），那个数是本轮机器读出来的，只是它本身是上一年的数——不能因为
+`year` 写着 2024 就说它是「沿用旧值」。
+
+**`gaps` 为什么要有**：原来「读不出来的那 80 条」只住在 `tests/test_bulletin_metrics.py`
+的 `KNOWN_GAPS` 里——只有测试知道，页面上看不见，读者看到一个空格只能猜。现在它们在
+`pipeline/config/known_gaps.json` 里（分三节）：
+
+| 节 | 是什么 | 谁用 |
+|---|---|---|
+| `provinces` / `cities` | 这一项**没拿到本轮的新数**（值是 null，或值是更早年份的） | 界面：写「未获取：原因」 |
+| `exceptions` | 值是有的，但**不是从这份公报里读的**（机场旅客吞吐量改由民航局提供；新疆的床位比医疗卫生机构床位窄一层） | 规则验收：读出来的与档案里的不是一回事 |
+| `manual_documents` | **程序读不出来的文件**（广东 2025 年那版是矢量 PDF） | 账本：那一批数标「人工核对」，不是「机器读出」 |
+
+还有一节 `absent_cities`：本来应该有、但暂时进不来的城市（太原、南昌、海口的公报只发
+图片版，兰州的统计局站挂人机校验），写清楚为什么。**名册与地址必须同时落地**——
+`pipeline check` 有一条闸门守着：名册里的城市必须有今年的公报地址，否则 FAIL。
+
+## provenance.json
+
+那本账的明细：逐个省、逐座城市、逐个指标，记着它的等级与年份。由
+`pipeline/build/provenance.py` 产出（`REQUIRES` 是 `provinces.json` 与 `cities.json`）。
+
+```jsonc
+{
+  "generated": "2026-12-11",
+  "vintage": 2025,
+  "levels": [{"id": "mined", "label": "机器读出", "blurb": "…"}, "…": {}],
+  "summary": {"total": 973, "by_level": {"mined": 759, "manual": 18, "carried": 39,
+                                          "ministry": 95, "yearbook": 62},
+              "by_year": {"2025": 869, "2024": 102, "2023": 1, "2022": 1},
+              "gaps": 43, "provinces": {"…": {}}, "cities": {"…": {}}},
+  "summary_line": "973 个数里，759 个机器读出、18 个人工核对、…；其中 869 个是 2025 年的。",
+  "provinces": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}},
+  "cities": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}}
+}
+```
+
+* **`summary_line`** 是构建时算好的那一句总览，前端原样显示（年鉴页的「数据怎么来的」）。
+* **它不改任何数**，只是给已有的数补一份「怎么来的」。
+* 等级的五档与 `web/js/ui/provenance.js` 的 `LEVELS` 是同一套词——
+  `tests/test_provenance.py` 与 `tests/js/provenance.test.js` 两边都核一遍。
 
 ## nation.json
 
@@ -528,6 +594,7 @@ table.
         "url": "https://tjj.beijing.gov.cn/…",
         "note": "公报原文：年末全市常住人口[4]2180.0万人，比上年末减少3.2万人。",
         "verified": true,
+        "level": "mined",        // 这个数怎么来的：mined/manual/carried/ministry/yearbook
         "converted_from": "人"   // present when the source wrote another unit
       }
     },
@@ -544,6 +611,9 @@ table.
   what the source wrote.
 * **Provenance travels with the number**: the statistical year, the bulletin's
   title and its URL. A number without a source is not published.
+* **How it was obtained travels too** (`level`): `mined` / `manual` / `carried` /
+  `ministry` / `yearbook` — see 「来源等级与缺口」 above. A user of the API asks
+  "can I use this number" first; the level is the answer.
 * **A missing metric is missing, not zero.** It is left out of `metrics` and listed
   in `missing`; no consumer has to guess what "0" meant.
 * **The index points at files that exist**, and both files carry the same `vintage`.

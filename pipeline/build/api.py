@@ -47,6 +47,8 @@ NOTES = [
     "（不是 0）。",
     "公路里程与铁路营业里程用的是《中国统计年鉴》的分省口径，不是各省公报里的"
     "数——各省公报在这两项上与年鉴不同。",
+    "每个数还带一个等级（level）：机器读出 / 人工核对 / 沿用旧值 / 部委口径 / "
+    "年鉴口径——它说明这个数是谁读出来的、用的是哪把尺子。",
     "数据来自各省统计局、国家统计局公布的统计公报与统计年鉴，版权归原出处；"
     "每条记录都带着原文链接。",
 ]
@@ -82,6 +84,9 @@ def _record(metrics: dict, key: str) -> tuple[dict | None, str]:
         "year": m.get("year"),
         "source": m.get("source"),
         "url": m.get("url"),
+        # 这个数怎么来的：机器读出 / 人工核对 / 沿用旧值 / 部委口径 / 年鉴口径。
+        # 用数据的人第一件事就是问「这个数能不能用」——等级就是答案。
+        "level": m.get("level"),
     }
     if m.get("unit") and m.get("unit") != unit:
         rec["converted_from"] = m["unit"]
@@ -232,7 +237,7 @@ def check(web_dir) -> list[tuple[str, str]]:
     if not regions:
         return [("FAIL", "regions.json has no regions")]
 
-    no_source, no_year, bad_unit, value_not_num = [], [], [], []
+    no_source, no_year, bad_unit, value_not_num, no_level = [], [], [], [], []
     for r in regions:
         for key, rec in (r.get("metrics") or {}).items():
             if not isinstance(rec, dict):
@@ -243,6 +248,8 @@ def check(web_dir) -> list[tuple[str, str]]:
                 no_source.append(f"{r.get('short')}·{key}")
             if not isinstance(rec.get("year"), int):
                 no_year.append(f"{r.get('short')}·{key}")
+            if not rec.get("level"):
+                no_level.append(f"{r.get('short')}·{key}")
             canon = CANONICAL_UNITS.get(key)
             if canon and rec.get("unit") != canon:
                 bad_unit.append(f"{r.get('short')}·{key}（{rec.get('unit')}）")
@@ -251,13 +258,14 @@ def check(web_dir) -> list[tuple[str, str]]:
         "没有年份的数": no_year,
         "单位不是规范单位": bad_unit,
         "值不是数": value_not_num,
+        "没有来源等级的数": no_level,
     }
     bad = {label: items for label, items in problems.items() if items}
     if bad:
         for label, items in bad.items():
             out.append(("FAIL", f"{len(items)} 个{label}：{', '.join(items[:6])}"))
     else:
-        out.append(("PASS", f"每个数都带出处、年份与规范单位（{len(regions)} 个省）"))
+        out.append(("PASS", f"每个数都带出处、年份、来源等级与规范单位（{len(regions)} 个省）"))
 
     # 索引说的数据集必须真的在。
     for ds in index.get("datasets") or []:

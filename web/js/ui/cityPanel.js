@@ -3,6 +3,7 @@ import { esc } from "../format.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, amenities, gdpRow, popLine, showPanel, hidePanel } from "./infoPanel.js";
 import { historyFor } from "./history.js";
+import { ledgerLine } from "./provenance.js";
 
 /**
  * ctx: {w, nation, onClose, onPedia, onState(stateIndex)}
@@ -35,7 +36,9 @@ export function openCityPanel(city, ctx) {
       { title: "民生与经济", html: amenities(city, n) + gdpRow(city) },
       histHtml && { title: "历年", html: histHtml },
     ],
-    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。`,
+    foot: `数据来源：${esc(nation.vintage || "尚未标注统计年份")}${nation.gdp_vintage ? `；GDP：${esc(nation.gdp_vintage)}` : ""}。${
+      ledgerLine(city) ? `<br>${esc(ledgerLine(city))}。` : ""
+    }`,
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

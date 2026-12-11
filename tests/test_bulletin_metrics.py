@@ -34,6 +34,25 @@ from pipeline.sources.province_bulletins import (
 
 RAW_DIR = RAW / "province_bulletins"
 
+
+def gaps_as_pairs(scope: str) -> dict[tuple[str, str], str]:
+    """`pipeline/config/known_gaps.json` 摊平成 {(代码, 指标): 原因}。
+
+    那张表现在住在 config 里，是唯一的来源：这里是规则读数与人工转录数对不上
+    时的例外清单，界面上它是「未获取」与「沿用旧值」的原因。搬出测试文件，
+    是因为只写在测试里的东西页面上看不见——读者看到的只是一个空格。
+
+    `exceptions`（这一项另有出处，比如机场旅客吞吐量改由民航局提供）也在
+    里头：它们同样是「规则读出来的与档案里的不是一回事」。
+    """
+    doc = load_config("known_gaps")
+    out: dict[tuple[str, str], str] = {}
+    for rows in (doc.get(scope, {}), (doc.get("exceptions") or {}).get(scope, {})):
+        for code, metrics in rows.items():
+            for metric, reason in metrics.items():
+                out[(code, metric)] = reason
+    return out
+
 #: 这 15 个指标以前只能人工转录；后两个（港口、机场）原来也只有人工转录的
 #: 2024 年数，2025 年的数由规则从公报里读出来。
 METRICS = [
@@ -467,79 +486,9 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
     #: 这份表是 2025 年那批公报逐省核对出来的——每个省都翻过原文，写清楚
     #: 是「公报里没有」还是「口径不一样」。规则不做加法、不做除法，所以
     #: 「只给增长率」「只给占比」「只给其中一项」都读不出那个绝对数。
-    KNOWN_GAPS = {
-        # 天津：只给乡村旅游接待人次。
-        ("120000", "tourism_revenue"): "只给乡村旅游接待人次，不给旅游总收入",
-        # 河北：只给旅游总花费的增长率。
-        ("130000", "tourism_revenue"): "只给旅游总花费比上年增长10.2%，不给绝对额",
-        # 山西：本专科在校生拆成两半分着说，合计要人工加。
-        ("140000", "university_students"): "公报分列普通本科（在校生56.0万人）与职业本专科（39.6万人），合计是人工加总",
-        # 辽宁：PDF 里的表（规模以上工业主要产品产量）读不出表格结构。
-        ("210000", "mineral_output"): "PDF 的表格读不出结构，表头与数值对不上",
-        # 黑龙江：发电量没给；原油产量没给（只给原煤）；旅游只给增长率。
-        ("230000", "electricity"): "公报不给发电量",
-        ("230000", "mineral_output"): "公报只给原煤产量6329.0万吨，没有原油产量",
-        ("230000", "tourism_revenue"): "只给游客旅游花费比上年增长16.5%，不给绝对额",
-        # 江苏：只给社会服务（养老）床位，不是医疗卫生机构床位。
-        ("320000", "hospital_beds"): "只给社会服务床位40万张（其中养老38万张），不是医疗卫生机构床位",
-        # 浙江：发电量没给。
-        ("330000", "electricity"): "公报不给发电量",
-        # 福建：旅游一个数都没给。
-        ("350000", "tourism_revenue"): "公报不给旅游收入，只给文化旅游的机构数",
-        # 江西：研发只给占地区生产总值的比重。
-        ("360000", "rnd_spend"): "只给研究与试验发展经费占地区生产总值的比重预计突破2%，不给绝对额",
-        # 海南：铁矿产量没给；医疗卫生机构床位没给。
-        ("460000", "mineral_output"): "公报不给铁矿石（原矿）产量",
-        ("460000", "hospital_beds"): "公报不给医疗卫生机构床位",
-        # 云南：高校数与人工转录的口径不同；在校生没给。
-        ("530000", "universities"): "公报给「普通本科院校35所+高职（专科）57所」与「高等学校93所」两个口径，都不是人工转录的那个数",
-        ("530000", "university_students"): "公报只给各级各类在校生合计与专任教师数，不给高等教育在校生",
-        # 陕西：只给城镇人口与常住人口，不给城镇化率。
-        ("610000", "urbanization_rate"): "只给城镇人口2644万人与常住人口3936万人，不给城镇化率",
-        # 青海：发电量只给清洁能源那部分；原煤只给开采业的增长速度。
-        ("630000", "electricity"): "只给规模以上工业清洁能源发电量，占比86.6%，不给全省发电量",
-        ("630000", "mineral_output"): "只给煤炭开采和洗选业增长-6.2%，不给原煤产量",
-        # 宁夏：高校数、在校生、发电量、原煤产量都没给。
-        ("640000", "universities"): "公报不给高等学校数",
-        ("640000", "university_students"): "公报不给高校在校生",
-        ("640000", "electricity"): "只给可再生能源发电量771.19亿千瓦时，不给全省发电量",
-        ("640000", "mineral_output"): "公报不给原煤产量",
-        # 新疆：只有「医院、卫生院实有床位」，比医疗卫生机构床位窄一层。
-        ("650000", "hospital_beds"): "只有「医院、卫生院实有床位161603张」，比医疗卫生机构床位窄一层",
-    }
-
-    #: 广东的公报是扫描件 PDF，没有文字层——这些指标一个都读不出来。
-    KNOWN_GAPS.update({("440000", m): "公报是扫描件 PDF，没有文字层" for m in METRICS})
-
-    #: 机场旅客吞吐量：18 个省的这一项**不是从公报里读的**——取自中国民用
-    #: 航空局《2025年全国民用运输机场吞吐量排名》，按该省各机场加总。原因
-    #: 有两种：公报干脆不给这一项；或者公报只在「各种运输方式完成旅客运输
-    #: 量」表里给一行「民航」，那是**民航客运量**，与机场吞吐量不是一个口径
-    #: （辽宁 2024 年公报写「民航客运量1771万人次」，全省机场吞吐量是
-    #: 4544.68 万人次）。规则不采信客运量，这一项就交给民航局。
-    _CAAC = "这一项取自中国民用航空局《2025年全国民用运输机场吞吐量排名》按该省各机场加总"
-    KNOWN_GAPS.update(
-        {
-            ("110000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("120000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("150000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
-            ("210000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
-            ("230000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
-            ("350000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
-            ("360000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("370000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("420000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("430000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("440000", "airport_passengers"): f"公报是扫描件 PDF，没有文字层；{_CAAC}",
-            ("450000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("460000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("510000", "airport_passengers"): f"公报只给「民航」客运量，是另一个口径；{_CAAC}",
-            ("540000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-            ("630000", "airport_passengers"): f"公报只给「民航」旅客运输量，是另一个口径；{_CAAC}",
-            ("640000", "airport_passengers"): f"公报只给「航空旅客运输总量」，是另一个口径；{_CAAC}",
-            ("650000", "airport_passengers"): f"公报不给机场旅客吞吐量；{_CAAC}",
-        }
-    )
+    #:
+    #: 表在 `pipeline/config/known_gaps.json` 里（见 `gaps_as_pairs`）。
+    KNOWN_GAPS = gaps_as_pairs("provinces")
 
     @classmethod
     def setUpClass(cls):
@@ -666,7 +615,7 @@ class TestTheMinedCityFigures(unittest.TestCase):
     #: 高等学校在校学生33.0万人」——197.9 万是各级各类学校的在校生合计，
     #: 不是高等教育在校生。规则现在认得这两种写法了（同一句里带限定词的
     #: 那个胜出），读到的是 33.0 万，与档案里的一致。
-    KNOWN_GAPS: dict[tuple[str, str], str] = {}
+    KNOWN_GAPS: dict[tuple[str, str], str] = gaps_as_pairs("cities")
 
     @classmethod
     def setUpClass(cls):

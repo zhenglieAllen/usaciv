@@ -18,6 +18,7 @@ units.
 
 from __future__ import annotations
 
+from ..core import gaps, provenance
 from ..core.geo import MapProjection
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
@@ -103,6 +104,8 @@ def build() -> None:
     admin = load_interim("china_admin")
     roster = load_config("city_roster").get("cities", [])
     stats = load_config("cities")
+    # 本轮刷新的年份：用来分「机器读出」与「沿用旧值」。
+    vintage = provenance.vintage()
     # 往年那批公报读出来的数（历年时间轴的数据源）。
     hist_city = load_interim("history_bulletins").get("records", {}).get("city", {})
 
@@ -178,7 +181,10 @@ def build() -> None:
         for key, mrec in row.items():
             if not isinstance(mrec, dict) or "value" not in mrec:
                 continue
-            metrics[key] = canonical_record(row, key)
+            metrics[key] = provenance.attach(
+                canonical_record(row, key), vintage,
+                manual=gaps.is_manual_document("cities", code),
+            )
 
         yields = {}
         for yield_key, metric in CITY_YIELDS:
@@ -254,6 +260,10 @@ def build() -> None:
                 "ranks": {},
                 # The full records: value, unit, statistical year, source, url.
                 "metrics": metrics,
+                # 这座城市这一批数的小结：面板底部那一行（构建时算好的句子）。
+                "ledger": provenance.summarize(metrics),
+                # 缺的那些指标为什么缺：页面上写「未获取：原因」。
+                "gaps": gaps.missing_gaps("cities", code, row, vintage),
                 "lonlat": [round(lonlat[0], 5), round(lonlat[1], 5)],
             }
         )
