@@ -43,8 +43,13 @@ PROVINCES = (
 )
 
 
+@unittest.skipUnless(RAW_PAGE.exists(), "还没有下载知识产权局的专利表")
 class TestTheTable(unittest.TestCase):
-    """那张表本身：读出来的是哪一年、哪些地区。"""
+    """那张表本身：读出来的是哪一年、哪些地区。
+
+    这一节读的是 `data/raw/` 里缓存的那一页——那目录不入库，所以 CI 上跳过
+    （与民航局、交通运输部、水利部那几个来源同一套规矩）。
+    """
 
     @classmethod
     def setUpClass(cls):
