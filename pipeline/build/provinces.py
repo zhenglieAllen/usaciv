@@ -35,6 +35,7 @@ REQUIRES = [
     "province_bulletins",
     "caac_airports",
     "water_bulletin",
+    "cnipa_patents",
 ]
 PRODUCES = ["provinces.json", "states.json"]
 
@@ -249,6 +250,9 @@ def build() -> None:
                 # 缺的那些指标为什么缺：页面上写「未获取：原因」，而不是一个
                 # 让人猜的空格。
                 "gaps": gaps.missing_gaps("provinces", code, row, vintage),
+                # 有些格子空着是因为这一项对这一省**本来就没有**（内陆省份没有
+                # 主要港口、西藏没有高速铁路）——跟「没取到数」分开标。
+                "na": gaps.not_applicable_for("provinces", code),
                 "label": label_anchor(grid, owner, i, m.get("short") or m.get("name") or code),
             }
         )

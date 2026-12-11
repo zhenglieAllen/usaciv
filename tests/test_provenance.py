@@ -17,7 +17,13 @@ import re
 import unittest
 from pathlib import Path
 
-from pipeline.core.gaps import is_manual_document, load_known_gaps, missing_gaps
+from pipeline.core.gaps import (
+    is_manual_document,
+    load_known_gaps,
+    load_not_applicable,
+    metric_reasons,
+    missing_gaps,
+)
 from pipeline.core.provenance import (
     LEVELS,
     LEVEL_ORDER,
@@ -267,6 +273,57 @@ class TestTheBrowserAndPythonAgree(unittest.TestCase):
         for key, label, blurb in pairs:
             self.assertEqual(label, LEVELS[key]["label"], f"{key} 的中文名两边不一样")
             self.assertEqual(blurb, LEVELS[key]["blurb"], f"{key} 的说明两边不一样")
+
+
+class TestTheTwoKindsOfBlank(unittest.TestCase):
+    """空格有两种来由：「没取到数」与「本来就没有」。
+
+    分不清的时候，读者会把「内陆省份没有主要港口」当成「这个省的数据没查到」
+    ——那是两回事，所以配置里分两节写，界面上分开标。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = {"provinces": load_config("provinces"), "cities": load_config("cities")}
+
+    def test_every_not_applicable_entry_has_a_reason(self):
+        for scope, rows in load_not_applicable().items():
+            for code, metrics in rows.items():
+                for metric, reason in metrics.items():
+                    self.assertTrue(reason.strip(), f"{scope} {code}·{metric} 没写为什么")
+
+    def test_nothing_is_both_a_number_and_not_applicable(self):
+        """有数的项不能说「不适用」——那是自相矛盾。"""
+        wrong = []
+        for scope, rows in load_not_applicable().items():
+            for code, metrics in rows.items():
+                row = self.rows[scope].get(code) or {}
+                for metric in metrics:
+                    rec = row.get(metric)
+                    if isinstance(rec, dict) and rec.get("value") is not None:
+                        wrong.append(f"{scope} {code}·{metric}")
+        self.assertEqual(wrong, [], f"这些项有数，却又标着「不适用」：{wrong}")
+
+    def test_the_metric_wide_reasons_do_not_leak_into_the_miners_list(self):
+        """`by_metric` 是界面上用的理由，不能混进逐条写的缺口表里。"""
+        for scope in ("provinces", "cities"):
+            for metric in metric_reasons(scope):
+                self.assertNotIn(metric, load_known_gaps().get(scope, {}))
+
+    def test_the_layers_we_could_not_fill_say_which_table_we_looked_at(self):
+        """补不上的格子要写清楚查过哪张表、为什么不用。"""
+        forest = metric_reasons("provinces").get("forest_cover", "")
+        self.assertIn("表8-21", forest)
+        self.assertIn("第九次全国森林资源清查", forest)
+        hsr = metric_reasons("provinces").get("hsr_km", "")
+        self.assertIn("表16-3", hsr)
+
+    def test_the_landlocked_provinces_say_their_port_figure_does_not_apply(self):
+        """内陆省份没有主要港口——那是事实，不是缺口。"""
+        na = load_not_applicable()["provinces"]
+        for code in ("110000", "140000", "150000", "220000", "540000", "610000", "620000", "630000", "640000", "650000"):
+            self.assertIn("port_throughput", na.get(code, {}), f"{code} 没有写港口不适用")
+        self.assertIn("hsr_km", na.get("540000", {}), "西藏没有高速铁路")
 
 
 if __name__ == "__main__":

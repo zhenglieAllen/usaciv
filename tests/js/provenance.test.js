@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { LEVELS, levelBlurb, levelLabel, levelTag, ledgerLine } from "../../web/js/ui/provenance.js";
+import { LEVELS, levelBlurb, levelLabel, levelTag, ledgerLine, NA, naTag } from "../../web/js/ui/provenance.js";
 
 test("五档都有中文名与说明", () => {
   assert.deepEqual(Object.keys(LEVELS), ["mined", "manual", "carried", "ministry", "yearbook"]);
@@ -43,4 +43,14 @@ test("面板底部那一行是构建时算好的，前端只负责显示", () =>
   assert.equal(ledgerLine({ ledger: { line: "27 项指标：24 项机器读出" } }), "27 项指标：24 项机器读出");
   assert.equal(ledgerLine({}), "");
   assert.equal(ledgerLine(undefined), "");
+});
+
+test("「不适用」是另一种空，单独一枚标记", () => {
+  // 它不是等级（LEVELS 里没有它）——这一项对这里本来就没有，跟「没取到」不是一回事。
+  assert.ok(!("na" in LEVELS));
+  assert.equal(NA.label, "不适用");
+  const tag = naTag();
+  assert.match(tag, /lv-na/);
+  assert.match(tag, /不适用/);
+  assert.match(tag, /title="/);
 });

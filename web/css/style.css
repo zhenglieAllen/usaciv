@@ -295,6 +295,8 @@ button.chip:hover { background: rgba(201,164,92,.2); }
 .lv-carried { border-color: rgba(236,208,142,.5); color: var(--gold-bright); }
 .lv-ministry { border-color: rgba(140,180,220,.45); color: #a9cbe8; }
 .lv-yearbook { border-color: rgba(180,160,220,.45); color: #c3b3e6; }
+/* 「不适用」不是等级，是另一种空：这一项对这里本来就没有。 */
+.lv-na { border-color: rgba(150,150,150,.4); color: #9aa0a6; border-style: dashed; }
 /* 历年时间轴：同一个指标这几年各是多少。数字本身就是链接——点一下回到那份公报。 */
 .hist { overflow-x: auto; }
 .hist-table { width: 100%; border-collapse: collapse; font-size: 11px; }

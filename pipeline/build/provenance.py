@@ -54,11 +54,13 @@ def _scope_summary(rows: list[dict]) -> dict:
     """一个范围（省 / 市）的汇总：多少个数、按标记多少、按年份多少。"""
     _detail, by_level, by_year = _entries(rows)
     gaps = sum(len(r.get("gaps") or {}) for r in rows)
+    na = sum(len(r.get("na") or {}) for r in rows)
     return {
         "total": sum(by_level.values()),
         "by_level": {k: by_level[k] for k in LEVEL_ORDER if k in by_level},
         "by_year": dict(sorted(by_year.items())),
         "gaps": gaps,
+        "na": na,
     }
 
 
@@ -73,7 +75,9 @@ def _summary_line(summary: dict) -> str:
     years = summary["by_year"]
     newest = max(years, key=int) if years else None
     newest_part = f"其中 {years.get(newest, 0)} 个是 {newest} 年的。" if newest else ""
-    return f"{total} 个数里，{'、'.join(parts)}；{newest_part}"
+    na = summary.get("na") or 0
+    na_part = f"另有 {na} 项不适用（这一项对那个地方本来就没有）。" if na else ""
+    return f"{total} 个数里，{'、'.join(parts)}；{newest_part}{na_part}"
 
 
 def build() -> None:
@@ -97,6 +101,7 @@ def build() -> None:
         "by_level": {k: by_level[k] for k in LEVEL_ORDER if k in by_level},
         "by_year": dict(sorted(by_year.items())),
         "gaps": sum(len(r.get("gaps") or {}) for r in provinces) + sum(len(r.get("gaps") or {}) for r in cities),
+        "na": sum(len(r.get("na") or {}) for r in provinces) + sum(len(r.get("na") or {}) for r in cities),
         "provinces": _scope_summary(provinces),
         "cities": _scope_summary(cities),
     }

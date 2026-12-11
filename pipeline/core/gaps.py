@@ -106,6 +106,59 @@ def gaps_for(scope: str, code: str) -> dict[str, str]:
     return load_known_gaps().get(scope, {}).get(code, {})
 
 
+def load_metric_reasons() -> dict[str, dict[str, str]]:
+    """{范围: {指标: 这一项整层都缺的理由}}。
+
+    有些指标不是「某个省缺」，而是**全国都缺**：没有可用的官方分省表，或者
+    官方的表是另一个口径。这样的理由写一遍，管所有省与市，不必逐条抄一遍。
+    逐条写得更细的理由（某个省公报只给了增长率之类）写在 `provinces` /
+    `cities` 里，优先于这里的。
+    """
+    doc = load_config("known_gaps")
+    out: dict[str, dict[str, str]] = {}
+    rows = doc.get("by_metric")
+    if isinstance(rows, dict):
+        for scope, scope_rows in rows.items():
+            if not isinstance(scope_rows, dict):
+                continue
+            out[scope] = {
+                m: r for m, r in scope_rows.items() if isinstance(r, str) and r
+            }
+    return out
+
+
+def metric_reasons(scope: str) -> dict[str, str]:
+    """这一层里那些「全国都缺」的指标，各是因为什么。"""
+    return load_metric_reasons().get(scope, {})
+
+
+def load_not_applicable() -> dict[str, dict[str, dict[str, str]]]:
+    """{范围: {代码: {指标: 为什么这一项对它不适用}}}。
+
+    空格有两种来由，第二种是**本来就没有**：内陆省份没有主要港口，西藏至今
+    没有高速铁路。这跟「没取到数」不是一回事——页面上要分开说，否则读者会
+    以为是自己没查到数据。
+    """
+    doc = load_config("known_gaps")
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    rows = doc.get("not_applicable")
+    if isinstance(rows, dict):
+        for scope, scope_rows in rows.items():
+            if not isinstance(scope_rows, dict):
+                continue
+            out[scope] = {
+                code: {m: r for m, r in metrics.items() if isinstance(r, str) and r}
+                for code, metrics in scope_rows.items()
+                if isinstance(metrics, dict)
+            }
+    return out
+
+
+def not_applicable_for(scope: str, code: str) -> dict[str, str]:
+    """这座省/市有哪几项是「本来就没有」的，各是因为什么。"""
+    return load_not_applicable().get(scope, {}).get(code, {})
+
+
 def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0) -> dict[str, str]:
     """只留**这一项没有本轮新数**的那些。
 
@@ -118,9 +171,14 @@ def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0) -> dict[str
       ——那不是缺口，页面上那个数就在那儿，不该标「未获取」。
 
     按档案里的实际值筛一遍，读者看到的就是实话。
+
+    另外两处来由也在这里合流：`by_metric` 里那些「全国都缺」的理由（这一
+    项压根没有可用的官方分省表），以及逐条写得更细的理由——后者优先。
     """
     out: dict[str, str] = {}
-    for metric, reason in gaps_for(scope, code).items():
+    reasons = dict(metric_reasons(scope))
+    reasons.update(gaps_for(scope, code))
+    for metric, reason in reasons.items():
         rec = row.get(metric) if isinstance(row, dict) else None
         if isinstance(rec, dict) and rec.get("value") is not None:
             year = rec.get("year")

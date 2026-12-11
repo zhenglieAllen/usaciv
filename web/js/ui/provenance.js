@@ -27,12 +27,21 @@ export const LEVELS = {
   },
   yearbook: {
     label: "年鉴口径",
-    blurb: "《中国统计年鉴》的分省表——各省公报在这两项上与年鉴不同，本项目用年鉴的数。",
+    blurb: "《中国统计年鉴》的分省表——全国一把尺子。表是图片，人工逐行核对；与各省公报自己的口径或年份不同。",
   },
 };
 
 export const levelLabel = (level) => LEVELS[level]?.label || "";
 export const levelBlurb = (level) => LEVELS[level]?.blurb || "";
+
+// 「不适用」不是等级，是**另一种空**：这一项对这里本来就没有（内陆省份没有
+// 主要港口、西藏没有高速铁路），跟「没取到数」不是一回事，因此单独一枚标记。
+export const NA = {
+  label: "不适用",
+  blurb: "这一项对这里本来就没有——不是没取到，是这一项对它不适用。",
+};
+
+export const naTag = () => `<span class="lv lv-na" title="${esc(NA.blurb)}">${esc(NA.label)}</span>`;
 
 // 一枚小标记：数后面那行小字。认不出来的标记不显示——不编。
 export const levelTag = (level) => {

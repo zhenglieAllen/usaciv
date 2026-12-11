@@ -32,6 +32,7 @@ REQUIRES = [
     "province_bulletins",
     "caac_airports",
     "history_bulletins",
+    "cnipa_patents",
 ]
 PRODUCES = ["cities.json"]
 
@@ -264,6 +265,9 @@ def build() -> None:
                 "ledger": provenance.summarize(metrics),
                 # 缺的那些指标为什么缺：页面上写「未获取：原因」。
                 "gaps": gaps.missing_gaps("cities", code, row, vintage),
+                # 有些格子空着是因为这一项对这座城市**本来就没有**（内陆城市
+                # 没有列入全国主要港口）——跟「没取到数」分开标。
+                "na": gaps.not_applicable_for("cities", code),
                 "lonlat": [round(lonlat[0], 5), round(lonlat[1], 5)],
             }
         )
