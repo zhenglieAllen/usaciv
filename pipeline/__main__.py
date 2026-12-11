@@ -44,7 +44,7 @@ from types import ModuleType
 
 from .build import BUILDERS
 from .core import fetch
-from .core.paths import INTERIM, WEB, WEB_DATA
+from .core.paths import CONFIG, INTERIM, WEB, WEB_DATA
 from .core.store import save_interim
 from .sources import BY_ID, SOURCES
 
@@ -139,6 +139,10 @@ def is_stale(mod: ModuleType) -> bool:
     if not all(p.exists() for p in inputs):
         return True  # let build() fail with its own clear message
     inputs += helper_files(Path(mod.__file__))
+    # pipeline/config/*.json 也是输入：改了档案里的一个数，构建必须重跑。
+    # 少了这一条，`pipeline build` 会说「up to date」，而 web/data 里还是旧数
+    # ——那正是「图与档案不是同一批数」那条老毛病的另一副面孔。
+    inputs += sorted(CONFIG.glob("*.json"))
     return max((p.stat().st_mtime for p in inputs), default=0) >= min(p.stat().st_mtime for p in outs)
 
 

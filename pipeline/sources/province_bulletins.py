@@ -103,7 +103,7 @@ columns only exist in the markup.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..core.source import Source, SourceInfo
 from ..core.stats import CANONICAL_UNITS, load_config
@@ -232,6 +232,30 @@ class Rule:
     #: 全市 8733.6万人次的一半（双流 + 天府）。所以机场那条只对省适用；
     #: 城市公报里的这两项仍由人工转录，口径写在 config/cities.json 的 note 里。
     scopes: tuple[str, ...] = ("province", "city")
+
+
+#: 发电量：省与城读的是同一个词，归档到不同的指标名。
+#:
+#: 「全社会发电量」与「规模以上工业发电量」是两个口径，哪个先写就是哪个
+#: （prefer_first）。「全社会用电量」不是发电量，「新能源和清洁能源发电量」
+#: 是这个省的一部分——「垃圾焚烧发电量」也是（济南 2025 年的公报里就只写了
+#: 这一项：12.7 亿千瓦时）。
+#:
+#: **省**的那一格是全国一把尺子的：《中国统计年鉴》表9-19 的全社会发电量。
+#: 公报读出来的数是本省自己报的那把尺子（多半是规模以上工业），另存
+#: `electricity_local`——两把尺子不能混在一层里比，所以它们是两个指标。
+#:
+#: **城市**没有分市的年鉴表（年鉴只到省），所以城市那一格就是它自己报的数，
+#: 指标名仍是 `electricity`。
+_ELECTRICITY = Rule(
+    "electricity_local",
+    r"发电量",
+    units=("亿千瓦时", "亿千瓦小时", "万千瓦时"), window=12, year_guard=True, prefer_first=True,
+    forbid=("用电",),
+    forbid_re=r"新能源|清洁能源|可再生|非化石|火电|火力|水电|水力|风电|风力|光伏|太阳能|核电|垃圾焚烧|焚烧|余热|余压|生物质|燃气|煤气|煤电",
+    table_labels=(r"^发电量",), table_value=(r"产量", r"绝对数", r"绝对值"),
+    scopes=("province",),
+)
 
 
 #: The mining rules, in the words the bulletins use.
@@ -373,15 +397,10 @@ RULES: tuple[Rule, ...] = (
          forbid_after=("突破", "超过"),
          table_labels=(r"^粮食$", r"^粮食总产量$"), table_value=(r"产量", r"绝对数", r"绝对值")),
 
-    # 发电量：「全社会发电量」与「规模以上工业发电量」是两个口径，
-    # 哪个先写就是哪个（prefer_first）。「全社会用电量」不是发电量，
-    # 「新能源和清洁能源发电量」是这个省的一部分——「垃圾焚烧发电量」也是
-    # （济南 2025 年的公报里就只写了这一项：12.7 亿千瓦时）。
-    Rule("electricity", r"发电量",
-         units=("亿千瓦时", "亿千瓦小时", "万千瓦时"), window=12, year_guard=True, prefer_first=True,
-         forbid=("用电",),
-         forbid_re=r"新能源|清洁能源|可再生|非化石|火电|火力|水电|水力|风电|风力|光伏|太阳能|核电|垃圾焚烧|焚烧|余热|余压|生物质|燃气|煤气|煤电",
-         table_labels=(r"^发电量",), table_value=(r"产量", r"绝对数", r"绝对值")),
+    # 发电量：省存进 electricity_local（全国一把尺子的那一格由年鉴给出），
+    # 城存进 electricity（城市没有分市年鉴表，那一格就是它自己报的数）。
+    _ELECTRICITY,
+    replace(_ELECTRICITY, metric="electricity", scopes=("city",)),
 
     # 旅游收入：各省的叫法有六种——旅游总收入、旅游总花费、游客旅游总
     # 花费、旅游业总收入、国内旅游收入、游客旅游花费。带「总」的是全
@@ -492,6 +511,7 @@ SCALES = {
     "university_students": {"万人": 1.0, "人": 1e-4},
     # 粮食：江苏的公报写「粮食总产量762.02亿斤」——1亿斤 = 5万吨。
     "grain_output": {"万吨": 1.0, "亿斤": 5.0, "斤": 5e-8, "吨": 1e-4},
+    "electricity_local": {"亿千瓦时": 1.0, "亿千瓦小时": 1.0, "万千瓦时": 1e-4},
     "electricity": {"亿千瓦时": 1.0, "亿千瓦小时": 1.0, "万千瓦时": 1e-4},
     "tourism_revenue": {"万亿元": 1e4, "亿元": 1.0},
     "urbanization_rate": {"%": 1.0, "％": 1.0},

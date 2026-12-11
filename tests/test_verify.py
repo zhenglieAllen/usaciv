@@ -264,6 +264,19 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(status, "unreadable")
         self.assertIn("picture", detail)
 
+    def test_a_number_found_in_a_pictures_bytes_is_not_proof(self):
+        """图片的「正文」是二进制：在里面撞上这个数，不能算核对过。
+
+        年鉴把表发布成 .jpg。北京那一格是 455.64，闸门把它取整成 455——而
+        那张表的 JPEG 二进制里恰好有「455」三个字节，闸门就报了「找到该数，
+        通过」。那不是核对过，那是撞上了：图片不进查找，直接落到 unreadable。
+        """
+        doc = self.doc("JFIF\x01\x01 ... 455 ...")
+        doc.is_image = True
+        status, detail, _ = verify._match([doc], self.rec(value=455.64))
+        self.assertEqual(status, "unreadable")
+        self.assertIn("picture", detail)
+
     def test_a_picture_is_recognised_by_its_bytes(self):
         self.assertTrue(verify._is_image(b"\xff\xd8\xff\xe0" + b"\x00" * 20, ""))
         self.assertTrue(verify._is_image(b"\x89PNG\r\n\x1a\n" + b"\x00" * 20, ""))

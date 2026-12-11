@@ -520,6 +520,12 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
             tables_as_images = True
         if doc.is_image:
             saw_image = True
+            # 一张图片的「正文」是二进制，不是文字。**在里面找数字，找到也
+            # 说明不了任何事**：年鉴把表发布成 .jpg，北京那一格的 455.64 会
+            # 取整成 455，而 JPEG 的二进制里恰好有「455」三个字节——闸门就
+            # 报了「找到该数，通过」。那不是核对过，那是撞上了。所以图片不进
+            # 查找，直接落到「unreadable：这张表得靠人看」。
+            continue
         if doc.no_text_layer:
             no_text_layer = True
         flat = _key(doc.text)

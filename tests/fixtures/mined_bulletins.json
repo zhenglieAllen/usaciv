@@ -217,7 +217,7 @@
     2142.8,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     4704.5,
     "亿千瓦时"
    ],
@@ -283,7 +283,7 @@
    ]
   },
   "150000": {
-   "electricity": [
+   "electricity_local": [
     8757.0,
     "亿千瓦时"
    ],
@@ -415,7 +415,7 @@
     2033.71,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     1196.08,
     "亿千瓦时"
    ],
@@ -741,7 +741,7 @@
     1568.9,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     3522.6,
     "亿千瓦时"
    ],
@@ -823,7 +823,7 @@
    ]
   },
   "350000": {
-   "electricity": [
+   "electricity_local": [
     3747.78,
     "亿千瓦时"
    ],
@@ -905,7 +905,7 @@
    ]
   },
   "360000": {
-   "electricity": [
+   "electricity_local": [
     1799.0,
     "亿千瓦时"
    ],
@@ -1029,7 +1029,7 @@
     3168.16,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     3430.18,
     "亿千瓦时"
    ],
@@ -1149,7 +1149,7 @@
    ]
   },
   "430000": {
-   "electricity": [
+   "electricity_local": [
     1677.0,
     "亿千瓦时"
    ],
@@ -1211,7 +1211,7 @@
    ]
   },
   "450000": {
-   "electricity": [
+   "electricity_local": [
     2504.78,
     "亿千瓦时"
    ],
@@ -1421,7 +1421,7 @@
    ]
   },
   "510000": {
-   "electricity": [
+   "electricity_local": [
     5088.0,
     "亿千瓦时"
    ],
@@ -1561,7 +1561,7 @@
     7589.87,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     4596.05,
     "亿千瓦时"
    ],
@@ -1627,7 +1627,7 @@
    ]
   },
   "540000": {
-   "electricity": [
+   "electricity_local": [
     162.42,
     "亿千瓦时"
    ],
@@ -1689,7 +1689,7 @@
     5331.2,
     "万人次"
    ],
-   "electricity": [
+   "electricity_local": [
     3288.92,
     "亿千瓦时"
    ],
@@ -1945,7 +1945,7 @@
    ]
   },
   "650000": {
-   "electricity": [
+   "electricity_local": [
     5714.0,
     "亿千瓦时"
    ],

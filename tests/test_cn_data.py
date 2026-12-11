@@ -226,7 +226,15 @@ class MergeBulletinsTest(unittest.TestCase):
         self.assertNotIn("railway_km", row)
 
     def test_the_constant_lives_in_one_place(self):
-        self.assertEqual(YEARBOOK_CALIBER, {"road_km", "railway_km"})
+        # 发电量也在里面：年鉴给的是全社会发电量，各省公报报的多半是规模以
+        # 上工业发电量——两把尺子不能混，公报里的数一律不采信。
+        self.assertEqual(YEARBOOK_CALIBER, {"road_km", "railway_km", "electricity"})
+
+    def test_a_bulletin_never_overwrites_the_yearbook_electricity(self):
+        row = {"electricity": self.rec(4629.49, 2024)}
+        merge_bulletins(row, {"electricity": self.rec(4704.5, 2025)})
+        self.assertEqual(row["electricity"]["value"], 4629.49)
+        self.assertEqual(row["electricity"]["year"], 2024)
 
 
 if __name__ == "__main__":

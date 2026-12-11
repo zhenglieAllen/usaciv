@@ -40,6 +40,9 @@ METRICS = (
     "university_students",
     "grain_output",
     "electricity",
+    # 本省公报自己报的发电量：口径各省不一（多半是规模以上工业），与上面的
+    # 全社会发电量不是同一件事，另起一格留着，不混进同一层里比。
+    "electricity_local",
     "mineral_output",
     "tourism_revenue",
     "port_throughput",
@@ -101,7 +104,14 @@ def load_config(name: str) -> dict:
 #: the same thing (its own administrative count). The yearbook figure is the
 #: one this project uses — so a number read out of a bulletin must never
 #: replace it.
-YEARBOOK_CALIBER = {"road_km", "railway_km"}
+#:
+#: 发电量也是同一回事，而且差得更多：《中国统计年鉴》表9-19 给的是**全社会
+#: 发电量**，各省公报报的多半是**规模以上工业发电量**——江西差 8%、湖南差 12%、
+#: 河南差 10%，把两种口径画在一张图上比是假的。31 个省都用年鉴那一把尺子，
+#: 全国 100868.81 与 31 个省相加的 100868.83 只差 0.02（四舍五入）——读者
+#: 自己就能验。各省公报自己报的那个数没有丢，另有单独一格
+#: （`electricity_local`——本省公报口径发电量）。
+YEARBOOK_CALIBER = {"road_km", "railway_km", "electricity"}
 
 #: 部委口径：这两项不由各省自己的公报说了算，全国一把尺子。
 #:
@@ -297,6 +307,7 @@ CANONICAL_UNITS = {
     "university_students": "万人",
     "grain_output": "万吨",
     "electricity": "亿千瓦时",
+    "electricity_local": "亿千瓦时",
     "mineral_output": "万吨",
     "tourism_revenue": "亿元",
     "port_throughput": "万吨",
@@ -332,6 +343,7 @@ METRIC_LABELS = {
     "university_students": "在校大学生",
     "grain_output": "粮食产量",
     "electricity": "发电量",
+    "electricity_local": "公报口径发电量",
     "mineral_output": "主要矿产品产量",
     "tourism_revenue": "旅游总收入",
     "port_throughput": "港口货物吞吐量",

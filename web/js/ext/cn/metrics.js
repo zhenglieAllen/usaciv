@@ -26,6 +26,9 @@ export const METRICS = [
   { key: "university_students", label: "在校大学生", unit: "万人", lens: "students", group: "科技" },
   { key: "grain_output", label: "粮食产量", unit: "万吨", lens: "agriculture", group: "农业" },
   { key: "electricity", label: "发电量", unit: "亿千瓦时", lens: "energy", group: "能源" },
+  // 发电量（全社会，年鉴口径）与各省公报自己报的那个数（多半是规模以上工业
+  // 口径）是两把尺子，不能混在一层里比——所以是两个指标，各归各的。
+  { key: "electricity_local", label: "公报口径发电量", unit: "亿千瓦时", lens: null, group: "能源" },
   { key: "mineral_output", label: "主要矿产品产量", unit: "万吨", lens: null, group: "能源" },
   { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },

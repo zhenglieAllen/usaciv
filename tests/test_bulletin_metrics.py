@@ -256,16 +256,26 @@ class TestTheNewRules(unittest.TestCase):
         self.assertEqual([c["value"] for c in cands], [270.6])
 
     def test_the_electricity_is_read(self):
-        cands = one("全年全社会发电量4516.1亿千瓦时，增长1.2%。", "electricity")
+        # 省里读出来的是**本省公报自己报的那个数**，所以指标名是
+        # electricity_local——全国一把尺子的那一格（全社会发电量）由年鉴给出。
+        cands = one("全年全社会发电量4516.1亿千瓦时，增长1.2%。", "electricity_local")
         self.assertEqual([c["value"] for c in cands], [4516.1])
 
     def test_the_electricity_of_the_clean_energy_is_not_the_electricity(self):
-        cands = one("全年全社会发电量4646.30亿千瓦时。新能源和清洁能源发电量3763.25亿千瓦时。", "electricity")
+        cands = one("全年全社会发电量4646.30亿千瓦时。新能源和清洁能源发电量3763.25亿千瓦时。", "electricity_local")
         self.assertEqual([c["value"] for c in cands], [4646.3])
 
     def test_the_consumption_of_electricity_is_not_the_output(self):
-        cands = one("全社会用电量1053.51亿千瓦时。", "electricity")
+        cands = one("全社会用电量1053.51亿千瓦时。", "electricity_local")
         self.assertEqual(cands, [])
+
+    def test_a_city_still_reports_its_own_electricity(self):
+        """城市没有分市的年鉴表（年鉴只到省），所以城市那一格就是它自己报的
+        那个数——指标名仍是 electricity。"""
+        text = "全年规模以上工业发电量409.89亿千瓦时，下降4.5%。"
+        found = mine(text, 2025, scope="city")
+        self.assertEqual([c["value"] for c in found.get("electricity", [])], [409.89])
+        self.assertNotIn("electricity_local", found)
 
     def test_the_coal_is_read(self):
         cands = one("全年全省原煤产量127875.2万吨，比上年下降7.2%。", "mineral_output")
