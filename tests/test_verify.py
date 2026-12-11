@@ -216,6 +216,38 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(status, "mismatch")
         self.assertIn("neither", detail)
 
+    def test_a_figure_that_is_the_sum_of_two_printed_figures_is_proof(self):
+        """有的表把一个数拆成两行印，不印合计——合计自然不在原文里。
+
+        交通运输部的港口表就是这样：每个省在「沿海」块里一行、「内河」块里
+        一行，全省吞吐量是那两行相加。原文里没有这个合计数，所以闸门要认
+        note 里写下的那两个操作数：两个都在原文里，且加起来就是发布的数。
+        """
+        note = "全省合计 = 沿海 177653 + 内河 44076（表分两块列，原文两行相加）"
+        rec = self.rec(value=221729, note=note)
+        status, detail, matched = verify._match(
+            [self.doc("浙江 沿海 177653\n浙江 内河 44076")], rec
+        )
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "sum")
+        self.assertIn("sum", detail)
+
+    def test_a_sum_whose_operands_are_not_in_the_page_is_not_proof(self):
+        """两个操作数有一个不在原文里，就还是没核对上。"""
+        note = "全省合计 = 沿海 177653 + 内河 44076（表分两块列，原文两行相加）"
+        rec = self.rec(value=221729, note=note)
+        status, _detail, _ = verify._match([self.doc("浙江 沿海 177653")], rec)
+        self.assertEqual(status, "mismatch")
+
+    def test_a_sum_that_does_not_add_up_is_not_proof(self):
+        """注记里写的两个数加起来不是发布的数——那是注记错了，不是原文对了。"""
+        note = "全省合计 = 沿海 177653 + 内河 44076（表分两块列，原文两行相加）"
+        rec = self.rec(value=999999, note=note)
+        status, _detail, _ = verify._match(
+            [self.doc("浙江 沿海 177653\n浙江 内河 44076")], rec
+        )
+        self.assertEqual(status, "mismatch")
+
     def test_an_image_only_page_is_unreadable_not_a_mismatch(self):
         doc = self.doc("首页 统计公报 附件下载")
         doc.images_only = True

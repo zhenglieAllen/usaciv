@@ -172,6 +172,28 @@ def _quote_of(note: str) -> str:
     return (m.group(1) if m else note).strip()
 
 
+def _sum_operands(note: str) -> list[float]:
+    """The two figures a published figure is the sum of, if the note says so.
+
+    Some tables print a figure in two rows instead of printing the total: the
+    交通运输部's port table lists every province once under 沿海 and once under
+    内河, so a province's throughput is the sum of the two rows it has — and
+    the total itself appears nowhere in the document.  The note writes the two
+    operands down ("全省合计 = 沿海 177653 + 内河 44076"), and that is what
+    the gate checks: both operands in the text, and they add up to what we
+    published.
+    """
+    if not note:
+        return []
+    m = re.search(
+        r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
+        note,
+    )
+    if not m:
+        return []
+    return [float(m.group(1)), float(m.group(2))]
+
+
 def _numbers_in(text: str) -> list[str]:
     """The figures written in a passage.
 
@@ -480,6 +502,16 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
     no_text_layer = False
     # A quote that names a table ("表3 …") is a figure read out of a table.
     quotes_a_table = bool(re.search(r"表\s*\d|^表", quote))
+    # A figure that is the sum of two rows the source prints separately: the
+    # total itself is nowhere in the document, so look for the two operands
+    # the note names, and check that they add up to what we published. (The
+    # 交通运输部's port table prints every province once under 沿海 and once
+    # under 内河.)  When the note is of that shape, the figures inside it are
+    # the operands — not another way of writing our number — so the
+    # "our value uses another unit" fallback must not treat one of them as
+    # proof.
+    operands = _sum_operands(rec.note)
+    is_sum = bool(operands) and abs(sum(operands) - float(rec.value)) < 1e-6
 
     for doc in docs:
         if doc.images_only:
@@ -493,6 +525,13 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
         flat = _key(doc.text)
         if not flat:
             continue
+        if is_sum and all(_key(f"{o:g}") in flat for o in operands):
+            return (
+                "ok",
+                f"the figure is the sum of two figures printed in the source "
+                f"({' + '.join(f'{o:g}' for o in operands)})",
+                "sum",
+            )
         if quote and _key(quote) and _key(quote) in flat:
             if doc.faithful:
                 detail = "" if doc.url == rec.url else f"found in attachment {doc.url}"
@@ -508,7 +547,7 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
                 break
         else:
             # The source may write the figure in another unit than ours.
-            for n in quote_figures:
+            for n in ([] if operands else quote_figures):
                 if _key(n) in flat:
                     if doc.faithful:
                         return (
