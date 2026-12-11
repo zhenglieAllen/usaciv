@@ -155,5 +155,44 @@ class TestWhatTheTableCannotFill(unittest.TestCase):
         self.assertIn("没有这座城市", reason)
 
 
+class TestTheSixCitiesThatStayEmpty(unittest.TestCase):
+    """剩下这 6 座：查到了什么、为什么不填，面板上逐个写着。
+
+    它们各自的公报里不是没有「专利」两个字，是没有**同一件事**：长沙与呼和
+    浩特给的是当年的授权量（不是年末还在有效的存量），乌鲁木齐给的是每万人
+    口拥有量（按人口折算与统计局的数能差 4%），贵阳、西宁、拉萨的公报里根本
+    没有这个数。理由要具体到「查到了什么」，不能只写「没找到」。
+    """
+
+    SIX = {
+        "430100": "授权量",       # 长沙
+        "520100": "科学技术",     # 贵阳
+        "650100": "每万人口",      # 乌鲁木齐
+        "150100": "授权量",       # 呼和浩特
+        "630100": "没有科学技术一节",  # 西宁
+        "540100": "没有给出专利数",    # 拉萨
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cities = {
+            row["code"]: row
+            for row in json.loads((WEB_DATA / "cities.json").read_text(encoding="utf-8"))
+        }
+
+    def test_they_still_have_no_value(self):
+        for code in self.SIX:
+            rec = (self.cities[code].get("metrics") or {}).get("patents")
+            self.assertTrue(
+                rec is None or rec.get("value") is None,
+                f"{code} 竟然有专利数——口径对得上吗？",
+            )
+
+    def test_each_one_says_what_was_found(self):
+        for code, keyword in self.SIX.items():
+            reason = (self.cities[code].get("gaps") or {}).get("patents", "")
+            self.assertIn(keyword, reason, f"{code} 的理由里没写「{keyword}」")
+
+
 if __name__ == "__main__":
     unittest.main()

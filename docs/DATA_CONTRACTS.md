@@ -282,7 +282,7 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 **两个文件内容完全相同**（`pipeline check` 会核对这一点）——`states.json` 是上游 USACiv
 留下的名字，`provinces.json` 是这个项目的叫法。两份都按 `world.json` 的省份顺序排。
 
-31 个省级行政区，每���一份档案，字段与 cities.json 相同（`population`、`gdp`、`yields`、
+31 个省级行政区，每省一份档案，字段与 cities.json 相同（`population`、`gdp`、`yields`、
 `ranks`、`metrics`……），另加：
 
 ```jsonc
