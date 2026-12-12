@@ -36,7 +36,14 @@ export const METRICS = [
   { key: "railway_km", label: "铁路营业里程", unit: "公里", lens: "railway", group: "交通" },
   { key: "hsr_km", label: "高速铁路里程", unit: "公里", lens: "hsr", group: "交通" },
   { key: "road_km", label: "公路里程", unit: "公里", lens: "roads", group: "交通" },
-  { key: "forest_cover", label: "森林覆盖率", unit: "%", lens: "forest", group: "地理" },
+  // 各省自己报的现行森林覆盖率：口径与时点各省不同，只有 8 个省有。它不是
+  // 地图上那个「森林覆盖」图层画的东西，所以不指着一个图层（跟「公报口径
+  // 发电量」一样）。
+  { key: "forest_cover", label: "森林覆盖率", unit: "%", lens: null, group: "地理" },
+  // 第九次全国森林资源清查（2014—2018）的分省值：31 个省同一把尺子、同一时点，
+  // 可以横向比；与各省自己报的现行值不是同一个时点，所以另起一格。图层画的
+  // 就是它。
+  { key: "forest_cover_census", label: "森林覆盖率（第九次清查）", unit: "%", lens: "forest", group: "地理" },
   { key: "water_resources", label: "水资源总量", unit: "亿立方米", lens: "water", group: "地理" },
   { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
   { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "income", group: "民生" },

@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, industries, gdpRow, popLine, showPanel, countyTable } from "./infoPanel.js";
+import { yieldGrid, amenities, industries, gdpRow, popLine, showPanel, countyTable, metricRow } from "./infoPanel.js";
 import { historyFor } from "./history.js";
 import { ledgerLine } from "./provenance.js";
 
@@ -34,6 +34,14 @@ export function openStatePanel(idx, ctx) {
     : `<p class="muted">本省暂无纳入统计的城市数据。</p>`;
 
   const hasEcon = st.population != null || st.yields;
+  // 森林覆盖率有两把尺子：各省自己报的现行值（口径与时点各省不同）与第九次
+  // 全国森林资源清查的全国统一值（31 个省同一时点，可横向比）。两把都摆出来，
+  // 各自带自己的出处标记——只摆一个，读者就不知道它跟别的省能不能比。
+  const forestRows =
+    (st.metrics?.forest_cover?.value != null
+      ? metricRow("l-forest", "🌲", "森林覆盖率（各省现行口径）", st, "forest_cover")
+      : "") +
+    metricRow("l-forest", "🌲", "森林覆盖率（第九次清查）", st, "forest_cover_census");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
@@ -48,7 +56,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },

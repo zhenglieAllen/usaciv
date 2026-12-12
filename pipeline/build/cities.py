@@ -256,6 +256,19 @@ def build() -> None:
                             "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
                         )
             yields[yield_key] = v
+            if yield_key == "ecology" and v is not None:
+                # 城市这一层的森林覆盖率是本市公报自己报的那个数（自己的口径、
+                # 自己的时点）；省那一层用的是第九次全国森林资源清查（全国一把
+                # 尺子，2018 年）。两把尺子，不能直接比——说明写在这里，构建时
+                # 算好，前端只负责显示。
+                rec = metrics.get("forest_cover") or {}
+                year = rec.get("year")
+                yield_notes[yield_key] = (
+                    f"本市森林覆盖率 {v:.2f}%（"
+                    + (f"{year} 年，" if year else "")
+                    + "本市公报自己报的口径）。省那一层是第九次全国森林资源清查"
+                    "（《中国统计年鉴2025》表8-21，2018 年）——两把尺子，不能直接比。"
+                )
 
         pop, _ = canonical(row, "population")
         gdp, _ = canonical(row, "gdp")

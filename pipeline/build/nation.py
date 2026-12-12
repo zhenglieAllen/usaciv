@@ -17,6 +17,8 @@ Where a national figure comes from, in order of preference:
 Two more rules apply:
 
 * a metric that nobody published stays `null` — "not measured" is not zero;
+* a **percentage** is never summed — 31 个省的覆盖率加起来没有意义，它只能
+  来自公布的全国值（森林覆盖率的全国值就是 22.96%，来自年鉴表8-21 全国那一行）；
 * a metric whose provinces disagree about the statistical year is not summed at
   all (see `stats.sum_canonical`), because a total nobody could cite is worse
   than no total.
@@ -27,7 +29,7 @@ from __future__ import annotations
 import json
 
 from ..core.paths import CONFIG
-from ..core.stats import canonical_record, load_config, sum_canonical
+from ..core.stats import CANONICAL_UNITS, canonical_record, load_config, sum_canonical
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world"]
@@ -54,6 +56,10 @@ NATIONAL_METRICS = (
     "hsr_km",
     "road_km",
     "forest_cover",
+    # 第九次全国森林资源清查（2014—2018）的分省覆盖率：全国一行 22.96%，与
+    # 31 个省同一把尺子、同一时点。省那一层画的是这一格，全国这一格就得是
+    # 同一把尺子。
+    "forest_cover_census",
     "urbanization_rate",
     "per_capita_income",
     "water_resources",
@@ -84,6 +90,8 @@ def build() -> None:
     def summed(metric: str) -> dict | None:
         """The national figure for a metric, as the sum of the provinces — only when
         every province carries it, and only when the metric can be added up at all."""
+        if CANONICAL_UNITS.get(metric) == "%":
+            return None  # 百分比不能相加：31 个省的覆盖率加起来没有意义
         total, unit, y = sum_canonical(rows, metric, require_all=True)
         if total is None:
             return None

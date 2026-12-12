@@ -552,23 +552,38 @@ const geography = {
   id: "geography",
   title: "地理顾问",
   note: "地形、森林与水：国土的底色。",
-  national: ["forest_cover", "water_resources"],
-  primary: "forest_cover",
+  // 全国两块森林的瓷砖：清查那一格是这一节的主线（地图上画的就是它），
+  // 现行那一格是另一把尺子，放在旁边说清楚，不混着比。
+  national: ["forest_cover_census", "forest_cover", "water_resources"],
+  primary: "forest_cover_census",
   colorKey: "water_resources",
   conclusion: (data) => {
     const out = [];
-    const forest = data.natRecord("forest_cover");
+    const forest = data.natRecord("forest_cover_census");
     if (!forest || !fin(forest.value)) {
       out.push(p(`<b>${INSUFFICIENT}</b>`));
       return out.join("");
     }
-    out.push(p(natSentence(data, "forest_cover", "森林覆盖率") + "。"));
+    out.push(p(natSentence(data, "forest_cover_census", "森林覆盖率（第九次清查）") + "。"));
     const water = data.natRecord("water_resources");
     out.push(say(water && fin(water.value), water ? `全国水资源总量 ${cnValue(water.value, water.unit)}。` : ""));
-    const top = describeTop(data.levels.provinces.rows, "forest_cover", 3);
-    out.push(say(!!top, top ? `森林覆盖率最高的三省级行政区：${esc(top)}。` : ""));
-    const cov = coverage(data.levels.provinces.rows, "forest_cover");
-    out.push(p(`分省森林覆盖率覆盖 ${cov.n}/${cov.of} 个省级行政区，其余显示为「${MISSING}」，不按全国均值填充。`));
+    const top = describeTop(data.levels.provinces.rows, "forest_cover_census", 3);
+    out.push(say(!!top, top ? `森林覆盖率（第九次清查）最高的三省级行政区：${esc(top)}。` : ""));
+    const cov = coverage(data.levels.provinces.rows, "forest_cover_census");
+    out.push(p(
+      `分省森林覆盖率用的是全国一把尺子：《中国统计年鉴2025》表8-21「分地区森林资源情况」` +
+      `（第九次全国森林资源清查 2014—2018），31 个省同一时点、同一口径，可以横向比，` +
+      `覆盖 ${cov.n}/${cov.of} 个省级行政区。`
+    ));
+    const cur = coverage(data.levels.provinces.rows, "forest_cover");
+    const curNat = data.natRecord("forest_cover");
+    out.push(p(
+      `各省自己报的现行森林覆盖率是另一把尺子：口径与时点各省不同（有的按年度普查成果、` +
+      `有的按本省监测），只有 ${cur.n}/${cur.of} 个省级行政区有，全国现行值 ` +
+      `${curNat && fin(curNat.value) ? cnValue(curNat.value, curNat.unit) : MISSING}` +
+      `（${curNat?.year || "—"} 年）——它不与上面那一格混着比。`
+    ));
+    out.push(p(`这张清查表只到省级，没有分市数据，所以这一节的城市一栏是空的——不是没取到，是这张表就没有分市。`));
     const wcov = coverage(data.levels.provinces.rows, "water_resources");
     out.push(p(`分省水资源总量覆盖 ${wcov.n}/${wcov.of} 个省级行政区。`));
     out.push(p(`地形由高程瓦片（terrarium）渲染在地图上，属于地理底图，不参与统计口径。`));

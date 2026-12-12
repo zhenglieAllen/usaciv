@@ -55,7 +55,11 @@ YIELD_METRICS = [
     ("campus", "universities"),
     ("trade", "port_throughput"),
     ("connectivity", "railway_km"),
-    ("ecology", "forest_cover"),
+    # 「生态」这一格用**第九次全国森林资源清查**的分省覆盖率（31 个省同一把
+    # 尺子、同一时点，可以横向比），与地图上「森林覆盖」图层画的是同一批数
+    # ——图层与档案必须是同一批数。各省公报自己报的那个现行值（口径与时点
+    # 各省不同，只有 8 个省有）另存在 `forest_cover` 一格，不混进这一格比。
+    ("ecology", "forest_cover_census"),
 ]
 
 #: 公路里程与铁路营业里程**统一用年鉴的分省口径**，不采公报里的数。

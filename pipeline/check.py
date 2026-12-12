@@ -1119,21 +1119,25 @@ def quality_rivers(r: Report, ctx: dict) -> None:
         r.ok(f"rivers: all {len(ctx['rivers'])} inside the map")
 
 
-#: 森林覆盖率这一项里，有几个省报的不是同一个范围：天津 2025 年的公报写的是
-#: 「一级管控区内森林覆盖率」，那是市内管控区里的覆盖率，不是全市的。这些不参与
-#: 与 WorldCover 的对照——对照要的是同一个东西。
-FOREST_SCOPE_EXCEPTIONS = {"120000": "报的是一级管控区内的覆盖率，不是全市"}
+#: 森林覆盖率这一项，用来跟 WorldCover 对照的是**第九次全国森林资源清查**的
+#: 分省覆盖率：31 个省同一把尺子、同一时点，对照才有意义。各省公报自己报的
+#: 那个现行值口径各省不同（天津 2025 年的公报写的是「一级管控区内森林覆盖率」，
+#: 那是管控区里的覆盖率，不是全市的），不参与这一对照。
+FOREST_COVER_METRIC = "forest_cover_census"
 
 
 def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
     """The land cover against the official forest coverage — as a hint, not a gate.
 
-    ESA's "tree cover" and the provinces' 森林覆盖率 are not the same thing
-    (the first counts every canopy, the second the surveyed 乔木林), and each
-    province states its own figure on its own terms. So a gap of a few points
-    is normal, and a bigger gap is not proof that the mapping or the projection
-    is wrong — it is usually the caliber. This is reported as a hint: it tells
-    a reader where the two numbers differ, it does not fail the build.
+    ESA's "tree cover" and the 森林覆盖率 are not the same thing (the first
+    counts every canopy, the second the surveyed 乔木林). So a gap of a few
+    points is normal, and a bigger gap is not proof that the mapping or the
+    projection is wrong — it is usually the caliber. This is reported as a
+    hint: it tells a reader where the two numbers differ, it does not fail the
+    build.
+
+    对照用的是全国一把尺子的那一份（第九次全国森林资源清查的分省覆盖率），
+    不是各省公报自己报的那个现行值——两把尺子不能比。
     """
     pct = ctx.get("pct")
     owner = ctx.get("owner")
@@ -1150,9 +1154,7 @@ def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
     code_index = {s.get("code"): k for k, s in enumerate(ctx.get("states") or [])}
     compared = []
     for row in provinces:
-        if row.get("code") in FOREST_SCOPE_EXCEPTIONS:
-            continue
-        metric = (row.get("metrics") or {}).get("forest_cover")
+        metric = (row.get("metrics") or {}).get(FOREST_COVER_METRIC)
         if not metric or metric.get("value") is None:
             continue
         index = code_index.get(row.get("code"))
@@ -1167,18 +1169,12 @@ def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
         return
     compared.sort(reverse=True)
     worst = compared[0]
-    skipped = "、".join(
-        f"{name}（{reason}）"
-        for code, reason in FOREST_SCOPE_EXCEPTIONS.items()
-        for name in [next((p.get("name") for p in provinces if p.get("code") == code), code)]
-    )
     text = (
-        f"land cover: WorldCover 森林占比与省级森林覆盖率对照了 {len(compared)} 个省，"
+        f"land cover: WorldCover 森林占比与省级森林覆盖率（{FOREST_COVER_METRIC}）"
+        f"对照了 {len(compared)} 个省，"
         f"最大偏差 {worst[1]} {worst[3]:.1f}% 对 {worst[2]:.1f}%"
     )
-    text += "（两者口径不同：ESA 计入疏林与人工林，各省官方按乔木林统计；各省口径彼此也不同，不能横向比）"
-    if skipped:
-        text += f"；未参与对照：{skipped}"
+    text += "（两者口径不同：ESA 计入疏林与人工林，清查口径按乔木林统计；对照的这一份 31 个省同一把尺子，可以横向比）"
     r.note(text)
 
 
