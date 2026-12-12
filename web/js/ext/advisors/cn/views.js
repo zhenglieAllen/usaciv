@@ -35,6 +35,28 @@ function say(ok, text) {
   return ok ? p(text) : p(`<b>${INSUFFICIENT}</b>`);
 }
 
+/**
+ * 这一节排的是哪一把尺子。
+ *
+ * 写死「按《统计公报》口径排序」曾经对大多数顾问成立，现在不成立了：森林
+ * 那一节排的是《中国统计年鉴2025》表8-21 的第九次清查覆盖率。判据是**这一
+ * 节的数实际出自哪里**——所有地区同出一张表就说那张表，否则说各自的出处。
+ */
+function rulerNote(rows, key, m, tail = "") {
+  const srcs = new Set();
+  for (const r of rows) {
+    const rec = recordOf(r, key);
+    if (rec && fin(rec.value) && rec.source) srcs.add(rec.source);
+  }
+  const what =
+    srcs.size === 1
+      ? `「${esc([...srcs][0])}」`
+      : srcs.size && [...srcs].every((s) => s.includes("统计公报"))
+        ? "各自的《统计公报》"
+        : "各地各自的出处";
+  return `按${what}口径排序，单位 ${m.unit}。${tail}`;
+}
+
 /** 排行榜表格的列。 */
 function rankColumns(level, key, natValue, maxV) {
   const m = METRIC.get(key);
@@ -124,7 +146,7 @@ function dashboard(ctx, cfg) {
   // --- 省级排行 ---
   const pBody = section(host, {
     title: `${m.label}最高的省级行政区`,
-    note: `按《统计公报》口径排序，单位 ${m.unit}。鼠标悬停可在地图上定位，点击打开该省级行政区。`,
+    note: rulerNote(provs.rows, key, m, "鼠标悬停可在地图上定位，点击打开该省级行政区。"),
   });
   const pRows = provs.rows.filter((r) => fin(r.v[key]));
   const pMax = Math.max(1e-12, ...pRows.map((r) => r.v[key]));
@@ -144,7 +166,7 @@ function dashboard(ctx, cfg) {
   // --- 城市排行 ---
   const cBody = section(host, {
     title: `${m.label}最高的城市`,
-    note: `首批 ${cities.rows.length} 座城市。单位 ${m.unit}。`,
+    note: `首批 ${cities.rows.length} 座城市。${rulerNote(cities.rows, key, m)}`,
   });
   const cRows = cities.rows.filter((r) => fin(r.v[key]));
   const cMax = Math.max(1e-12, ...cRows.map((r) => r.v[key]));
@@ -220,7 +242,13 @@ function dashboard(ctx, cfg) {
   if (colorKey && cDomain) {
     legend.push(rampLegend({ ramp: RAMPS.gold, domain: cDomain, fmt: (v) => fmtVal(v, colorKey), label: colorM.label }));
   }
-  legend.push(sizeLegend([cMax / 100, cMax / 10, cMax].filter((v) => v > 0), (v) => 26 * Math.sqrt(v / cMax), (v) => fmtVal(v, key), `圆圈面积 = ${m.label}`));
+  // 尺寸图例只在真的有城市的圆圈时才有意义——城市那一层没有这个指标时，
+  // 画出来的是一串「0% 0% 0%」，那是噪音不是信息。
+  if (cRows.length) {
+    legend.push(sizeLegend([cMax / 100, cMax / 10, cMax].filter((v) => v > 0), (v) => 26 * Math.sqrt(v / cMax), (v) => fmtVal(v, key), `圆圈面积 = ${m.label}`));
+  } else {
+    legend.push(`<p class="adv-note">这一项在城市那一层没有数据，所以这一节没有城市的圆圈。</p>`);
+  }
   mapBody.insertAdjacentHTML("beforeend", legend.join(""));
 
   // 在地图上按这个指标着色（lenses.json 里没有对应图层的指标就不给这个按钮）
