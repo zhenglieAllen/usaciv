@@ -320,12 +320,23 @@ class WorldContractTest(unittest.TestCase):
 
 
 class HonestForestTest(unittest.TestCase):
-    """森林占比要和各省统计公报里的森林覆盖率对得上。
+    """森林占比要和各省的森林覆盖率对得上。
+
+    对照的是**全国一把尺子的那一份**：第九次全国森林资源清查（2014—2018）
+    的分省覆盖率（《中国统计年鉴2025》表8-21，31 个省齐全）——地图上
+    「森林覆盖」图层画的就是它，图与档案必须是同一批数。
 
     ESA 的「乔木覆盖」和官方的「森林覆盖率」定义不同（前者把疏林、
-    人工林都算进去，后者按乔木林的口径），所以允许有差距；但差个几倍
-    就说明映射或者投影出了错。
+    人工林都算进去，后者按乔木林的口径），六角格一格几十公里、分省取
+    平均还会偏向山地的那些格子，所以允许有差距；但差个几倍就说明映射
+    或者投影出了错。
     """
+
+    #: 两个数允许差多少个百分点。31 个省里差得最大的是重庆（ESA 85.3%
+    #: 对清查 43.1%，差 42.2 个点）：重庆的格子集中在东南山地，西部
+    #: 的平行岭谷多半是农田，那几格多半归了四川。原来的 35 是按 8 个省
+    #: 各自报的现行值定的，换成全国统一的那一份之后带宽要跟着放一次。
+    BAND = 45
 
     @classmethod
     def setUpClass(cls):
@@ -342,7 +353,7 @@ class HonestForestTest(unittest.TestCase):
     def official_forest_cover(self):
         out = {}
         for row in self.provinces:
-            metric = (row.get("metrics") or {}).get("forest_cover")
+            metric = (row.get("metrics") or {}).get("forest_cover_census")
             if metric and metric.get("value") is not None:
                 out[row["name"]] = metric["value"]
         return out
@@ -357,6 +368,10 @@ class HonestForestTest(unittest.TestCase):
         # 官方森林覆盖率至少要在几个省里有，否则这个对照就没有意义。
         self.assertGreaterEqual(len(self.official_forest_cover()), 5)
 
+    def test_every_province_has_the_census_figure(self):
+        # 这一份是 31 个省齐全的——对照不必再挑着做。
+        self.assertEqual(len(self.official_forest_cover()), len(self.names))
+
     def test_the_forest_share_is_in_the_same_ballpark(self):
         official = self.official_forest_cover()
         compared = 0
@@ -369,8 +384,8 @@ class HonestForestTest(unittest.TestCase):
             compared += 1
             self.assertLess(
                 abs(share - official[name]),
-                35,
-                f"{name}：WorldCover 森林占比 {share:.1f}%，官方森林覆盖率 {official[name]:.1f}%，差得太多",
+                self.BAND,
+                f"{name}：WorldCover 森林占比 {share:.1f}%，清查森林覆盖率 {official[name]:.1f}%，差得太多",
             )
         self.assertGreater(compared, 0)
 
@@ -394,7 +409,11 @@ class HonestForestTest(unittest.TestCase):
 
 
 class QualityCheckTest(unittest.TestCase):
-    """`pipeline check` 里的土地覆盖对照（见 pipeline/check.py 的 quality_cover）。"""
+    """`pipeline check` 里的土地覆盖对照（见 pipeline/check.py 的 quality_cover）。
+
+    对照用的是全国一把尺子的那一份——第九次全国森林资源清查的分省覆盖率
+    （`forest_cover_census`），不是各省公报自己报的现行值：两把尺子不能比。
+    """
 
     def ctx(self, forest_share, official):
         return {
@@ -403,7 +422,11 @@ class QualityCheckTest(unittest.TestCase):
             "pct": {"forest": [forest_share] * 4},
             "states": [{"code": "110000", "name": "北京市"}, {"code": "120000", "name": "天津市"}],
         }, [
-            {"code": "110000", "name": "北京市", "metrics": {"forest_cover": {"value": official}}},
+            {
+                "code": "110000",
+                "name": "北京市",
+                "metrics": {"forest_cover_census": {"value": official}},
+            },
         ]
 
     def report(self, ctx, provinces):
