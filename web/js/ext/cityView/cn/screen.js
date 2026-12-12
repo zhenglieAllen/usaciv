@@ -440,4 +440,4 @@ export function render(el, m, h) {
   spy();
 }
 
-export { goToSection };
+export { goToSection, transport };
