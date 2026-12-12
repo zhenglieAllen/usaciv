@@ -65,6 +65,11 @@ CITY_YIELDS = [
 #: 于是：先用 `electricity`（全社会，有就填），没有就退到 `electricity_local`
 #: （本市公报口径）。退回来的那些，格子上要写明用的是哪把尺子，排名也只在
 #: 同一把尺子、同一时点的城市之间进行。
+#:
+#: 全国只有一个省给得出**分市**的全社会发电量：内蒙古统计年鉴表19-35 按盟市
+#: 列出发电量，表注明说发电量列统计范围为全部工业企业（12 个盟市相加 8344.01
+#: = 年鉴表9-19 内蒙古全社会 8344.00）。所以呼和浩特那一格用的是全国一把
+#: 尺子，其余城市退到本市公报那一把。
 ENERGY_FALLBACK = "electricity_local"
 
 
@@ -234,12 +239,22 @@ def build() -> None:
                     caliber = rec.get("caliber") or "本市公报自己报的那个数"
                     year = rec.get("year")
                     yield_group[yield_key] = (yield_source[yield_key], year)
-                    yield_notes[yield_key] = (
-                        f"本市发电量 {v:,.2f} 亿千瓦时（"
-                        + (f"{year} 年，" if year else "")
-                        + f"{caliber}）。省那一层是全社会发电量"
-                        "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
-                    )
+                    if yield_source[yield_key] == "electricity":
+                        # 全国一把尺子的那一格：与省那一层同一把尺子、同一时点，
+                        # 可以直接比（全国只有内蒙古的年鉴给得出分市的这个口径）。
+                        yield_notes[yield_key] = (
+                            f"本市发电量 {v:,.2f} 亿千瓦时（"
+                            + (f"{year} 年，" if year else "")
+                            + f"{caliber}）——与省那一层是同一把尺子"
+                            "（全社会发电量），可以直接比。"
+                        )
+                    else:
+                        yield_notes[yield_key] = (
+                            f"本市发电量 {v:,.2f} 亿千瓦时（"
+                            + (f"{year} 年，" if year else "")
+                            + f"{caliber}）。省那一层是全社会发电量"
+                            "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
+                        )
             yields[yield_key] = v
 
         pop, _ = canonical(row, "population")
