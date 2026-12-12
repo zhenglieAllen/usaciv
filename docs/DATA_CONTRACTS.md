@@ -207,6 +207,9 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   "peers": ["310000", "110000", "510100", "440100", "440300"],   // 人口最接近的另外几座城市
   "ranks": {"population": {"rank": 1, "value": 3190.47, "of": 21},
             "science": {"rank": 10, "value": 73200.0, "of": 13}},
+  "yield_source": {"energy": "electricity_local"},      // 这一格产出用的是哪个指标
+  "yield_group": {"energy": ["electricity_local", 2025]},  // 排名按它分组
+  "yield_notes": {"energy": "本市发电量 409.89 亿千瓦时（2025 年，规模以上工业口径）。…"},
   "metrics": {"population": {"value": 3190.47, "unit": "万人", "year": 2024, "source": "…",
                              "url": "…", "verified": true, "note": "公报原文：…",
                              "level": "mined"}, "…": {}},
@@ -232,6 +235,15 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   一个属性对应哪个指标，写在 `pipeline/config/civ_mapping.json` 里。
 * **`ranks`**：在 21 座城市里的名次，1 为最大。**分母 `of` 是真正有这一项数据的城市数**
   （没数据的不参与排名），不是 21。
+  **发电量是分组排名的**：城市那一层有两把尺子（全国一把尺子的全社会发电量与
+  本市公报自己报的那个数），也可能差一年，所以它按「同一把尺子、同一时点」
+  分组——分组键写在 `yield_group` 里。只有它一座的那一组没有可比的对手，
+  **不给排名**（把 2024 年的数跟 2025 年的数排在一起，比的不是一回事）。
+* **`yield_source`**：这一格产出用的是哪个指标键（发电量多半是 `electricity_local`，
+  也就是本市公报自己报的那个数）。
+* **`yield_group`**：排名分组键 `[指标键, 年份]`。
+* **`yield_notes`**：写好的说明——格子上写明这个数用的是哪一把尺子、为什么不能
+  与另一把直接比。**构建时算好**，前端不自己编。
 * **`growth` / `pop_series`**：中国侧还没有逐年的城市人口序列，一律 `null`——不推算、不外推。
 * **`peers`**：人口最接近的另外几座城市的 id。
 * **`specialization`**：由 `pipeline/config/specialization.json` 的规则算出来的城市特色；
@@ -355,6 +367,7 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 | 普通高等学校数 | 《中国统计年鉴2025》表21-15 | 13 个省 | 普通高等学校数，与公报同一把尺子，年份早一年（2024） |
 | 发电量 | 《中国统计年鉴2025》表9-19 | **整层 31 个省** | **全社会发电量**（2024 年），全国一把尺子、同一时点；全国 100868.81 与 31 个省相加的 100868.83 相差 0.02 |
 | 本省公报口径发电量 | 各省自己的统计公报 | 19 个省 | 各省公报自己报的那个数（16 个省是**规模以上工业**口径、3 个是全社会），另存一格，不与上面那格混着比 |
+| 本市公报口径发电量 | 各市自己的统计公报 | **12 座城市** | 城市那一层全国没有「分市全社会发电量」这张表（data.stats.gov.cn 对非浏览器请求 403；《中国城市统计年鉴》城市篇只有用电量；省年鉴分市的是用电量或单个电厂），所以城市只有本市公报自己报的那个数，**多半是规模以上工业口径**——与省那一层不是一把尺子。另存一格（`electricity_local`），全国那一把尺子的格子在 34 座城市上全空，排名按「同一把尺子、同一时点」分组 |
 
 补空不覆盖：`merge_newer` 同年不动，所以各省公报里人工核对过的数一个也没换。
 
@@ -371,7 +384,7 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   "summary": {"total": 1229, "by_level": {"mined": 936, "manual": 18, "carried": 38,
                                            "ministry": 131, "yearbook": 106},
               "by_year": {"2025": 1082, "2024": 145, "2023": 1, "2022": 1},
-              "gaps": 300, "na": 27, "provinces": {"…": {}}, "cities": {"…": {}}},
+              "gaps": 349, "na": 27, "provinces": {"…": {}}, "cities": {"…": {}}},
   "summary_line": "1229 个数里，936 个机器读出、18 个人工核对、…；其中 1082 个是 2025 年的。另有 27 项不适用（这一项对那个地方本来就没有）。",
   "provinces": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}},
   "cities": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}}

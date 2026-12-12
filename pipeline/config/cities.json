@@ -93,6 +93,7 @@
       "note": "公报原文：粮食总产量59.6万吨、增长3.5%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 7159.3,
@@ -256,6 +257,7 @@
       "note": "公报原文：全年粮食产量104.93万吨，比上年增长6.8%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 5666.81,
@@ -387,6 +389,7 @@
     },
     "grain_output": null,
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2356.7,
@@ -533,14 +536,16 @@
       "verified": true,
       "note": "公报原文：全年粮食产量16.21万吨，增长2.0%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 409.89,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "广州市统计局、国家统计局广州调查队《2025年广州市国民经济和社会发展统计公报》",
       "url": "https://tjj.gz.gov.cn/zzfwzq/tjkx/content/post_10804061.html",
       "verified": true,
-      "note": "公报原文：表2 2025年广州市规模以上主要工业产品产量及其增速：发电量 亿千瓦时 409.89 -4.5（表是图片，机器读不出文字，人工逐行核对）"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径（表2「2025年广州市规模以上主要工业产品产量及其增速」；表是图片，机器读不出文字，人工逐行核对）。公报原文：表2 2025年广州市规模以上主要工业产品产量及其增速：发电量 亿千瓦时 409.89 -4.5。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": null,
@@ -697,6 +702,7 @@
       "note": "公报原文：粮食播种面积99.7千公顷、增长1.4%，总产量59.9万吨、增长3.9%。"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
@@ -844,6 +850,7 @@
       "note": "公报原文：全年粮食产量237.1万吨，比上年增长1.1%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
@@ -999,6 +1006,7 @@
       "note": "公报原文：全年粮食总产量1112.47万吨，比上年增长1.1%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -1153,14 +1161,16 @@
       "verified": true,
       "note": "公报原文：主要农产品中，粮食产量91.55万吨，增长0.3%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 266.75,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "武汉市统计局、国家统计局武汉调查队《2025年武汉市国民经济和社会发展统计公报》",
       "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
-      "note": "公报表格：发电量 | 亿千瓦时 | 266.75 | -1.2"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径（表1「2025年规模以上工业主要产品产量及其增长速度」）。公报原文：表1 2025年规模以上工业主要产品产量及其增长速度：发电量 亿千瓦时 266.75 -1.2。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": null,
@@ -1301,6 +1311,7 @@
       "note": "公报原文：全年粮食总产量100.8万吨，较上年增加0.5万吨，同比增长0.5%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2390.2,
@@ -1448,6 +1459,7 @@
       "note": "公报原文：全年粮食总产量96.1万吨，比上年增长0.4%，连续六年增产，其中夏粮产量27.8万吨，秋粮产量68.3万吨"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2227.4,
@@ -1603,6 +1615,7 @@
       "note": "公报原文：全年粮食产量141.51万吨，持续站稳140万吨台阶"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 4026.2,
@@ -1750,6 +1763,7 @@
       "note": "公报原文：粮食总产量达279.22万吨，增长3.2%，实现“二十二连丰”，其中小麦产量82.85万吨，增长3.6%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2930.98,
@@ -1904,14 +1918,16 @@
       "verified": true,
       "note": "公报原文：全年全市粮食总产量151.11万吨，比上年下降0.47%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 445.3,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "郑州市统计局、国家统计局郑州调查队《2025年郑州市国民经济和社会发展统计公报》",
       "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
-      "note": "公报原文：全年规模以上工业发电量445.3亿千瓦时，比上年增长1.9%"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径。公报原文：全年规模以上工业发电量445.3亿千瓦时，比上年增长1.9%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {
@@ -2052,6 +2068,7 @@
       "note": "公报原文：全年粮食产量321.4万吨，比上年增长0.01%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -2199,6 +2216,7 @@
       "note": "公报原文：粮食总产量78.1万吨，增长2.0%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -2354,6 +2372,7 @@
       "note": "公报原文：粮食播种面积6.45万亩、增长3.2%，粮食产量2.73万吨、增长3.6%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2135.77,
@@ -2493,6 +2512,7 @@
       "note": "公报表2《2024年主要农产品产量及其增长速度》：粮食 万吨 213.49（同比+0.3%）。"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2580.47,
@@ -2632,6 +2652,7 @@
       "note": "公报原文：全年粮食总产量303.2万吨，比上年增长0.3%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": {
@@ -2770,14 +2791,16 @@
       "verified": true,
       "note": "公报原文：全年粮食总产量305.8万吨，比上年增加0.1万吨"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 303.1,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
       "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报表格：发电量（亿千瓦时） | 303.1 | -6.9"
+      "caliber": "规模以上企业口径",
+      "note": "规模以上企业口径（表11「2025年规模以上企业能源生产情况」）。公报原文：表11 2025年规模以上企业能源生产情况：发电量（亿千瓦时） 303.1 -6.9。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": {
       "value": 29.5,
@@ -2941,14 +2964,16 @@
       "verified": true,
       "note": "公报原文：全年粮食产量111.62万吨，比上年增加1.43万吨"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 461.13,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "昆明市统计局、国家统计局昆明调查队《昆明市2025年国民经济和社会发展统计公报》",
       "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
-      "note": "公报原文：规模以上工业发电量461.13亿千瓦时，比上年增长1.2%"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径。公报原文：规模以上工业发电量461.13亿千瓦时，比上年增长1.2%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": {
       "value": 2963.28,
@@ -3080,14 +3105,16 @@
       "verified": true,
       "note": "公报原文：全年粮食产量1288.8万吨，比上年增长3.0%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 260.8,
       "unit": "亿千瓦时",
       "year": 2024,
       "source": "哈尔滨市统计局、国家统计局哈尔滨调查队《2024年哈尔滨市国民经济和社会发展统计公报》",
       "url": "https://www.harbin.gov.cn/haerbin/c104569/202506/1063449/files/2024%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
       "verified": true,
-      "note": "公报原文：发电量260.8亿千瓦时，增长4.0%，其中清洁能源发电量94.3亿千瓦时（与全社会用电量310.3亿千瓦时并列），属规模以上企业口径。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。"
+      "caliber": "规模以上企业口径",
+      "note": "规模以上企业口径（2024 年公报工业一节：规模以上企业原煤产量、原油加工量、热力产量那一段里的发电量）。2025 年的公报第十二节只给了全社会用电量，没有发电量——所以这一格还是 2024 年的数。公报原文：规模以上企业原煤产量125.9万吨，增长52.9%；原油加工量392.5万吨，增长8.9%；热力产量16962.3百亿千焦，下降5.0%；发电量260.8亿千瓦时，增长4.0%，其中清洁能源发电量94.3亿千瓦时，增长17%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": {
       "value": 125.9,
@@ -3244,6 +3271,7 @@
       "note": "公报原文：粮食总产量441.9万吨，比上年增长0.4%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
@@ -3374,14 +3402,16 @@
       "verified": true,
       "note": "公报原文：粮食总产量194.0万吨，比上年下降0.5%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 735.7,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
       "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
       "verified": true,
-      "note": "公报原文：从主要工业产品产量看，发电量735.7亿千瓦时，比上年下降2.8%"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径。公报原文：全年规模以上工业企业累计发电735.7亿千瓦时，同比下降2.8%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {
@@ -3522,6 +3552,7 @@
       "note": "公报原文：全年粮食产量420.0万吨，比上年增加19.5万吨，增产4.9%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
@@ -3636,14 +3667,16 @@
       "verified": true,
       "note": "公报原文：全年粮食总产量136.3万吨，比上年增长4.0%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 801.9,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "大连市统计局《大连市2025年国民经济和社会发展统计公报》（红黑统计公报库转载）",
       "url": "https://tjgb.hongheiku.com/djs/69004.html",
       "verified": true,
-      "note": "公报原文：全年规模以上工业发电量801.9亿千瓦时，比上年增长0.7%，其中核能发电量522.8亿千瓦时，占65.2%，增长1.8%"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径。公报原文：全年规模以上工业发电量801.9亿千瓦时，比上年增长0.7%，其中核能发电量522.8亿千瓦时，占65.2%，增长1.8%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": null,
@@ -3744,6 +3777,7 @@
       "note": "公报原文：全年粮食总产量1329.15万吨，比上年增长2.3%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 3609.9,
@@ -3874,14 +3908,16 @@
       "verified": true,
       "note": "公报原文：粮食产量50.49万吨，比上年增加0.57万吨，增长1.1%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 1412.54,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "福州市统计局 国家统计局福州调查队《2025年福州市国民经济和社会发展统计公报》",
       "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
       "verified": true,
-      "note": "公报表格：发电量 | 亿千瓦时 | 1412.54 | 13.8"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径（表3「2025年规模以上工业企业主要工业产品产量」）。公报原文：表3 2025年规模以上工业企业主要工业产品产量：发电量 亿千瓦时 1412.54 13.8（＃火力发电量 691.66，水力发电量 62.75）。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {
@@ -4053,14 +4089,16 @@
       "verified": true,
       "note": "公报原文：全年粮食总产量213.61万吨，比上年增加0.21万吨，增产0.1%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 137.86,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
       "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
       "verified": true,
-      "note": "公报原文：全年“四上”企业发电量137.86亿千瓦时，比上年下降0.6%"
+      "caliber": "「四上」企业口径",
+      "note": "「四上」企业口径——规模以上工业、有资质建筑业、限额以上批零住餐与服务业等有自备电厂的单位，比规模以上工业略宽。公报原文：全年“四上”企业发电量137.86亿千瓦时，比上年下降0.6%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {
@@ -4217,6 +4255,7 @@
       "note": "公报原文：全年粮食总产量44.76万吨，比上年增加1.03万吨，增长2.4%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 2444.75,
@@ -4340,6 +4379,7 @@
       "note": "公报原文：全年粮食总产量17.52万吨，比上年增长1.2%"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 606.23,
@@ -4447,6 +4487,7 @@
       "note": "公报原文：全年粮食产量24.1万吨，比上年增加0.6万吨"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 406.1,
@@ -4594,6 +4635,7 @@
       "note": "公报原文：全年全市粮食产量69.90万吨，比上年减产0.4％"
     },
     "electricity": null,
+    "electricity_local": null,
     "mineral_output": null,
     "tourism_revenue": {
       "value": 485.01,
@@ -4716,14 +4758,16 @@
       "verified": true,
       "note": "公报原文：粮食产量6.57万吨，减产7.6%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 409.22,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "乌鲁木齐市统计局《2025年乌鲁木齐市国民经济和社会发展统计公报》",
       "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
       "verified": true,
-      "note": "公报表格：发电量 | 亿千瓦时 | 409.22 | 9.1"
+      "caliber": "规模以上工业口径",
+      "note": "规模以上工业口径（表3「2025年全市规模以上工业企业主要产品产量及增速」）。公报原文：表3 2025年全市规模以上工业企业主要产品产量及增速：发电量 亿千瓦时 409.22 9.1。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {
@@ -4863,14 +4907,16 @@
       "verified": true,
       "note": "公报原文：全年粮食产量36.48万吨，比上年增产1.85%"
     },
-    "electricity": {
+    "electricity": null,
+    "electricity_local": {
       "value": 227.08,
       "unit": "亿千瓦时",
       "year": 2025,
       "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
       "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
       "verified": true,
-      "note": "公报表格：发电量 | 亿千瓦时 | 227.08 | 7.66"
+      "caliber": "规模以上工业口径（表题未写明，按该表在公报里的位置判定）",
+      "note": "规模以上工业口径（表5「2025年兰州市主要工业产品产量及其增长速度」。表题本身没写口径，判它靠的是这张表在公报里的位置：同一节讲的都是规模以上工业，紧接着的表4 就是「规模以上工业分行业增加值增长速度」，表里列的也是原煤、发电量这些规上工业产品——不是靠数字大小猜的）。公报原文：表5 2025年兰州市主要工业产品产量及其增长速度：发电量 亿千瓦时 227.08 7.66（＃火电 186.79，水电 27.47，风电 1.75，太阳能发电 11.07）。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
     "tourism_revenue": {

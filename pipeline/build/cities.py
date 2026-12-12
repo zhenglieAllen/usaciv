@@ -53,6 +53,20 @@ CITY_YIELDS = [
     ("ecology", "forest_cover"),
 ]
 
+#: 城市那一层的「能源产出」先用哪一格，没有再退到哪一格。
+#:
+#: 省那一层是全社会发电量（《中国统计年鉴2025》表9-19，全国一把尺子）。城市
+#: 这一层全国没有「分市全社会发电量」这张表：国家统计局的分市库有发电量，
+#: 但 data.stats.gov.cn 对非浏览器请求一律 403；《中国城市统计年鉴》城市篇
+#: 只有「全社会用电量」；省统计年鉴里城市级的电力数据是各市电力消费量
+#: （用电量），发电量只到全省或单个电厂。所以城市只有本市公报自己报的那个
+#: 数，口径多半是规模以上工业——它与年鉴那一把尺子不是一回事。
+#:
+#: 于是：先用 `electricity`（全社会，有就填），没有就退到 `electricity_local`
+#: （本市公报口径）。退回来的那些，格子上要写明用的是哪把尺子，排名也只在
+#: 同一把尺子、同一时点的城市之间进行。
+ENERGY_FALLBACK = "electricity_local"
+
 
 def _norm(name: str) -> str:
     """A city name without its 市/区/县 suffix, for tolerant lookups."""
@@ -201,8 +215,31 @@ def build() -> None:
             )
 
         yields = {}
+        # 这一格产出用的是哪个指标、哪一年：发电量可能是全社会（年鉴），也
+        # 可能是本市公报自己报的数（多半规上），两把尺子，不能排在一起比。
+        yield_source = {}
+        yield_group = {}
+        yield_notes = {}
         for yield_key, metric in CITY_YIELDS:
             v, _u = canonical(row, metric)
+            if yield_key == "energy":
+                if v is None:
+                    v, _u = canonical(row, ENERGY_FALLBACK)
+                    if v is not None:
+                        yield_source[yield_key] = ENERGY_FALLBACK
+                else:
+                    yield_source[yield_key] = metric
+                if v is not None:
+                    rec = metrics.get(yield_source[yield_key]) or {}
+                    caliber = rec.get("caliber") or "本市公报自己报的那个数"
+                    year = rec.get("year")
+                    yield_group[yield_key] = (yield_source[yield_key], year)
+                    yield_notes[yield_key] = (
+                        f"本市发电量 {v:,.2f} 亿千瓦时（"
+                        + (f"{year} 年，" if year else "")
+                        + f"{caliber}）。省那一层是全社会发电量"
+                        "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
+                    )
             yields[yield_key] = v
 
         pop, _ = canonical(row, "population")
@@ -255,6 +292,10 @@ def build() -> None:
                 "footprint": footprint,
                 "counties": prefectures_of,
                 "yields": yields,
+                # 这一格产出用的是哪把尺子（发电量有两把）、以及写好的说明。
+                "yield_source": yield_source,
+                "yield_group": {k: list(v) for k, v in yield_group.items()},
+                "yield_notes": yield_notes,
                 "jobs": {},
                 "employed": None,
                 "gdp_by_industry": {
@@ -288,6 +329,27 @@ def build() -> None:
     # Ranks among the cities that actually carry each metric.
     for yield_key, _metric in CITY_YIELDS:
         have = [c for c in cities if c["yields"].get(yield_key) is not None]
+        if yield_key == "energy":
+            # 发电量是唯一一把尺子可能不统一的产出：城市有全社会（年鉴）与
+            # 本市公报（多半规上）两种，年份也可能差一年（2025 年的公报里
+            # 删掉了这一项的城市还留着 2024 年的数）。排名只在**同一把尺子、
+            # 同一时点**的城市之间进行——把 2024 年的数跟 2025 年的数排在一
+            # 起，比的不是一回事。只有它一座的那一组，不给排名。
+            groups: dict = {}
+            for c in have:
+                key = tuple((c.get("yield_group") or {}).get(yield_key) or ())
+                groups.setdefault(key, []).append(c)
+            for group in groups.values():
+                if len(group) < 2:
+                    continue
+                group.sort(key=lambda c: c["yields"][yield_key], reverse=True)
+                for i, c in enumerate(group):
+                    c["ranks"][yield_key] = {
+                        "rank": i + 1,
+                        "value": c["yields"][yield_key],
+                        "of": len(group),
+                    }
+            continue
         have.sort(key=lambda c: c["yields"][yield_key], reverse=True)
         for i, c in enumerate(have):
             c["ranks"][yield_key] = {"rank": i + 1, "value": c["yields"][yield_key], "of": len(have)}

@@ -21,7 +21,7 @@ const num = (v) => (Number.isInteger(v) ? int(v) : Number(v).toFixed(1));
 // 排名记录是一个对象 {rank, value, of}：名次在 rank 里，分母 of 是**该指标真正
 // 有数据的那些行政区**（没数据的不参与排名），不是行政区总数。原来直接把对象
 // 插进模板，页面上就出现了「第 [object Object] / 31」。
-export function yieldGrid(nation, yields, ranks = null, rankOf = 0, kind = "省级行政区") {
+export function yieldGrid(nation, yields, ranks = null, rankOf = 0, kind = "省级行政区", notes = null) {
   return nation.yields
     .map((y) => {
       const v = yields?.[y.key];
@@ -31,7 +31,10 @@ export function yieldGrid(nation, yields, ranks = null, rankOf = 0, kind = "省�
       const unit = cell.unit ? ` <span class="muted">${esc(cell.unit)}</span>` : "";
       const rank = r && typeof r === "object" ? r.rank : r;
       const of = (r && typeof r === "object" ? r.of : null) ?? rankOf;
-      return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? "（GDP）" : ""}：${esc(y.description || "")}">
+      // 这一格用的是哪把尺子：构建时算好的句子说了算（城市那一层的发电量
+      // 与省那一层不是一把尺子）；没有就退回这个产出自己的说明。
+      const title = notes?.[y.key] || `${y.label}${y.key === "gold" ? "（GDP）" : ""}：${y.description || ""}`;
+      return `<div class="yield-tile" title="${esc(title)}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
         <div class="val" style="color:${esc(y.color)}">${cell.value}${unit}</div>
         <div class="lbl">${esc(label)}</div>
