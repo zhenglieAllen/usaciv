@@ -123,7 +123,7 @@ function header(m) {
 }
 
 // --- 一条指标行 ---------------------------------------------------------------------------------------------------
-function statRow(c, key, { ic, fallback, max, suffix } = {}) {
+function statRow(c, key, { ic, fallback, max, suffix, label } = {}) {
   const r = recOf(c, key);
   const v = r?.value ?? null;
   const unit = r?.unit || metricUnit(key);
@@ -131,7 +131,7 @@ function statRow(c, key, { ic, fallback, max, suffix } = {}) {
   if (r?.year) sub.push(`${r.year} 年`);
   if (suffix) sub.push(suffix(v));
   return `<div class="cv-stat" title="${esc(r?.source || "未获取")}">
-    <div class="cv-stat-top"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(metricLabel(key))}</span>
+    <div class="cv-stat-top"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label || metricLabel(key))}</span>
       <span class="sv"><b>${v == null ? MISSING : cnValue(v, unit)}</b>${sub.length ? `<small>${esc(sub.join(" · "))}</small>` : ""}</span></div>
     ${meter(v, null, max || 1)}
   </div>`;
@@ -344,7 +344,7 @@ function transport(m) {
     </div>
     <h4 class="cv-h4">生态</h4>
     <div class="cv-stats">
-      ${statRow(c, "forest_cover", { ic: "l-forest", fallback: "🌲", max: 100 })}
+      ${statRow(c, "forest_cover", { ic: "l-forest", fallback: "🌲", max: 100, label: "森林覆盖率（本市公报口径）" })}
       ${statRow(c, "water_resources", { ic: "l-farmland", fallback: "💧", max: maxOf(list, "water_resources") || 1 })}
     </div>
     <p class="cv-note">条形的长短是这座城市在首批 21 个城市里的相对位置（同一指标的最大值为满格），不是全国占比。</p>

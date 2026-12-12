@@ -1,0 +1,251 @@
+"""森林覆盖率：全国一把尺子的那一份（第九次全国森林资源清查）。
+
+各省公报自己报的森林覆盖率不是同一件事：有的按年度普查成果、有的按本省
+监测，浙江 2025 年还改了口径，彼此不能横向比——8 个省有，其余 23 个省没
+拿到。
+
+全国一把尺子的是《中国统计年鉴2025》表8-21「分地区森林资源情况」：**第九次
+全国森林资源清查（2014—2018）**的资料，31 个省同一个时点、同一把尺子，可以
+横向比，全国一行 22.96%。它与各省自己报的那个数不是一个时点，所以另起一格
+（`forest_cover_census`）、另起一层（「森林覆盖（第九次清查）」）。
+
+这一格是照着图片一张表一张表抄的，所以这里守六件事：
+
+  * **31 个省都有**，而且是同一把尺子：年份、口径、单位、来源、链接都一样；
+  * **抄的值就是发表的值**：31 个覆盖率逐个写死在下面，抄错一位小数就露出来；
+  * **图与档案是同一批数**：地图上「森林覆盖」图层画的指标，与省档案里
+    「生态」这一格用的指标，必须是同一个；
+  * **全国那一格也是这一把尺子**：22.96，不是另一个口径的 25.09；百分比
+    不能相加，所以全国值只能来自表里全国那一行；
+  * **旧的那一格原封不动**：仍是 8 个省、值不变，没有被这一格顶掉；
+  * **缺口的理由照旧写着**：查过哪张表、为什么那一格没拿到。
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.core.paths import CONFIG
+from pipeline.core.stats import load_config
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_DATA = ROOT / "web" / "data"
+
+#: 《中国统计年鉴2025》表8-21 的 31 个分省森林覆盖率（%），逐行抄自原表。
+#:
+#: 这是照着图片抄的，所以这份表就是「抄对没有」的判据：任何一处改动都要能
+#: 说出是原表改了还是抄错了。最高的是福建 66.80，最低的是新疆 4.87。
+CENSUS = {
+    "110000": 43.77,  # 北京
+    "120000": 12.07,  # 天津
+    "130000": 26.78,  # 河北
+    "140000": 20.50,  # 山西
+    "150000": 22.10,  # 内蒙古
+    "210000": 39.24,  # 辽宁
+    "220000": 41.49,  # 吉林
+    "230000": 43.78,  # 黑龙江
+    "310000": 14.04,  # 上海
+    "320000": 15.20,  # 江苏
+    "330000": 59.43,  # 浙江
+    "340000": 28.65,  # 安徽
+    "350000": 66.80,  # 福建
+    "360000": 61.16,  # 江西
+    "370000": 17.51,  # 山东
+    "410000": 24.14,  # 河南
+    "420000": 39.61,  # 湖北
+    "430000": 49.69,  # 湖南
+    "440000": 53.52,  # 广东
+    "450000": 60.17,  # 广西
+    "460000": 57.36,  # 海南
+    "500000": 43.11,  # 重庆
+    "510000": 38.03,  # 四川
+    "520000": 43.77,  # 贵州
+    "530000": 55.04,  # 云南
+    "540000": 12.14,  # 西藏
+    "610000": 43.06,  # 陕西
+    "620000": 11.33,  # 甘肃
+    "630000": 5.82,   # 青海
+    "640000": 12.63,  # 宁夏
+    "650000": 4.87,   # 新疆
+}
+
+#: 全国那一行：表里全国合计的森林覆盖率。
+NATIONAL = 22.96
+
+#: 表8-21 的出处（每一条记录都得指着它）。
+SOURCE = "国家统计局《中国统计年鉴2025》表8-21 分地区森林资源情况"
+URL = "https://www.stats.gov.cn/sj/ndsj/2025/html/C08-21.jpg"
+
+#: 清查的年份：表注1 写着「第九次全国森林资源清查（2014—2018）资料」。
+CENSUS_YEAR = 2018
+
+#: 各省自己报的现行值（口径与时点各省不同，只有 8 个省有）。这一格不动，
+#: 只是记下来，好让测试守住「两把尺子没有混」。
+CURRENT = {
+    "110000": (45.04, 2025),  # 北京
+    "120000": (28.5, 2025),   # 天津
+    "140000": (22.8, 2024),   # 山西
+    "330000": (58.58, 2025),  # 浙江
+    "350000": (65.85, 2025),  # 福建
+    "500000": (55.06, 2025),  # 重庆
+    "640000": (11.55, 2024),  # 宁夏
+    "650000": (5.6, 2025),    # 新疆
+}
+
+
+class ConfigTest(unittest.TestCase):
+    """`pipeline/config/provinces.json` 里这一格本身。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_config("provinces")
+
+    def test_every_province_has_the_census_figure(self):
+        have = [
+            code
+            for code, row in self.rows.items()
+            if isinstance((row or {}).get("forest_cover_census"), dict)
+            and (row["forest_cover_census"].get("value") is not None)
+        ]
+        self.assertEqual(sorted(have), sorted(CENSUS), "31 个省都要有清查这一格")
+
+    def test_it_is_one_ruler_for_all_of_them(self):
+        """同一把尺子：年份、单位、口径、来源、链接都一样。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_census")
+            if not isinstance(rec, dict):
+                continue
+            self.assertEqual(rec.get("year"), CENSUS_YEAR, f"{code} 的年份不对")
+            self.assertEqual(rec.get("unit"), "%", f"{code} 的单位不对")
+            self.assertEqual(rec.get("source"), SOURCE, f"{code} 的出处不对")
+            self.assertEqual(rec.get("url"), URL, f"{code} 的链接不对")
+            self.assertIn("第九次", rec.get("caliber") or "", f"{code} 没写口径")
+            self.assertIn("2018", rec.get("note") or "", f"{code} 的注记里没有清查年份")
+
+    def test_the_values_are_the_published_ones(self):
+        for code, value in CENSUS.items():
+            rec = self.rows[code]["forest_cover_census"]
+            self.assertEqual(rec["value"], value, f"{code} 的覆盖率抄错了")
+
+    def test_the_extremes_are_the_published_ones(self):
+        values = {
+            code: r["forest_cover_census"]["value"]
+            for code, r in self.rows.items()
+            if isinstance(r.get("forest_cover_census"), dict)
+        }
+        self.assertEqual(max(values, key=values.get), "350000")   # 福建
+        self.assertEqual(min(values, key=values.get), "650000")   # 新疆
+
+    def test_no_value_is_zero_or_missing(self):
+        """没抄到就是没抄到——不能写成 0，也不能是空。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_census")
+            if not isinstance(rec, dict):
+                continue
+            value = rec.get("value")
+            self.assertIsNotNone(value, f"{code} 的值是空的")
+            self.assertGreater(value, 0, f"{code} 的值是 0")
+            self.assertLessEqual(value, 100, f"{code} 的值超过 100")
+
+    def test_the_old_ruler_is_left_alone(self):
+        """各省自己报的现行值那一格原封不动——两把尺子没有混。"""
+        have = {}
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover")
+            if isinstance(rec, dict) and rec.get("value") is not None:
+                have[code] = (rec["value"], rec.get("year"))
+        self.assertEqual(have, CURRENT, "各省现行值那一格不该被这一格顶掉")
+
+    def test_the_two_rulers_are_not_mixed_in_one_cell(self):
+        """同一个省有两个数时，两个数必须不一样——否则就是抄串了。"""
+        for code, (current, _year) in CURRENT.items():
+            census = self.rows[code]["forest_cover_census"]["value"]
+            self.assertNotEqual(census, current, f"{code} 两把尺子的数变成了同一个")
+
+
+class MappingTest(unittest.TestCase):
+    """图层、属性、全国值：都是同一把尺子。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mapping = json.loads((CONFIG / "civ_mapping.json").read_text(encoding="utf-8"))
+        cls.nation = load_config("nation")
+
+    def test_the_forest_layer_draws_the_census(self):
+        lens = next(l for l in self.mapping["lenses"] if l["key"] == "forest")
+        self.assertEqual(lens["metric"], "forest_cover_census")
+
+    def test_the_ecology_attribute_uses_the_census(self):
+        """省档案里「生态」这一格 = 图层画的那一批数。"""
+        attr = next(y for y in self.mapping["yields"] if y["key"] == "ecology")
+        self.assertEqual(attr["metric"], "forest_cover_census")
+        self.assertFalse(attr.get("summable"), "百分比不能相加")
+
+    def test_the_national_figure_is_the_same_ruler(self):
+        rec = self.nation["forest_cover_census"]
+        self.assertEqual(rec["value"], NATIONAL)
+        self.assertEqual(rec["year"], CENSUS_YEAR)
+        self.assertEqual(rec["unit"], "%")
+        self.assertEqual(rec["source"], SOURCE)
+
+    def test_the_national_figure_is_not_the_province_sum(self):
+        """全国 22.96 不是 31 个省相加——百分比不能相加，所以别拿它当合计。"""
+        total = sum(CENSUS.values())
+        self.assertNotAlmostEqual(total, NATIONAL, places=1)
+        self.assertGreater(total, 100)
+
+
+class KnownGapsTest(unittest.TestCase):
+    """没拿到的那一格，理由要写清楚查过哪张表。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load_config("known_gaps")
+
+    def test_the_reason_points_at_the_table(self):
+        reason = self.doc["by_metric"]["provinces"]["forest_cover"]
+        self.assertIn("表8-21", reason)
+        self.assertIn("第九次全国森林资源清查", reason)
+
+    def test_the_census_is_not_listed_as_a_gap(self):
+        """31 个省都有这一格，就不能说它缺。"""
+        self.assertNotIn("forest_cover_census", self.doc.get("by_metric", {}).get("provinces", {}))
+        for code, metrics in self.doc.get("provinces", {}).items():
+            self.assertNotIn("forest_cover_census", metrics, f"{code} 不该把清查这一格写成缺口")
+
+
+class BuiltTest(unittest.TestCase):
+    """构建产物（没构建过就跳过）。"""
+
+    @classmethod
+    def setUpClass(cls):
+        path = WEB_DATA / "provinces.json"
+        if not path.exists():
+            raise unittest.SkipTest("还没有构建 web/data/provinces.json")
+        cls.rows = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_every_province_carries_the_number(self):
+        for row in self.rows:
+            rec = (row.get("metrics") or {}).get("forest_cover_census")
+            self.assertIsInstance(rec, dict, f"{row.get('name')} 没有清查这一格")
+            self.assertEqual(rec["value"], CENSUS[row["code"]])
+            self.assertEqual(rec.get("level"), "yearbook", "这一格的等级应当是「年鉴口径」")
+
+    def test_the_profile_shows_the_same_number_as_the_layer(self):
+        """档案里「生态」这一格 = 图层画的那一批数。"""
+        for row in self.rows:
+            self.assertEqual(row["yields"]["ecology"], CENSUS[row["code"]])
+
+    def test_the_two_rulers_are_both_on_the_profile(self):
+        """现行值那一格还在（8 个省），清查那一格 31 个省都有——两把尺子并排。"""
+        both = [
+            row for row in self.rows
+            if (row.get("metrics") or {}).get("forest_cover", {}).get("value") is not None
+        ]
+        self.assertEqual(len(both), len(CURRENT))
+
+
+if __name__ == "__main__":
+    unittest.main()

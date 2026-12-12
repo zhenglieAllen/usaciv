@@ -256,11 +256,11 @@
       "emoji": "🌲",
       "civ": "Ecology",
       "priority": 70,
-      "description": "森林覆盖率 45% 以上",
+      "description": "森林覆盖率（第九次清查）45% 以上",
       "conditions": [
-        {"metric": "forest_cover", "min": 45}
+        {"metric": "forest_cover_census", "min": 45}
       ],
-      "evidence": ["forest_cover"]
+      "evidence": ["forest_cover_census"]
     },
     {
       "id": "megacity",

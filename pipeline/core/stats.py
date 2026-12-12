@@ -51,6 +51,10 @@ METRICS = (
     "hsr_km",
     "road_km",
     "forest_cover",
+    # 森林覆盖率（第九次全国森林资源清查 2014—2018）：31 个省同一把尺子、同一
+    # 时点，可以横向比。各省公报自己报的那个数（有的按年度监测、有的按本省
+    # 现行口径）口径与时点都不同，另起一格，不混进同一层里比。
+    "forest_cover_census",
     "water_resources",
     "urbanization_rate",
     "per_capita_income",
@@ -316,6 +320,7 @@ CANONICAL_UNITS = {
     "hsr_km": "公里",
     "road_km": "公里",
     "forest_cover": "%",
+    "forest_cover_census": "%",
     "water_resources": "亿立方米",
     "urbanization_rate": "%",
     "per_capita_income": "元/人",
@@ -352,6 +357,7 @@ METRIC_LABELS = {
     "hsr_km": "高速铁路里程",
     "road_km": "公路里程",
     "forest_cover": "森林覆盖率",
+    "forest_cover_census": "森林覆盖率（第九次清查）",
     "water_resources": "水资源总量",
     "urbanization_rate": "城镇化率",
     "per_capita_income": "人均可支配收入",
