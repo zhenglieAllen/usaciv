@@ -702,7 +702,14 @@ def _check_city_view(
 
 
 def _check_city_ranks(r: Report, cities: list, keys: list) -> None:
-    """ranks: per key the non-null ranks are a permutation of 1..N, null exactly where the value is."""
+    """ranks: per key the non-null ranks are a permutation of 1..N, null exactly where the value is.
+
+    发电量是分组的：城市那一层有两种口径（全社会与本市公报），也可能差一年
+    （2025 年的公报里没有这一项的城市还留着 2024 年的数），所以它按「同一把
+    尺子、同一时点」分组排名——分组由 build/cities.py 写在 `yield_group` 里。
+    只有它一座的那一组没有可比的对手，不给排名：把 2024 年的数跟 2025 年的
+    数排在一起，比的不是一回事。
+    """
 
     def value(c, k):
         return (c.get("yields") or {}).get(k)
@@ -717,17 +724,28 @@ def _check_city_ranks(r: Report, cities: list, keys: list) -> None:
         r.fail(f"cities.json ranks: must only carry {keys} ({_sample(bad)})")
         return
     for k in keys:
-        ranked = [(c["ranks"].get(k), value(c, k), c.get("id")) for c in rows]
-        mismatch = [i for rk, v, i in ranked if (rk is None) != (v is None)]
-        have = sorted((rk, v) for rk, v, _ in ranked if is_int(rk) and is_num(v))
-        if mismatch:
-            r.fail(f"cities.json ranks.{k}: rank and value disagree on null for {_sample(mismatch)}")
-        if [rk for rk, _ in have] != list(range(1, len(have) + 1)):
-            r.fail(f"cities.json ranks.{k}: not a permutation of 1..{len(have)}")
-        elif any(
-            have[i][1] < have[i + 1][1] - 1e-9 * abs(have[i + 1][1]) for i in range(len(have) - 1)
-        ):
-            r.fail(f"cities.json ranks.{k}: rank order does not follow the value (1 = highest)")
+        groups: dict = {}
+        for c in rows:
+            g = (c.get("yield_group") or {}).get(k)
+            groups.setdefault(tuple(g) if isinstance(g, (list, tuple)) else (), []).append(c)
+        for group in groups.values():
+            ranked = [(c["ranks"].get(k), value(c, k), c.get("id")) for c in group]
+            if len(group) == 1:
+                # 只有它一座：没有可比的对手，不给排名。
+                lone = [i for rk, _v, i in ranked if rk is not None]
+                if lone:
+                    r.fail(f"cities.json ranks.{k}: {lone[0]} is alone in its group and must not be ranked")
+                continue
+            mismatch = [i for rk, v, i in ranked if (rk is None) != (v is None)]
+            have = sorted((rk, v) for rk, v, _ in ranked if is_int(rk) and is_num(v))
+            if mismatch:
+                r.fail(f"cities.json ranks.{k}: rank and value disagree on null for {_sample(mismatch)}")
+            if [rk for rk, _ in have] != list(range(1, len(have) + 1)):
+                r.fail(f"cities.json ranks.{k}: not a permutation of 1..{len(have)}")
+            elif any(
+                have[i][1] < have[i + 1][1] - 1e-9 * abs(have[i + 1][1]) for i in range(len(have) - 1)
+            ):
+                r.fail(f"cities.json ranks.{k}: rank order does not follow the value (1 = highest)")
 
 
 def check_provinces(

@@ -32,7 +32,7 @@ export function openCityPanel(city, ctx) {
     sub: `${esc(city.full || "")}${states ? `<div class="chips">${states}</div>` : ""}`,
     headExtra: popLine(city),
     sections: [
-      { title: "文明属性 · 在城市中的排名", html: `<div class="yield-grid">${yieldGrid(nation, city.yields, city.ranks, 0, "城市")}</div>` },
+      { title: "文明属性 · 在城市中的排名", html: `<div class="yield-grid">${yieldGrid(nation, city.yields, city.ranks, 0, "城市", city.yield_notes)}</div>` },
       { title: "民生与经济", html: amenities(city, n) + gdpRow(city) },
       histHtml && { title: "历年", html: histHtml },
     ],

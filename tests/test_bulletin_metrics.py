@@ -270,12 +270,13 @@ class TestTheNewRules(unittest.TestCase):
         self.assertEqual(cands, [])
 
     def test_a_city_still_reports_its_own_electricity(self):
-        """城市没有分市的年鉴表（年鉴只到省），所以城市那一格就是它自己报的
-        那个数——指标名仍是 electricity。"""
+        """城市没有分市的年鉴表（年鉴只到省），所以城市只有本市公报自己报的
+        那个数——它与省那一层的全社会发电量不是一把尺子，指标名是
+        electricity_local，不是 electricity。"""
         text = "全年规模以上工业发电量409.89亿千瓦时，下降4.5%。"
         found = mine(text, 2025, scope="city")
-        self.assertEqual([c["value"] for c in found.get("electricity", [])], [409.89])
-        self.assertNotIn("electricity_local", found)
+        self.assertEqual([c["value"] for c in found.get("electricity_local", [])], [409.89])
+        self.assertNotIn("electricity", found)
 
     def test_the_coal_is_read(self):
         cands = one("全年全省原煤产量127875.2万吨，比上年下降7.2%。", "mineral_output")

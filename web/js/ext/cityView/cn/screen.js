@@ -338,7 +338,7 @@ function transport(m) {
     </div>
     <h4 class="cv-h4">能源与资源</h4>
     <div class="cv-stats">
-      ${statRow(c, "electricity", { ic: "y-production", fallback: "⚡", max: maxOf(list, "electricity") || 1 })}
+      ${statRow(c, "electricity_local", { ic: "y-production", fallback: "⚡", max: maxOf(list, "electricity_local") || 1 })}
       ${statRow(c, "mineral_output", { ic: "resources", fallback: "⛏️", max: maxOf(list, "mineral_output") || 1 })}
     </div>
     <h4 class="cv-h4">生态</h4>
