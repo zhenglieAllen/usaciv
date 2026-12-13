@@ -51,6 +51,25 @@ export function openStatePanel(idx, ctx) {
       ? metricRow(null, "🎓", "在校大学生（公报口径）", st, "university_students")
       : "") +
     metricRow(null, "🎓", "本专科在校生（年鉴表21-14）", st, "university_students_yearbook");
+  // 普通高等学校数也有两把尺子：各省公报自己报的那个数（16 个省 2025 年，
+  // 另有云南、宁夏 2024 年的；口径各省不同——湖南的口径不含独立学院）与
+  // 《中国统计年鉴2025》表21-15 的分省值（2024 年，31 个省同一把尺子、同一
+  // 时点——地图上「普通高等学校数」图层画的就是它）。两把都摆出来，各自带
+  // 自己的出处标记。
+  const campusRows =
+    (st.metrics?.universities?.value != null
+      ? metricRow(null, "🎓", "普通高等学校数（公报口径）", st, "universities")
+      : "") +
+    metricRow(null, "🎓", "普通高等学校数（年鉴表21-15）", st, "universities_yearbook");
+  // 矿产也有两把尺子：各省公报自己报的那一个矿种（河北与海南是铁矿石原矿，
+  // 山西等 12 个省是原煤，辽宁等 4 个省是原油，贵州是原铝——单位都是万吨，量的
+  // 却是四种不同的东西，横向排名是假的）与《中国统计年鉴2025》表9-19 的「原煤」
+  // 一列（2024 年，23 个省同一把尺子——地图上「原煤产量」图层画的就是它）。
+  const mineralRows =
+    (st.metrics?.mineral_output?.value != null
+      ? metricRow(null, "⛏️", "主要矿产品产量（公报口径）", st, "mineral_output")
+      : "") +
+    metricRow(null, "⛏️", "原煤产量（年鉴表9-19）", st, "coal_output");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
@@ -65,7 +84,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },

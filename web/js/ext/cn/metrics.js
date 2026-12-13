@@ -31,7 +31,13 @@ export const METRICS = [
   // 那一层画的是专利，不是这一项——所以它不指着一个不相干的图层（指错了，
   // 读者会以为那一层就是研发经费）。
   { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: null, group: "科技" },
-  { key: "universities", label: "普通高等学校", unit: "所", lens: "universities", group: "科技" },
+  // 普通高等学校数有两把尺子：各省公报自己报的那个数（16 个省有 2025 年的，
+  // 另有云南、宁夏 2024 年的；口径各省不同——湖南的口径不含独立学院）与
+  // 《中国统计年鉴2025》表21-15 的分省值（2024 年，31 个省同一把尺子、同一时点，
+  // 全国 2870 所）。图层画的是年鉴那一把；公报那一把只与它并排摆着，不指着一个
+  // 不相干的图层。
+  { key: "universities", label: "普通高等学校数（公报口径）", unit: "所", lens: null, group: "科技" },
+  { key: "universities_yearbook", label: "普通高等学校数（年鉴表21-15）", unit: "所", lens: "universities", group: "科技" },
   // 在校大学生有两把尺子：各省公报自己报的那个数（28 个省有，多为 2025 年，
   // 口径各省不同——海南含研究生、青海比本专科宽）与《中国统计年鉴2025》
   // 表21-14 的分省本专科在校生（2024 年，31 个省同一把尺子）。图层画的是年鉴
@@ -43,7 +49,14 @@ export const METRICS = [
   // 发电量（全社会，年鉴口径）与各省公报自己报的那个数（多半是规模以上工业
   // 口径）是两把尺子，不能混在一层里比——所以是两个指标，各归各的。
   { key: "electricity_local", label: "公报口径发电量", unit: "亿千瓦时", lens: null, group: "能源" },
+  // 主要矿产品产量：各省公报自己报的那一个矿种——河北与海南是铁矿石原矿，
+  // 山西等 12 个省是原煤，辽宁等 4 个省是原油，贵州是原铝。单位都是万吨，量的
+  // 却是四种不同的东西，横向排名是假的，所以它没有自己的图层。
   { key: "mineral_output", label: "主要矿产品产量", unit: "万吨", lens: null, group: "能源" },
+  // 原煤产量：年鉴表9-19 的「原煤」一列（2024 年，23 个省同一把尺子、同一时点）。
+  // 能横比的是它，不是上面那把尺子。它没有自己的图层（那 23 个图层是用户指定的
+  // 一套，一个不多一个不少），只在省档案里与公报那一格并排摆着。
+  { key: "coal_output", label: "原煤产量（年鉴表9-19）", unit: "万吨", lens: null, group: "能源" },
   { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },

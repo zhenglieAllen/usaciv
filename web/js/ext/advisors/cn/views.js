@@ -372,7 +372,7 @@ const science = {
   id: "science",
   title: "科技顾问",
   note: "专利、研发投入和高校——知识的三个刻度。",
-  national: ["patents", "rnd_spend", "universities", "university_students_yearbook"],
+  national: ["patents", "rnd_spend", "universities_yearbook", "university_students_yearbook"],
   primary: "patents",
   colorKey: "universities",
   conclusion: (data) => {
@@ -385,8 +385,11 @@ const science = {
     out.push(p(natSentence(data, "patents", "专利授权量") + "。"));
     const rnd = data.natRecord("rnd_spend");
     out.push(say(rnd && fin(rnd.value), rnd ? `全国研发经费支出 ${cnValue(rnd.value, rnd.unit)}。` : ""));
-    const uni = data.natRecord("universities");
-    out.push(say(uni && fin(uni.value), uni ? `全国普通高等学校 ${cnValue(uni.value, uni.unit)}。` : ""));
+    // 普通高等学校数用**全国一把尺子的那一格**：年鉴表21-15（2024 年，31 个省
+    // 同一时点、同一口径，全国 2870 所）。各省公报自己报的那个数另存一格——
+    // 湖南的口径不含独立学院，混在一起排名次会排错，所以那一格不排名。
+    const uni = data.natRecord("universities_yearbook");
+    out.push(say(uni && fin(uni.value), uni ? `全国普通高等学校 ${cnValue(uni.value, uni.unit)}（${uni.year} 年，年鉴表21-15）。` : ""));
     const top = describeTop(data.levels.provinces.rows, "patents", 3);
     out.push(say(!!top, top ? `专利授权量最高的三省级行政区：${esc(top)}。` : ""));
     // 每万人专利：只用两个数字都有的地区

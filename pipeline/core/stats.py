@@ -43,6 +43,13 @@ METRICS = (
     "patents",
     "rnd_spend",
     "universities",
+    # 普通高等学校数的**第二把尺子**：《中国统计年鉴2025》表21-15「分地区普通、
+    # 职业高等学校情况(2024年)」——31 个省同一时点（2024 年）、同一口径
+    # （国家统计局把独立学院计入普通高等学校），全国一行 2870 所，31 个省
+    # 相加与全国那一行分毫不差。各省公报自己报的那个数（16 个省 2025 年，
+    # 另有云南、宁夏 2024 年的）另存在 `universities` 一格，不与这一格混用
+    # （年份不同，混在一层里会把 2024 与 2025 搅在一起）。
+    "universities_yearbook",
     "university_students",
     # 本专科在校生的**第二把尺子**：《中国统计年鉴2025》表21-14「分地区普通、
     # 职业本专科学生情况(2024年)」——31 个省同一时点（2024 年）、同一口径
@@ -57,6 +64,13 @@ METRICS = (
     # 全社会发电量不是同一件事，另起一格留着，不混进同一层里比。
     "electricity_local",
     "mineral_output",
+    # 原煤产量的**全国一把尺子的那一份**：《中国统计年鉴2025》表9-19「分地区
+    # 主要能源产品产量」的「原煤」一列（2024 年）——23 个省有（表里另外 8 个省
+    # 这一格是空的，它们不产原煤），31 个省同一时点、同一口径，全国一行
+    # 47.81 亿吨。上面的 `mineral_output` 是**各省公报自己报的**那一个矿种
+    # （各省报的矿种各不相同：铁矿石原矿、原煤、原油、原铝——单位都是万吨，
+    # 量的却是四种东西），横向排名是假的，所以不排名。
+    "coal_output",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
@@ -171,6 +185,12 @@ NOT_COMPARABLE = {
     "electricity_local",
     "mineral_output",
     "university_students",
+    # 各省公报自己报的普通高等学校数：口径各省不同——湖南 2024 年的公报
+    # 报 128 所（本科 41 所 + 高职高专 87 所，**不含 12 所独立学院**），
+    # 而年鉴表21-15 把独立学院计入，是 140 所。同一件事两种数法，排先后
+    # 排出来的名次可能是错的，所以这一格不排名；可横向比的是年鉴那一格
+    # （31 个省同一把尺子，地图上「普通高等学校数」图层画的就是它）。
+    "universities",
 }
 
 
@@ -357,12 +377,14 @@ CANONICAL_UNITS = {
     "patents": "件",
     "rnd_spend": "亿元",
     "universities": "所",
+    "universities_yearbook": "所",
     "university_students": "万人",
     "university_students_yearbook": "万人",
     "grain_output": "万吨",
     "electricity": "亿千瓦时",
     "electricity_local": "亿千瓦时",
     "mineral_output": "万吨",
+    "coal_output": "万吨",
     "tourism_revenue": "亿元",
     "port_throughput": "万吨",
     "airport_passengers": "万人次",
@@ -396,13 +418,15 @@ METRIC_LABELS = {
     "gdp_tertiary_culture": "文化产业增加值",
     "patents": "有效发明专利",
     "rnd_spend": "研发经费支出",
-    "universities": "普通高等学校",
+    "universities": "普通高等学校数（公报口径）",
+    "universities_yearbook": "普通高等学校数（年鉴表21-15）",
     "university_students": "在校大学生（公报口径）",
     "university_students_yearbook": "本专科在校生（年鉴表21-14）",
     "grain_output": "粮食产量",
     "electricity": "发电量",
     "electricity_local": "公报口径发电量",
     "mineral_output": "主要矿产品产量",
+    "coal_output": "原煤产量（年鉴表9-19）",
     "tourism_revenue": "旅游总收入",
     "port_throughput": "港口货物吞吐量",
     "airport_passengers": "机场旅客吞吐量",
@@ -435,6 +459,8 @@ UNIT_SCALE = {
     "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。
     "patents": {"件": 1.0, "万件": 1e4},
+    # 原煤产量：年鉴表9-19 给的是「亿吨」，规范单位是万吨。
+    "coal_output": {"吨": 1e-4, "万吨": 1.0, "亿吨": 1e4},
     # 城镇新增就业：有的写「29.9 万人」，有的写「289000 人」。
     "new_jobs": {"人": 1e-4, "万人": 1.0},
 }

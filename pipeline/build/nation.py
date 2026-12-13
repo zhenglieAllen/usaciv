@@ -53,10 +53,18 @@ NATIONAL_METRICS = (
     "patents",
     "rnd_spend",
     "universities",
+    # 普通高等学校数的年鉴那一把尺子（2024 年）：31 个省同一时点、同一口径。
+    # 全国这一格取表里全国那一行 2870 所（不是 31 个省相加——虽然相加恰好
+    # 也等于它，分毫不差，但全国那一格按规矩取表里印的那一行）。
+    "universities_yearbook",
     "university_students",
     # 本专科在校生（2024 年）：31 个省同一把尺子、同一时点。全国这一格取表
     # 里全国那一行（3891.2568 万人），不是 31 个省相加。
     "university_students_yearbook",
+    # 原煤产量（2024 年）：表9-19「分地区主要能源产品产量」的「原煤」一列，
+    # 31 个省同一把尺子、同一时点。全国这一格取表里全国那一行 47.81 亿吨
+    # = 478100 万吨（不是 31 个省相加——相加是 47.82，差 0.01 是各省四舍五入）。
+    "coal_output",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
