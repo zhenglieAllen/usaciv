@@ -379,5 +379,48 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(recs[0].metric, "population")
 
 
+class TestTruncatedDownload(unittest.TestCase):
+    """读一半的下载是「没读到」，不是「对不上」。
+
+    2026-12-13 抽查时撞上一次：服务器说那个 PDF 有 110 MB，读到 7.4 MB 时连接
+    断了。`http.client.IncompleteRead` 不是 `OSError` 的子类，原来会穿过去把整轮
+    抽查打挂——退出码 1 在工作流里是「有数对不上」，于是一次网络抽风挡住了发布，
+    还冤枉了那 30 个数。
+    """
+
+    def _boom(self):
+        import http.client
+        import urllib.request
+        from unittest import mock
+
+        def boom(req, timeout=None):
+            raise http.client.IncompleteRead(b"x" * 100, 1000)
+
+        return mock.patch.object(urllib.request, "urlopen", boom)
+
+    def test_a_truncated_read_comes_back_as_a_fetch_error(self):
+        import urllib.error
+
+        with self._boom():
+            with self.assertRaises(urllib.error.URLError):
+                verify._fetch("http://example.gov.cn/big.pdf")
+
+    def test_the_document_is_unreadable_rather_than_a_crash(self):
+        rec = verify.Record(
+            where="广东",
+            metric="population",
+            value=12700,
+            unit="万人",
+            year=2025,
+            source="统计公报",
+            url="http://example.gov.cn/gb.pdf",
+            note="公报原文：年末全省常住人口12700万人。",
+        )
+        with self._boom():
+            docs, errors = verify._documents(rec, use_cache=False)
+        self.assertEqual(docs, [])
+        self.assertTrue(errors, "读不到页面要留下一条错误，不是把整轮打挂")
+
+
 if __name__ == "__main__":
     unittest.main()
