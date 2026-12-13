@@ -133,8 +133,11 @@ export function industries(o, nation, limit = 0) {
 export const gdpRow = (o) => {
   if (o.gdp == null) return "";
   const unit = o.gdp_unit || "亿元";
-  // 人均值优先用统计公报口径；缺失时才由 亿元 / 万人 换算（1 亿元 ÷ 1 万人 = 1 万元/人）。
-  const pc = o.gdp_per_capita ?? (o.population && unit === "亿元" ? (o.gdp * 1e4) / o.population : null);
+  // 人均值只用统计公报公布的那一个数，不在这里换算：公报的人均是按年平均
+  // 人口算的，拿年末常住人口除一遍出来的是另一把尺子——与其两把尺子摆在同一行
+  // 里（27 个省是公报值、4 个省是算出来的），不如让没公布的那几个省老老实实
+  // 写着「未获取」，旁边还附一句为什么。
+  const pc = o.gdp_per_capita;
   return `<div class="stat-row"><span class="sl">${icon("y-gold", "💰", { size: 14 })}地区生产总值${
     o.gdp_year ? `（${o.gdp_year} 年）` : ""}</span><span><b>${int(o.gdp)} ${esc(unit)}</b>${
     pc != null ? `<span class="cmp">人均 ${int(pc)} 元</span>` : ""}</span></div>`;

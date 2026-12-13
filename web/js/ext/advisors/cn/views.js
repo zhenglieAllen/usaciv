@@ -500,10 +500,16 @@ const energy = {
     out.push(say(!!top, top ? `发电量最高的三省级行政区：${esc(top)}。` : ""));
     const cov = coverage(data.levels.provinces.rows, "electricity");
     out.push(p(`分省发电量覆盖 ${cov.n}/${cov.of} 个省级行政区；其余显示为「${MISSING}」，不做推算。`));
-    const min = describeTop(data.levels.provinces.rows, "mineral_output", 3);
-    out.push(say(!!min, min ? `主要矿产品产量最高的三省级行政区：${esc(min)}。` : ""));
+    // 主要矿产品产量：各省报的矿种不同——河北与海南是铁矿石原矿，山西与内蒙古
+    // 是原煤，辽宁、吉林、黑龙江、广东是原油，贵州是原铝。单位都是万吨，量的
+    // 却是四种不同的东西，横向排名是假的，所以这里不排名，只说清楚这一格量的
+    // 是什么：每个省那一格的注记里也写着同一句话。
+    const minCov = coverage(data.levels.provinces.rows, "mineral_output");
+    if (minCov.n) {
+      out.push(p(`主要矿产品产量有 ${minCov.n}/${minCov.of} 个省级行政区有值，但各省报的矿种不同（河北与海南是铁矿石原矿，山西与内蒙古是原煤，辽宁、吉林、黑龙江、广东是原油，贵州是原铝）——单位都是万吨，量的是四种不同的东西，<b>不能横向排名</b>。`));
+    }
     if (!data.natRecord("mineral_output")?.value) {
-      out.push(p(`全国矿产总量的统一口径尚未拿到，矿产只在分省层面可比：<b>${INSUFFICIENT}</b>`));
+      out.push(p(`全国矿产总量也没有官方合计口径（国家统计局只分品种列示，不给合计），所以这一格没有全国那个数。`));
     }
     return out.join("");
   },

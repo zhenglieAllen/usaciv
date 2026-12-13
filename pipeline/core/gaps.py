@@ -159,7 +159,7 @@ def not_applicable_for(scope: str, code: str) -> dict[str, str]:
     return load_not_applicable().get(scope, {}).get(code, {})
 
 
-def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0) -> dict[str, str]:
+def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0, na: dict | None = None) -> dict[str, str]:
     """只留**这一项没有本轮新数**的那些。
 
     表里有三类条目：
@@ -185,4 +185,10 @@ def missing_gaps(scope: str, code: str, row: dict, vintage: int = 0) -> dict[str
             if isinstance(year, int) and vintage and year >= vintage:
                 continue  # 本轮的新数，不是缺口
         out[metric] = reason
+    # 「本来就没有」的那些格子（`na`）不再挂一句「为什么没拿到」：两种空格是
+    # 两种说法——一个是「这一项对它不适用」，一个是「这一项有、我们没拿到」，
+    # 同时挂两句话，读者会以为「不适用」也是没查到的结果。
+    if na:
+        for metric in na:
+            out.pop(metric, None)
     return out
