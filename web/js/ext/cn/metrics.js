@@ -15,7 +15,13 @@ export const MISSING = "未获取";
 export const METRICS = [
   { key: "population", label: "常住人口", unit: "万人", lens: "population", group: "人口" },
   { key: "gdp", label: "地区生产总值", unit: "亿元", lens: "gdp", group: "经济" },
-  { key: "gdp_per_capita", label: "人均地区生产总值", unit: "元/人", lens: "gdp_per_capita", group: "经济" },
+  // 人均地区生产总值有两把尺子：各省公报自己报的那个数（27 个省有，2025 年；
+  // 吉林、黑龙江、上海、山东的公报根本不公布这一项）与《中国统计年鉴2025》
+  // 表3-9 的分省值（31 个省同一时点、同一口径，2024 年）。图层画的是年鉴那
+  // 一把（31 个省齐全，可以横向比）；公报那一把只与它并排摆着，不指着一个
+  // 不相干的图层。
+  { key: "gdp_per_capita", label: "人均地区生产总值（公报口径）", unit: "元/人", lens: null, group: "经济" },
+  { key: "gdp_per_capita_yearbook", label: "人均地区生产总值（年鉴表3-9）", unit: "元/人", lens: "gdp_per_capita", group: "经济" },
   { key: "gdp_primary", label: "第一产业增加值", unit: "亿元", lens: "agriculture", group: "经济" },
   { key: "gdp_secondary", label: "第二产业增加值", unit: "亿元", lens: "industry", group: "经济" },
   { key: "gdp_tertiary", label: "第三产业增加值", unit: "亿元", lens: "gdp", group: "经济" },
@@ -26,7 +32,12 @@ export const METRICS = [
   // 读者会以为那一层就是研发经费）。
   { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: null, group: "科技" },
   { key: "universities", label: "普通高等学校", unit: "所", lens: "universities", group: "科技" },
-  { key: "university_students", label: "在校大学生", unit: "万人", lens: "students", group: "科技" },
+  // 在校大学生有两把尺子：各省公报自己报的那个数（28 个省有，多为 2025 年，
+  // 口径各省不同——海南含研究生、青海比本专科宽）与《中国统计年鉴2025》
+  // 表21-14 的分省本专科在校生（2024 年，31 个省同一把尺子）。图层画的是年鉴
+  // 那一把；公报那一把只与它并排摆着，不指着一个不相干的图层。
+  { key: "university_students", label: "在校大学生（公报口径）", unit: "万人", lens: null, group: "科技" },
+  { key: "university_students_yearbook", label: "本专科在校生（年鉴表21-14）", unit: "万人", lens: "students", group: "科技" },
   { key: "grain_output", label: "粮食产量", unit: "万吨", lens: "agriculture", group: "农业" },
   { key: "electricity", label: "发电量", unit: "亿千瓦时", lens: "energy", group: "能源" },
   // 发电量（全社会，年鉴口径）与各省公报自己报的那个数（多半是规模以上工业

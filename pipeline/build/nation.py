@@ -29,7 +29,7 @@ from __future__ import annotations
 import json
 
 from ..core.paths import CONFIG
-from ..core.stats import CANONICAL_UNITS, canonical_record, load_config, sum_canonical
+from ..core.stats import CANONICAL_UNITS, NOT_SUMMABLE, canonical_record, load_config, sum_canonical
 from ..core.store import load_interim, write_web
 
 REQUIRES = ["_world"]
@@ -40,6 +40,11 @@ NATIONAL_METRICS = (
     "population",
     "gdp",
     "gdp_per_capita",
+    # 人均地区生产总价的年鉴那一把尺子（2024 年，31 个省同一时点）。表3-9 是
+    # 分地区表，**没有全国那一行**，所以全国这一格取国家统计局 2024 年公报的
+    # 全国人均地区生产总值（同年、同一定义）；它不是 31 个省相加——人均不能
+    # 相加（见 core/stats.py 的 NOT_SUMMABLE）。
+    "gdp_per_capita_yearbook",
     "gdp_primary",
     "gdp_secondary",
     "gdp_tertiary",
@@ -49,6 +54,9 @@ NATIONAL_METRICS = (
     "rnd_spend",
     "universities",
     "university_students",
+    # 本专科在校生（2024 年）：31 个省同一把尺子、同一时点。全国这一格取表
+    # 里全国那一行（3891.2568 万人），不是 31 个省相加。
+    "university_students_yearbook",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
@@ -95,6 +103,8 @@ def build() -> None:
         every province carries it, and only when the metric can be added up at all."""
         if CANONICAL_UNITS.get(metric) == "%":
             return None  # 百分比不能相加：31 个省的覆盖率加起来没有意义
+        if metric in NOT_SUMMABLE:
+            return None  # 人均不能相加：31 个省的人均加起来没有意义
         total, unit, y = sum_canonical(rows, metric, require_all=True)
         if total is None:
             return None

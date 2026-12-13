@@ -30,6 +30,12 @@ METRICS = (
     "population",
     "gdp",
     "gdp_per_capita",
+    # 人均地区生产总价的**第二把尺子**：《中国统计年鉴2025》表3-9「地区生产总值
+    # （2024年）」里的「人均地区生产总值」一列——31 个省同一时点（2024 年）、
+    # 同一口径，其中 4 个省（吉林、黑龙江、上海、山东）的公报根本不公布这个
+    # 数。各省公报自己报的那个数（27 个省有，2025 年）另存在 `gdp_per_capita`
+    # 一格，不与这一格混用（年份不同）。
+    "gdp_per_capita_yearbook",
     "gdp_primary",
     "gdp_secondary",
     "gdp_tertiary",
@@ -38,6 +44,13 @@ METRICS = (
     "rnd_spend",
     "universities",
     "university_students",
+    # 本专科在校生的**第二把尺子**：《中国统计年鉴2025》表21-14「分地区普通、
+    # 职业本专科学生情况(2024年)」——31 个省同一时点（2024 年）、同一口径
+    # （普通本科 + 职业本科 + 专科，研究生单列不计入），浙江、山东、湖南这
+    # 3 个省的教育公报不给这个数。各省公报自己报的那个数（28 个省有，口径
+    # 各省不同——海南含研究生、青海比本专科宽）另存在 `university_students`
+    # 一格，不混进这一格比。
+    "university_students_yearbook",
     "grain_output",
     "electricity",
     # 本省公报自己报的发电量：口径各省不一（多半是规模以上工业），与上面的
@@ -144,11 +157,27 @@ CALIBER_GUARD = YEARBOOK_CALIBER | MINISTRY_CALIBER
 #:   * `hospital_beds`——新疆报的是「医院、卫生院实有床位」，窄一层；
 #:   * `forest_cover`——各省的时点与口径都不同；
 #:   * `electricity_local`——3 个省报全社会口径，其余报规模以上工业口径；
-#:   * `mineral_output`——各省报的是四种不同的矿（煤、油、矿石、铝）。
+#:   * `mineral_output`——各省报的是四种不同的矿（煤、油、矿石、铝）；
+#:   * `university_students`——各省公报报的「普通高等学校在校生」口径各不
+#:     相同：海南含研究生（多 3.05 万），青海比本专科宽（多 2.66 万），
+#:     另一些省只给本专科，横向比是假的。
 #:
 #: 它们的**全国一把尺子**另有一格（`hospital_beds_yearbook`、
-#: `forest_cover_census`、`electricity`），那一格可以排。
-NOT_COMPARABLE = {"hospital_beds", "forest_cover", "electricity_local", "mineral_output"}
+#: `forest_cover_census`、`electricity`、`university_students_yearbook`），
+#: 那一格可以排。
+NOT_COMPARABLE = {
+    "hospital_beds",
+    "forest_cover",
+    "electricity_local",
+    "mineral_output",
+    "university_students",
+}
+
+
+#: 这些指标**不能相加**：人均是除法，不是加法——31 个省的人均加起来没有意义。
+#: 全国那一格只能来自全国发表的数（国家统计局的全国公报），不能由各省相加
+#: 得到。`build/nation.py` 的加总兜底因此跳过这几项。
+NOT_SUMMABLE = {"gdp_per_capita", "gdp_per_capita_yearbook", "per_capita_income"}
 
 
 def merge_bulletins(row: dict, extra: dict) -> list[str]:
@@ -320,6 +349,7 @@ CANONICAL_UNITS = {
     "population": "万人",
     "gdp": "亿元",
     "gdp_per_capita": "元/人",
+    "gdp_per_capita_yearbook": "元/人",
     "gdp_primary": "亿元",
     "gdp_secondary": "亿元",
     "gdp_tertiary": "亿元",
@@ -328,6 +358,7 @@ CANONICAL_UNITS = {
     "rnd_spend": "亿元",
     "universities": "所",
     "university_students": "万人",
+    "university_students_yearbook": "万人",
     "grain_output": "万吨",
     "electricity": "亿千瓦时",
     "electricity_local": "亿千瓦时",
@@ -357,7 +388,8 @@ CANONICAL_UNITS = {
 METRIC_LABELS = {
     "population": "常住人口",
     "gdp": "地区生产总值",
-    "gdp_per_capita": "人均地区生产总值",
+    "gdp_per_capita": "人均地区生产总值（公报口径）",
+    "gdp_per_capita_yearbook": "人均地区生产总值（年鉴表3-9）",
     "gdp_primary": "第一产业增加值",
     "gdp_secondary": "第二产业增加值",
     "gdp_tertiary": "第三产业增加值",
@@ -365,7 +397,8 @@ METRIC_LABELS = {
     "patents": "有效发明专利",
     "rnd_spend": "研发经费支出",
     "universities": "普通高等学校",
-    "university_students": "在校大学生",
+    "university_students": "在校大学生（公报口径）",
+    "university_students_yearbook": "本专科在校生（年鉴表21-14）",
     "grain_output": "粮食产量",
     "electricity": "发电量",
     "electricity_local": "公报口径发电量",
@@ -399,6 +432,7 @@ UNIT_SCALE = {
     "tourism_revenue": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "rnd_spend": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
+    "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。
     "patents": {"件": 1.0, "万件": 1e4},
     # 城镇新增就业：有的写「29.9 万人」，有的写「289000 人」。
