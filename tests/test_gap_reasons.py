@@ -129,6 +129,36 @@ class GapReasonTest(unittest.TestCase):
                     )
 
 
+    def test_the_emphasis_in_a_reason_is_well_formed(self) -> None:
+        """理由里的 `**` 要成对。
+
+        理由文本用 `**…**` 标出强调，界面上把它显示成强调（`format.js` 的
+        `emph()`）。星号不成对的话，界面上会露出一个孤零零的星号——那不是
+        强调，是排版事故。
+        """
+        for scope, path, metric_list in (
+            ("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS),
+            ("cities", WEB_DATA / "cities.json", CITY_METRICS),
+        ):
+            for row in _rows(path):
+                code = _code(row)
+                metrics = row.get("metrics") or {}
+                gaps = row.get("gaps") or {}
+                na = row.get("na") or {}
+                for metric in metric_list:
+                    rec = metrics.get(metric)
+                    texts = []
+                    if isinstance(rec, dict):
+                        texts.append(rec.get("note") or "")
+                    texts.append(gaps.get(metric) or "")
+                    texts.append(na.get(metric) or "")
+                    for text in texts:
+                        if text.count("**") % 2:
+                            self.fail(
+                                f"{scope} {code} 的 {metric} 的文本里有落单的星号：{text[:80]!r}"
+                            )
+
+
 class BulletinBackedReasonTest(unittest.TestCase):
     """闸门五：写着「公报里没有」的那些格子，回查原文确认真的没有。
 

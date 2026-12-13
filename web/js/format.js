@@ -44,6 +44,13 @@ export function popShort(n) {
   return int(n);
 }
 
+// 理由文本里用 ** 标出强调（例如「**各省公报自己报的**现行值」）。面板上要显示成
+// 强调，不能露出星号；工具提示（title 属性）里放不了标记，星号直接去掉。
+//
+// 顺序不能反：先转义，再换标记——否则被转义出来的文本里会带出标签。
+export const emph = (s) => esc(s).replace(/\*\*(.+?)\*\*/gs, "<strong>$1</strong>");
+export const plain = (s) => String(s ?? "").replace(/\*\*/g, "");
+
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
