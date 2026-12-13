@@ -6,7 +6,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { cnValue, yieldValue, yieldCell, pct, pctRaw, esc, compact, popShort } from "../../web/js/format.js";
+import { cnValue, yieldValue, yieldCell, pct, pctRaw, esc, compact, emph, plain, popShort } from "../../web/js/format.js";
+
+test("理由里的 ** 变成强调，不露出星号", () => {
+  assert.equal(emph("**各省公报自己报的**现行值"), "<strong>各省公报自己报的</strong>现行值");
+  assert.equal(plain("**各省公报自己报的**现行值"), "各省公报自己报的现行值");
+});
+
+test("强调之前先转义，标签挡不住", () => {
+  assert.equal(emph("**<script>alert(1)</script>**"), "<strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong>");
+  assert.equal(plain("**<b>x</b>**"), "<b>x</b>", "plain 只去星号，不动别的");
+  assert.equal(emph("没有成对的星号 ** 留着"), "没有成对的星号 ** 留着");
+});
 
 test("万人换算成亿人，不再二次缩放", () => {
   assert.equal(cnValue(140629.52, "万人"), "14.06 亿人");

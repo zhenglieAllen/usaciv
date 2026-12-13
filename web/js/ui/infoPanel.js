@@ -1,5 +1,5 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
-import { compact, dollars, esc, int, money, pct, pctRaw, yieldCell } from "../format.js";
+import { compact, dollars, emph, esc, int, money, pct, pctRaw, plain, yieldCell } from "../format.js";
 import { icon, glyph } from "./icon.js";
 import { levelBlurb, levelLabel, levelTag, naTag } from "./provenance.js";
 
@@ -75,16 +75,16 @@ export function metricRow(ic, fallback, label, o, key) {
   const na = o?.na?.[key];
   const notes = [];
   if (src) notes.push(`来源：${src}`);
-  if (rec?.note) notes.push(`原文：${rec.note}`);
+  if (rec?.note) notes.push(`原文：${plain(rec.note)}`);
   if (rec?.level) notes.push(`${levelLabel(rec.level)}——${levelBlurb(rec.level)}`);
-  if (na) notes.push(na);
-  if (gap) notes.push(gap);
+  if (na) notes.push(plain(na));
+  if (gap) notes.push(plain(gap));
   const tip = notes.length ? notes.join("\n") : "尚未获取公开数据";
   let body;
   if (v == null && na) {
-    body = `<b class="muted">不适用</b><span class="muted">（${esc(na)}）</span>${naTag()}`;
+    body = `<b class="muted">不适用</b><span class="muted">（${emph(na)}）</span>${naTag()}`;
   } else if (v == null) {
-    body = `<b class="muted">未获取</b>${gap ? `<span class="muted">（${esc(gap)}）</span>` : ""}`;
+    body = `<b class="muted">未获取</b>${gap ? `<span class="muted">（${emph(gap)}）</span>` : ""}`;
   } else {
     body = `<b>${unit === "%" ? pctRaw(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
         yr ? ` <span class="muted">（${yr} 年）</span>` : ""}${levelTag(rec?.level)}`;

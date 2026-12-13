@@ -10,7 +10,7 @@
 //
 // 样式沿用 cityview.css 里已有的类（cv-sec / cv-card / cv-stat / cv-inds / cv-cmp…），
 // 只有新增的特色卡片（cv-spec*）另加了几条规则。
-import { esc, pct, cnValue, yieldCell } from "../../../format.js";
+import { esc, pct, cnValue, plain, yieldCell } from "../../../format.js";
 import { css } from "../../../color.js";
 import { icon, glyph } from "../../../ui/icon.js";
 import { bar, meter, sparkline } from "../charts.js";
@@ -130,7 +130,11 @@ function statRow(c, key, { ic, fallback, max, suffix, label } = {}) {
   const sub = [];
   if (r?.year) sub.push(`${r.year} 年`);
   if (suffix) sub.push(suffix(v));
-  return `<div class="cv-stat" title="${esc(r?.source || "未获取")}">
+  // 缺了的那一格要说得出为什么：城市档案里带着理由（gaps）与「本来就没有」
+  // （na）。原来这里只写「未获取」三个字，读者只能猜是哪种。
+  const why = v == null ? c.gaps?.[key] || c.na?.[key] : null;
+  const tip = why ? plain(why) : r?.source || "尚未获取公开数据";
+  return `<div class="cv-stat" title="${esc(tip)}">
     <div class="cv-stat-top"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label || metricLabel(key))}</span>
       <span class="sv"><b>${v == null ? MISSING : cnValue(v, unit)}</b>${sub.length ? `<small>${esc(sub.join(" · "))}</small>` : ""}</span></div>
     ${meter(v, null, max || 1)}
