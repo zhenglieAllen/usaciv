@@ -28,6 +28,7 @@ Nothing here guesses: a missing value stays missing.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -226,8 +227,15 @@ def _fetch(url: str, timeout: float = 30.0) -> tuple[bytes, str]:
             "Accept-Language": "zh-CN,zh;q=0.9",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read(), resp.headers.get("Content-Type", "")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read(), resp.headers.get("Content-Type", "")
+    except http.client.HTTPException as exc:
+        # 连接中途断了——读一半的 PDF 尤其常见（2026-12-13 抽查时撞上一次：
+        # 7.4 MB 读了一半，服务器说还有 110 MB）。那是「这一页没读到」，不是
+        # 「这个数对不上」：转成 URLError，调用方一律按 unreadable 记，闸门
+        # 不会因为一次网络抽风就把发布挡住，也不会冤枉一个对的数。
+        raise urllib.error.URLError(f"{type(exc).__name__}: {exc}") from exc
 
 
 def _decode(body: bytes, content_type: str) -> str:
