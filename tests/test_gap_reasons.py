@@ -1,0 +1,197 @@
+"""每一个空着的数，都得说得出为什么没有。
+
+界面上一格「未获取」如果旁边是空的，读者只能猜：是这一项本来就该有却没
+拿到，还是压根不该有？两种猜法会引出完全不同的结论——「没查到」是在说数据
+不够，「不适用」是在说这件事对这里不存在。所以这两种空格在界面上分开标，
+而**两种都要有一句理由**。
+
+2026-12-13 那一轮之前，省与城市的档案里有 588 处空值，其中 267 处是「裸空」
+（界面上写着「未获取」，但没有任何原因）。这一道闸门把这种事挡住：
+
+  * **闸门一**：省与城市的每一个空值，都要有一句理由——要么是「为什么没拿到」
+    （`gaps`），要么是「对这里本来就不适用」（`na`）。
+  * **闸门二**：理由是一句人话，不是占位符。
+  * **闸门三**：同一格里「不适用」与「未获取」不能同时出现——那是两回事。
+  * **闸门四**：有值的格子不许被标成「不适用」。
+  * **闸门五**：理由要经得起回查——写着「公报里没有这一项」的那些格子，用
+    挖掘器自己的规则把 2025 年公报原文再搜一遍，确认确实读不出来
+    （这一条要 `data/raw`，CI 上没有，就跳过）。
+
+闸门五是这一道闸门的关键：没有它，理由可以写得很好听，却与原文对不上。
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.promote import CITY_METRICS, PROVINCE_METRICS
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_DATA = ROOT / "web" / "data"
+RAW = ROOT / "data" / "raw" / "province_bulletins"
+
+#: 理由不许是这些话——它们是占位符，不是理由。
+PLACEHOLDERS = {"", "-", "—", "无", "未获取", "暂无", "null", "None", "n/a", "NA"}
+
+
+def _rows(path: Path) -> list[dict]:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return doc if isinstance(doc, list) else list(doc.values())
+
+
+def _code(row: dict) -> str:
+    return str(row.get("fips") or row.get("code") or "")
+
+
+def _value(rec) -> object:
+    return rec.get("value") if isinstance(rec, dict) else None
+
+
+class GapReasonTest(unittest.TestCase):
+    """闸门一二三四：结构上的不变量。"""
+
+    def _check(self, scope: str, path: Path, metric_list: list[str]) -> None:
+        rows = _rows(path)
+        self.assertTrue(rows, f"{scope} 的档案是空的")
+        for row in rows:
+            code = _code(row)
+            metrics = row.get("metrics") or {}
+            gaps = row.get("gaps") or {}
+            na = row.get("na") or {}
+            for metric in metric_list:
+                rec = metrics.get(metric)
+                value = _value(rec)
+                reason = gaps.get(metric)
+                na_reason = na.get(metric)
+                if value is not None:
+                    # 闸门四：有值的不许被标成「不适用」。
+                    self.assertFalse(
+                        na_reason,
+                        f"{scope} {code} 的 {metric} 有值，却被标成「不适用」：{na_reason}",
+                    )
+                    continue
+                # 闸门一：空值必须有理由。
+                self.assertTrue(
+                    reason or na_reason,
+                    f"{scope} {code} 的 {metric} 是空的，却没有任何理由"
+                    f"（界面上只会写「未获取」，读者只能猜）",
+                )
+                # 闸门三：两种空格不能同时出现。
+                self.assertFalse(
+                    reason and na_reason,
+                    f"{scope} {code} 的 {metric} 同时被标成「未获取」和「不适用」",
+                )
+                # 闸门二：理由是一句人话。
+                text = (reason or na_reason).strip()
+                self.assertNotIn(text, PLACEHOLDERS, f"{scope} {code} 的 {metric} 的理由是占位符")
+                self.assertGreaterEqual(
+                    len(text), 8, f"{scope} {code} 的 {metric} 的理由太短，说不清：{text!r}"
+                )
+
+    def test_provinces(self) -> None:
+        self._check("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS)
+
+    def test_cities(self) -> None:
+        self._check("cities", WEB_DATA / "cities.json", CITY_METRICS)
+
+    def test_the_reason_mentions_where_it_was_looked_for(self) -> None:
+        """理由要说得出来源，不能只是一句「没有」。
+
+        逐省逐市核对过的理由都写明了几件事之一：查的是哪张表、哪一年的公报、
+        公报给的是另一个口径、还是全国就没有这张表。空着的理由等于把
+        「读者只能猜」这件事又请回来一次。
+        """
+        for scope, path, metric_list in (
+            ("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS),
+            ("cities", WEB_DATA / "cities.json", CITY_METRICS),
+        ):
+            for row in _rows(path):
+                code = _code(row)
+                metrics = row.get("metrics") or {}
+                gaps = row.get("gaps") or {}
+                na = row.get("na") or {}
+                for metric in metric_list:
+                    if _value(metrics.get(metric)) is not None:
+                        continue
+                    text = (gaps.get(metric) or na.get(metric) or "").strip()
+                    if not text:
+                        continue
+                    self.assertTrue(
+                        any(
+                            k in text
+                            for k in ("公报", "年鉴", "统计年鉴", "表", "水利部", "民航局",
+                                      "知识产权局", "交通运输部", "统计局", "国家", "不适用",
+                                      "清查", "官方", "全国", "分市", "分省")
+                        ),
+                        f"{scope} {code} 的 {metric} 的理由没说出是查了哪里：{text!r}",
+                    )
+
+
+class BulletinBackedReasonTest(unittest.TestCase):
+    """闸门五：写着「公报里没有」的那些格子，回查原文确认真的没有。
+
+    这一条要 `data/raw/province_bulletins/` 里缓存的 2025 年公报原文（不入库），
+    所以 CI 上跳过——本地跑它是实的。
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not RAW.exists():
+            raise unittest.SkipTest("没有缓存的公报原文（data/raw 不入库），这一条只在本地跑")
+        from pipeline.sources import province_bulletins as pb
+
+        cls.pb = pb
+        cls.plan = {(p["scope"], p["code"]): p for p in pb.plan()}
+        cls._found: dict[tuple[str, str], dict] = {}
+
+    @classmethod
+    def _mine(cls, scope: str, code: str) -> dict | None:
+        """这个省/市的公报里，挖掘器读得出哪些指标。"""
+        key = (scope, code)
+        if key in cls._found:
+            return cls._found[key]
+        entry = cls.plan.get(key)
+        found = None
+        if entry:
+            path = RAW / entry["path"]
+            if path.exists():
+                text, ok = cls.pb._read_document(path, entry["url"])
+                if ok and text:
+                    grids = cls.pb._read_tables(path, entry["url"])
+                    found = cls.pb.mine_bulletin(text, grids, entry["year"], code, None, scope=scope)
+        cls._found[key] = found
+        return found
+
+    def test_a_reason_claiming_the_bulletin_lacks_it_is_true(self) -> None:
+        checked = 0
+        for scope, path, metric_list in (
+            ("province", WEB_DATA / "provinces.json", PROVINCE_METRICS),
+            ("city", WEB_DATA / "cities.json", CITY_METRICS),
+        ):
+            for row in _rows(path):
+                code = _code(row)
+                metrics = row.get("metrics") or {}
+                gaps = row.get("gaps") or {}
+                na = row.get("na") or {}
+                for metric in metric_list:
+                    if _value(metrics.get(metric)) is not None:
+                        continue
+                    text = (gaps.get(metric) or na.get(metric) or "").strip()
+                    if "公报" not in text:
+                        continue  # 这条理由说的不是公报的事，回查它没有意义
+                    found = self._mine(scope, code)
+                    if found is None:
+                        continue  # 这份公报读不出来，回查它没有意义
+                    checked += 1
+                    if metric in found:
+                        self.fail(
+                            f"{scope} {code} 的 {metric} 写着「{text[:40]}…」，"
+                            f"但挖掘器在 2025 年公报原文里读出了它：{found[metric][:1]}"
+                        )
+        self.assertGreater(checked, 50, "回查的格子太少，说明这条闸门没在干活")
+
+
+if __name__ == "__main__":
+    unittest.main()
