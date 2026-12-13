@@ -288,13 +288,26 @@ function reportUnemployment(rep, n, st, metros) {
 
 function reportGold(rep, nation, n, st, metros) {
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
+  // 人均地区生产总值有两把尺子：各省用《中国统计年鉴2025》表3-9 的分省值
+  // （2024 年，31 个省同一时点、同一口径——地图上「人均 GDP」图层画的就是
+  // 它），各城市用本市公报公布的那个数。没有的一律不列：这里**不**拿「地区
+  // 生产总值 ÷ 常住人口」在浏览器里换算——那是年末人口这把尺子，与公报按年
+  // 平均人口算的人均不是一回事，混进同一张排名表里是假的。
   const perCap = (o) => {
-    if (fin(o.gdp_per_capita)) return o.gdp_per_capita;
-    const g = gdp(o), p = o.population;
-    return fin(g) && fin(p) && p > 0 ? (g / p) * 1e4 : null;
+    const v = o.metrics?.gdp_per_capita_yearbook?.value ?? o.gdp_per_capita;
+    return fin(v) ? v : null;
   };
-  const pp = fin(n.gdp_per_capita) ? n.gdp_per_capita : fin(n.gdp) && fin(n.population) ? (n.gdp / n.population) * 1e4 : null;
-  if (pp != null) rep.context.push(`人均地区生产总值 ${int(pp)} 元/人${n.gdp_year ? `（${n.gdp_year} 年）` : ""}`);
+  // 全国那一格用同一把尺子：表3-9 是分地区表、没有全国那一行，全国值取国家
+  // 统计局 2024 年公报公布的全国人均地区生产总值。也不在这里用全国 GDP ÷
+  // 全国人口换算。
+  const natPc = n.records?.gdp_per_capita_yearbook ?? null;
+  const pp = fin(natPc?.value) ? natPc.value : fin(n.gdp_per_capita) ? n.gdp_per_capita : null;
+  const ppYear = fin(natPc?.value) ? natPc.year : n.gdp_year;
+  if (pp != null) {
+    rep.context.push(
+      `人均地区生产总值 ${int(pp)} 元/人${ppYear ? `（${ppYear} 年，全国口径取国家统计局该年公报）` : ""}`
+    );
+  }
   rep.context.push("按当年价（现价）计算。");
 
   const rows = Object.entries(n.gdp_by_industry || {})
@@ -318,7 +331,8 @@ function reportGold(rep, nation, n, st, metros) {
   rep.boards.modes = [
     { id: "abs", label: "总量最大", states: rank(st, gdp, { fmt: fmtGdp, exact: fmtGdp }), metros: rank(metros, gdp, { fmt: fmtGdp, exact: fmtGdp }) },
     {
-      id: "rel", label: "人均最高", hint: "地区生产总值 ÷ 常住人口。",
+      id: "rel", label: "人均最高",
+      hint: "各省用《中国统计年鉴2025》表3-9 的人均地区生产总值（2024 年，31 个省同一把尺子），各城市用本市公报公布的那个数；没有公布的一律不列，不拿「地区生产总值 ÷ 常住人口」换算。",
       states: rank(st, perCap, { fmt: fmtCap, exact: fmtCap }), metros: rank(metros, perCap, { fmt: fmtCap, exact: fmtCap }),
     },
   ];

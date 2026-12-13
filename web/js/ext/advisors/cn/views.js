@@ -302,7 +302,7 @@ const economy = {
   id: "economy",
   title: "经济顾问",
   note: "财富从哪里来：总量、人均和三次产业构成。",
-  national: ["gdp", "gdp_per_capita", "gdp_secondary", "population"],
+  national: ["gdp", "gdp_per_capita_yearbook", "gdp_secondary", "population"],
   primary: "gdp",
   colorKey: "gdp_per_capita",
   conclusion: (data) => {
@@ -324,10 +324,15 @@ const economy = {
     );
     const top = describeTop(data.levels.provinces.rows, "gdp", 3);
     out.push(say(!!top, top ? `地区生产总值最高的三省级行政区：${esc(top)}。` : ""));
-    const pc = describeTop(data.levels.provinces.rows, "gdp_per_capita", 3);
-    out.push(say(!!pc, pc ? `人均地区生产总值最高的三省级行政区：${esc(pc)}。` : ""));
-    const cov = coverage(data.levels.provinces.rows, "gdp_per_capita");
+    const pc = describeTop(data.levels.provinces.rows, "gdp_per_capita_yearbook", 3);
+    out.push(say(!!pc, pc ? `人均地区生产总值最高的三省级行政区：${esc(pc)}（2024 年，《中国统计年鉴2025》表3-9，31 个省同一把尺子）。` : ""));
+    const cov = coverage(data.levels.provinces.rows, "gdp_per_capita_yearbook");
     if (cov.n < cov.of) out.push(p(`注意：人均地区生产总值只有 ${cov.n}/${cov.of} 个省级行政区有数据，缺少的地区在表里显示为「${MISSING}」，没有用估算值补齐。`));
+    // 另一把尺子：各省公报自己报的那个数（2025 年）。它缺 4 个省——那 4 个省的
+    // 公报根本不公布人均地区生产总值。地图上画的是年鉴那一把，两把尺子年份
+    // 不同，不能互相替代。
+    const cov2 = coverage(data.levels.provinces.rows, "gdp_per_capita");
+    out.push(p(`另一把尺子：各省公报自己报的人均地区生产总值（2025 年）只有 ${cov2.n}/${cov2.of} 个省级行政区有——吉林、黑龙江、上海、山东的公报不公布这一项。地图上「人均 GDP」图层画的是年鉴那一把（31 个省齐全）。`));
     return out.join("");
   },
 };
@@ -367,7 +372,7 @@ const science = {
   id: "science",
   title: "科技顾问",
   note: "专利、研发投入和高校——知识的三个刻度。",
-  national: ["patents", "rnd_spend", "universities", "university_students"],
+  national: ["patents", "rnd_spend", "universities", "university_students_yearbook"],
   primary: "patents",
   colorKey: "universities",
   conclusion: (data) => {

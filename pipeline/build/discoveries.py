@@ -24,7 +24,7 @@
 
 from __future__ import annotations
 
-from ..core.stats import METRIC_LABELS, NOT_COMPARABLE
+from ..core.stats import METRIC_LABELS, NOT_COMPARABLE, canonical
 from ..core.store import load_web, write_web
 
 #: 这两个文件由别的 builder 产出；写在这里，构建顺序就会排在它们后面。
@@ -92,12 +92,18 @@ class Facts:
                 v = rec.get("value")
                 if not isinstance(v, (int, float)):
                     continue
+                # **先换成规范单位再比**：各省公报的单位不统一——宁夏报
+                # 「183376 人」，西藏报「4.3916 万人」。不换算就把这两个数放进
+                # 同一张排名表，「省际差距」会算出 41756 倍那种荒唐的结论。
+                cv, cu = canonical({metric: rec}, metric)
+                if cv is None:
+                    continue
                 self.by_metric.setdefault(metric, []).append(
                     {
                         "code": p["code"],
                         "name": p.get("short") or p.get("name") or p["code"],
-                        "value": v,
-                        "unit": rec.get("unit"),
+                        "value": cv,
+                        "unit": cu or rec.get("unit"),
                         "year": rec.get("year"),
                     }
                 )

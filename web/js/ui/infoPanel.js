@@ -102,10 +102,19 @@ export function amenities(o, n) {
     (o?.metrics?.hospital_beds_yearbook
       ? metricRow(null, "🏥", "医疗床位数（年鉴表22-6）", o, "hospital_beds_yearbook")
       : "");
+  // 人均地区生产总值也有两把尺子：各省公报自己报的那个数（27 个省有，2025 年；
+  // 吉林、黑龙江、上海、山东的公报根本不公布这一项），与《中国统计年鉴2025》
+  // 表3-9 的分省值（2024 年，31 个省同一时点、同一口径——地图上「人均 GDP」
+  // 图层画的就是它）。城市那一层只有前者：那张表只到省级。
+  const perCapita =
+    metricRow("l-income", "💵", "人均地区生产总值（公报口径）", o, "gdp_per_capita") +
+    (o?.metrics?.gdp_per_capita_yearbook
+      ? metricRow("l-income", "💵", "人均地区生产总值（年鉴表3-9）", o, "gdp_per_capita_yearbook")
+      : "");
   return [
     metricRow("pop", "👥", "人口", o, "population"),
     metricRow("y-gold", "💰", "地区生产总值", o, "gdp"),
-    metricRow("l-income", "💵", "人均地区生产总值", o, "gdp_per_capita"),
+    perCapita,
     metricRow("l-homeownership", "🏠", "居民人均可支配收入", o, "per_capita_income"),
     beds,
     metricRow(null, "📈", "城镇化率", o, "urbanization_rate"),

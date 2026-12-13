@@ -42,6 +42,15 @@ export function openStatePanel(idx, ctx) {
       ? metricRow("l-forest", "🌲", "森林覆盖率（各省现行口径）", st, "forest_cover")
       : "") +
     metricRow("l-forest", "🌲", "森林覆盖率（第九次清查）", st, "forest_cover_census");
+  // 在校大学生也有两把尺子：各省公报自己报的那个数（28 个省有，口径各省不同
+  // ——海南含研究生、青海比本专科宽）与《中国统计年鉴2025》表21-14 的本专科
+  // 在校生（2024 年，31 个省同一把尺子——地图上「在校大学生」图层画的就是
+  // 它）。两把都摆出来，各自带自己的出处标记。
+  const studentRows =
+    (st.metrics?.university_students?.value != null
+      ? metricRow(null, "🎓", "在校大学生（公报口径）", st, "university_students")
+      : "") +
+    metricRow(null, "🎓", "本专科在校生（年鉴表21-14）", st, "university_students_yearbook");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
@@ -56,7 +65,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },
