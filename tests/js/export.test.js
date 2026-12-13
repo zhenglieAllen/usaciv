@@ -33,6 +33,7 @@ const states = [
       population: { value: 2180, unit: "万人", year: 2025, source: "北京公报", url: "https://a.test" },
       gdp: { value: 52073.4, unit: "亿元", year: 2025, source: "北京公报", url: "https://a.test" },
       university_students: { value: 183376, unit: "人", year: 2024, source: "宁夏公报", url: "https://b.test" },
+      university_students_yearbook: { value: 66.5412, unit: "万人", year: 2024, source: "年鉴表21-14", url: "https://d.test" },
     },
   },
   {
@@ -136,9 +137,13 @@ test("全部指标那张长表：没拿到的指标不写行", () => {
   assert.ok(keys.includes("海南·常住人口"));
   assert.ok(!keys.some((k) => k.includes("粮食产量")), "没拿到的指标不该有行");
   // 换过的单位也是规范单位。
-  const nx = rows.find((r) => r.metric === "在校大学生");
+  const nx = rows.find((r) => r.metric === "在校大学生（公报口径）");
   assert.equal(nx.value, 18.3376);
   assert.equal(nx.unit, "万人");
+  // 两把尺子各占一行，谁也不顶掉谁。
+  const yb = rows.find((r) => r.metric === "本专科在校生（年鉴表21-14）");
+  assert.equal(yb.value, 66.5412);
+  assert.equal(yb.unit, "万人");
 });
 
 test("两张表的列是一样的那几列", () => {
