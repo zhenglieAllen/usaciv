@@ -49,8 +49,38 @@ def _value(rec) -> object:
     return rec.get("value") if isinstance(rec, dict) else None
 
 
+def _rendered_metrics() -> tuple[set[str], set[str]]:
+    """面板上真正渲染的指标——从前端代码里取，不手抄一份。
+
+    手抄会漂：面板加了一行指标，闸门却没管到，那个空格就又是裸的。城市面板
+    渲染的两个指标（城镇调查失业率、城镇新增就业）就不在档案的指标表里
+    （`promote.py` 把它们排除在城市的指标表之外），抄一份表就会漏掉它们。
+    """
+    import re
+
+    def read(*parts: str) -> str:
+        return (ROOT.joinpath(*parts)).read_text(encoding="utf-8")
+
+    city = read("web", "js", "ext", "cityView", "cn", "screen.js")
+    prov = read("web", "js", "ui", "infoPanel.js") + read("web", "js", "ui", "statePanel.js")
+    city_keys = set(re.findall(r'statRow\(\s*\w+,\s*"(\w+)"', city)) | set(
+        re.findall(r'\[\s*"[^"]+",\s*"(\w+)"\s*\]', city)
+    )
+    prov_keys = set(re.findall(r'metricRow\([^,]+,\s*"[^"]+",\s*"[^"]+",\s*\w+,\s*"(\w+)"', prov))
+    return prov_keys, city_keys
+
+
 class GapReasonTest(unittest.TestCase):
     """闸门一二三四：结构上的不变量。"""
+
+    @staticmethod
+    def _lists() -> dict[str, list[str]]:
+        """每个范围要守的指标：档案的指标表 ∪ 面板真正渲染的那几个。"""
+        prov_keys, city_keys = _rendered_metrics()
+        return {
+            "provinces": sorted(set(PROVINCE_METRICS) | prov_keys),
+            "cities": sorted(set(CITY_METRICS) | city_keys),
+        }
 
     def _check(self, scope: str, path: Path, metric_list: list[str]) -> None:
         rows = _rows(path)
@@ -91,10 +121,10 @@ class GapReasonTest(unittest.TestCase):
                 )
 
     def test_provinces(self) -> None:
-        self._check("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS)
+        self._check("provinces", WEB_DATA / "provinces.json", self._lists()["provinces"])
 
     def test_cities(self) -> None:
-        self._check("cities", WEB_DATA / "cities.json", CITY_METRICS)
+        self._check("cities", WEB_DATA / "cities.json", self._lists()["cities"])
 
     def test_the_reason_mentions_where_it_was_looked_for(self) -> None:
         """理由要说得出来源，不能只是一句「没有」。
@@ -103,10 +133,12 @@ class GapReasonTest(unittest.TestCase):
         公报给的是另一个口径、还是全国就没有这张表。空着的理由等于把
         「读者只能猜」这件事又请回来一次。
         """
-        for scope, path, metric_list in (
-            ("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS),
-            ("cities", WEB_DATA / "cities.json", CITY_METRICS),
+        lists = self._lists()
+        for scope, path in (
+            ("provinces", WEB_DATA / "provinces.json"),
+            ("cities", WEB_DATA / "cities.json"),
         ):
+            metric_list = lists[scope]
             for row in _rows(path):
                 code = _code(row)
                 metrics = row.get("metrics") or {}
@@ -136,10 +168,12 @@ class GapReasonTest(unittest.TestCase):
         `emph()`）。星号不成对的话，界面上会露出一个孤零零的星号——那不是
         强调，是排版事故。
         """
-        for scope, path, metric_list in (
-            ("provinces", WEB_DATA / "provinces.json", PROVINCE_METRICS),
-            ("cities", WEB_DATA / "cities.json", CITY_METRICS),
+        lists = self._lists()
+        for scope, path in (
+            ("provinces", WEB_DATA / "provinces.json"),
+            ("cities", WEB_DATA / "cities.json"),
         ):
+            metric_list = lists[scope]
             for row in _rows(path):
                 code = _code(row)
                 metrics = row.get("metrics") or {}
@@ -196,9 +230,10 @@ class BulletinBackedReasonTest(unittest.TestCase):
 
     def test_a_reason_claiming_the_bulletin_lacks_it_is_true(self) -> None:
         checked = 0
+        prov_keys, city_keys = _rendered_metrics()
         for scope, path, metric_list in (
-            ("province", WEB_DATA / "provinces.json", PROVINCE_METRICS),
-            ("city", WEB_DATA / "cities.json", CITY_METRICS),
+            ("province", WEB_DATA / "provinces.json", sorted(set(PROVINCE_METRICS) | prov_keys)),
+            ("city", WEB_DATA / "cities.json", sorted(set(CITY_METRICS) | city_keys)),
         ):
             for row in _rows(path):
                 code = _code(row)
