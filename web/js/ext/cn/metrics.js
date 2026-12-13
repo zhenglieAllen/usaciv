@@ -21,7 +21,10 @@ export const METRICS = [
   { key: "gdp_tertiary", label: "第三产业增加值", unit: "亿元", lens: "gdp", group: "经济" },
   { key: "gdp_tertiary_culture", label: "文化产业增加值", unit: "亿元", lens: "culture", group: "文化" },
   { key: "patents", label: "有效发明专利", unit: "件", lens: "science", group: "科技" },
-  { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: "science", group: "科技" },
+  // 研发经费支出：只有江西一个省有值，全国没有分地区的研发经费表。「科技」
+  // 那一层画的是专利，不是这一项——所以它不指着一个不相干的图层（指错了，
+  // 读者会以为那一层就是研发经费）。
+  { key: "rnd_spend", label: "研发经费支出", unit: "亿元", lens: null, group: "科技" },
   { key: "universities", label: "普通高等学校", unit: "所", lens: "universities", group: "科技" },
   { key: "university_students", label: "在校大学生", unit: "万人", lens: "students", group: "科技" },
   { key: "grain_output", label: "粮食产量", unit: "万吨", lens: "agriculture", group: "农业" },
@@ -48,6 +51,8 @@ export const METRICS = [
   { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
   { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "income", group: "民生" },
   { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "beds", group: "民生" },
+  // 就业人员：只有全国一个数（72504 万人，国家统计局公报）。各省与各市的
+  // 就业口径不统一，一律不设这一格——省档案与城市档案里都不出现它。
   { key: "employed", label: "就业人员", unit: "万人", lens: null, group: "人口" },
   // 城镇新增就业：当年新增的人数，与「就业人员」不是一个口径，单列一个指标。
   { key: "new_jobs", label: "城镇新增就业", unit: "万人", lens: "jobs", group: "人口" },

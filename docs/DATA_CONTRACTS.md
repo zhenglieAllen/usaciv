@@ -359,6 +359,17 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
 城市多一个 `na` 字段（`{指标: 原因}`），由 `pipeline/core/gaps.py` 的
 `not_applicable_for()` 填。
 
+**两种空格不同时出现在一格**：一个格子要么是「未获取」（带一句为什么没拿到），
+要么是「不适用」（带一句为什么本来就没有），不会两句都挂——读者看到「不适用」
+却又看到「没拿到」的理由，会以为它也是没查出来的结果。所以 `missing_gaps()` 收
+`not_applicable_for()` 的结果，把那些指标从「为什么没拿到」里去掉（`pipeline/core/gaps.py`）。
+
+**每一个空格都要有理由**（2026-12-13 起由闸门守着，`tests/test_gap_reasons.py`）：
+省与城市档案里任何一个没有值的指标，都必须有一句理由——查的是哪张表、哪一年的
+公报、公报给的是不是另一个口径，还是全国就没有这张表。写着「公报里没有这一项」
+的，那道闸门还会拿挖掘器自己的规则把 2025 年公报原文再搜一遍，确认真的读不出来：
+理由不许是编的。
+
 **这一轮用部委与年鉴的表补了空缺**（`pipeline/sources/cnipa_patents.py` 与
 `pipeline/config/provinces.json` 里逐条转录的年鉴数）：
 
@@ -387,7 +398,7 @@ Cover ids (fixed): 0 none · 1 forest_deciduous · 2 forest_evergreen · 3 fores
   "summary": {"total": 1261, "by_level": {"mined": 936, "manual": 19, "carried": 38,
                                            "ministry": 131, "yearbook": 137},
               "by_year": {"2025": 1082, "2024": 146, "2018": 31, "2023": 1, "2022": 1},
-              "gaps": 349, "na": 27, "provinces": {"…": {}}, "cities": {"…": {}}},
+              "gaps": 606, "na": 27, "provinces": {"…": {}}, "cities": {"…": {}}},
   "summary_line": "1261 个数里，936 个机器读出、19 个人工核对、…；其中 1082 个是 2025 年的。另有 27 项不适用（这一项对那个地方本来就没有）。",
   "provinces": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}},
   "cities": {"110000": {"population": {"level": "mined", "year": 2025}, "…": {}}}
