@@ -10,7 +10,7 @@
 //
 // 样式沿用 cityview.css 里已有的类（cv-sec / cv-card / cv-stat / cv-inds / cv-cmp…），
 // 只有新增的特色卡片（cv-spec*）另加了几条规则。
-import { esc, pct, cnValue, plain, yieldCell } from "../../../format.js";
+import { emph, esc, pct, cnValue, plain, yieldCell } from "../../../format.js";
 import { css } from "../../../color.js";
 import { icon, glyph } from "../../../ui/icon.js";
 import { bar, meter, sparkline } from "../charts.js";
@@ -310,7 +310,7 @@ function feature(m) {
       return `<div class="cv-spec${l.id === spec.primary ? " primary" : ""}">
         <div class="cv-spec-h"><span class="cv-spec-e">${esc(l.emoji || "🏙️")}</span><b>${esc(l.label)}</b>
           ${civ ? `<span class="cv-spec-civ">${civ}</span>` : ""}</div>
-        <p class="cv-spec-d">${esc(l.description || "")}</p>
+        <p class="cv-spec-d">${emph(l.description || "")}</p>
         <ul class="cv-spec-ev">${ev}</ul>
       </div>`;
     }).join("")

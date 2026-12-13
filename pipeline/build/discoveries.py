@@ -24,7 +24,7 @@
 
 from __future__ import annotations
 
-from ..core.stats import METRIC_LABELS
+from ..core.stats import METRIC_LABELS, NOT_COMPARABLE
 from ..core.store import load_web, write_web
 
 #: 这两个文件由别的 builder 产出；写在这里，构建顺序就会排在它们后面。
@@ -162,6 +162,9 @@ def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
     for metric in facts.by_metric:
         if len(facts.by_metric[metric]) < MIN_COVER:
             continue
+        # 各省各报各的指标不排先后：口径不同，排出高低来是假的。
+        if metric in NOT_COMPARABLE:
+            continue
         rows = facts.metric_rows(metric)
         if len(rows) < 2:
             continue
@@ -197,10 +200,16 @@ def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
 
 
 def gaps(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
-    """省际差距：同一个指标，最高的是最低的几倍。"""
+    """省际差距：同一个指标，最高的是最低的几倍。
+
+    各省各报各的指标不在这张卡片里：口径不同，那个「几倍」是假的。
+    """
     out = []
     for metric in facts.by_metric:
         if len(facts.by_metric[metric]) < MIN_COVER:
+            continue
+        # 各省各报各的指标不排先后：口径不同，排出高低来是假的。
+        if metric in NOT_COMPARABLE:
             continue
         rows = facts.metric_rows(metric)
         hi, lo = rows[0], rows[-1]

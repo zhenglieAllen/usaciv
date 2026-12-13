@@ -1,6 +1,6 @@
 // The Almanac: what every number means and exactly where it comes from.
 import { resolveTables } from "../terrain.js";
-import { esc } from "../format.js";
+import { emph, esc } from "../format.js";
 import { parseHex, luminance } from "../color.js";
 import { icon, glyph } from "./icon.js";
 
@@ -106,7 +106,7 @@ export function initPedia(data) {
         if (!ls.length) return "";
         return `${g.name ? `<h3 class="grp">${icon(`g-${g.id}`, "", { size: 16 })} ${esc(g.name)}</h3>` : ""}${ls.map((l) => `
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
-          <h4>${esc(l.name)}</h4><p>${esc(l.description)}<br>
+          <h4>${esc(l.name)}</h4><p>${emph(l.description)}<br>
           <i class="le-ramp" style="background:linear-gradient(90deg, ${(l.ramp || []).map(esc).join(",")})"></i>
           <span class="muted">刻度：${esc(l.scale)}，${l.domain[0].toLocaleString("zh-CN")}–${l.domain[1].toLocaleString("zh-CN")} ${esc(l.unit)}${
             l.higher_is === "good" ? " · 越高越好" : l.higher_is === "bad" ? " · 越高越差" : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;

@@ -94,12 +94,20 @@ export function metricRow(ic, fallback, label, o, key) {
 
 // 民生与经济：人口、经济总量、人均、收入、公共服务，全部来自统计公报。
 export function amenities(o, n) {
+  // 医疗床位有两把尺子：各省公报自己报的那个数（口径各省不同），与年鉴表22-6
+  // 的分省表（31 个省同一时点、同一口径——地图上「医疗床位」图层画的就是它）。
+  // 城市那一层只有前者：那张表只到省级。
+  const beds =
+    metricRow(null, "🏥", "医疗床位数（公报口径）", o, "hospital_beds") +
+    (o?.metrics?.hospital_beds_yearbook
+      ? metricRow(null, "🏥", "医疗床位数（年鉴表22-6）", o, "hospital_beds_yearbook")
+      : "");
   return [
     metricRow("pop", "👥", "人口", o, "population"),
     metricRow("y-gold", "💰", "地区生产总值", o, "gdp"),
     metricRow("l-income", "💵", "人均地区生产总值", o, "gdp_per_capita"),
     metricRow("l-homeownership", "🏠", "居民人均可支配收入", o, "per_capita_income"),
-    metricRow(null, "🏥", "医疗卫生机构床位数", o, "hospital_beds"),
+    beds,
     metricRow(null, "📈", "城镇化率", o, "urbanization_rate"),
   ].join("");
 }

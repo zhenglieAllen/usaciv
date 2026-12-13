@@ -220,6 +220,33 @@ class BuiltArtifactTest(unittest.TestCase):
             self.assertTrue(d["text"], f"{d['id']} 没有正文")
             self.assertTrue(d["id"])
 
+    def test_metrics_that_cannot_be_compared_are_not_ranked(self):
+        """各省各报各的指标，不排先后。
+
+        「医疗床位数（公报口径）」各省口径不同（新疆报的是「医院、卫生院实有
+        床位」，窄一层），拿它算「省际差距几倍」是假的——所以那一类指标不出
+        「全国第一」与「省际差距」卡片。但它们的「覆盖了多少省」那两张实话
+        卡片照旧。
+        """
+        from pipeline.core.stats import NOT_COMPARABLE
+
+        for d in self.data["discoveries"]:
+            if d.get("metric") in NOT_COMPARABLE and d.get("kind") in ("extreme", "gap"):
+                self.fail(
+                    f"{d['id']} 拿一个各省各报各的指标排了先后：{d.get('title', '')}"
+                )
+        # 它们的实话卡片还在：读者仍然要知道「只有多少个省有」「停在哪一年」。
+        for metric in NOT_COMPARABLE:
+            kinds = {
+                d["kind"]
+                for d in self.data["discoveries"]
+                if d.get("metric") == metric
+            }
+            self.assertTrue(
+                kinds & {"truth"},
+                f"{metric} 的实话卡片没了——「只有多少个省有」是实话，要留着",
+            )
+
     def test_the_ids_are_unique(self):
         ids = [d["id"] for d in self.data["discoveries"]]
         self.assertEqual(len(ids), len(set(ids)))

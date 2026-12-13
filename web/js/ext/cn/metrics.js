@@ -50,7 +50,12 @@ export const METRICS = [
   { key: "water_resources", label: "水资源总量", unit: "亿立方米", lens: "water", group: "地理" },
   { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
   { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "income", group: "民生" },
-  { key: "hospital_beds", label: "医疗床位数", unit: "张", lens: "beds", group: "民生" },
+  // 医疗床位有两把尺子：各省公报自己报的那个数（27 个省有，口径各省不同——
+  // 新疆是「医院、卫生院实有床位」，窄一层），与《中国统计年鉴2025》表22-6 的
+  // 分省表（31 个省同一时点、同一口径）。图层画的是年鉴那一把；公报那一把
+  // 只在档案里与它并排摆着，不指着一个不相干的图层。
+  { key: "hospital_beds", label: "医疗床位数（公报口径）", unit: "张", lens: null, group: "民生" },
+  { key: "hospital_beds_yearbook", label: "医疗床位数（年鉴表22-6）", unit: "张", lens: "beds", group: "民生" },
   // 就业人员：只有全国一个数（72504 万人，国家统计局公报）。各省与各市的
   // 就业口径不统一，一律不设这一格——省档案与城市档案里都不出现它。
   { key: "employed", label: "就业人员", unit: "万人", lens: null, group: "人口" },
