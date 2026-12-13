@@ -256,6 +256,19 @@ def build() -> None:
                             "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
                         )
             yields[yield_key] = v
+            if yield_key == "campus" and v is not None:
+                # 城市这一层的普通高等学校数是本市公报自己报的那个数（自己的
+                # 口径、自己的年份）；省那一层用的是年鉴表21-15（全国一把尺子，
+                # 2024 年）。两把尺子，不能直接比——说明写在这里，构建时算好，
+                # 前端只负责显示。
+                rec = metrics.get("universities") or {}
+                year = rec.get("year")
+                yield_notes[yield_key] = (
+                    f"本市普通高等学校 {v:.0f} 所（"
+                    + (f"{year} 年，" if year else "")
+                    + "本市公报自己报的口径）。省那一层是《中国统计年鉴2025》"
+                    "表21-15（2024 年，31 个省同一把尺子）——两把尺子，不能直接比。"
+                )
             if yield_key == "ecology" and v is not None:
                 # 城市这一层的森林覆盖率是本市公报自己报的那个数（自己的口径、
                 # 自己的时点）；省那一层用的是第九次全国森林资源清查（全国一把

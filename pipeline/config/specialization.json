@@ -11,9 +11,16 @@
       "priority": 90,
       "description": "第二产业增加值占地区生产总值的 40% 以上",
       "conditions": [
-        {"metric": "gdp_secondary", "ratio_of": "gdp", "min": 0.4}
+        {
+          "metric": "gdp_secondary",
+          "ratio_of": "gdp",
+          "min": 0.4
+        }
       ],
-      "evidence": ["gdp_secondary", "gdp"]
+      "evidence": [
+        "gdp_secondary",
+        "gdp"
+      ]
     },
     {
       "id": "manufacturing_province",
@@ -24,9 +31,16 @@
       "priority": 90,
       "description": "第二产业增加值占地区生产总值的 45% 以上",
       "conditions": [
-        {"metric": "gdp_secondary", "ratio_of": "gdp", "min": 0.45}
+        {
+          "metric": "gdp_secondary",
+          "ratio_of": "gdp",
+          "min": 0.45
+        }
       ],
-      "evidence": ["gdp_secondary", "gdp"]
+      "evidence": [
+        "gdp_secondary",
+        "gdp"
+      ]
     },
     {
       "id": "service_hub",
@@ -37,9 +51,16 @@
       "priority": 60,
       "description": "第三产业增加值占地区生产总值的 60% 以上",
       "conditions": [
-        {"metric": "gdp_tertiary", "ratio_of": "gdp", "min": 0.6}
+        {
+          "metric": "gdp_tertiary",
+          "ratio_of": "gdp",
+          "min": 0.6
+        }
       ],
-      "evidence": ["gdp_tertiary", "gdp"]
+      "evidence": [
+        "gdp_tertiary",
+        "gdp"
+      ]
     },
     {
       "id": "port_trade",
@@ -50,9 +71,14 @@
       "priority": 95,
       "description": "港口货物吞吐量排在首批 21 个城市的前 20%",
       "conditions": [
-        {"metric": "port_throughput", "percentile_min": 0.8}
+        {
+          "metric": "port_throughput",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["port_throughput"]
+      "evidence": [
+        "port_throughput"
+      ]
     },
     {
       "id": "port_province",
@@ -63,9 +89,14 @@
       "priority": 95,
       "description": "港口货物吞吐量排在 31 个省级行政区的前 20%",
       "conditions": [
-        {"metric": "port_throughput", "percentile_min": 0.8}
+        {
+          "metric": "port_throughput",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["port_throughput"]
+      "evidence": [
+        "port_throughput"
+      ]
     },
     {
       "id": "aviation_hub",
@@ -76,9 +107,14 @@
       "priority": 85,
       "description": "机场旅客吞吐量排在首批 21 个城市的前 20%",
       "conditions": [
-        {"metric": "airport_passengers", "percentile_min": 0.8}
+        {
+          "metric": "airport_passengers",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["airport_passengers"]
+      "evidence": [
+        "airport_passengers"
+      ]
     },
     {
       "id": "rail_hub",
@@ -89,9 +125,14 @@
       "priority": 80,
       "description": "铁路营业里程排在首批 21 个城市的前 25%",
       "conditions": [
-        {"metric": "railway_km", "percentile_min": 0.75}
+        {
+          "metric": "railway_km",
+          "percentile_min": 0.75
+        }
       ],
-      "evidence": ["railway_km"]
+      "evidence": [
+        "railway_km"
+      ]
     },
     {
       "id": "rail_province",
@@ -102,9 +143,14 @@
       "priority": 80,
       "description": "铁路营业里程排在 31 个省级行政区的前 25%",
       "conditions": [
-        {"metric": "railway_km", "percentile_min": 0.75}
+        {
+          "metric": "railway_km",
+          "percentile_min": 0.75
+        }
       ],
-      "evidence": ["railway_km"]
+      "evidence": [
+        "railway_km"
+      ]
     },
     {
       "id": "tech_innovation",
@@ -115,9 +161,17 @@
       "priority": 88,
       "description": "每万人拥有有效发明专利 30 件以上",
       "conditions": [
-        {"metric": "patents", "ratio_of": "population", "scale": 1, "min": 30}
+        {
+          "metric": "patents",
+          "ratio_of": "population",
+          "scale": 1,
+          "min": 30
+        }
       ],
-      "evidence": ["patents", "population"]
+      "evidence": [
+        "patents",
+        "population"
+      ]
     },
     {
       "id": "tech_province",
@@ -128,9 +182,17 @@
       "priority": 88,
       "description": "每万人拥有有效发明专利 20 件以上",
       "conditions": [
-        {"metric": "patents", "ratio_of": "population", "scale": 1, "min": 20}
+        {
+          "metric": "patents",
+          "ratio_of": "population",
+          "scale": 1,
+          "min": 20
+        }
       ],
-      "evidence": ["patents", "population"]
+      "evidence": [
+        "patents",
+        "population"
+      ]
     },
     {
       "id": "university_city",
@@ -141,9 +203,14 @@
       "priority": 84,
       "description": "普通高等学校数排在首批 21 个城市的前 25%",
       "conditions": [
-        {"metric": "universities", "percentile_min": 0.75}
+        {
+          "metric": "universities",
+          "percentile_min": 0.75
+        }
       ],
-      "evidence": ["universities"]
+      "evidence": [
+        "universities"
+      ]
     },
     {
       "id": "university_province",
@@ -152,11 +219,16 @@
       "emoji": "🎓",
       "civ": "Campus",
       "priority": 84,
-      "description": "普通高等学校数排在 31 个省级行政区的前 25%",
+      "description": "普通高等学校数（年鉴表21-15，2024 年）排在 31 个省级行政区的前 25%",
       "conditions": [
-        {"metric": "universities", "percentile_min": 0.75}
+        {
+          "metric": "universities_yearbook",
+          "percentile_min": 0.75
+        }
       ],
-      "evidence": ["universities"]
+      "evidence": [
+        "universities_yearbook"
+      ]
     },
     {
       "id": "tourism_city",
@@ -167,9 +239,16 @@
       "priority": 75,
       "description": "旅游总收入占地区生产总值的 5% 以上",
       "conditions": [
-        {"metric": "tourism_revenue", "ratio_of": "gdp", "min": 0.05}
+        {
+          "metric": "tourism_revenue",
+          "ratio_of": "gdp",
+          "min": 0.05
+        }
       ],
-      "evidence": ["tourism_revenue", "gdp"]
+      "evidence": [
+        "tourism_revenue",
+        "gdp"
+      ]
     },
     {
       "id": "tourism_province",
@@ -180,9 +259,16 @@
       "priority": 75,
       "description": "旅游总收入占地区生产总值的 5% 以上",
       "conditions": [
-        {"metric": "tourism_revenue", "ratio_of": "gdp", "min": 0.05}
+        {
+          "metric": "tourism_revenue",
+          "ratio_of": "gdp",
+          "min": 0.05
+        }
       ],
-      "evidence": ["tourism_revenue", "gdp"]
+      "evidence": [
+        "tourism_revenue",
+        "gdp"
+      ]
     },
     {
       "id": "grain_base",
@@ -193,9 +279,14 @@
       "priority": 78,
       "description": "粮食产量排在首批 21 个城市的前 20%",
       "conditions": [
-        {"metric": "grain_output", "percentile_min": 0.8}
+        {
+          "metric": "grain_output",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["grain_output"]
+      "evidence": [
+        "grain_output"
+      ]
     },
     {
       "id": "grain_province",
@@ -206,9 +297,14 @@
       "priority": 78,
       "description": "粮食产量排在 31 个省级行政区的前 20%",
       "conditions": [
-        {"metric": "grain_output", "percentile_min": 0.8}
+        {
+          "metric": "grain_output",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["grain_output"]
+      "evidence": [
+        "grain_output"
+      ]
     },
     {
       "id": "energy_base",
@@ -219,9 +315,14 @@
       "priority": 82,
       "description": "发电量排在首批 21 个城市的前 15%",
       "conditions": [
-        {"metric": "electricity", "percentile_min": 0.85}
+        {
+          "metric": "electricity",
+          "percentile_min": 0.85
+        }
       ],
-      "evidence": ["electricity"]
+      "evidence": [
+        "electricity"
+      ]
     },
     {
       "id": "energy_province",
@@ -232,9 +333,14 @@
       "priority": 82,
       "description": "发电量排在 31 个省级行政区的前 15%",
       "conditions": [
-        {"metric": "electricity", "percentile_min": 0.85}
+        {
+          "metric": "electricity",
+          "percentile_min": 0.85
+        }
       ],
-      "evidence": ["electricity"]
+      "evidence": [
+        "electricity"
+      ]
     },
     {
       "id": "ecology_city",
@@ -245,9 +351,14 @@
       "priority": 70,
       "description": "森林覆盖率 45% 以上",
       "conditions": [
-        {"metric": "forest_cover", "min": 45}
+        {
+          "metric": "forest_cover",
+          "min": 45
+        }
       ],
-      "evidence": ["forest_cover"]
+      "evidence": [
+        "forest_cover"
+      ]
     },
     {
       "id": "ecology_province",
@@ -258,9 +369,14 @@
       "priority": 70,
       "description": "森林覆盖率（第九次清查）45% 以上",
       "conditions": [
-        {"metric": "forest_cover_census", "min": 45}
+        {
+          "metric": "forest_cover_census",
+          "min": 45
+        }
       ],
-      "evidence": ["forest_cover_census"]
+      "evidence": [
+        "forest_cover_census"
+      ]
     },
     {
       "id": "megacity",
@@ -271,9 +387,14 @@
       "priority": 50,
       "description": "常住人口排在首批 21 个城市的前 15%",
       "conditions": [
-        {"metric": "population", "percentile_min": 0.85}
+        {
+          "metric": "population",
+          "percentile_min": 0.85
+        }
       ],
-      "evidence": ["population"]
+      "evidence": [
+        "population"
+      ]
     },
     {
       "id": "affluent",
@@ -284,9 +405,14 @@
       "priority": 65,
       "description": "人均地区生产总值 15 万元以上",
       "conditions": [
-        {"metric": "gdp_per_capita", "min": 150000}
+        {
+          "metric": "gdp_per_capita",
+          "min": 150000
+        }
       ],
-      "evidence": ["gdp_per_capita"]
+      "evidence": [
+        "gdp_per_capita"
+      ]
     },
     {
       "id": "healthcare",
@@ -297,9 +423,17 @@
       "priority": 68,
       "description": "每万人拥有医疗卫生机构床位 60 张以上",
       "conditions": [
-        {"metric": "hospital_beds", "ratio_of": "population", "scale": 1, "min": 60}
+        {
+          "metric": "hospital_beds",
+          "ratio_of": "population",
+          "scale": 1,
+          "min": 60
+        }
       ],
-      "evidence": ["hospital_beds", "population"]
+      "evidence": [
+        "hospital_beds",
+        "population"
+      ]
     },
     {
       "id": "culture_city",
@@ -310,9 +444,16 @@
       "priority": 72,
       "description": "文化旅游相关产业增加值占地区生产总值的 3% 以上",
       "conditions": [
-        {"metric": "gdp_tertiary_culture", "ratio_of": "gdp", "min": 0.03}
+        {
+          "metric": "gdp_tertiary_culture",
+          "ratio_of": "gdp",
+          "min": 0.03
+        }
       ],
-      "evidence": ["gdp_tertiary_culture", "gdp"]
+      "evidence": [
+        "gdp_tertiary_culture",
+        "gdp"
+      ]
     },
     {
       "id": "water_city",
@@ -323,9 +464,14 @@
       "priority": 55,
       "description": "水资源总量排在首批 21 个城市的前 20%",
       "conditions": [
-        {"metric": "water_resources", "percentile_min": 0.8}
+        {
+          "metric": "water_resources",
+          "percentile_min": 0.8
+        }
       ],
-      "evidence": ["water_resources"]
+      "evidence": [
+        "water_resources"
+      ]
     },
     {
       "id": "agriculture_province",
@@ -336,9 +482,16 @@
       "priority": 76,
       "description": "第一产业增加值占地区生产总值的 10% 以上",
       "conditions": [
-        {"metric": "gdp_primary", "ratio_of": "gdp", "min": 0.1}
+        {
+          "metric": "gdp_primary",
+          "ratio_of": "gdp",
+          "min": 0.1
+        }
       ],
-      "evidence": ["gdp_primary", "gdp"]
+      "evidence": [
+        "gdp_primary",
+        "gdp"
+      ]
     }
   ]
 }

@@ -52,7 +52,11 @@ YIELD_METRICS = [
     ("tourism", "tourism_revenue"),
     ("food", "grain_output"),
     ("energy", "electricity"),
-    ("campus", "universities"),
+    # 「高校」这一格用**年鉴表21-15 的分省值**（2024 年，31 个省同一把尺子、
+    # 同一时点，可以横向比），与地图上「普通高等学校数」图层画的是同一批数。
+    # 各省公报自己报的那个数（16 个省 2025 年，口径各省不同——湖南的口径不含
+    # 独立学院）另存一格，不混进这一格比。
+    ("campus", "universities_yearbook"),
     ("trade", "port_throughput"),
     ("connectivity", "railway_km"),
     # 「生态」这一格用**第九次全国森林资源清查**的分省覆盖率（31 个省同一把
