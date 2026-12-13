@@ -1,6 +1,6 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
-import { esc, int } from "../format.js";
+import { emph, esc, int, plain } from "../format.js";
 import { lensScale } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
@@ -119,7 +119,7 @@ export function initLensDock(opts) {
     const known = new Set(groups.map((g) => g.id));
     if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "其他" });
     const tile = (l) => `<button class="lp-tile ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-        title="${esc(l.description || l.name)}">
+        title="${esc(plain(l.description || l.name))}">
         <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
         ${l.ramp ? `<i class="lp-ramp" style="background:linear-gradient(90deg, ${rampStops(l)})"></i>` : `<i class="lp-ramp terrain"></i>`}
       </button>`;
@@ -249,7 +249,7 @@ export function initLensDock(opts) {
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
+      <div class="desc">${emph(l.description || l.unit || "")}</div>
       ${yearLine(l)}
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="${esc(l.name)} categories: click one to show only it">${sw}</div>
@@ -305,7 +305,7 @@ export function initLensDock(opts) {
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="展开完整图例" title="详细信息">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="关闭图层（回到地形）" title="回到地形">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
+      <div class="desc">${emph(l.description || l.unit || "")}</div>
       ${yearLine(l)}
       ${noteHtml(l)}
       <div class="lg-scale" role="slider" tabindex="0" aria-label="高亮 ${esc(l.name)} 的某个数值区间。悬停或拖动；方向键移动高亮区间，Esc 清除。"

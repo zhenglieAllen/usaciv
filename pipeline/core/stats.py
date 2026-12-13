@@ -59,6 +59,10 @@ METRICS = (
     "urbanization_rate",
     "per_capita_income",
     "hospital_beds",
+    # 医疗床位的**第二把尺子**：《中国统计年鉴2025》表22-6「医疗卫生机构床位」
+    # （2024 年），31 个省同一时点、同一口径。各省公报自己报的那个数（27 个省
+    # 有，口径各省不同）另存在 `hospital_beds` 一格，不混进这一格比。
+    "hospital_beds_yearbook",
     # 城镇新增就业：公报里最常写的那个就业数字（当年新增，不是就业人员数）。
     # 与「就业人员」（employed）不是一个口径，所以单列一个指标。
     "new_jobs",
@@ -130,6 +134,21 @@ MINISTRY_CALIBER = {"port_throughput", "water_resources"}
 
 #: 这些指标不由公报说了算：公报里读出来的数一律不采信。
 CALIBER_GUARD = YEARBOOK_CALIBER | MINISTRY_CALIBER
+
+#: 这些指标在省一层是**各省自己报**的：各省的口径不同，横向比是假的。
+#:
+#: 它们每一个在 `known_gaps.json` 的理由里都写着这句话——「混在一层里比是假的」
+#: 「不能横向比」「横向排名是假的」。所以拿它们算「省际差距倍数」或者排出
+#: 「全国第一」，等于用一把尺子不一样的数排高低：
+#:
+#:   * `hospital_beds`——新疆报的是「医院、卫生院实有床位」，窄一层；
+#:   * `forest_cover`——各省的时点与口径都不同；
+#:   * `electricity_local`——3 个省报全社会口径，其余报规模以上工业口径；
+#:   * `mineral_output`——各省报的是四种不同的矿（煤、油、矿石、铝）。
+#:
+#: 它们的**全国一把尺子**另有一格（`hospital_beds_yearbook`、
+#: `forest_cover_census`、`electricity`），那一格可以排。
+NOT_COMPARABLE = {"hospital_beds", "forest_cover", "electricity_local", "mineral_output"}
 
 
 def merge_bulletins(row: dict, extra: dict) -> list[str]:
@@ -325,6 +344,7 @@ CANONICAL_UNITS = {
     "urbanization_rate": "%",
     "per_capita_income": "元/人",
     "hospital_beds": "张",
+    "hospital_beds_yearbook": "张",
     "new_jobs": "万人",
     # 只在全国层面出现的两个指标（各省公报的口径不统一），同样定死单位。
     "employed": "万人",
@@ -361,7 +381,8 @@ METRIC_LABELS = {
     "water_resources": "水资源总量",
     "urbanization_rate": "城镇化率",
     "per_capita_income": "人均可支配收入",
-    "hospital_beds": "医疗床位数",
+    "hospital_beds": "医疗床位数（公报口径）",
+    "hospital_beds_yearbook": "医疗床位数（年鉴表22-6）",
     "new_jobs": "城镇新增就业",
     "employed": "就业人员",
     "unemployment": "城镇调查失业率",

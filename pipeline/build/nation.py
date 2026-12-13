@@ -60,6 +60,9 @@ NATIONAL_METRICS = (
     # 31 个省同一把尺子、同一时点。省那一层画的是这一格，全国这一格就得是
     # 同一把尺子。
     "forest_cover_census",
+    # 医疗卫生机构床位（2024 年）：31 个省同一把尺子、同一时点。全国这一格取
+    # 表里全国那一行（1029.84 万张），不是 31 个省相加。
+    "hospital_beds_yearbook",
     "urbanization_rate",
     "per_capita_income",
     "water_resources",
