@@ -55,19 +55,13 @@ def _rendered_metrics() -> tuple[set[str], set[str]]:
     手抄会漂：面板加了一行指标，闸门却没管到，那个空格就又是裸的。城市面板
     渲染的两个指标（城镇调查失业率、城镇新增就业）就不在档案的指标表里
     （`promote.py` 把它们排除在城市的指标表之外），抄一份表就会漏掉它们。
+
+    这份清单的**唯一出处**是 `pipeline/core/panel.py`——闸门（`pipeline/check.py`
+    的「发布前自检」一节）也从那里取，两处各抄一遍必然各漏一遍。
     """
-    import re
+    from pipeline.core.panel import rendered_metrics
 
-    def read(*parts: str) -> str:
-        return (ROOT.joinpath(*parts)).read_text(encoding="utf-8")
-
-    city = read("web", "js", "ext", "cityView", "cn", "screen.js")
-    prov = read("web", "js", "ui", "infoPanel.js") + read("web", "js", "ui", "statePanel.js")
-    city_keys = set(re.findall(r'statRow\(\s*\w+,\s*"(\w+)"', city)) | set(
-        re.findall(r'\[\s*"[^"]+",\s*"(\w+)"\s*\]', city)
-    )
-    prov_keys = set(re.findall(r'metricRow\([^,]+,\s*"[^"]+",\s*"[^"]+",\s*\w+,\s*"(\w+)"', prov))
-    return prov_keys, city_keys
+    return rendered_metrics(ROOT)
 
 
 class GapReasonTest(unittest.TestCase):

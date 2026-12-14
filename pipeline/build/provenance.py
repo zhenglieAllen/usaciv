@@ -16,7 +16,7 @@ from __future__ import annotations
 from datetime import date
 
 from ..core.provenance import LEVELS
-from ..core.store import load_web, write_web
+from ..core.store import config_fingerprint, load_web, write_web
 
 REQUIRES = ["provinces.json", "cities.json"]
 PRODUCES = ["provenance.json"]
@@ -111,6 +111,10 @@ def build() -> None:
         {
             "generated": date.today().isoformat(),
             "vintage": max((int(y) for y in by_year), default=None),
+            # 这一版的数是从**哪一版档案**算出来的。改了档案却没重建，
+            # 产物就是旧的——闸门查形状查不出来，指纹查得出（check.py 的
+            # 「发布前自检」一节）。
+            "config_fingerprint": config_fingerprint(),
             "levels": [{"id": k, **LEVELS[k]} for k in LEVEL_ORDER],
             "summary": summary,
             "summary_line": _summary_line(summary),

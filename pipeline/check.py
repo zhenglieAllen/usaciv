@@ -1245,6 +1245,129 @@ def run_builder_checks(r: Report, web_dir: Path, checks=None) -> None:
             r._add(level, f"{name}: {msg}")
 
 
+
+def check_publish_readiness(r: Report, web_dir: Path, docs: dict) -> None:
+    """发布前自检：产物是不是最新的，界面上出现的东西是不是都在。
+
+    这一节是 2026-12-14 那一轮加的。那一轮交出去的东西里**有一个数是旧的**
+    （改了档案里那一格却没重建），而闸门全绿——闸门查的是产物的**形状**，
+    查不出产物**新不新**。
+
+    所以这里查三件事：
+
+    * **产物是从当前这版档案算出来的**：账本里记着构建时那批 `pipeline/config`
+      的**内容指纹**，这里重算一遍，对不上就是「改了档案没重建」。
+      比 mtime 不行：CI 里所有文件都是 checkout 的时间，一律相等。
+    * **界面上真正出现的指标都在档案里**：指标表从前端代码里取（不手抄——
+      2026-12-13 那一轮就是手抄漏了两个，抓到「面板渲染了档案里没有的指标」）。
+    * **API 里给出的指标覆盖界面上出现的那些**：导出的表与面板是同一批指标。
+    """
+    from .core.panel import rendered_metrics
+    from .core.store import config_fingerprint
+
+    # ① 指纹
+    # （账本不在 REQUIRED/OPTIONAL 里——`check` 平时不读它。这里自己读一份。）
+    ledger = None
+    ledger_path = Path(web_dir) / "provenance.json"
+    if ledger_path.exists():
+        try:
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            r.fail(f"provenance.json 不是合法的 JSON：{exc}")
+    recorded = ledger.get("config_fingerprint") if isinstance(ledger, dict) else None
+    current = config_fingerprint()
+    if not recorded:
+        r.fail(
+            "provenance.json: 没记构建时那版档案的指纹——重新构建一次"
+            "（python3 -m pipeline build --force）"
+        )
+    elif recorded != current:
+        r.fail(
+            "产物比档案旧：账本记的指纹与当前的 pipeline/config 对不上。"
+            "改了档案却没重建，页面上是旧数——重新构建"
+            "（python3 -m pipeline build --force）"
+        )
+    else:
+        r.ok("产物是从当前这版档案算出来的（内容指纹对得上）")
+
+    # ② 界面上真正出现的指标 ⊆ 档案里的指标
+    root = Path(web_dir).parent.parent
+    try:
+        prov_keys, city_keys = rendered_metrics(root)
+    except OSError as exc:
+        r.fail(f"读前端源码失败：{exc}")
+        return
+    for scope, keys in (("provinces", prov_keys), ("cities", city_keys)):
+        rows = docs.get(f"{scope}.json")
+        if not isinstance(rows, list):
+            continue
+        have = {
+            m
+            for row in rows
+            if isinstance(row, dict)
+            for m in (row.get("metrics") or {})
+        }
+        missing = sorted(k for k in keys if k not in have)
+        if missing:
+            r.fail(f"{scope}: 面板渲染了这几个指标，档案里却没有：{missing}")
+        elif keys:
+            r.ok(f"{scope}: 面板渲染的 {len(keys)} 个指标都在档案里")
+
+    # ③ 年鉴口径的指标都在索引里
+    # （索引是「2026 版年鉴出版时照着什么重抄」的重抄清单。漏了一条 = 那张表
+    #   出版时被忘了抄。）
+    reg_path = CONFIG / "yearbook_tables.json"
+    if reg_path.exists():
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            r.fail(f"yearbook_tables.json 不是合法的 JSON：{exc}")
+            reg = None
+        if reg is not None:
+            indexed = {
+                col.get("metric")
+                for table in reg.get("tables") or []
+                for col in table.get("columns") or []
+            }
+            used = set()
+            for rows in (docs.get("provinces.json"), docs.get("states.json")):
+                if isinstance(rows, list):
+                    for row in rows:
+                        if isinstance(row, dict):
+                            for metric, rec in (row.get("metrics") or {}).items():
+                                if isinstance(rec, dict) and "统计年鉴" in (rec.get("source") or ""):
+                                    used.add(metric)
+            missing = sorted(used - indexed)
+            if missing:
+                r.fail(f"年鉴口径的这几个指标没进 yearbook_tables.json：{missing}")
+            elif used:
+                r.ok(f"年鉴口径的 {len(used)} 个指标都在 yearbook_tables.json 里")
+
+    # ④ API 的字段覆盖界面上出现的指标
+    # （API 不在 web/data/ 里——它在 web/api/，`pipeline check` 看不到它，
+    #   由构建器自己的 check 负责；这里自己读一份。）
+    api_path = Path(web_dir).parent / "api" / "index.json"
+    api_index = None
+    if api_path.exists():
+        try:
+            api_index = json.loads(api_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            r.fail(f"api/index.json 不是合法的 JSON：{exc}")
+    if isinstance(api_index, dict):
+        fields = {
+            f.get("key")
+            for ds in api_index.get("datasets") or []
+            if isinstance(ds, dict)
+            for f in ds.get("fields") or []
+            if isinstance(f, dict)
+        }
+        wanted = prov_keys | city_keys
+        missing = sorted(k for k in wanted if k not in fields)
+        if missing:
+            r.fail(f"api/index.json: 面板上有的这几个指标，API 里没有：{missing}")
+        elif wanted:
+            r.ok(f"api/index.json: 面板上的 {len(wanted)} 个指标 API 里都有")
+
 def run(
     web_dir: Path = WEB_DATA,
     interim_dir: Path = INTERIM,
@@ -1283,6 +1406,9 @@ def run(
         check_lenses(r, docs["lenses.json"], ctx, source_ids)
     # 配置之间的约束：名册里的城市必须同时有今年的公报地址。
     check_city_roster(r)
+
+    r.section("发布前自检")
+    check_publish_readiness(r, web_dir, docs)
 
     r.section("data quality")
     if ctx is None:
