@@ -36,14 +36,9 @@ from __future__ import annotations
 
 import re
 
-from .stats import load_config
+from .stats import MINISTRY_SOURCES, YEARBOOK_SOURCES, load_config
 
 #: 部委的表。source 里出现这些名字，说明这个数不是该省自己的公报说了算。
-MINISTRY_SOURCES = ("交通运输部", "水利部", "中国民用航空局", "国家知识产权局")
-
-#: 《中国统计年鉴》的分省表。
-YEARBOOK_SOURCES = ("中国统计年鉴",)
-
 #: 口径。
 CALIBERS = ("bulletin", "ministry", "yearbook")
 

@@ -18,6 +18,7 @@ from pipeline.core.stats import (
     YEARBOOK_CALIBER,
     load_config,
     merge_bulletins,
+    merge_ministry,
     merge_newer,
 )
 
@@ -188,9 +189,91 @@ class MergeNewerTest(unittest.TestCase):
         self.assertNotIn("population", row)
 
 
+class MergeMinistryTest(unittest.TestCase):
+    """部委的表怎么并进省档案：**同年也顶掉**，公报原来那个数接在注记里。
+
+    与 merge_newer 的区别只有一处，但很要紧：merge_newer 遇到同一年不动
+    （config 里那个数是人核对过的）。部委的表是一把尺子（31 个省同一个口径、
+    同一时点），而公报里那一格各省自己报——同一件事的两个出处混在一层里，
+    读者点开一个省看到的出处与另一个省不同，图上一个颜色底下是两套来源。
+
+    所以专利那一层原先是「18 个省用公报的数、13 个省用年鉴表的数」，机场
+    那一层是「18 个省用民航局的数、13 个省用公报的数」。这一轮把两处都统一
+    到部委那一份，公报原来报的数接在注记里——读者看得见两个出处给的是同一
+    个数。
+    """
+
+    BULLETIN = "北京市统计局《北京市2025年国民经济和社会发展统计公报》"
+    MINISTRY = "国家知识产权局《2025知识产权统计年报》表3-2"
+
+    def rec(self, value, year, source, note=""):
+        return {
+            "value": value,
+            "unit": "件",
+            "year": year,
+            "source": source,
+            "url": "u",
+            "note": note,
+        }
+
+    def test_the_same_year_is_replaced_too(self):
+        """同年也顶掉——这正是与 merge_newer 的区别。"""
+        row = {"patents": self.rec(748000, 2025, self.BULLETIN, "公报原文：年末拥有有效发明专利74.8万件")}
+        merge_ministry(row, {"patents": self.rec(748036, 2025, self.MINISTRY, "原文：北京 748036 件")})
+        self.assertEqual(row["patents"]["value"], 748036)
+        self.assertIn("国家知识产权局", row["patents"]["source"])
+
+    def test_the_bulletin_figure_is_kept_in_the_note(self):
+        """公报原来那个数不丢——接在注记里，读者看得见两个出处。"""
+        row = {"patents": self.rec(748000, 2025, self.BULLETIN, "公报原文：年末拥有有效发明专利74.8万件")}
+        merge_ministry(row, {"patents": self.rec(748036, 2025, self.MINISTRY, "原文：北京 748036 件")})
+        note = row["patents"]["note"]
+        self.assertIn("748000", note, "公报那个数没写进注记")
+        self.assertIn("北京市统计局", note, "注记里没写它出自哪一份公报")
+        self.assertIn("年末拥有有效发明专利74.8万件", note)
+        self.assertEqual(note.count("公报原文："), 1, "「公报原文：」只能出现一次")
+
+    def test_a_ministry_record_is_not_treated_as_a_bulletin_one(self):
+        """档案里本来就是部委的数时，不要把它当成公报的数再接一遍。
+
+        中国民用航空局那 18 个省的档案值本来就是民航局的数，与部委记录里的
+        `source` 只差一个标题——只比字符串会写出「该省自己的公报报的是民航局
+        的数」这种鬼话。判的是**出处是不是部委的表**。
+        """
+        row = {
+            "airport_passengers": self.rec(
+                12436.17, 2025, "中国民用航空局《2025年全国民用运输机场吞吐量排名》"
+            )
+        }
+        merge_ministry(
+            row,
+            {"airport_passengers": self.rec(12436.17, 2025, self.MINISTRY, "原文：某")},
+            "民航局那一份",
+        )
+        self.assertNotIn("该省自己的公报报的是", row["airport_passengers"]["note"])
+
+    def test_a_newer_bulletin_figure_is_not_replaced(self):
+        """公报里那个数更新时不顶掉——它更近。"""
+        row = {"patents": self.rec(748036, 2026, self.BULLETIN)}
+        merge_ministry(row, {"patents": self.rec(748036, 2025, self.MINISTRY, "原文：某")})
+        self.assertEqual(row["patents"]["value"], 748036)
+        self.assertIn("北京市统计局", row["patents"]["source"])
+
+    def test_a_metric_the_ministry_table_does_not_have_is_left_alone(self):
+        """部委的表里没有的那一项，档案里原来的数不动。"""
+        row = {"gdp": self.rec(52073.4, 2025, self.BULLETIN)}
+        merge_ministry(row, {"patents": self.rec(748036, 2025, self.MINISTRY)})
+        self.assertEqual(row["gdp"]["value"], 52073.4)
+        self.assertEqual(row["gdp"]["source"], self.BULLETIN)
+
+    def test_nothing_is_invented(self):
+        row = {}
+        merge_ministry(row, {"patents": self.rec(None, 2025, self.MINISTRY)})
+        self.assertNotIn("patents", row)
+
+
 class MergeBulletinsTest(unittest.TestCase):
     """从公报里读出来的数，怎么并进省档案。
-
     与 merge_newer 的唯一区别：**公路里程与铁路营业里程不采公报里的数**。
     这两项一律用《中国统计年鉴》的分省口径——各省公报在这两项上与年鉴不同
     （辽宁公报 6405 公里 vs 年鉴 6915 公里）。让公报的数按「新年份顶掉旧年份」

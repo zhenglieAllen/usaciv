@@ -10,7 +10,10 @@
   * **读得对**：那张表是 HTML，程序读出来的是 2025 年那一列，31 个省齐全。
   * **口径对得上**：专利是**存量**（年末仍在有效），不是当年的申请量或授权量
     ——年鉴表20-20 给的是申请与授权，不能拿来填这个格子。
-  * **补的是空格**：公报里已经有的数不被替换（merge_newer 同年不动）。
+  * **一把尺子**：这一层原先是「18 个省用公报的数、13 个省用这张表的数」——
+    同一件事的两个出处混在一层里，读者点开一个省看到的出处与另一个省不同。
+    现在 **31 个省都用这张表**（`merge_ministry`：同年也顶掉），各省公报自己
+    报的数接在注记里，读者看得见两个出处给的是同一个数。
 """
 
 from __future__ import annotations
@@ -125,13 +128,34 @@ class TestTheLayer(unittest.TestCase):
             found += 1
             self.assertEqual(level_of(rec, vintage()), "ministry")
             self.assertEqual(rec["year"], YEAR)
-        self.assertGreaterEqual(found, 12, "至少要有 12 个省是从那张表补上的")
+        self.assertEqual(found, 31, "31 个省应当全部出自那张表")
 
-    def test_the_bulletin_figures_are_kept(self):
-        """公报里人工核对过的数不被替换——merge_newer 同年不动。"""
+    def test_the_bulletin_figures_are_kept_in_the_note(self):
+        """各省公报自己报的数不丢——接在注记里，读者看得见两个出处。
+
+        原来的做法是「merge_newer 同年不动」：这一层变成「18 个省用公报的
+        数、13 个省用年鉴表的数」——同一件事的两个出处混在一层里。现在这一格
+        统一用年鉴表的数（精确到件），公报那个数接在注记里。
+        """
         beijing = self.provinces["110000"]["metrics"]["patents"]
-        self.assertIn("北京市统计局", beijing["source"])
-        self.assertEqual(beijing["value"], 748000)
+        self.assertIn("国家知识产权局", beijing["source"])
+        self.assertEqual(beijing["value"], 748036)
+        note = beijing.get("note") or ""
+        self.assertIn("748000", note, "北京公报自己报的那个数没写进注记")
+        self.assertIn("北京市统计局", note, "注记里没写那个数出自哪一份公报")
+        self.assertIn("年末拥有有效发明专利74.8万件", note)
+
+    def test_all_the_provinces_come_from_that_one_table(self):
+        """这一层 31 个省同出一个处——不是 18 个加 13 个。"""
+        for code, row in self.provinces.items():
+            rec = (row.get("metrics") or {}).get("patents")
+            self.assertIsNotNone(rec, f"{code} 没有专利数")
+            self.assertIn(
+                "国家知识产权局",
+                rec.get("source") or "",
+                f"{code} 的专利数不是出自那张表",
+            )
+            self.assertEqual(rec["year"], YEAR)
 
     def test_the_fifteen_cities_are_filled(self):
         empty = [

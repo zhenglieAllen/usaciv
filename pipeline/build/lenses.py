@@ -24,7 +24,13 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from ..core.stats import canonical, load_config, merge_bulletins, merge_newer
+from ..core.stats import (
+    canonical,
+    load_config,
+    merge_bulletins,
+    merge_ministry,
+    merge_newer,
+)
 from ..core.store import load_interim, write_web
 
 REQUIRES = [
@@ -129,22 +135,25 @@ def build() -> None:
             merge_newer(row, rec)
 
     # 机场旅客吞吐量：民航局排名表里逐个机场的数按省加总（口径全国一个样）。
-    # 合并口径与 build/provinces.py 一样是 merge_newer。
+    # 合并口径与 build/provinces.py 一样是 merge_ministry——**同年也顶掉**：
+    # 31 个省统一用民航局这一份，13 个省公报自己报的那个数接在注记里。
     airport_totals = load_interim("caac_airports").get("province_totals", {})
     for code, row in prov_stats.items():
         rec = airport_totals.get(code)
         if rec:
-            merge_newer(row, {"airport_passengers": rec})
+            merge_ministry(row, {"airport_passengers": rec}, "民航局那一份")
 
     # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2 的分省表。
-    # 与 build/provinces.py 走同一套合并（merge_newer）——少了这一段，图上的
-    # 科技层会少 12 个省，而省档案里那 12 个省是有数的：图与档案不是同一批数。
+    # 与 build/provinces.py 走同一套合并（merge_ministry）——少了这一段，图上
+    # 的科技层会少 12 个省，而省档案里那 12 个省是有数的：图与档案不是同一批数。
+    # 同年也顶掉：31 个省统一用年报表这一份（精确到件），各省公报自己报的数
+    # 接在注记里。
     patents = load_interim("cnipa_patents").get("records", {})
     for code, row in prov_stats.items():
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
         rec = patents.get(name)
         if rec:
-            merge_newer(row, rec)
+            merge_ministry(row, rec, "知识产权局那一份")
 
     owner = world["owner"]
     provinces = world["provinces"]
