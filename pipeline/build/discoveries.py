@@ -114,6 +114,22 @@ class Facts:
         rows.sort(key=lambda r: r["value"], reverse=True)
         return rows
 
+    def metric_groups(self, metric: str) -> list[tuple[int | None, list[dict]]]:
+        """某个指标按**年份**分组，每组按值从大到小。
+
+        一张卡片里的省必须同一年：2024 年的数与 2025 年的数排在一起，比的不是
+        一回事。这一层原先直接按值排，只因唯一停在 2024 年的那个省恰好排在中
+        游才没出事——**那是运气，不是机制**。
+
+        组的顺序按年份从新到旧（新的一组先出卡片）。
+        """
+        groups: dict = {}
+        for r in self.by_metric.get(metric, []):
+            groups.setdefault(r.get("year"), []).append(r)
+        for rows in groups.values():
+            rows.sort(key=lambda r: r["value"], reverse=True)
+        return sorted(groups.items(), key=lambda kv: (kv[0] is None, -(kv[0] or 0)))
+
 
 def _lens_index(lenses: list[dict]) -> dict[str, dict]:
     """metric → 那个以它为指标的图层。"""
@@ -171,37 +187,45 @@ def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
         # 各省各报各的指标不排先后：口径不同，排出高低来是假的。
         if metric in NOT_COMPARABLE:
             continue
-        rows = facts.metric_rows(metric)
-        if len(rows) < 2:
+        # 只在**同一年**的省之间比。
+        groups = [(y, rows) for y, rows in facts.metric_groups(metric) if len(rows) >= MIN_COVER]
+        if not groups:
             continue
-        top, second = rows[0], rows[1]
-        label = METRIC_LABELS.get(metric, metric)
-        unit = top["unit"] or ""
-        diff = top["value"] - second["value"]
-        r = ratio(top["value"], second["value"])
-        out.append(
-            _card(
-                ident=f"extreme:{metric}",
-                kind="extreme",
-                metric=metric,
-                unit=unit,
-                lens=lens_of.get(metric),
-                focus=[top["code"]],
-                names=facts.names,
-                cover=len(rows),
-                year=top["year"],
-                title=f"{label}全国第一：{top['name']}",
-                text=(
-                    f"{top['name']} {fmt(top['value'])}{unit}，"
-                    f"比第二名 {second['name']} 多 {fmt(diff)}{unit}"
-                    + (f"（{r:.2f} 倍）。" if r else "。")
-                ),
-                stats=[
-                    {"label": "第一", "name": top["name"], "value": fmt(top["value"]), "unit": unit},
-                    {"label": "第二", "name": second["name"], "value": fmt(second["value"]), "unit": unit},
-                ],
+        # 卡片的名字：一组时还是老名字（分享出去的链接别失效），多组时各带年份。
+        def ident_of(year: int | None) -> str:
+            return f"extreme:{metric}" if len(groups) == 1 else f"extreme:{metric}:{year}"
+
+        for year, rows in groups:
+            if len(rows) < 2:
+                continue
+            top, second = rows[0], rows[1]
+            label = METRIC_LABELS.get(metric, metric)
+            unit = top["unit"] or ""
+            diff = top["value"] - second["value"]
+            r = ratio(top["value"], second["value"])
+            out.append(
+                _card(
+                    ident=ident_of(year),
+                    kind="extreme",
+                    metric=metric,
+                    unit=unit,
+                    lens=lens_of.get(metric),
+                    focus=[top["code"]],
+                    names=facts.names,
+                    cover=len(rows),
+                    year=top["year"],
+                    title=f"{label}全国第一：{top['name']}",
+                    text=(
+                        f"{top['name']} {fmt(top['value'])}{unit}，"
+                        f"比第二名 {second['name']} 多 {fmt(diff)}{unit}"
+                        + (f"（{r:.2f} 倍）。" if r else "。")
+                    ),
+                    stats=[
+                        {"label": "第一", "name": top["name"], "value": fmt(top["value"]), "unit": unit},
+                        {"label": "第二", "name": second["name"], "value": fmt(second["value"]), "unit": unit},
+                    ],
+                )
             )
-        )
     return out
 
 
@@ -217,35 +241,44 @@ def gaps(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
         # 各省各报各的指标不排先后：口径不同，排出高低来是假的。
         if metric in NOT_COMPARABLE:
             continue
-        rows = facts.metric_rows(metric)
-        hi, lo = rows[0], rows[-1]
-        r = ratio(hi["value"], lo["value"])
-        if r is None or r < MIN_RATIO:
+        # 只在**同一年**的省之间比：最高与最低要是一年的数，那个「几倍」才
+        # 说的是同一件事。
+        groups = [(y, rows) for y, rows in facts.metric_groups(metric) if len(rows) >= MIN_COVER]
+        if not groups:
             continue
-        label = METRIC_LABELS.get(metric, metric)
-        unit = hi["unit"] or ""
-        out.append(
-            _card(
-                ident=f"gap:{metric}",
-                kind="gap",
-                metric=metric,
-                unit=unit,
-                lens=lens_of.get(metric),
-                focus=[hi["code"], lo["code"]],
-                names=facts.names,
-                cover=len(rows),
-                year=hi["year"],
-                title=f"{label}省际差距 {r:.1f} 倍",
-                text=(
-                    f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
-                    f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍。"
-                ),
-                stats=[
-                    {"label": "最高", "name": hi["name"], "value": fmt(hi["value"]), "unit": unit},
-                    {"label": "最低", "name": lo["name"], "value": fmt(lo["value"]), "unit": unit},
-                ],
+
+        def ident_of(year: int | None) -> str:
+            return f"gap:{metric}" if len(groups) == 1 else f"gap:{metric}:{year}"
+
+        for year, rows in groups:
+            hi, lo = rows[0], rows[-1]
+            r = ratio(hi["value"], lo["value"])
+            if r is None or r < MIN_RATIO:
+                continue
+            label = METRIC_LABELS.get(metric, metric)
+            unit = hi["unit"] or ""
+            out.append(
+                _card(
+                    ident=ident_of(year),
+                    kind="gap",
+                    metric=metric,
+                    unit=unit,
+                    lens=lens_of.get(metric),
+                    focus=[hi["code"], lo["code"]],
+                    names=facts.names,
+                    cover=len(rows),
+                    year=hi["year"],
+                    title=f"{label}省际差距 {r:.1f} 倍",
+                    text=(
+                        f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
+                        f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍。"
+                    ),
+                    stats=[
+                        {"label": "最高", "name": hi["name"], "value": fmt(hi["value"]), "unit": unit},
+                        {"label": "最低", "name": lo["name"], "value": fmt(lo["value"]), "unit": unit},
+                    ],
+                )
             )
-        )
     return out
 
 

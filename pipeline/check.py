@@ -39,7 +39,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .core.paths import CONFIG, INTERIM, WEB_DATA
-from .core.stats import load_config
+from .core.stats import CITY_NOT_COMPARABLE, load_config
 
 # A lens that has no data at all yet is reported, not warned about: the data
 # sources are still being collected. A lens that is *partly* filled is a WARN,
@@ -724,6 +724,12 @@ def _check_city_ranks(r: Report, cities: list, keys: list) -> None:
         r.fail(f"cities.json ranks: must only carry {keys} ({_sample(bad)})")
         return
     for k in keys:
+        if k in CITY_NOT_COMPARABLE:
+            # 这一项各省各报各的，排先后是假的——**不许有名次**。
+            ranked = [c.get("id") for c in rows if (c.get("ranks") or {}).get(k)]
+            if ranked:
+                r.fail(f"cities.json ranks.{k}: 这一项不该有名次，却给了 {_sample(ranked)}")
+            continue
         groups: dict = {}
         for c in rows:
             g = (c.get("yield_group") or {}).get(k)

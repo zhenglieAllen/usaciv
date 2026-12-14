@@ -190,6 +190,51 @@ class RuleTest(unittest.TestCase):
         card = next(c for c in cards if c["id"] == "contrast:rank")
         self.assertIn("省1", card["text"])
 
+    def test_the_cards_only_compare_provinces_of_the_same_year(self):
+        """一张卡片里的省必须同一年。
+
+        2024 年的数与 2025 年的数排在一起，比的不是一回事。这一层原先直接按
+        值排，只因唯一停在 2024 年的那个省恰好排在中游才没出事——**那是运气，
+        不是机制**。
+
+        造出来的数据：20 个省是 2025 年的（值 100..119），5 个省是 2024 年的
+        （值大得多，500..504）。那 5 个省自己成一组，人数不够 20，**不出卡**；
+        若不分组，第一名会是 2024 年的那个省。
+        """
+        rows = []
+        for i in range(20):
+            rows.append(
+                _prov(f"{i + 1:06d}", f"省{i + 1}", gdp=(100 + i, "亿元", 2025))
+            )
+        for i in range(5):
+            rows.append(
+                _prov(f"9{i + 1:05d}", f"旧{i + 1}", gdp=(500 + i, "亿元", 2024))
+            )
+        facts = Facts(rows)
+        cards = extremes(facts, {})
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["year"], 2025)
+        self.assertEqual(cards[0]["cover"], 20)
+        self.assertNotIn("旧", cards[0]["title"])
+
+    def test_the_gap_card_also_stays_inside_one_year(self):
+        """省际差距那张卡同样只在同一年里比。"""
+        rows = []
+        for i in range(20):
+            # 值差得开一点：省际差距那张卡要求最高与最低差 3 倍以上。
+            rows.append(
+                _prov(f"{i + 1:06d}", f"省{i + 1}", gdp=(100 + i * 15, "亿元", 2025))
+            )
+        for i in range(5):
+            rows.append(
+                _prov(f"9{i + 1:05d}", f"旧{i + 1}", gdp=(500 + i, "亿元", 2024))
+            )
+        facts = Facts(rows)
+        cards = gaps(facts, {})
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["year"], 2025)
+        self.assertEqual(cards[0]["cover"], 20)
+
     def test_ratio_of_zero_has_no_meaning(self):
         self.assertIsNone(ratio(10, 0))
         self.assertAlmostEqual(ratio(10, 4), 2.5)
@@ -250,6 +295,30 @@ class BuiltArtifactTest(unittest.TestCase):
     def test_the_ids_are_unique(self):
         ids = [d["id"] for d in self.data["discoveries"]]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_a_card_never_compares_across_years(self):
+        """一张卡片里的省必须同一年。
+
+        2024 年的数与 2025 年的数排在一起，比的不是一回事。这一层原先直接按
+        值排——只因唯一停在 2024 年的那个省恰好排在中游才没出事，那是运气。
+        """
+        provinces = {
+            p["code"]: p
+            for p in json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))
+        }
+        for d in self.data["discoveries"]:
+            if d.get("kind") not in ("extreme", "gap"):
+                continue
+            metric, year = d.get("metric"), d.get("year")
+            for code in d.get("focus") or []:
+                rec = (provinces.get(code, {}).get("metrics") or {}).get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                self.assertEqual(
+                    rec.get("year"),
+                    year,
+                    f"{d['id']} 把 {code}（{rec.get('year')} 年的数）与 {year} 年的数排在一起比",
+                )
 
     def test_the_focus_provinces_are_real_provinces(self):
         codes = {p["code"] for p in json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))}

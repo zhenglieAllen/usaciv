@@ -22,7 +22,15 @@ from ..core import gaps, provenance
 from ..core.geo import MapProjection
 from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
-from ..core.stats import METRICS, canonical, canonical_record, load_config, merge_missing, merge_newer
+from ..core.stats import (
+    CITY_NOT_COMPARABLE,
+    METRICS,
+    canonical,
+    canonical_record,
+    load_config,
+    merge_missing,
+    merge_newer,
+)
 from ..core.store import load_interim, write_web
 
 REQUIRES = [
@@ -256,6 +264,16 @@ def build() -> None:
                             "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
                         )
             yields[yield_key] = v
+            if v is not None and yield_key not in yield_group:
+                # 排名的分组键：**同一把尺子、同一时点**。
+                #
+                # 这一层原先是「全部城市排一条线」——合肥的高校数停在 2024 年、
+                # 长沙的粮食停在 2024 年、天津的旅游停在 2024 年，混着年份的
+                # 名次是假的。发电量那一条早就是分组排的（它有两种口径），其余
+                # 十一条一直不是。分组键在这里补齐，闸门（check.py）按同一套
+                # 规则验。
+                rec = metrics.get(metric) or {}
+                yield_group[yield_key] = (metric, rec.get("year"))
             if yield_key == "campus" and v is not None:
                 # 城市这一层的普通高等学校数是本市公报自己报的那个数（自己的
                 # 口径、自己的年份）；省那一层用的是年鉴表21-15（全国一把尺子，
@@ -281,6 +299,22 @@ def build() -> None:
                     + (f"{year} 年，" if year else "")
                     + "本市公报自己报的口径）。省那一层是第九次全国森林资源清查"
                     "（《中国统计年鉴2025》表8-21，2018 年）——两把尺子，不能直接比。"
+                )
+            if yield_key == "culture" and v is not None:
+                # 文化产业增加值：各省报的范围就不同（广东报「文化及相关产业
+                # 增加值」、宁夏报「文化产业增加值」），全国也没有分地区这张表
+                # （《中国统计年鉴2025》表23-29 给的是规模以上文化及相关产业的
+                # **法人单位数**，不是增加值）。所以这一项不出名次——说明写在
+                # 这里，构建时算好，前端只负责显示。
+                rec = metrics.get("gdp_tertiary_culture") or {}
+                year = rec.get("year")
+                yield_notes[yield_key] = (
+                    f"本市文化产业增加值 {v:,.2f} 亿元（"
+                    + (f"{year} 年，" if year else "")
+                    + "本市公报自己报的口径）。各省报的范围就不同——广东报的是"
+                    "「文化及相关产业增加值」，宁夏报的是「文化产业增加值」，"
+                    "全国也没有分地区的文化产业增加值表。**这一项不排名**："
+                    "口径不同，排先后是假的。"
                 )
 
         pop, _ = canonical(row, "population")
@@ -369,33 +403,36 @@ def build() -> None:
             }
         )
 
-    # Ranks among the cities that actually carry each metric.
+    # 名次：只在**同一把尺子、同一时点**的城市之间排。
+    #
+    # 这一层原先是「有数的城市排一条线」——合肥的高校数停在 2024 年、长沙的
+    # 粮食停在 2024 年、天津的旅游停在 2024 年，混着年份的名次是假的。发电量
+    # 那一条早就是分组排的（它有两种口径：全社会与本市公报），其余十一条一直
+    # 不是。分组键在上面算好了（`yield_group`），闸门（check.py）按同一套规则
+    # 验——原先那条「分组」只对发电量生效，是两边规则不一致造成的。
+    #
+    # 组里只有一座时不给名次：没有可比的对手，名次是空的。
     for yield_key, _metric in CITY_YIELDS:
-        have = [c for c in cities if c["yields"].get(yield_key) is not None]
-        if yield_key == "energy":
-            # 发电量是唯一一把尺子可能不统一的产出：城市有全社会（年鉴）与
-            # 本市公报（多半规上）两种，年份也可能差一年（2025 年的公报里
-            # 删掉了这一项的城市还留着 2024 年的数）。排名只在**同一把尺子、
-            # 同一时点**的城市之间进行——把 2024 年的数跟 2025 年的数排在一
-            # 起，比的不是一回事。只有它一座的那一组，不给排名。
-            groups: dict = {}
-            for c in have:
-                key = tuple((c.get("yield_group") or {}).get(yield_key) or ())
-                groups.setdefault(key, []).append(c)
-            for group in groups.values():
-                if len(group) < 2:
-                    continue
-                group.sort(key=lambda c: c["yields"][yield_key], reverse=True)
-                for i, c in enumerate(group):
-                    c["ranks"][yield_key] = {
-                        "rank": i + 1,
-                        "value": c["yields"][yield_key],
-                        "of": len(group),
-                    }
+        if yield_key in CITY_NOT_COMPARABLE:
+            # 各省各报各的指标，排先后是假的——只出值与说明，不出名次。
+            # 说明写在 yield_notes 里（构建时算好，前端只负责显示）。
             continue
-        have.sort(key=lambda c: c["yields"][yield_key], reverse=True)
-        for i, c in enumerate(have):
-            c["ranks"][yield_key] = {"rank": i + 1, "value": c["yields"][yield_key], "of": len(have)}
+        groups: dict = {}
+        for c in cities:
+            if c["yields"].get(yield_key) is None:
+                continue
+            key = tuple((c.get("yield_group") or {}).get(yield_key) or ())
+            groups.setdefault(key, []).append(c)
+        for group in groups.values():
+            if len(group) < 2:
+                continue
+            group.sort(key=lambda c: c["yields"][yield_key], reverse=True)
+            for i, c in enumerate(group):
+                c["ranks"][yield_key] = {
+                    "rank": i + 1,
+                    "value": c["yields"][yield_key],
+                    "of": len(group),
+                }
 
     # Nearest peers by population (the browser shows them as "similar cities").
     pops = [c for c in cities if c["population"] is not None]
