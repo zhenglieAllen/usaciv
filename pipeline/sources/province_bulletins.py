@@ -232,6 +232,14 @@ class Rule:
     #: 全市 8733.6万人次的一半（双流 + 天府）。所以机场那条只对省适用；
     #: 城市公报里的这两项仍由人工转录，口径写在 config/cities.json 的 note 里。
     scopes: tuple[str, ...] = ("province", "city")
+    #: True for a rule that reads a bulletin's **tables** only.
+    #:
+    #: 陕西 2025 年的公报把城镇人口的比重放在表1里（「指标 | 年末数（万人） |
+    #: 比重（%）」：全省人口 3936 100.00 / **其中:城镇 2644 67.17** / 乡村 1292
+    #: 32.83），正文里「城镇化率」这个词**一次都没出现**——正文只写「年末全省
+    #: 常住人口3936万人……其中城镇人口2644万人」。所以这一条没有正文的指标词，
+    #: 它只认表里那一行。
+    table_only: bool = False
 
 
 #: 发电量：省与城读的是同一个词，归档到不同的指标名。
@@ -261,8 +269,23 @@ _ELECTRICITY = Rule(
 #: The mining rules, in the words the bulletins use.
 RULES: tuple[Rule, ...] = (
     # 高速铁路 is counted as high-speed rail, not as the province's railway length.
+    #
+    # 「里程」二字不是每处都写：「其中，高速铁路2387公里」（辽宁）、「其中，高速
+    # 铁路2501.0公里」（湖南）、「其中高速铁路[6]218.43公里」（青海）——这三处
+    # 原来读不出来，2024 年靠人工转录拿到了，**规则的这个洞一直被人工转录
+    # 盖着**。「里程」去掉以后要挡住两件事：
+    #
+    #   * **高速公路不是高铁**——「高速公路2387公里」会被读成该省的高铁里程。
+    #     公路那条规则早用 (?<!高速) 防过这一手（同一个坑，项目里交过一次学费）。
+    #     这里靠写法本身挡住：「高速」必须带上「铁路」两个字才算。
+    #   * **一条线自己的长度不是全省的高铁里程**——「京沪高铁全长1318公里」。
+    #     指标词与数之间的字（forbid_after）挡掉「全长」。
+    #
+    # 「高快速铁路」（广东：「其中200km/h以上标准高快速铁路运营里程2960公里」）
+    # **不是**高速铁路——铁路那条规则早用 (?<!高快速) 把它排除在外了。
     Rule("railway_km", r"(?<!高速)(?<!高快速)铁路(?:营业|运营|营运|通车|总)?里程", units=("万公里", "公里")),
-    Rule("hsr_km", r"(?:高速|高铁)(?:铁路)?(?:营业|运营|营运|通车|总)?里程", units=("万公里", "公里")),
+    Rule("hsr_km", r"(?:高速铁路|高铁)(?:营业|运营|营运|通车|总)?(?:里程)?",
+         units=("万公里", "公里"), forbid_after=("全长", "约")),
     # 高速公路 / 等级公路 / 新增公路 are not the province's road length.
     Rule("road_km", r"(?<!高速)(?<!等级)(?<!新增)(?<!新建)公路(?:总|通车|运营|建成)?里程", units=("万公里", "公里")),
     # 森林覆盖率与水资源总量：有的公报写明这是上一年的数（宁夏 2025 年的
@@ -286,7 +309,12 @@ RULES: tuple[Rule, ...] = (
     # 人口：城镇新增就业——当年新增的人数，与「就业人员」不是一个口径。
     Rule("new_jobs", r"城镇新增就业(?:人员)?", units=("万人", "人"), year_guard=True, window=8),
     # 文化：文化及相关产业增加值。
-    Rule("gdp_tertiary_culture", r"文化及相关产业增加值", units=("亿元",), year_guard=True, window=8),
+    #
+    # 两种写法：「文化及相关产业增加值」（广东）、「文化产业增加值」（宁夏）。
+    # **「旅游及相关产业实现增加值」（重庆）不是文化**——那是旅游口径，横着比
+    # 是假的，指标词里没有「文化」，规则读不到它，那一格只能空着并写明原因。
+    Rule("gdp_tertiary_culture", r"文化(?:及相关产业|产业)?增加值", units=("亿元",),
+         year_guard=True, window=8),
 
     # --- 省情基本面：人口、经济总量、产业结构 ------------------------------
     #
@@ -439,6 +467,15 @@ RULES: tuple[Rule, ...] = (
          units=("%", "％"), window=8, year_guard=True, prefer_first=True,
          forbid_re=r"周岁|出生|死亡|男性|女性|性别|乡村|农村", require_re=r"城镇",
          strict_forbid=True),
+    # 城镇化率也有只出现在表里的：陕西 2025 年的公报正文写的是「年末全省常住
+    # 人口3936万人……其中城镇人口2644万人」，**「城镇化率」这个词一次都没出现**，
+    # 比重在表1《2025年全省年末常住人口数及构成》里（指标 | 年末数（万人） |
+    # 比重（%）：全省人口 3936 100.00 / 其中:城镇 2644 67.17 / 乡村 1292 32.83）。
+    # 这一条**只认表里「其中:城镇」那一行**——「城镇」两个字在别的表里太常见
+    # （城乡消费、城镇低保、城镇建设……），所以行名要连「其中:」一起认。
+    Rule("urbanization_rate", r"(?!)", units=("%", "％"),
+         table_labels=(r"其中[:：]城镇$",), table_value=(r"比重",),
+         table_only=True),
 
     # 医疗床位数：医疗卫生机构（实有）床位。「每千人口床位数」是另一个
     # 指标；养老院、社会服务机构的床位也是「床位」，但不是医疗的。
@@ -540,6 +577,18 @@ _NUM = r"\d+(?:\.\d+)?"
 
 #: The sentence ends of a Chinese bulletin.
 _SENT_END = "。；！？"
+
+#: 定义句里的话不是数。
+#:
+#: 青海 2025 年的公报末尾有一整块名词解释：「规模以上工业企业统计口径为…
+#: 装备制造业包括…高速铁路**是指**最高营运速度达到200公里/小时及以上的铁路。
+#: 高速公路不包含一级公路。…」——那个 200 是**定义里的速度上限**，不是青海的
+#: 高铁里程。
+#:
+#: 判据是指标词与数之间出现「是指」：定义句说的是「这个词是什么意思」，
+#: 不是「这个省有多少」。全省 34 座城 + 31 个省的公报里，这样的假候选只有
+#: 这一条，但规则要按类别挡，不是按这一条挡。
+DEFINITION_WORDS = ("是指",)
 
 #: How much of the passage around a figure is quoted.
 _QUOTE = 60
@@ -779,6 +828,8 @@ def mine(
     for rule in RULES:
         if scope not in rule.scopes:
             continue
+        if rule.table_only:
+            continue
         found: list[tuple[int, dict]] = []
         unit_alt = "|".join(re.escape(u) for u in rule.units)
         indicators = rule.variants if rule.variants else (rule.indicator,)
@@ -836,12 +887,15 @@ def mine(
                         continue
                     if rule.require and rule.require not in sent:
                         continue
-                    if rule.forbid_after:
-                        # The words between the indicator and the number —
-                        # not the indicator itself, which can be long.
-                        between = sent[m.end("ind") : m.start("num")]
-                        if any(w in between for w in rule.forbid_after):
-                            continue
+                    # The words between the indicator and the number — not the
+                    # indicator itself, which can be long.
+                    between = sent[m.end("ind") : m.start("num")]
+                    if rule.forbid_after and any(w in between for w in rule.forbid_after):
+                        continue
+                    # A definition is not a figure ("高速铁路是指最高营运速度达到
+                    # 200公里/小时及以上的铁路" — that 200 is a speed limit).
+                    if any(w in between for w in DEFINITION_WORDS):
+                        continue
                     value = _number(m.group("num"))
                     if value is None:
                         continue
