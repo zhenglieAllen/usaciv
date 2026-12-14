@@ -26,6 +26,7 @@ from pipeline.sources.province_bulletins import (
     flatten,
     footnotes,
     mine,
+    mine_tables,
     resolve,
     sentences,
 )
@@ -89,6 +90,57 @@ class TestRules(unittest.TestCase):
     def test_the_high_speed_railway_alone_is_read(self):
         cands = self.mine_one("年末高速铁路营业里程2406公里。", "hsr_km")
         self.assertEqual([c["value"] for c in cands], [2406.0])
+
+    def test_the_high_speed_railway_without_the_word_length_is_read(self):
+        # 「里程」二字不是每处都写：辽宁写「其中，高速铁路2387公里」、湖南写
+        # 「其中，高速铁路2501.0公里」、青海写「其中高速铁路[6]218.43公里」。
+        # 原来规则要求「里程」紧跟，这三处读不出来——2024 年靠人工转录拿到了，
+        # 规则的这个洞一直被人工转录盖着。
+        for text, value in (
+            ("年末铁路营业里程6577公里，比上年末增加173公里。其中，高速铁路2387公里，增加173公里。", 2387.0),
+            ("铁路营业里程6097.0公里，与上年持平。其中，高速铁路2501.0公里。", 2501.0),
+            ("年末铁路营运里程2854.27公里，其中高速铁路[6]218.43公里。", 218.43),
+        ):
+            cands = self.mine_one(text, "hsr_km")
+            self.assertEqual([c["value"] for c in cands], [value], text)
+
+    def test_the_expressway_is_not_the_high_speed_railway(self):
+        # 「里程」二字去掉以后，「高速公路2387公里」会被读成高铁——公路那条
+        # 规则早用 (?<!高速) 防过这一手。这里靠写法本身挡住：「高速」必须
+        # 带上「铁路」两个字才算。
+        cands = self.mine_one("年末公路通车里程22.57万公里，其中，高速公路里程12050公里。", "hsr_km")
+        self.assertEqual(cands, [])
+
+    def test_a_definition_is_not_a_figure(self):
+        # 青海 2025 年公报末尾的名词解释：「高速铁路是指最高营运速度达到200
+        # 公里/小时及以上的铁路」——那个 200 是定义里的速度上限，不是里程。
+        cands = self.mine_one("高速铁路是指最高营运速度达到200公里/小时及以上的铁路。", "hsr_km")
+        self.assertEqual(cands, [])
+
+    def test_the_urbanization_rate_in_a_table_is_read(self):
+        # 陕西 2025 年的公报正文里「城镇化率」一次都没出现，比重在表1里：
+        # 指标 | 年末数（万人） | 比重（%）：全省人口 3936 100.00 /
+        # 其中:城镇 2644 67.17 / 乡村 1292 32.83。
+        grid = [
+            ["指标", "年末数（万人）", "比重（%）"],
+            ["全省人口", "3936", "100.00"],
+            ["其中:城镇", "2644", "67.17"],
+            ["乡村", "1292", "32.83"],
+        ]
+        cands = mine_tables([grid], 2025).get("urbanization_rate", [])
+        self.assertEqual([c["value"] for c in cands], [67.17])
+        self.assertEqual(cands[0]["unit"], "%")
+        self.assertTrue(cands[0].get("from_table"))
+
+    def test_a_table_row_about_the_urban_population_is_not_the_urbanization_rate(self):
+        # 「城镇」两个字在别的表里太常见（城乡消费、城镇低保……），所以行名要
+        # 连「其中:」一起认。
+        grid = [
+            ["类别", "数量（个）", "比重（%）"],
+            ["城镇低保对象", "12.3", "45.6"],
+        ]
+        cands = mine_tables([grid], 2025).get("urbanization_rate", [])
+        self.assertEqual(cands, [])
 
     def test_the_expressway_is_not_the_road_length(self):
         # 高速公路里程不是公路总里程。

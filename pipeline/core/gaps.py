@@ -44,6 +44,10 @@ def load_exceptions() -> dict[str, dict[str, dict[str, str]]]:
     与缺口分开：那一类的数是**有的**，只是不是从这份公报里读的（例如机场
     旅客吞吐量改由民航局的表提供）。它们的等级标记已经说了「部委口径」，
     这里记的是给规则验收用的说明。
+
+    **这一节不在界面上**——产物里只有 `gaps` 与 `na` 两个字段，没有
+    `exceptions`。读者看见的是那一格的注记（写着这个数出自哪一份文件）。
+    这一节给验收用：规则从公报里读出来的数与档案里的对不上时，答案在这里。
     """
     doc = load_config("known_gaps")
     out: dict[str, dict[str, dict[str, str]]] = {}
@@ -86,19 +90,6 @@ def manual_documents() -> dict[str, dict[str, str]]:
 def is_manual_document(scope: str, code: str) -> bool:
     """这一份文件程序读不出来吗？（那么档案里的数就是人抄的。）"""
     return code in manual_documents().get(scope, {})
-    doc = load_config("known_gaps")
-    out: dict[str, dict[str, dict[str, str]]] = {}
-    rows = doc.get("exceptions")
-    if isinstance(rows, dict):
-        for scope, scope_rows in rows.items():
-            if not isinstance(scope_rows, dict):
-                continue
-            out[scope] = {
-                code: {m: r for m, r in metrics.items() if isinstance(r, str) and r}
-                for code, metrics in scope_rows.items()
-                if isinstance(metrics, dict)
-            }
-    return out
 
 
 def gaps_for(scope: str, code: str) -> dict[str, str]:

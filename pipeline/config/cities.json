@@ -959,15 +959,7 @@
       "verified": true,
       "note": "公报原文：第三产业增加值19846.05亿元，增长6.2%"
     },
-    "gdp_tertiary_culture": {
-      "value": 1471.09,
-      "unit": "亿元",
-      "year": 2025,
-      "source": "重庆市统计局、国家统计局重庆调查总队《2025年重庆市国民经济和社会发展统计公报》",
-      "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
-      "verified": true,
-      "note": "公报原文：全市旅游及相关产业实现增加值1471.09亿元，较上年增长5.0%，占地区生产总值比重为4.4%"
-    },
+    "gdp_tertiary_culture": null,
     "patents": {
       "value": 82300.0,
       "unit": "件",

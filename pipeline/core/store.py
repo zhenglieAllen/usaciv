@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .paths import INTERIM, ROOT, WEB_DATA
+from .paths import CONFIG, INTERIM, ROOT, WEB_DATA
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -87,3 +87,27 @@ def load_web(name: str) -> Any:
     if not path.exists():
         raise FileNotFoundError(f"web data '{name}' missing – the builder that produces it has not run")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def config_fingerprint() -> str:
+    """`pipeline/config/*.json` 这批档案的**内容**指纹。
+
+    **为什么要有它**：改了档案里的数却没重建，产物就是旧的——而闸门查的是产物
+    的形状，全绿。2026-12-14 那一轮就这样把一个数留在了提交里（重庆那个本来
+    是旅游口径的数）。
+
+    比 mtime 不行：CI 里所有文件都是 checkout 的时间，一律相等。所以记内容
+    的哈希——档案改了一个字，指纹就变了，闸门立刻知道产物是旧的。
+
+    指纹只覆盖 `pipeline/config/`：那是**数据**。代码改了而没重建，是另一回事
+    （`pipeline build` 自己会判断，`is_stale()`）。
+    """
+    import hashlib
+
+    h = hashlib.sha256()
+    for path in sorted(CONFIG.glob("*.json")):
+        h.update(path.name.encode("utf-8"))
+        h.update(b"\0")
+        h.update(path.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()

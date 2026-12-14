@@ -24,6 +24,7 @@ from ..core.stats import (
     canonical,
     load_config,
     merge_bulletins,
+    merge_ministry,
     merge_newer,
 )
 from ..core.store import load_interim, write_web
@@ -193,13 +194,17 @@ def build() -> None:
     # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2「分地区国内
     # 发明专利有效量」，31 个省齐全，全国一把尺子——各省公报报的是同一件事
     # （北京公报说「年末拥有有效发明专利74.8万件」，表里是 748036 件，公报取整
-    # 到万件）。合并用 merge_newer：同年不动（config 里那个数是人工核对过的），
-    # 只在这一项还没更新到 2025 年的省上补上。
+    # 到万件）。
+    #
+    # 合并用 merge_ministry：**同年也顶掉**。这一项原先是「18 个省用公报的
+    # 数、13 个省用年报表的数」——同一件事的两个出处混在一层里，读者点开一个
+    # 省看到的出处与另一个省不同。31 个省统一用年报表这一份（精确到件），
+    # 各省公报自己报的数接在注记里，读者看得见两个出处给的是同一个数。
     patents = load_interim("cnipa_patents").get("records", {})
     for code in world["provinces"]:
         row = stat.setdefault(code, {})
         name = meta.get(code, {}).get("short") or meta.get(code, {}).get("name") or ""
-        merge_newer(row, patents.get(name, {}))
+        merge_ministry(row, patents.get(name, {}), "知识产权局那一份")
 
     # 统计公报正文与表格里读出来的指标：交通、生态、科技、民生，以及人口、
     # 经济总量、产业结构这些原本只能人工转录的。数字是从该省自己的公报里
@@ -215,15 +220,19 @@ def build() -> None:
         merge_bulletins(row, bulletins.get(code, {}))
 
     # 机场旅客吞吐量：中国民用航空局《全国民用运输机场吞吐量排名》里逐个机场
-    # 的旅客吞吐量，按省加总。各省公报这一项的口径不统一（有的只给「民航
-    # 客运量」，那是另一个口径），所以这一项统一用民航局的口径。合并用
-    # merge_newer：config 里那个数是人工核对过的、与民航局口径一致的公报值，
-    # 同年不动；等民航局出了新一年的表，新数顶上来。
+    # 的旅客吞吐量，按省加总，31 个省齐全，全国一把尺子。各省公报这一项的
+    # 口径不统一（有的只给「民航客运量」，那是另一个口径），所以这一项统一
+    # 用民航局的口径。
+    #
+    # 合并用 merge_ministry：**同年也顶掉**。这一项原先是「18 个省用民航局
+    # 的数、13 个省用公报的数」——两个出处混在一层里。31 个省统一用民航局
+    # 这一份（每个机场的数与全省合计都写在注记里），13 个省公报自己报的数
+    # 接在后面。
     airport_totals = load_interim("caac_airports").get("province_totals", {})
     for code in world["provinces"]:
         rec = airport_totals.get(code)
         if rec:
-            merge_newer(stat.setdefault(code, {}), {"airport_passengers": rec})
+            merge_ministry(stat.setdefault(code, {}), {"airport_passengers": rec}, "民航局那一份")
 
     provinces = []
     for i, code in enumerate(world["provinces"]):

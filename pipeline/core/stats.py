@@ -193,6 +193,21 @@ NOT_COMPARABLE = {
     "universities",
 }
 
+#: 城市这一层**不出名次**的产出（产出键，不是指标名）。
+#:
+#: 与 `NOT_COMPARABLE` 同一套道理：各省各报各的指标，排先后是假的。
+#:
+#: * `campus`（普通高等学校数）——省那一层已经把它列进 `NOT_COMPARABLE`
+#:   （湖南的口径不含 12 所独立学院）；城市侧不认就是自相矛盾。
+#: * `ecology`（森林覆盖率）——各省的口径与时点都不同（有的按年度普查成果、
+#:   有的按本省监测）。
+#: * `culture`（文化产业增加值）——各省报的范围不同（广东报「文化及相关产业
+#:   增加值」，宁夏报「文化产业增加值」）。
+#:
+#: 这三项只出值与说明（说明写在 `yield_notes` 里，构建时算好），不出名次。
+#: 构建器（build/cities.py）与闸门（check.py）都从这一处取。
+CITY_NOT_COMPARABLE = ("campus", "ecology", "culture")
+
 
 #: 这些指标**不能相加**：人均是除法，不是加法——31 个省的人均加起来没有意义。
 #: 全国那一格只能来自全国发表的数（国家统计局的全国公报），不能由各省相加
@@ -261,6 +276,94 @@ def merge_newer(row: dict, extra: dict) -> list[str]:
             row[key] = rec
             changed.append(key)
     return changed
+
+
+#: 部委口径的出处（判「这一格是不是也来自部委」用）。
+#:
+#: 中国民用航空局与国家知识产权局那两份表最容易被搞混：档案里 18 个省的
+#: 机场旅客吞吐量早就换成了民航局的数，那 18 行的 `source` 与部委记录里的
+#: `source` 几乎一样、只是标题多了一个——**只比字符串会把部委的记录当成
+#: 公报的记录接一遍**，写出「该省自己的公报报的是民航局的数」这种鬼话。
+MINISTRY_SOURCES = ("交通运输部", "水利部", "中国民用航空局", "国家知识产权局")
+
+#: 《中国统计年鉴》的分省表。
+YEARBOOK_SOURCES = ("中国统计年鉴",)
+
+
+def merge_ministry(row: dict, extra: dict, what: str = "部委那一份") -> list[str]:
+    """部委的表顶掉**同年**的公报值。
+
+    与 `merge_newer` 不同：**同一年也顶掉**。
+
+    为什么：部委的表是一把尺子（31 个省同一个口径、同一时点），公报里那一格
+    是各省自己报的——同一件事的两个出处混在一层里，读者点开一个省看到的出处
+    与另一个省不同，图上一个颜色底下是两套来源。
+
+    公报原来那个数**不丢**：它被写进新记录的注记里（"该省自己的公报报的是…"），
+    读者看得见两个出处给的是同一个数。真对不上的时候（口径不是一件事，比如
+    西安的专利两个出处差 1.4%，那不是四舍五入），答案写在
+    `known_gaps.json` 的 `exceptions` 里——那一节正是「这一项另有出处」的清单。
+
+    `extra` 里没有的那一项（部委的表没有这一格）不动。
+    """
+    changed: list[str] = []
+    for key, rec in extra.items():
+        if not isinstance(rec, dict) or rec.get("value") is None:
+            continue
+        cur = row.get(key)
+        new = dict(rec)
+        if isinstance(cur, dict) and cur.get("value") is not None:
+            cur_year = cur.get("year")
+            new_year = rec.get("year")
+            # 公报里那个数更新时不顶掉——它更近。
+            if (
+                isinstance(cur_year, int)
+                and isinstance(new_year, int)
+                and cur_year > new_year
+            ):
+                continue
+            if _is_a_bulletin(cur):
+                new["note"] = _with_the_bulletin_figure(rec, cur, what)
+        row[key] = new
+        changed.append(key)
+    return changed
+
+
+def _is_a_bulletin(rec: dict) -> bool:
+    """这一格的值是从该省自己的公报里读出来的吗？
+
+    判的是**出处是不是部委的表**——不是比字符串。中国民用航空局那 18 个省
+    的档案值本来就是民航局的数，与部委记录里的 `source` 只差一个标题；只比
+    字符串会把部委的记录当成公报的记录接一遍，写出「该省自己的公报报的是
+    民航局的数」这种鬼话。
+    """
+    source = (rec.get("source") or "") if isinstance(rec, dict) else ""
+    if any(name in source for name in MINISTRY_SOURCES):
+        return False
+    if any(name in source for name in YEARBOOK_SOURCES):
+        return False
+    return True
+
+
+def _with_the_bulletin_figure(ministry: dict, bulletin: dict, what: str) -> str:
+    """部委那一格的注记后面，接上公报原来报的那个数。"""
+    value = bulletin.get("value")
+    unit = bulletin.get("unit") or ""
+    old_note = (bulletin.get("note") or "").strip()
+    source = bulletin.get("source") or "该省自己的公报"
+    # 公报原文那一段原来就带着「公报原文：」这个标记，别再套一层。
+    if old_note.startswith("公报原文："):
+        quote = old_note
+    else:
+        quote = f"公报原文：{old_note}" if old_note else ""
+    tail = (
+        f"【{what}（{ministry.get('source') or ''}）统一了这一格。"
+        f"该省自己的公报报的是 {value} {unit}".rstrip()
+    )
+    if quote:
+        tail += f"——{quote}"
+    tail += f"（出自{source}）。两个出处给的是同一件事，这一格用部委那一份。】"
+    return ((ministry.get("note") or "").rstrip() + tail)
 
 
 def metric(rec: dict, key: str) -> dict | None:
