@@ -14,6 +14,7 @@
 """
 
 import json
+import re
 import unittest
 
 from pipeline.build.discoveries import (
@@ -79,6 +80,31 @@ class RuleTest(unittest.TestCase):
         # 最大的 3400，最小的 1000，差 3.4 倍——刚好过门槛。
         self.assertIn("3.4 倍", gdp["title"])
         self.assertEqual(len(gdp["focus"]), 2)
+
+    def test_a_huge_ratio_says_the_minimum_is_negligible(self):
+        """倍数大到某个程度，那句话其实在说「最低的几乎为零」。
+
+        「是最低的 28896 倍」这种说法，读者第一反应是**数据出错了**（这正是
+        2026-12-13 修掉的「41756 倍」那类事故留下的坏印象）。可它是真的——
+        差这么远，是因为最低的那个几乎可以忽略。标题改说这件事，占比摆出来。
+        """
+        provinces = _many()
+        # 最低的不到最高的 1%（3400 / 5 = 680 倍）
+        provinces[0]["metrics"]["gdp"]["value"] = 5
+        facts = Facts(provinces)
+        card = next(c for c in gaps(facts, {}) if c["metric"] == "gdp")
+        self.assertIn("最低的不到最高的 1%", card["title"])
+        self.assertIn("几乎可以忽略", card["text"])
+        self.assertIn("0.147%", card["text"])   # 5 / 3400 = 0.147%
+        # 倍数仍然写着——它是真的，只是不再当标题
+        self.assertIn("680.0 倍", card["text"])
+
+    def test_a_normal_gap_keeps_the_ratio_in_the_title(self):
+        """倍数不算巨大时保持原样：「3.4 倍」那种差距是能读懂的。"""
+        facts = Facts(_many())
+        card = next(c for c in gaps(facts, {}) if c["metric"] == "gdp")
+        self.assertIn("3.4 倍", card["title"])
+        self.assertNotIn("几乎可以忽略", card["text"])
 
     def test_a_small_gap_is_not_reported(self):
         """差 1.02 倍不叫差距，不该占一条卡片。"""
@@ -354,6 +380,22 @@ class BuiltArtifactTest(unittest.TestCase):
             if not d["lens"] or d["borrowed"]:
                 continue
             self.assertEqual(lenses[d["lens"]].get("metric"), d["metric"], f"{d['id']} 借了别人的图层")
+
+    def test_no_gap_card_leads_with_an_absurd_ratio(self):
+        """标题里不再出现三位数以上的倍数。
+
+        倍数仍然写在正文里（它是真的），但标题给的是故事——「最低的几乎可以
+        忽略」比「28895.9 倍」像人话，也不让人以为数据出错了。
+        """
+        for d in self.data["discoveries"]:
+            if d["kind"] != "gap":
+                continue
+            m = re.search(r"([0-9.]+) 倍", d["title"])
+            if m:
+                self.assertLess(
+                    float(m.group(1)), 100,
+                    f"{d['title']} —— 倍数大得读起来像数据错了",
+                )
 
     def test_the_counts_match_the_list(self):
         counts = {}

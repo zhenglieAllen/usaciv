@@ -38,6 +38,18 @@ MIN_COVER = 20
 #: 省际差距要大于这个倍数才值得说。差 1.2 倍不叫差距。
 MIN_RATIO = 3.0
 
+#: 最低的那个不到最高的这个比例时，那个「几倍」其实在说「最低的几乎为零」。
+#:
+#: 「水电发电量省际差距 28895.9 倍」这种说法，读者第一反应是**数据出错了**
+#: （这正是 2026-12-13 修掉的「41756 倍」那类事故留下的坏印象）。可它是真的：
+#: 最高的四川 4045.43 亿千瓦时，最低的天津 0.14 亿千瓦时——**差这么远，是因为
+#: 最低的那个几乎可以忽略**，它只相当于最高的那 0.003%。
+#:
+#: 所以倍数大到某个程度就换个说法：标题说「最低的不到最高的 1%」，正文把两个数
+#: 与那个占比都摆出来。倍数小的（一次产业 68 倍、发电量 48 倍——那是「这个省本来
+#: 就小」）保持原样。
+MIN_NEGLIGIBLE_SHARE = 0.01
+
 KINDS = [
     {"id": "extreme", "label": "极值", "blurb": "某个指标，全国第一的是谁"},
     {"id": "gap", "label": "省际差距", "blurb": "同一个指标，省与省之间差几倍"},
@@ -257,6 +269,23 @@ def gaps(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                 continue
             label = METRIC_LABELS.get(metric, metric)
             unit = hi["unit"] or ""
+            # 最低的那个不到最高的 1% 时，那个「几倍」其实在说「最低的几乎为零」
+            # ——换个说法，别让读者以为数据出错了（见 MIN_NEGLIGIBLE_SHARE）。
+            share = lo["value"] / hi["value"] if hi["value"] else None
+            if share is not None and share < MIN_NEGLIGIBLE_SHARE:
+                title = f"{label}省际差距：最低的不到最高的 {MIN_NEGLIGIBLE_SHARE * 100:.0f}%"
+                text = (
+                    f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
+                    f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍——"
+                    f"**差这么远，是因为最低的那个几乎可以忽略**："
+                    f"它只相当于最高的那 {fmt(share * 100)}%。"
+                )
+            else:
+                title = f"{label}省际差距 {r:.1f} 倍"
+                text = (
+                    f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
+                    f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍。"
+                )
             out.append(
                 _card(
                     ident=ident_of(year),
@@ -268,11 +297,8 @@ def gaps(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                     names=facts.names,
                     cover=len(rows),
                     year=hi["year"],
-                    title=f"{label}省际差距 {r:.1f} 倍",
-                    text=(
-                        f"最高的 {hi['name']}（{fmt(hi['value'])}{unit}）"
-                        f"是最低的 {lo['name']}（{fmt(lo['value'])}{unit}）的 {r:.1f} 倍。"
-                    ),
+                    title=title,
+                    text=text,
                     stats=[
                         {"label": "最高", "name": hi["name"], "value": fmt(hi["value"]), "unit": unit},
                         {"label": "最低", "name": lo["name"], "value": fmt(lo["value"]), "unit": unit},
