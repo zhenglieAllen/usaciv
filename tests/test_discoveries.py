@@ -366,10 +366,18 @@ class BuiltArtifactTest(unittest.TestCase):
             self.assertGreaterEqual(self.data["counts"].get(k, 0), 1, f"{k} 一条都没有")
 
     def test_no_discovery_claims_a_missing_value_is_zero(self):
+        """卡片得说清那是哪一种空：没拿到（未获取）还是本来就没有（不适用）。
+
+        两种空格是两回事——表9-19 里不产天然气的那几个省是**不适用**，写成
+        「未获取」是另一件事（那一格真的存在、我们没拿到）。
+        """
         for d in self.data["discoveries"]:
             if d["kind"] == "truth" and "cover:" in d["id"]:
-                self.assertIn("未获取", d["text"])
                 self.assertIn("不是 0", d["text"])
+                self.assertTrue(
+                    "未获取" in d["text"] or "不适用" in d["text"],
+                    f"{d['id']} 没说是哪一种空：{d['text']}",
+                )
 
 
 class BuilderOrderTest(unittest.TestCase):

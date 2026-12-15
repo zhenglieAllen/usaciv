@@ -307,6 +307,23 @@ def truths(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
         if len(missing) >= 3:
             missing_names = [p.get("short") or p.get("name") or p["code"] for p in missing]
             shown = "、".join(missing_names[:6]) + ("…" if len(missing_names) > 6 else "")
+            # 两种空格要分开说：表里空着的那些省是「**不适用**」（这一项对它
+            # 们本来就没有，例如年鉴表9-19 里不产天然气的那几个省），写成
+            # 「未获取」是另一种说法——那一格是真的有、我们没拿到。
+            na_codes = {
+                p["code"]
+                for p in facts.provinces
+                if (p.get("na") or {}).get(metric)
+            }
+            if na_codes and len(na_codes) == len(missing):
+                how = "「不适用」——这一项对它们本来就没有"
+                stat_label = "不适用"
+            elif na_codes:
+                how = "「未获取」或「不适用」"
+                stat_label = "没拿到"
+            else:
+                how = "「未获取」"
+                stat_label = "未获取"
             out.append(
                 _card(
                     ident=f"truth:cover:{metric}",
@@ -321,12 +338,12 @@ def truths(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                     cover=len(rows),
                     title=f"{label}：只有 {len(rows)}/{facts.total} 个省有数字",
                     text=(
-                        f"另外 {len(missing)} 个省是「未获取」，不是 0。"
-                        f"没拿到的是：{shown}。"
+                        f"另外 {len(missing)} 个省是{how}，不是 0。"
+                        f"是：{shown}。"
                     ),
                     stats=[
                         {"label": "有数字", "name": f"{len(rows)} 个省", "value": "", "unit": ""},
-                        {"label": "未获取", "name": f"{len(missing)} 个省", "value": "", "unit": ""},
+                        {"label": stat_label, "name": f"{len(missing)} 个省", "value": "", "unit": ""},
                     ],
                 )
             )

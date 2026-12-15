@@ -31,6 +31,8 @@ export const UNIT_SCALE = {
   university_students_yearbook: { 人: 1e-4, 万人: 1, 亿人: 1e4 },
   patents: { 件: 1, 万件: 1e4 },
   patents_local: { 件: 1, 万件: 1e4 },
+  natural_gas_output: { 立方米: 1e-8, 万立方米: 1e-4, 亿立方米: 1 },
+  coke_output: { 吨: 1e-4, 万吨: 1 },
   coal_output: { 吨: 1e-4, 万吨: 1, 亿吨: 1e4 },
   new_jobs: { 人: 1e-4, 万人: 1 },
 };

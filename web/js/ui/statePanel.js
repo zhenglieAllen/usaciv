@@ -64,12 +64,18 @@ export function openStatePanel(idx, ctx) {
   // 矿产也有两把尺子：各省公报自己报的那一个矿种（河北与海南是铁矿石原矿，
   // 山西等 12 个省是原煤，辽宁等 4 个省是原油，贵州是原铝——单位都是万吨，量的
   // 却是四种不同的东西，横向排名是假的）与《中国统计年鉴2025》表9-19 的「原煤」
-  // 一列（2024 年，23 个省同一把尺子——地图上「原煤产量」图层画的就是它）。
+  // 一列（2024 年，23 个省同一把尺子、同一时点）。
   const mineralRows =
     (st.metrics?.mineral_output?.value != null
       ? metricRow(null, "⛏️", "主要矿产品产量（公报口径）", st, "mineral_output")
       : "") +
     metricRow(null, "⛏️", "原煤产量（年鉴表9-19）", st, "coal_output");
+  // 表9-19「分地区主要能源产品产量」另外两列：天然气与焦炭。同一张表、同一
+  // 时点（2024 年）、同一口径，**能与别的省横向比**——表里空着的省是空着，
+  // 不写 0。它们同样没有自己的图层（那 23 个图层是用户指定的一套）。
+  const energyRows =
+    metricRow(null, "⛏️", "天然气产量（年鉴表9-19）", st, "natural_gas_output") +
+    metricRow(null, "⛏️", "焦炭产量（年鉴表9-19）", st, "coke_output");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
@@ -84,7 +90,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows + energyRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },

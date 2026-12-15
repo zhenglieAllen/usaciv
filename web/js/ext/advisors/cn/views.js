@@ -493,7 +493,9 @@ const energy = {
   id: "energy",
   title: "能源顾问",
   note: "发了多少电、挖了多少矿。",
-  national: ["electricity", "mineral_output"],
+  // 全国概览里那几块：发电量与表9-19 的三列（同一把尺子、同一时点，能横向比），
+  // 再加上各省公报自己报的那一个矿种（各省矿种不同，那一块只说清楚是什么）。
+  national: ["electricity", "coal_output", "natural_gas_output", "coke_output", "mineral_output"],
   primary: "electricity",
   colorKey: "mineral_output",
   conclusion: (data) => {
@@ -512,6 +514,20 @@ const energy = {
     // 是原煤，辽宁、吉林、黑龙江、广东是原油，贵州是原铝。单位都是万吨，量的
     // 却是四种不同的东西，横向排名是假的，所以这里不排名，只说清楚这一格量的
     // 是什么：每个省那一格的注记里也写着同一句话。
+    // 《中国统计年鉴2025》表9-19 的三列：同一张表、同一时点（2024 年）、同一
+    // 口径——**这三列之间可以横向比**（山西的焦炭与河北的焦炭比得）。而下面
+    // 那一格（各省公报自己报的矿种）比不了。
+    for (const [key, label] of [
+      ["coal_output", "原煤产量"],
+      ["natural_gas_output", "天然气产量"],
+      ["coke_output", "焦炭产量"],
+    ]) {
+      const rec = data.natRecord(key);
+      if (rec && fin(rec.value)) {
+        const cov = coverage(data.levels.provinces.rows, key);
+        out.push(p(`《中国统计年鉴2025》表9-19 的「${label}」一列（${rec.year} 年）：全国 ${cnValue(rec.value, rec.unit)}，${cov.n}/${cov.of} 个省级行政区有值，同一张表、同一时点、同一口径，<b>可以横向比</b>。`));
+      }
+    }
     const minCov = coverage(data.levels.provinces.rows, "mineral_output");
     if (minCov.n) {
       out.push(p(`主要矿产品产量有 ${minCov.n}/${minCov.of} 个省级行政区有值，但各省报的矿种不同（河北与海南是铁矿石原矿，山西与内蒙古是原煤，辽宁、吉林、黑龙江、广东是原油，贵州是原铝）——单位都是万吨，量的是四种不同的东西，<b>不能横向排名</b>。`));
@@ -813,6 +829,7 @@ export const MOUNTS = {
   explorer: withData(explorer),
 };
 
-// 科技顾问那一节单独导出：它有几句**写死的口径说明**（「有效发明专利」还是
-// 「专利授权量」），尺子换过之后那几句话得跟着改——测试要能直接调它。
-export { science };
+// 科技顾问与能源顾问那两节单独导出：它们各有几句**写死的口径说明**
+// （「有效发明专利」还是「专利授权量」；表9-19 的三列能不能横向比），
+// 尺子换过之后那几句话得跟着改——测试要能直接调它们。
+export { energy, science };

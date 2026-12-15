@@ -1,6 +1,6 @@
 """端到端的数据检查：构建产物必须通过 `python3 -m pipeline check`。
 
-`check` 是数据质量的守门人：它检查每个文件���形状、统计记录的完整性、年份是否
+`check` 是数据质量的守门人：它检查每个文件的形状、统计记录的完整性、年份是否
 混用、图层缺失比例，并把「未获取」和「0」区分开。这里直接跑一遍真实的检查命令，
 确保没有 FAIL——这是发布前的最后一道关。
 """
@@ -34,7 +34,7 @@ class CheckCommandTest(unittest.TestCase):
 
     def test_cities_carry_the_metrics_the_city_panel_shows(self):
         cities = json.loads((WEB / "cities.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(cities), 20, "首批上图的���市少于 20 座")
+        self.assertGreaterEqual(len(cities), 20, "首批上图的城少于 20 座")
         for city in cities:
             self.assertIn("metrics", city)
             self.assertIn("specialization", city, "城市的特色标签必须由规则算出来，不能手写")

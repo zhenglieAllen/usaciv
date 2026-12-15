@@ -84,6 +84,13 @@ METRICS = (
     # （各省报的矿种各不相同：铁矿石原矿、原煤、原油、原铝——单位都是万吨，
     # 量的却是四种东西），横向排名是假的，所以不排名。
     "coal_output",
+    # 表9-19 的另外两列：**天然气**（28 个省有，表里浙江、福建、西藏是空的）与
+    # **焦炭**（27 个省有，表里北京、海南、西藏、青海是空的）。同一张表、同一
+    # 时点（2024 年）、同一口径——与原煤一样是「全国一把尺子」，所以这两列
+    # **可以横向比**（原煤那一列的 23 个省也是这么比的）。全国一行分别是
+    # 2464.51 亿立方米与 48927.25 万吨。
+    "natural_gas_output",
+    "coke_output",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
@@ -556,6 +563,8 @@ CANONICAL_UNITS = {
     "electricity_local": "亿千瓦时",
     "mineral_output": "万吨",
     "coal_output": "万吨",
+    "natural_gas_output": "亿立方米",
+    "coke_output": "万吨",
     "tourism_revenue": "亿元",
     "port_throughput": "万吨",
     "airport_passengers": "万人次",
@@ -599,6 +608,8 @@ METRIC_LABELS = {
     "electricity_local": "公报口径发电量",
     "mineral_output": "主要矿产品产量",
     "coal_output": "原煤产量（年鉴表9-19）",
+    "natural_gas_output": "天然气产量（年鉴表9-19）",
+    "coke_output": "焦炭产量（年鉴表9-19）",
     "tourism_revenue": "旅游总收入",
     "port_throughput": "港口货物吞吐量",
     "airport_passengers": "机场旅客吞吐量",
@@ -634,6 +645,10 @@ UNIT_SCALE = {
     "patents_local": {"件": 1.0, "万件": 1e4},
     # 原煤产量：年鉴表9-19 给的是「亿吨」，规范单位是万吨。
     "coal_output": {"吨": 1e-4, "万吨": 1.0, "亿吨": 1e4},
+    # 天然气：年鉴表9-19 给的是「亿立方米」，规范单位是亿立方米。
+    "natural_gas_output": {"立方米": 1e-8, "万立方米": 1e-4, "亿立方米": 1.0},
+    # 焦炭：年鉴表9-19 给的是「万吨」，规范单位是万吨。
+    "coke_output": {"吨": 1e-4, "万吨": 1.0},
     # 城镇新增就业：有的写「29.9 万人」，有的写「289000 人」。
     "new_jobs": {"人": 1e-4, "万人": 1.0},
 }

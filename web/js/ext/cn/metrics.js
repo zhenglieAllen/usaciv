@@ -64,6 +64,12 @@ export const METRICS = [
   // 能横比的是它，不是上面那把尺子。它没有自己的图层（那 23 个图层是用户指定的
   // 一套，一个不多一个不少），只在省档案里与公报那一格并排摆着。
   { key: "coal_output", label: "原煤产量（年鉴表9-19）", unit: "万吨", lens: null, group: "能源" },
+  // 天然气与焦炭：与原煤**同一张表**（《中国统计年鉴2025》表9-19「分地区主要
+  // 能源产品产量」，2024 年）——同一时点、同一口径，**可以横向比**（原煤那一列
+  // 也是这么比的：山西、内蒙古、贵州的数能排先后）。表里空着的省是空着，不写 0。
+  // 同样没有自己的图层（那 23 个图层是用户指定的一套，一个不多一个不少）。
+  { key: "natural_gas_output", label: "天然气产量（年鉴表9-19）", unit: "亿立方米", lens: null, group: "能源" },
+  { key: "coke_output", label: "焦炭产量（年鉴表9-19）", unit: "万吨", lens: null, group: "能源" },
   { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },
