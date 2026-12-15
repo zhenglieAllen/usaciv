@@ -434,6 +434,37 @@ def build() -> None:
                     "of": len(group),
                 }
 
+    # 这一格画的是哪一年的数，写成一句话。
+    #
+    # 省那一层有 lenses 的 year_note（「17 个省有这一项：13 个是 2025 年的，
+    # 4 个是 2024 年的」）。城市这一层没有图层对象——那 9 个产出是每座
+    # 城市一张卡片——所以这句话挂在**年份不是最新的那几座城市**的卡片上：
+    # 读者看见「粮食 213.49 万吨」时，得知道它是 2024 年的数，别的城市是
+    # 2025 年的。原有的说明（哪把尺子）不动，年份这句接在后面。
+    for yield_key, _metric in CITY_YIELDS:
+        years = [
+            ((c.get("yield_group") or {}).get(yield_key) or [None, None])[1]
+            for c in cities
+            if c["yields"].get(yield_key) is not None
+        ]
+        years = [y for y in years if isinstance(y, int)]
+        if not years:
+            continue
+        newest = max(years)
+        older = len(years) - sum(1 for y in years if y == newest)
+        if not older:
+            continue  # 全是同一年，不用说
+        for c in cities:
+            group = (c.get("yield_group") or {}).get(yield_key)
+            if not group or not isinstance(group[1], int) or group[1] == newest:
+                continue
+            sentence = (
+                f"这一格是 {group[1]} 年的数——这一层 {len(years)} 座城市里，"
+                f"有 {len(years) - older} 座是 {newest} 年的。"
+            )
+            note = (c.get("yield_notes") or {}).get(yield_key)
+            c.setdefault("yield_notes", {})[yield_key] = f"{note} {sentence}" if note else sentence
+
     # Nearest peers by population (the browser shows them as "similar cities").
     pops = [c for c in cities if c["population"] is not None]
     for c in cities:

@@ -163,7 +163,11 @@ function overview(m) {
     const v = c.yields?.[y.key];
     const cell = yieldCell(y, v);
     const unit = cell.unit ? ` <span class="muted">${esc(cell.unit)}</span>` : "";
-    return `<div class="yield-tile" title="${esc(y.label)}：${esc(y.description || "")}">
+    // 提示框优先用构建时算好的说明（哪把尺子、这一格是哪一年的数）——
+    // 没有才退回产出自己的描述（省侧面板里的 yieldGrid 就是这么做的）。
+    const note = c.yield_notes?.[y.key];
+    const title = note || `${y.label}：${y.description || ""}`;
+    return `<div class="yield-tile" title="${esc(title)}">
       <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
       <div class="val" style="color:${esc(y.color)}">${cell.value}${unit}</div>
       <div class="lbl">${esc(y.label)}</div></div>`;

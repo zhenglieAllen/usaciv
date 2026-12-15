@@ -106,5 +106,67 @@ class CityRanks(unittest.TestCase):
         return key
 
 
+class CityYieldYears(unittest.TestCase):
+    """这一格画的是哪一年的数，要说得出。
+
+    省那一层的图层有 year_note（「17 个省有这一项：13 个是 2025 年的，4 个是
+    2024 年的」）。城市这一层没有图层对象——那 9 个产出是每座城市一张卡片——
+    所以年份不是最新那一年的城市，卡片上得写一句（长沙的粮食是 2024 年的，
+    哈尔滨与呼和浩特的发电量也是）。
+
+    名次已经按年份分组了（见上面那一组测试），但读者看见的是一个数——
+    不写出来，他会把 2024 与 2025 的数当成同一年比。
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not (WEB_DATA / "cities.json").exists():
+            raise unittest.SkipTest("还没构建 cities.json")
+        cls.cities = _cities()
+
+    def _year_of(self, city: dict, key: str):
+        group = (city.get("yield_group") or {}).get(key)
+        return group[1] if group else None
+
+    def _newest(self, key: str) -> int | None:
+        years = [
+            self._year_of(c, key)
+            for c in self.cities
+            if (c.get("yields") or {}).get(key) is not None
+        ]
+        years = [y for y in years if isinstance(y, int)]
+        return max(years) if years else None
+
+    def test_the_older_figures_say_which_year_they_are(self) -> None:
+        checked = 0
+        for c in self.cities:
+            for key in (c.get("yield_group") or {}):
+                year = self._year_of(c, key)
+                newest = self._newest(key)
+                if not isinstance(year, int) or not isinstance(newest, int) or year == newest:
+                    continue
+                note = (c.get("yield_notes") or {}).get(key)
+                self.assertTrue(
+                    note,
+                    f"{c.get('name')} 的「{key}」是 {year} 年的数，却没有写明是哪一年",
+                )
+                self.assertIn(f"{year} 年", note, f"{c.get('name')} 的「{key}」")
+                self.assertIn("年的数", note, f"{c.get('name')} 的「{key}」")
+                checked += 1
+        self.assertGreater(checked, 0, "没有一格是旧年份的——这一层全都齐了？")
+
+    def test_the_note_never_claims_another_year(self) -> None:
+        """注记里写的年份就是这一格自己的年份。"""
+        for c in self.cities:
+            for key, note in (c.get("yield_notes") or {}).items():
+                if "年的数" not in note:
+                    continue
+                year = self._year_of(c, key)
+                self.assertTrue(
+                    f"{year} 年" in note,
+                    f"{c.get('name')} 的「{key}」注记里说的年份不是它自己的年份（{year}）",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

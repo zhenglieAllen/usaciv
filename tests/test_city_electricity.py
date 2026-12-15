@@ -17,15 +17,15 @@
 
 这里守六件事：
 
-  * **两把尺子不混**：全国一把尺子的那一格（`electricity`）在 34 座城市里
-    只有呼和浩特填上了，其余 33 座是空的（每一座都写着为什么空）；本市公报
-    自己报的那个数在 `electricity_local` 里（12 座）；
+  * **两把尺子不混**：全国一把尺子的那一格（`electricity`）在 37 座城市里
+    只有呼和浩特填上了，其余 36 座是空的（每一座都写着为什么空）；本市公报
+    自己报的那个数在 `electricity_local` 里（13 座）；
   * **口径写下来**：那 12 个数每一个都带机器可读的口径（`caliber`），说明
     里写着它与省那一层不能直接比；
   * **排名不混**：城市发电量的排名按「同一把尺子、同一时点」分组——2024 年
     的那个数不与 2025 年的数排在一起；只有它一座的那一组没有可比的对手，
     不给排名；
-  * **空格有话说**：22 座没有数的城市，每一座都写着为什么没有——写的是
+  * **空格有话说**：24 座没有数的城市，每一座都写着为什么没有——写的是
     「查了哪张表、那张表里怎么写的」，不是「没找到」；
   * **数有出处**：本市公报的数与省年鉴里的数互为印证时，注记里写明是哪两张
     表、两个来源同数还是差一年；
@@ -50,10 +50,11 @@ WEB_DATA = ROOT / "web" / "data"
 #: 规上，发电量那一列的统计范围是**全部工业企业**。判据是表注，不是比大小。
 SAME_RULER = "150100"
 
-#: 那 12 座报了发电量的城市（本市公报自己报的数）：(代码, 值, 年份, 口径)。
+#: 那 13 座报了发电量的城市（本市公报自己报的数）：(代码, 值, 年份, 口径)。
 #:
 #: 口径全是本市公报自己那一把尺子——多半是规模以上工业。南宁写的是「四上」
-#: 企业口径，济南与哈尔滨写的是「规模以上企业」口径。
+#: 企业口径，济南与哈尔滨写的是「规模以上企业」口径。太原那一份公报整篇是
+#: 图片，它的数是人工读图转录的（口径由那句「全年规模以上工业企业…」判定）。
 LOCAL = {
     "440100": (409.89, 2025, "规模以上工业口径"),  # 广州
     "420100": (266.75, 2025, "规模以上工业口径"),  # 武汉
@@ -67,6 +68,7 @@ LOCAL = {
     "450100": (137.86, 2025, "「四上」企业口径"),  # 南宁
     "650100": (409.22, 2025, "规模以上工业口径"),  # 乌鲁木齐
     "620100": (227.08, 2025, "规模以上工业口径"),  # 兰州
+    "140100": (343.22, 2025, "规模以上工业口径"),  # 太原：公报是图片，人工读图转录
 }
 
 #: 2025 年那一组：本市公报口径，彼此可比，排名 1..10。
@@ -96,9 +98,9 @@ class TestTheCitySideHasItsOwnRuler(unittest.TestCase):
         cls.rows = {c["id"]: c for c in _built("cities.json")}
 
     def test_only_one_city_uses_the_national_ruler(self):
-        """34 座里只有呼和浩特填了全国一把尺子的那一格——全国只有内蒙古的
-        年鉴给得出分市的全社会发电量。其余 33 座那一格是空的。"""
-        self.assertEqual(len(self.cfg), 34, "城市名册不是 34 座")
+        """37 座里只有呼和浩特填了全国一把尺子的那一格——全国只有内蒙古的
+        年鉴给得出分市的全社会发电量。其余 36 座那一格是空的。"""
+        self.assertEqual(len(self.cfg), 37, "城市名册不是 37 座")
         with_value = [c for c, r in self.cfg.items() if isinstance(r.get("electricity"), dict)]
         self.assertEqual(with_value, [SAME_RULER])
         for code, row in self.cfg.items():
@@ -115,7 +117,7 @@ class TestTheCitySideHasItsOwnRuler(unittest.TestCase):
             if code != SAME_RULER and code not in LOCAL:
                 self.assertIsNone((city.get("yields") or {}).get("energy"), code)
 
-    def test_only_twelve_cities_carry_a_local_figure(self):
+    def test_the_cities_carrying_a_local_figure_are_exactly_those_listed(self):
         with_value = [
             code
             for code, row in self.cfg.items()
@@ -270,7 +272,7 @@ class TestTheBlanksSayWhy(unittest.TestCase):
 
     def test_every_city_without_a_figure_has_a_reason(self):
         without = [code for code in self.cfg if code not in LOCAL]
-        self.assertEqual(len(without), 22)
+        self.assertEqual(len(without), len(self.cfg) - len(LOCAL))
         for code in without:
             reason = (self.rows[code].get("gaps") or {}).get("electricity_local")
             self.assertTrue(reason, f"{code} 空着却没写为什么")

@@ -539,6 +539,18 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
         flat = _key(doc.text)
         if not flat:
             continue
+        quote_hit = bool(quote) and bool(_key(quote)) and _key(quote) in flat
+        if doc.images_only:
+            # 这一页把公报**发布成图片**——上面那点文字是导航（标题里就有
+            # 「2025年」，日期里就有「2026」），不是公报正文。**短数字在导航里
+            # 撞上是常事，不算核对过**：改这一处之前，太原与南昌那几格读图
+            # 转录的数就是这样「核对通过」的——它其实一个字也没核对。
+            # 但一段长引文原句逐字出现在页面上，说明这段文字就是正文（导航
+            # 凑不出这么长的一句），那才算数。
+            if quote_hit and doc.faithful:
+                detail = "" if doc.url == rec.url else f"found in attachment {doc.url}"
+                return "ok", detail, "quote"
+            continue
         if is_sum and all(_key(f"{o:g}") in flat for o in operands):
             return (
                 "ok",
@@ -546,7 +558,7 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
                 f"({' + '.join(f'{o:g}' for o in operands)})",
                 "sum",
             )
-        if quote and _key(quote) and _key(quote) in flat:
+        if quote_hit:
             if doc.faithful:
                 detail = "" if doc.url == rec.url else f"found in attachment {doc.url}"
                 return "ok", detail, "quote"

@@ -27,6 +27,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，全市人均地区生产总值为23.9万元（按年平均汇率折算为3.3万美元）。"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 109.2,
       "unit": "亿元",
@@ -74,6 +75,7 @@
       "note": "公报原文：全年规模以上大中型重点企业研发费用合计4298.8亿元，比上年增长7.5%"
     },
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 66.6,
       "unit": "万人",
@@ -83,6 +85,7 @@
       "verified": true,
       "note": "公报原文：普通高等学校（含高等职业学校）本专科招生19.7万人，在校生66.6万人，毕业生16.0万人。"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 59.6,
       "unit": "万吨",
@@ -95,6 +98,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 7159.3,
       "unit": "亿元",
@@ -134,6 +138,7 @@
       "verified": true,
       "note": "公报原文：森林覆盖率为45.04%，城市绿化覆盖率为49.97%，人均公园绿地面积17.30平方米。"
     },
+    "forest_cover_census": null,
     "water_resources": {
       "value": 62.0,
       "unit": "亿立方米",
@@ -169,7 +174,8 @@
       "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
       "note": "公报原文：医疗卫生机构实有床位14.4万张，增加0.3万张，其中，医院床位13.7万张，增加0.3万张。"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "310000": {
     "population": {
@@ -191,6 +197,7 @@
       "note": "公报原文：一、综合初步核算，全年实现地区生产总值56708.71亿元，比上年增长5.4%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 99.39,
       "unit": "亿元",
@@ -238,6 +245,7 @@
       "verified": true,
       "note": "公报原文：十一、教育和科学技术2025学年，全市共有研究生培养单位49家，普通高等学校69所，普通中学932所，普通中等职业学校64所，普通小学654所，特殊教育学校31所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 60.61,
       "unit": "万人",
@@ -247,6 +255,7 @@
       "verified": true,
       "note": "公报原文：2025学年，全市共有研究生在校生28.09万人，普通本专科在校生60.61万人，普通高中在校生23.55万人，普通初中在校生66.39万人，中职在校生10.90万人，普通小学在校生90.78万人，特"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 104.93,
       "unit": "万吨",
@@ -259,6 +268,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 5666.81,
       "unit": "亿元",
@@ -290,6 +300,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": null,
     "per_capita_income": {
@@ -301,7 +312,8 @@
       "verified": true,
       "note": "公报原文：十四、人民生活和社会保障据抽样调查，全年全市居民人均可支配收入91987元，比上年增长4.1%（见图3）"
     },
-    "hospital_beds": null
+    "hospital_beds": null,
+    "hospital_beds_yearbook": null
   },
   "440300": {
     "population": {
@@ -331,6 +343,7 @@
       "verified": true,
       "note": "公报原文：全年人均地区生产总值213763元，比上年增长4.1%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 28.04,
       "unit": "亿元",
@@ -378,6 +391,7 @@
       "verified": true,
       "note": "公报原文：普通高等学校16所，在校学生18.77万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 18.77,
       "unit": "万人",
@@ -387,10 +401,12 @@
       "verified": true,
       "note": "公报原文：普通高等学校16所，在校学生18.77万人"
     },
+    "university_students_yearbook": null,
     "grain_output": null,
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2356.7,
       "unit": "亿元",
@@ -430,6 +446,7 @@
       "note": "公报原文：表52025年各种运输方式完成旅客运输量及增长速度年末公路总里程1051.26公里，其中高速公路436.96公里"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 99.79,
@@ -457,7 +474,8 @@
       "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12803/post_12803919.html",
       "verified": true,
       "note": "公报原文：卫生机构拥有床位92327张，增长16.0%，其中医院病床86035张，增长16.8%"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "440100": {
     "population": {
@@ -487,6 +505,7 @@
       "verified": true,
       "note": "公报原文：人均地区生产总值168279元（按年平均汇率折算为23559美元），增长3.2%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 317.02,
       "unit": "亿元",
@@ -518,6 +537,7 @@
     "patents": null,
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 158.67,
       "unit": "万人",
@@ -527,6 +547,7 @@
       "verified": true,
       "note": "公报原文：普通（职业）本专科招生50.45万人，在校生158.67万人，毕业生44.25万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 16.21,
       "unit": "万吨",
@@ -548,6 +569,7 @@
       "note": "规模以上工业口径（表2「2025年广州市规模以上主要工业产品产量及其增速」；表是图片，机器读不出文字，人工逐行核对）。公报原文：表2 2025年广州市规模以上主要工业产品产量及其增速：发电量 亿千瓦时 409.89 -4.5。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 69859.59,
@@ -571,6 +593,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 87.56,
@@ -598,7 +621,8 @@
       "url": "https://tjj.gz.gov.cn/gkmlpt/content/10/10800/post_10800227.html",
       "verified": true,
       "note": "公报原文：全市各类卫生机构床位12.33万张，比上年增长2.0%，其中，医院床位11.28万张，增长1.5%"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "330100": {
     "population": {
@@ -628,6 +652,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，全市人均地区生产总值为181732元（按年平均汇率折算为25442美元）"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 383.0,
       "unit": "亿元",
@@ -683,6 +708,7 @@
       "verified": true,
       "note": "公报原文：年末全市拥有普通高等学校40所，在校学生64.5万人，其中研究生13.6万人，高等教育毛入学率74.75%"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 64.5,
       "unit": "万人",
@@ -692,6 +718,7 @@
       "verified": true,
       "note": "公报原文：年末全市拥有普通高等学校40所，在校学生64.5万人，其中研究生13.6万人，高等教育毛入学率74.75%"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 59.9,
       "unit": "万吨",
@@ -704,6 +731,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -735,6 +763,7 @@
       "verified": true,
       "note": "公报原文：森林覆盖率达65.74%[7]"
     },
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 85.3,
@@ -762,7 +791,8 @@
       "url": "https://www.hangzhou.gov.cn/col/col1229063404/art/2026/art_678cb9baf0c649dd8ac2c58f124c4df3.html",
       "verified": true,
       "note": "公报原文：各类医疗机构床位10.8万张，其中医院床位10.1万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "510100": {
     "population": {
@@ -792,6 +822,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，人均地区生产总值115155元，增长5.5%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 541.1,
       "unit": "亿元",
@@ -831,6 +862,7 @@
       "verified": true,
       "note": "公报原文：年末共有在蓉高校66所，在校学生131.6万人，其中本专科学生116.0万人，硕士研究生12.9万人，博士研究生2.8万人，专任教师6.8万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 131.6,
       "unit": "万人",
@@ -840,6 +872,7 @@
       "verified": true,
       "note": "公报原文：年末共有在蓉高校66所，在校学生131.6万人，其中本专科学生116.0万人，硕士研究生12.9万人，博士研究生2.8万人，专任教师6.8万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 237.1,
       "unit": "万吨",
@@ -852,6 +885,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -875,6 +909,7 @@
       "note": "公报原文：全年新改建公路471公里，年末公路总里程29322公里，等级公路28062公里，其中高速公路通车里程1240公里。口径提示：2023—2025 年的公报只给「高速公路通车里程」，与公路总里程不是一个口径，不作数；故此值记 2022 年。"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.46,
@@ -902,7 +937,8 @@
       "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位数17.1万张，其中医院、妇幼保健院床位数14.7万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "500000": {
     "population": {
@@ -932,6 +968,7 @@
       "verified": true,
       "note": "公报原文：全年人均地区生产总值达到105874元，比上年增长5.3%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 2124.14,
       "unit": "亿元",
@@ -979,6 +1016,7 @@
       "verified": true,
       "note": "公报原文：全市共有普通高等教育学校75所，成人高校3所，在渝军队院校2所，中等职业学校（不含技工校）125所，普通中学1087所，普通小学2178所，幼儿园48"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 113.73,
       "unit": "万人",
@@ -988,6 +1026,7 @@
       "verified": true,
       "note": "公报表格：普通高校本专科教育 | 36.98 | 113.73 | 33.63"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 1112.47,
       "unit": "万吨",
@@ -1000,6 +1039,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 24516.32,
@@ -1039,6 +1079,7 @@
       "verified": true,
       "note": "公报原文：全市森林覆盖率55.06%"
     },
+    "forest_cover_census": null,
     "water_resources": {
       "value": 580.03,
       "unit": "亿立方米",
@@ -1074,7 +1115,8 @@
       "url": "http://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202603/t20260326_15568538.html",
       "verified": true,
       "note": "公报原文：医疗卫生机构实有床位数21.26万张，其中，医院床位16.19万张，卫生院床位3.43万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "420100": {
     "population": {
@@ -1104,6 +1146,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，全市人均地区生产总值153037元，比上年增长4.9%。"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 481.21,
       "unit": "亿元",
@@ -1135,6 +1178,7 @@
     "patents": null,
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 121.87,
       "unit": "万人",
@@ -1144,6 +1188,7 @@
       "verified": true,
       "note": "公报原文：本专科在校生121.87万人，增长2.1%"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 91.55,
       "unit": "万吨",
@@ -1165,6 +1210,7 @@
       "note": "规模以上工业口径（表1「2025年规模以上工业主要产品产量及其增长速度」）。公报原文：表1 2025年规模以上工业主要产品产量及其增长速度：发电量 亿千瓦时 266.75 -1.2。【省年鉴给不了】《湖北统计年鉴2025》第10章 10-5「主要城市电力情况(2024)」给的是**用电量**（武汉 818.18 亿千瓦时），不是发电量；13-8「规模以上工业企业主要产品产量」只到全省——所以这一格只能取自本市公报。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -1180,6 +1226,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 85.22,
@@ -1207,7 +1254,8 @@
       "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
       "verified": true,
       "note": "公报原文：年末共有卫生事业机构6725个，床位10.56万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "320100": {
     "population": {
@@ -1237,6 +1285,7 @@
       "verified": true,
       "note": "公报原文：全年人均地区生产总值202220元，比上年增长4.7%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 338.5,
       "unit": "亿元",
@@ -1284,6 +1333,7 @@
       "verified": true,
       "note": "公报原文：全市在宁普通高等学校54所（不含部队院校），在校学生（不含研究生）86.87万人，比上年增加3.44万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 86.87,
       "unit": "万人",
@@ -1293,6 +1343,7 @@
       "verified": true,
       "note": "公报原文：全市在宁普通高等学校54所（不含部队院校），在校学生（不含研究生）86.87万人，比上年增加3.44万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 100.8,
       "unit": "万吨",
@@ -1305,6 +1356,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2390.2,
       "unit": "亿元",
@@ -1328,6 +1380,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 87.5,
@@ -1355,7 +1408,8 @@
       "url": "https://wjw.nanjing.gov.cn/njswshjhsywyh/202607/t20260727_5883565.html",
       "verified": true,
       "note": "原文：总计 卫生机构4022个、床位数73748张、人员数144691人；其中医院303个、床位67250张。口径与 2024 年一致（各类卫生机构的床位，2024 年公报写「7.41万张」）。来源说明：2025 年那份统计公报在统计局站上是 .doc，我们的文档读取器只读得出其中一部分，这一项改从市卫生健康委员会的统计表取。"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "320500": {
     "population": {
@@ -1385,6 +1439,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，人均地区生产总值21.3万元，比上年增长5.0%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 208.9,
       "unit": "亿元",
@@ -1432,6 +1487,7 @@
       "verified": true,
       "note": "公报原文：年末拥有各级各类学校868所（不含幼儿园），其中普通高等学校27所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 33.0,
       "unit": "万人",
@@ -1441,6 +1497,7 @@
       "verified": true,
       "note": "公报原文：在校学生197.9万人，其中普通高等学校在校学生33.0万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 96.1,
       "unit": "万吨",
@@ -1453,6 +1510,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2227.4,
       "unit": "亿元",
@@ -1484,6 +1542,7 @@
       "note": "公报原文：年末公路总里程11125.6公里，其中高速公路里程637.8公里"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 82.9,
@@ -1511,7 +1570,8 @@
       "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202504/c77512c90a144784beba4870a6b5cc0d.shtml",
       "verified": true,
       "note": "公报原文：年末医疗卫生机构床位9.2万张，其中医院7.7万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "610100": {
     "population": {
@@ -1541,6 +1601,7 @@
       "verified": true,
       "note": "公报原文：人均地区生产总值达到105308元，增长4.1%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 332.8,
       "unit": "亿元",
@@ -1588,6 +1649,7 @@
       "verified": true,
       "note": "公报原文：年末共有普通高等学校（本专科）63所，在校学生85.44万人，毕业生23.34万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 85.44,
       "unit": "万人",
@@ -1597,6 +1659,7 @@
       "verified": true,
       "note": "公报原文：年末共有普通高等学校（本专科）63所，在校学生85.44万人，毕业生23.34万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 141.51,
       "unit": "万吨",
@@ -1609,6 +1672,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 4026.2,
       "unit": "亿元",
@@ -1632,6 +1696,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.01,
@@ -1659,7 +1724,8 @@
       "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位9.09万张，其中医院8.44万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "120000": {
     "population": {
@@ -1689,6 +1755,7 @@
       "verified": true,
       "note": "公报原文：全市人均地区生产总值135972元，比上年增长4.8%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 293.55,
       "unit": "亿元",
@@ -1736,6 +1803,7 @@
       "verified": true,
       "note": "公报原文：年末全市共有研究生培养机构25所，普通高校56所，中等职业教育学校56所，普通中学605所，小学838所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 60.83,
       "unit": "万人",
@@ -1745,6 +1813,7 @@
       "verified": true,
       "note": "公报原文：普通高校招生17.52万人，在校生60.83万人，毕业生16.62万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 279.22,
       "unit": "万吨",
@@ -1757,6 +1826,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2930.98,
       "unit": "亿元",
@@ -1796,6 +1866,7 @@
       "verified": true,
       "note": "公报原文：持续开展绿色生态屏障建设，植树造林340亩，一级管控区内森林覆盖率达到28.5%，蓝绿空间占比达到66.4%"
     },
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 86.21,
@@ -1823,7 +1894,8 @@
       "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202603/t20260323_7267486.html",
       "verified": true,
       "note": "公报原文：卫生机构床位7.49万张，其中医院床位6.92万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "410100": {
     "population": {
@@ -1853,6 +1925,7 @@
       "verified": true,
       "note": "公报原文：全年人均生产总值116264元，增长4.8%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 189.9,
       "unit": "亿元",
@@ -1892,6 +1965,7 @@
     },
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 144.89,
       "unit": "万人",
@@ -1901,6 +1975,7 @@
       "verified": true,
       "note": "公报原文：普通本专科教育招生44.52万人，在校生144.89万人，毕业生41.74万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 151.11,
       "unit": "万吨",
@@ -1922,6 +1997,7 @@
       "note": "规模以上工业口径。公报原文：全年规模以上工业发电量445.3亿千瓦时，比上年增长1.9%。【交叉核对】《河南统计年鉴2025》表13-13「各市规模以上主要工业产品产量(2024年)」里郑州是 435.33（全省 3388.23 = 17 个地级市加济源示范区）——同一把尺子，早一年：435.33 → 445.3。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2206.7,
       "unit": "亿元",
@@ -1945,6 +2021,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.52,
@@ -1972,7 +2049,8 @@
       "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位11.89万张，其中医院10.24万张，乡镇卫生院0.65万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "370200": {
     "population": {
@@ -1994,6 +2072,7 @@
       "note": "[2]地区生产总值、三次产业及相关行业增加值按现价计算，增长速度按不变价格计算 公报原文：一、综合初步核算，全年实现地区生产总值[2]17560.67亿元，比上年增长5.4%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 516.21,
       "unit": "亿元",
@@ -2041,6 +2120,7 @@
       "verified": true,
       "note": "公报原文：年末全市共有各类高校（含民办高校）30所，其中普通高校28所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 44.92,
       "unit": "万人",
@@ -2050,6 +2130,7 @@
       "verified": true,
       "note": "公报原文：普通本专科招生13.71万人，在校生44.92万人，毕业生12.04万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 321.4,
       "unit": "万吨",
@@ -2062,6 +2143,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 74000.0,
@@ -2085,6 +2167,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 79.79,
@@ -2112,7 +2195,8 @@
       "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/P020260408528863897751.docx",
       "verified": true,
       "note": "公报原文：全市拥有医疗床位6.77万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "330200": {
     "population": {
@@ -2142,6 +2226,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，人均地区生产总值为190879元（按年平均汇率折算为26723美元），增长4.1%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 472.0,
       "unit": "亿元",
@@ -2189,6 +2274,7 @@
       "verified": true,
       "note": "公报原文：其中，在甬高校16所，在校学生25.7万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 25.7,
       "unit": "万人",
@@ -2198,6 +2284,7 @@
       "verified": true,
       "note": "公报原文：其中，在甬高校16所，在校学生25.7万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 78.1,
       "unit": "万吨",
@@ -2210,6 +2297,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 73000.0,
@@ -2257,6 +2345,7 @@
       "note": "公报原文：年末全市公路总里程11457.7公里，其中高速公路里程691.6公里"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.5,
@@ -2284,7 +2373,8 @@
       "url": "https://tjj.ningbo.gov.cn/col/col1229042825/art/2026/art_b2b660dd55464802bf39f27f4b070f2a.html",
       "verified": true,
       "note": "公报原文：全市实有病床50798张，拥有各类专业卫生人员112717人，卫生技术人员97713人，其中执业医师（含助理）41240人，注册护士41509人"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "350200": {
     "population": {
@@ -2306,6 +2396,7 @@
       "note": "[2]本公报地区生产总值、各产业增加值按现价计算，增长速度按不变价格计算 公报原文：一、综合经济总量初步核算，全年地区生产总值（GDP）[2]8980.37亿元，比上年增长5.7%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 24.24,
       "unit": "亿元",
@@ -2345,6 +2436,7 @@
       "verified": true,
       "note": "公报原文：其中，普通高等学校17所，学年初招生数（含研究生）7.39万人，在校学生数（含研究生）23.77万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 23.77,
       "unit": "万人",
@@ -2354,6 +2446,7 @@
       "verified": true,
       "note": "公报原文：其中，普通高等学校17所，学年初招生数（含研究生）7.39万人，在校学生数（含研究生）23.77万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 2.73,
       "unit": "万吨",
@@ -2366,6 +2459,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2135.77,
       "unit": "亿元",
@@ -2397,6 +2491,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 91.31,
@@ -2424,7 +2519,8 @@
       "url": "https://tjj.xm.gov.cn/tjzl/ndgb/202603/t20260325_2991064.htm",
       "verified": true,
       "note": "公报原文：医疗机构实有床位25220张，其中，医院23873张，社区卫生服务中心、卫生院458张，公共卫生机构床位数889张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "430100": {
     "population": {
@@ -2446,6 +2542,7 @@
       "note": "公报原文：一、综合初步核算，全年地区生产总值15737.82亿元，比上年增长4.0%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 491.75,
       "unit": "亿元",
@@ -2485,6 +2582,7 @@
       "verified": true,
       "note": "公报原文：九、教育和科学技术年末全市有普通高校58所，普通高中133所，初中学校295所，普通小学797所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 84.79,
       "unit": "万人",
@@ -2494,6 +2592,7 @@
       "verified": true,
       "note": "公报原文：在学研究生9.93万人，普通高校在校学生84.79万人，普通高中在校学生21.98万人，普通初中在校学生40.22万人，普通小学在校学生89.79万人，幼儿园在园幼儿29.0"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 213.49,
       "unit": "万吨",
@@ -2501,11 +2600,12 @@
       "source": "长沙市统计局《长沙市2024年国民经济和社会发展统计公报》",
       "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/202504/t20250408_11806054.html",
       "verified": true,
-      "note": "公报表2《2024年主要农产品产量及其增长速度》：粮食 万吨 213.49（同比+0.3%）。"
+      "note": "公报表2《2024年主要农产品产量及其增长速度》：粮食 万吨 213.49（同比+0.3%）。2025 年的公报里没有给出粮食产量，所以这一格还是 2024 年的数——这一层其余的城市是 2025 年的。"
     },
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2580.47,
       "unit": "亿元",
@@ -2529,6 +2629,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 84.51,
@@ -2548,7 +2649,8 @@
       "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjgb/sjgb/202604/t20260420_12364158.html",
       "verified": true,
       "note": "公报原文：卫生机构拥有床位8.64万张，其中医院7.01万张，乡镇卫生院0.85万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "340100": {
     "population": {
@@ -2578,6 +2680,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，人均GDP136063元（折合19105美元），比上年增长4.1%。"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 338.4,
       "unit": "亿元",
@@ -2619,12 +2722,13 @@
     "universities": {
       "value": 59,
       "unit": "所",
-      "year": 2024,
-      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2024年国民经济和社会发展统计公报》",
-      "url": "http://finance.anhuinews.com/ahyw/202503/t20250331_8362464.html",
+      "year": 2025,
+      "source": "合肥市统计局、国家统计局合肥调查队《合肥市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
-      "note": "公报原文：年末全市各类高等院校59所（含成人高校、不含军事院校），其中研究生培养院校9所。口径提示：这一格用的是「各类高等院校」口径（含成人高校），与「普通高等学校」不是一个口径。这一项读的是 2024 年那份公报（合肥的 2025 年公报里没有这一项），所以 year 记为 2024。"
+      "note": "公报原文：年末全市各类高等院校59所（含成人高校、不含军事院校），其中研究生培养院校9所。口径提示：这一格用的是「各类高等院校」口径（含成人高校），与「普通高等学校」不是一个口径——公报没给普通高校单独的数，只能用这个（青岛那一格是公报分了两项时取「其中普通高校」）。2024 年与 2025 年这两份公报写的是同一句、同一个数。"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 69.18,
       "unit": "万人",
@@ -2634,6 +2738,7 @@
       "verified": true,
       "note": "公报原文：普通本专科招生22.06万人，在校生69.18万人，毕业生18.68万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 303.2,
       "unit": "万吨",
@@ -2646,6 +2751,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 5707.0,
@@ -2669,6 +2775,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 86.42,
@@ -2696,7 +2803,8 @@
       "url": "https://tjj.hefei.gov.cn/group4/M00/15/65/wKgEIWnLK5OAEX2EAApVrfAOX4M661.pdf",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位7.53万张，其中医院6.75万张、基层医疗卫生机构0.63万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "370100": {
     "population": {
@@ -2718,6 +2826,7 @@
       "note": "[2]全市地区生产总值、各产业增加值绝对数按现价计算，增长速度按不变价格计算，当年数据为初步核算数 公报原文：初步核算，全年实现地区生产总值[2]]14210亿元，比上年增长[3]5.4%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 442.2,
       "unit": "亿元",
@@ -2765,6 +2874,7 @@
       "verified": true,
       "note": "公报表格：驻济高等学校[[11]] | 52 | 75.3 | 4.2"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 75.3,
       "unit": "万人",
@@ -2774,6 +2884,7 @@
       "verified": true,
       "note": "公报表格：驻济高等学校[[11]] | 52 | 75.3 | 4.2"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 305.8,
       "unit": "万吨",
@@ -2803,6 +2914,7 @@
       "verified": true,
       "note": "矿种：原煤。公报表11：原煤（万吨）29.5（同比-50.0%），为规模以上企业口径。【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
+    "coal_output": null,
     "tourism_revenue": {
       "value": 1399.9,
       "unit": "亿元",
@@ -2834,6 +2946,7 @@
       "note": "公报原文：全市年末公路通车里程18401.8公里，其中，高速公路里程915.2公里，比上年增长2.7%"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 77.3,
@@ -2861,7 +2974,8 @@
       "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位9.2万张，其中，医院7.9万张，镇卫生院0.4万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "530100": {
     "population": {
@@ -2891,6 +3005,7 @@
       "verified": true,
       "note": "公报原文：全市人均地区生产总值98855元，增长3.8%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 355.75,
       "unit": "亿元",
@@ -2938,6 +3053,7 @@
       "verified": true,
       "note": "公报原文：八、教育和科学技术年末全市共有普通高等院校53所，专任教师3.51万人，在校生73.37万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 73.37,
       "unit": "万人",
@@ -2947,6 +3063,7 @@
       "verified": true,
       "note": "公报原文：八、教育和科学技术年末全市共有普通高等院校53所，专任教师3.51万人，在校生73.37万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 111.62,
       "unit": "万吨",
@@ -2976,6 +3093,7 @@
       "verified": true,
       "note": "公报原文：表3 2025年昆明市规模以上工业主要产品产量及增长速度：磷矿石 万吨 2963.28（比上年+13.7%）（表是图片，机器读不出文字，人工逐行核对）【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -2991,6 +3109,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 84.02,
@@ -3018,7 +3137,8 @@
       "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
       "verified": true,
       "note": "公报原文：医疗卫生机构实有病床7.18万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "230100": {
     "population": {
@@ -3040,6 +3160,7 @@
       "note": "公报原文：一、综合初步核算，全年实现地区生产总值[2]6188.5亿元，按不变价格计算，比上年增长4.6%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 567.1,
       "unit": "亿元",
@@ -3079,6 +3200,7 @@
       "verified": true,
       "note": "公报原文：全市共有普通高校50所，在校学生81.5万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 81.5,
       "unit": "万人",
@@ -3088,6 +3210,7 @@
       "verified": true,
       "note": "公报原文：全市共有普通高校50所，在校学生81.5万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 1288.8,
       "unit": "万吨",
@@ -3117,6 +3240,7 @@
       "verified": true,
       "note": "矿种：原煤。公报原文：规模以上企业原煤产量125.9万吨，增长52.9%。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2818.4,
       "unit": "亿元",
@@ -3140,6 +3264,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 72.15,
@@ -3167,7 +3292,8 @@
       "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
       "note": "公报原文：卫生机构床位8.32万张，其中医院7.33万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "130100": {
     "population": {
@@ -3197,6 +3323,7 @@
       "verified": true,
       "note": "公报原文：全年人均地区生产总值76926元，比上年增长5.9%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 573.6,
       "unit": "亿元",
@@ -3244,6 +3371,7 @@
       "verified": true,
       "note": "公报原文：九、教育、科学技术和文化体育年末高等学校50所（其中普通高校46所，成人高校4所），毕业生21.6万人，招生24.3万人，在校生75.29万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 75.29,
       "unit": "万人",
@@ -3253,6 +3381,7 @@
       "verified": true,
       "note": "公报原文：、教育、科学技术和文化体育年末高等学校50所（其中普通高校46所，成人高校4所），毕业生21.6万人，招生24.3万人，在校生75.29万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 441.9,
       "unit": "万吨",
@@ -3265,6 +3394,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -3280,6 +3410,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 73.57,
@@ -3307,7 +3438,8 @@
       "url": "https://tjj.sjz.gov.cn/columns/940d701f-5e56-4f5d-9ece-7968f6354993/202605/26/f062dca8-ce95-46f8-b1c9-33f507db5a29.html",
       "verified": true,
       "note": "公报原文：年末卫生机构实有床位77122张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "150100": {
     "population": {
@@ -3337,6 +3469,7 @@
       "verified": true,
       "note": "公报原文：人均生产总值达到117212.9元，比上年增长4.3%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 181.3,
       "unit": "亿元",
@@ -3376,6 +3509,7 @@
       "verified": true,
       "note": "公报原文：年末全市共有普通高校24所，招生人数8.7万人，比上年增加0.3万人，在校生人数28.6万人，增长1.3%，毕业生人数7.9万人，增长3.0%"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 28.6,
       "unit": "万人",
@@ -3385,6 +3519,7 @@
       "verified": true,
       "note": "公报原文：年末全市共有普通高校24所，招生人数8.7万人，比上年增加0.3万人，在校生人数28.6万人，增长1.3%，毕业生人数7.9万人，增长3.0%"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 194.0,
       "unit": "万吨",
@@ -3415,6 +3550,7 @@
       "note": "规模以上工业口径。公报原文：全年规模以上工业企业累计发电735.7亿千瓦时，同比下降2.8%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 920.2,
       "unit": "亿元",
@@ -3446,6 +3582,7 @@
       "verified": true,
       "note": "公报原文：全市森林面积427.7万亩，森林覆盖率16.6%"
     },
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 82.4,
@@ -3465,7 +3602,8 @@
       "verified": true,
       "note": "公报原文：八、居民收入消费和社会保障全年全体居民人均可支配收入51189元，比上年增长4.0%，全体居民人均消费支出35237元，增长4.0%"
     },
-    "hospital_beds": null
+    "hospital_beds": null,
+    "hospital_beds_yearbook": null
   },
   "210100": {
     "population": {
@@ -3495,6 +3633,7 @@
       "verified": true,
       "note": "公报原文：人均地区生产总值98281元，增长1.6%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 376.1,
       "unit": "亿元",
@@ -3534,6 +3673,7 @@
       "verified": true,
       "note": "公报原文：普通高等院校45所（含独立学院2所），招收本、专科学生13.1万人，在校生46.5万人，本、专科毕业生11.9万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 46.5,
       "unit": "万人",
@@ -3543,6 +3683,7 @@
       "verified": true,
       "note": "公报原文：普通高等院校45所（含独立学院2所），招收本、专科学生13.1万人，在校生46.5万人，本、专科毕业生11.9万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 420.0,
       "unit": "万吨",
@@ -3555,6 +3696,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": null,
     "airport_passengers": {
@@ -3570,6 +3712,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 85.87,
@@ -3597,7 +3740,8 @@
       "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位78728张，其中，医院73846张，社区卫生服务中心1172张，乡镇卫生院3126张，专业公共卫生机构484张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "210200": {
     "population": null,
@@ -3611,6 +3755,7 @@
       "note": "[2]地区生产总值、各产业增加值绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合经辽宁省统计局统一核算，全年地区生产总值[2]10002.1亿元，比上年增长5.7%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 665.4,
       "unit": "亿元",
@@ -3650,6 +3795,7 @@
       "verified": true,
       "note": "公报原文：全市共有普通高等学校31所，本、专科在校生34.0万人"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 34.0,
       "unit": "万人",
@@ -3659,6 +3805,7 @@
       "verified": true,
       "note": "公报原文：全市共有普通高等学校31所，本、专科在校生34.0万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 136.3,
       "unit": "万吨",
@@ -3680,6 +3827,7 @@
       "note": "规模以上工业口径。公报原文：全年规模以上工业发电量801.9亿千瓦时，比上年增长0.7%，其中核能发电量522.8亿千瓦时，占65.2%，增长1.8%。【省年鉴给不了】《辽宁统计年鉴2025》表14-14「各地区主要工业产品产量」有发电量一列，但大连那一行是空的——年鉴只印到全省，分市行没填，所以这一格只能取自本市公报。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": null,
     "port_throughput": {
       "value": 30000.0,
@@ -3703,6 +3851,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": null,
     "per_capita_income": {
@@ -3722,7 +3871,8 @@
       "url": "https://tjgb.hongheiku.com/djs/69004.html",
       "verified": true,
       "note": "公报原文：全市医疗卫生机构实有床位53522张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "220100": {
     "population": null,
@@ -3736,6 +3886,7 @@
       "note": "公报原文：一、综合初步核算，全年全市实现地区生产总值8005.59亿元，按可比价格计算，比上年增长4.9%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 529.04,
       "unit": "亿元",
@@ -3767,7 +3918,9 @@
     "patents": null,
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": null,
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 1329.15,
       "unit": "万吨",
@@ -3780,6 +3933,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 3609.9,
       "unit": "亿元",
@@ -3803,6 +3957,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 69.15,
@@ -3830,7 +3985,8 @@
       "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
       "verified": true,
       "note": "公报原文：拥有医疗床位6.88万张，增长0.6%"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "350100": {
     "population": {
@@ -3852,6 +4008,7 @@
       "note": "公报原文：2025年福州市国民经济和社会发展统计公报福州市统计局国家统计局福州调查队2026年3月31日一、综合初步核算，全年实现地区生产总值15112.32亿元，比上年增长5.6%"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 748.72,
       "unit": "亿元",
@@ -3891,6 +4048,7 @@
     },
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 46.0542,
       "unit": "万人",
@@ -3900,6 +4058,7 @@
       "verified": true,
       "note": "公报原文：普通高等教育招生140877人，在校生460542人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 50.49,
       "unit": "万吨",
@@ -3921,6 +4080,7 @@
       "note": "规模以上工业口径（表3「2025年规模以上工业企业主要工业产品产量」）。公报原文：表3 2025年规模以上工业企业主要工业产品产量：发电量 亿千瓦时 1412.54 13.8（＃火力发电量 691.66，水力发电量 62.75）。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 1416.4,
       "unit": "亿元",
@@ -3984,6 +4144,7 @@
       "verified": true,
       "note": "公报原文：全市森林覆盖率55%"
     },
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 74.63,
@@ -4011,7 +4172,8 @@
       "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/ndbg/202604/t20260414_5308173.htm",
       "verified": true,
       "note": "公报原文：年末卫生机构床位51379张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "450100": {
     "population": {
@@ -4041,6 +4203,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，全年人均地区生产总值69071元，比上年增长4.2%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 655.84,
       "unit": "亿元",
@@ -4080,7 +4243,9 @@
     },
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": null,
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 213.61,
       "unit": "万吨",
@@ -4102,6 +4267,7 @@
       "note": "「四上」企业口径——规模以上工业、有资质建筑业、限额以上批零住餐与服务业等有自备电厂的单位，比规模以上工业略宽。公报原文：全年“四上”企业发电量137.86亿千瓦时，比上年下降0.6%。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2215.94,
       "unit": "亿元",
@@ -4133,6 +4299,7 @@
       "note": "公报原文：年末公路总里程19545.52公里，比上年末新增82.66公里"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": {
       "value": 135.3,
       "unit": "亿立方米",
@@ -4168,7 +4335,8 @@
       "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
       "verified": true,
       "note": "公报原文：医疗卫生机构床位7.25万张，其中医院床位5.46万张，乡镇卫生院1.33万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "520100": {
     "population": {
@@ -4198,6 +4366,7 @@
       "verified": true,
       "note": "公报原文：人均地区生产总值90995元，比上年增长3.0%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 219.28,
       "unit": "亿元",
@@ -4237,6 +4406,7 @@
       "verified": true,
       "note": "公报原文：2所），高中86所（民办32所），中等职业学校56所（民办19所），特殊教育学校10所，工读学校1所，成人高等学校2所，普通高等学校38所，科研机构1所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 48.9,
       "unit": "万人",
@@ -4246,6 +4416,7 @@
       "verified": true,
       "note": "公报原文：全年全市普通高等教育招生15.31万人，在校生48.90万人，毕业生14.16万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 44.76,
       "unit": "万吨",
@@ -4258,6 +4429,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 2444.75,
       "unit": "亿元",
@@ -4289,6 +4461,7 @@
       "verified": true,
       "note": "公报原文：全年全市森林管护面积654.40万亩，森林覆盖率55.5%"
     },
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.4,
@@ -4308,7 +4481,8 @@
       "url": "https://tjgb.hongheiku.com/djs/70165.html",
       "verified": true,
       "note": "公报原文：床位总计48615张，其中公立医院床位29173张，社会办医院14027张，中医类医院6646张，公立专科医院5238张，基层医疗卫生机构3"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "540100": {
     "population": {
@@ -4338,6 +4512,7 @@
       "verified": true,
       "note": "公报原文：全市人均地区生产总值124018元"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 37.04,
       "unit": "亿元",
@@ -4369,7 +4544,9 @@
     "patents": null,
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": null,
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 17.52,
       "unit": "万吨",
@@ -4382,6 +4559,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 606.23,
       "unit": "亿元",
@@ -4405,6 +4583,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 73.8,
@@ -4424,7 +4603,8 @@
       "url": "https://tjj.lasa.gov.cn/tjj/tjgb/202605/f7890507561b4eecb1d299c01cc74cab.shtml",
       "verified": true,
       "note": "公报原文：全市实际开放床位数4444张，各类卫生技术人员11098人，其中，执业（助理）医师4800人"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "630100": {
     "population": {
@@ -4446,6 +4626,7 @@
       "note": "[2]生产总值、各产业增加值按国家统计局2018年修订的《三次产业划分规定》口径统计，绝对数按现价计算，增长速度按不变价格计算 公报原文：一、综合根据地区生产总值统一核算结果，全市地区生产总值[2]为1914.8亿元，按不变价格计算，比上年增长3.3%，较上年提高0.2个百分点"
     },
     "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 63.7,
       "unit": "亿元",
@@ -4477,7 +4658,9 @@
     "patents": null,
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": null,
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 24.1,
       "unit": "万吨",
@@ -4490,6 +4673,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 406.1,
       "unit": "亿元",
@@ -4513,6 +4697,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 81.18,
@@ -4540,7 +4725,8 @@
       "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
       "verified": true,
       "note": "公报原文：年末有医疗卫生机构2186个，床位2.2万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "640100": {
     "population": {
@@ -4570,6 +4756,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，人均地区生产总值103579元，比上年增长4.6%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 103.5,
       "unit": "亿元",
@@ -4617,6 +4804,7 @@
       "verified": true,
       "note": "公报原文：十一、教育和科学技术年末全市共有普通高等院校17所，招生5.73万人，增长20.3%"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 16.22,
       "unit": "万人",
@@ -4626,6 +4814,7 @@
       "verified": true,
       "note": "公报原文：在校生16.22万人，增长15.3%"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 69.9,
       "unit": "万吨",
@@ -4638,6 +4827,7 @@
     "electricity": null,
     "electricity_local": null,
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 485.01,
       "unit": "亿元",
@@ -4661,6 +4851,7 @@
     "hsr_km": null,
     "road_km": null,
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 84.18,
@@ -4672,7 +4863,8 @@
       "note": "公报原文：常住人口城镇化率（城镇人口占常住人口比重）为84.18%，比上年末提高0.83个百分点"
     },
     "per_capita_income": null,
-    "hospital_beds": null
+    "hospital_beds": null,
+    "hospital_beds_yearbook": null
   },
   "650100": {
     "population": {
@@ -4702,6 +4894,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，全市人均地区生产总值112485元，比上年增长3.6%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 36.13,
       "unit": "亿元",
@@ -4741,6 +4934,7 @@
       "verified": true,
       "note": "公报原文：九、教育和科学技术年末共有普通高等学校24所"
     },
+    "universities_yearbook": null,
     "university_students": {
       "value": 29.55,
       "unit": "万人",
@@ -4750,6 +4944,7 @@
       "verified": true,
       "note": "公报原文：在校生29.55万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 6.57,
       "unit": "万吨",
@@ -4771,6 +4966,7 @@
       "note": "规模以上工业口径（表3「2025年全市规模以上工业企业主要产品产量及增速」）。公报原文：表3 2025年全市规模以上工业企业主要产品产量及增速：发电量 亿千瓦时 409.22 9.1。【省年鉴给不了】新疆年鉴官网没有 2021 版之后的电子版（只挂旧卷的界面），能查到的分市发电量表是《新疆统计年鉴2016》13-19（2015 年数据）——不是这一年，所以这一格只能取自本市公报。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 1345.76,
       "unit": "亿元",
@@ -4802,6 +4998,7 @@
       "note": "公报原文：年末全市公路总里程3090.26公里"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 97.4,
@@ -4821,7 +5018,8 @@
       "url": "http://www.wlmq.gov.cn/wlmqs/c119359/202604/6070ed21632343cca95db20395862469.shtml",
       "verified": true,
       "note": "公报原文：卫生机构床位数3.82万张，其中：医院3.6万张，基层医疗卫生机构0.21万张"
-    }
+    },
+    "hospital_beds_yearbook": null
   },
   "620100": {
     "population": {
@@ -4851,6 +5049,7 @@
       "verified": true,
       "note": "公报原文：按常住人口计算，兰州市人均地区生产总值87841元，比上年增长5.1%"
     },
+    "gdp_per_capita_yearbook": null,
     "gdp_primary": {
       "value": 75.29,
       "unit": "亿元",
@@ -4890,6 +5089,7 @@
     },
     "rnd_spend": null,
     "universities": null,
+    "universities_yearbook": null,
     "university_students": {
       "value": 45.47,
       "unit": "万人",
@@ -4899,6 +5099,7 @@
       "verified": true,
       "note": "公报原文：普通本专科招生13.17万人，在校生45.47万人，毕业生12.46万人"
     },
+    "university_students_yearbook": null,
     "grain_output": {
       "value": 36.48,
       "unit": "万吨",
@@ -4920,6 +5121,7 @@
       "note": "规模以上工业口径（表5「2025年兰州市主要工业产品产量及其增长速度」。表题本身没写口径，判它靠的是这张表在公报里的位置：同一节讲的都是规模以上工业，紧接着的表4 就是「规模以上工业分行业增加值增长速度」，表里列的也是原煤、发电量这些规上工业产品——不是靠数字大小猜的）。公报原文：表5 2025年兰州市主要工业产品产量及其增长速度：发电量 亿千瓦时 227.08 7.66（＃火电 186.79，水电 27.47，风电 1.75，太阳能发电 11.07）。【没能核对】《甘肃统计年鉴2025》表13-14「各市（州）规模以上工业主要工业产品产量(2024)」里有兰州这一行，但省统计局站点对本机一律返回 412（反爬），数字没能从原件读到——没有拿别的数顶上。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
     },
     "mineral_output": null,
+    "coal_output": null,
     "tourism_revenue": {
       "value": 1000.12,
       "unit": "亿元",
@@ -4959,6 +5161,7 @@
       "note": "公报原文：公路里程(不含新区)9671.38公里，增长2.1%"
     },
     "forest_cover": null,
+    "forest_cover_census": null,
     "water_resources": null,
     "urbanization_rate": {
       "value": 86.37,
@@ -4978,6 +5181,430 @@
       "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
       "verified": true,
       "note": "公报原文：医疗卫生机构拥有床位数3.6万张，其中医院3.07万张、卫生院0.09万张"
-    }
+    },
+    "hospital_beds_yearbook": null
+  },
+  "140100": {
+    "population": {
+      "value": 552.606,
+      "unit": "万人",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市人口主要数据公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260528/30296681.html",
+      "verified": true,
+      "note": "公报原文：现将根据本次抽样调查结果推算的人口主要数据公布如下：一、常住人口2025年末，全市常住人口为5526060人，比上年增加11392人，增长0.21%"
+    },
+    "gdp": {
+      "value": 5382.45,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市经济运行情况》",
+      "url": "https://stats.taiyuan.gov.cn/sjjd/20260203/30281637.html",
+      "verified": true,
+      "note": "公报原文：运行情况时间：2026-02-03来源：太原市统计局字号：[大中小]start-->一、经济总体平稳运行2025年，全市地区生产总值5382.45亿元，增长1.3%，和前三季度（1.3%）持平"
+    },
+    "gdp_per_capita": {
+      "value": 97502,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第1页（正文整篇是图片，16 页，无文本层）：人均地区生产总值 97502 元，按 2025 年平均汇率计算为 13650 美元。人工读图转录。核对：97502 元 × 年末常住人口 552.61 万人 ≈ 5388 亿元，与公报自己的地区生产总值 5382.45 亿元差 0.1%（人均用的是年平均人口，不是年末人口）。"
+    },
+    "gdp_per_capita_yearbook": null,
+    "gdp_primary": {
+      "value": 50.14,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市经济运行情况》",
+      "url": "https://stats.taiyuan.gov.cn/sjjd/20260203/30281637.html",
+      "verified": true,
+      "note": "公报原文：从三次产业看，第一产业增加值50.14亿元，增长4.1%，拉动GDP增长0.04个百分点"
+    },
+    "gdp_secondary": {
+      "value": 1504.72,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市经济运行情况》",
+      "url": "https://stats.taiyuan.gov.cn/sjjd/20260203/30281637.html",
+      "verified": true,
+      "note": "公报原文：第二产业增加值1504.72亿元，下降2.5%，下拉GDP增速0.76个百分点"
+    },
+    "gdp_tertiary": {
+      "value": 3827.59,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市经济运行情况》",
+      "url": "https://stats.taiyuan.gov.cn/sjjd/20260203/30281637.html",
+      "verified": true,
+      "note": "公报原文：第三产业（服务业）增加值3827.59亿元，增长2.8%，拉动GDP增长2.02个百分点"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": {
+      "value": 26472,
+      "unit": "件",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第14页「科学技术」：全年发明专利授权量 4985 件，有效发明专利拥有量 26472 件——这一格取「有效发明专利拥有量」（授权量是另一个数）。人工读图转录。"
+    },
+    "rnd_spend": null,
+    "universities": {
+      "value": 46,
+      "unit": "所",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第13页正文：年末共有普通高等院校 52 所；第14页表8《2025年各类教育学生数》里分得更细：高等教育 52 所 = 研究生 4 所 + 普通高等学校 46 所 + 成人高等学校 2 所。这一格取普通高等学校 46 所（与青岛那一格取「其中普通高校 28 所」是同一个口径）。人工读图转录。"
+    },
+    "universities_yearbook": null,
+    "university_students": {
+      "value": 50.749,
+      "unit": "万人",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第14页表8《2025年各类教育学生数》：普通高等学校在校生 507490 人——本专科口径（研究生 65765 人、成人高等学校 185798 人另列）。人工读图转录。核对：高等教育 759053 = 65765 + 507490 + 185798，分毫不差。"
+    },
+    "university_students_yearbook": null,
+    "grain_output": {
+      "value": 26.25301,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第3页表1《2025年主要农产品产量》：粮食 262530.1 吨，比 2024 年增长 0.9%——原表单位是吨，换成 26.25301 万吨。人工读图转录。"
+    },
+    "electricity": null,
+    "electricity_local": {
+      "value": 343.22,
+      "unit": "亿千瓦时",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "caliber": "规模以上工业口径（公报那一节讲的是规模以上工业企业的产量）",
+      "note": "公报第6页「四、能源」：发电量343.22亿千瓦时，增长2.0%——同一句里写的是「全年规模以上工业企业…一次能源生产…二次能源生产…其中：洗煤产量3554.04万吨…；焦炭产量1353.72万吨…；发电量343.22亿千瓦时」，所以它是规模以上工业那一把尺子。人工读图转录。核对：同页「全年全社会用电量424.92亿千瓦时」大于它，量级对得上。省那一层是全社会发电量（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
+    },
+    "mineral_output": {
+      "value": 5077.34,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "矿种：原煤。公报第6页「四、能源」：原煤产量 5077.34 万吨，下降 1.3%。人工读图转录。"
+    },
+    "coal_output": null,
+    "tourism_revenue": null,
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1457.35,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "太原/武宿 14573546 人次；全市 1 个机场旅客吞吐量合计 1457.35 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": {
+      "value": 6874.78,
+      "unit": "公里",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第6页「五、服务业」：年末全市公路线路里程累计达到 6874.78 公里，其中高速公路 434.30 公里——是公路线路里程这一整个数（不是高速公路那一层）。人工读图转录。"
+    },
+    "forest_cover": null,
+    "forest_cover_census": null,
+    "water_resources": null,
+    "urbanization_rate": {
+      "value": 90.4,
+      "unit": "%",
+      "year": 2025,
+      "source": "太原市统计局《2025年太原市人口主要数据公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260528/30296681.html",
+      "verified": true,
+      "note": "公报原文：五、城乡构成2025年末全市常住人口中，居住在城镇的人口为4995526人，占比90.40%"
+    },
+    "per_capita_income": {
+      "value": 46446,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第12页「十、居民收入消费和社会保障」：全年居民人均可支配收入 46446 元，比上年增长 4.0%（城镇居民 49772 元、农村居民 27016 元另列）——这一格取全体居民那个数。人工读图转录。"
+    },
+    "hospital_beds": {
+      "value": 46013,
+      "unit": "张",
+      "year": 2025,
+      "source": "太原市统计局、国家统计局太原调查队《太原市2025年国民经济和社会发展统计公报》",
+      "url": "https://stats.taiyuan.gov.cn/tjgb/20260508/30297226.html",
+      "verified": false,
+      "note": "公报第15页「卫生」：年末共有卫生机构 3945 个（不含村卫生室），实有医疗床位 46013 张，各类卫生技术人员 77989 人。人工读图转录。"
+    },
+    "hospital_beds_yearbook": null
+  },
+  "360100": {
+    "population": null,
+    "gdp": {
+      "value": 8141.69,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南昌市统计局《2025年全市经济总量实现新突破 高质量发展取得新成效》（南昌市人民政府网）",
+      "url": "https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml",
+      "verified": true,
+      "note": "公报原文：根据地区生产总值统一核算结果，2025年，全市地区生产总值8141.69亿元，跨越八千亿新台阶，按不变价格计算，比上年增长4.7%"
+    },
+    "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
+    "gdp_primary": {
+      "value": 261.68,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南昌市统计局《2025年全市经济总量实现新突破 高质量发展取得新成效》（南昌市人民政府网）",
+      "url": "https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值261.68亿元，增长3.2%"
+    },
+    "gdp_secondary": {
+      "value": 3381.13,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南昌市统计局《2025年全市经济总量实现新突破 高质量发展取得新成效》（南昌市人民政府网）",
+      "url": "https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml",
+      "verified": true,
+      "note": "公报原文：第二产业增加值3381.13亿元，增长5.5%"
+    },
+    "gdp_tertiary": {
+      "value": 4498.88,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南昌市统计局《2025年全市经济总量实现新突破 高质量发展取得新成效》（南昌市人民政府网）",
+      "url": "https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml",
+      "verified": true,
+      "note": "公报原文：第三产业增加值4498.88亿元，增长4.2%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 50,
+      "unit": "所",
+      "year": 2025,
+      "source": "南昌市统计局、国家统计局南昌调查队《南昌市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nc.gov.cn/ncstjj/tjgb/202604/b6221a4fa0104604bdc4aacaae0f32ba.shtml",
+      "verified": false,
+      "note": "公报第13页「九、教育和科学技术」：全市共有普通高等学校 50 所，成人高等学校 3 所（成人高校另列）——这一格取普通高等学校 50 所。人工读图转录。"
+    },
+    "universities_yearbook": null,
+    "university_students": {
+      "value": 82.9004,
+      "unit": "万人",
+      "year": 2025,
+      "source": "南昌市统计局、国家统计局南昌调查队《南昌市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nc.gov.cn/ncstjj/tjgb/202604/b6221a4fa0104604bdc4aacaae0f32ba.shtml",
+      "verified": false,
+      "note": "公报第13页表4《2025年各类学校基本情况》：普通高等学校在校生 829004 人。公报注释[12]写明「普通高等学校统计的是普通本科、职业本科、职业专科」——是本专科口径。人工读图转录。"
+    },
+    "university_students_yearbook": null,
+    "grain_output": {
+      "value": 216.94,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "南昌市统计局《2025年全市经济总量实现新突破 高质量发展取得新成效》（南昌市人民政府网）",
+      "url": "https://www.nc.gov.cn/ncszf/sjfb/202601/05e40bffc5dd429aac122f372223620f.shtml",
+      "verified": true,
+      "note": "公报原文：从主要农产品产量看，粮食总产量216.94万吨，增长1.5%"
+    },
+    "electricity": null,
+    "electricity_local": null,
+    "mineral_output": null,
+    "coal_output": null,
+    "tourism_revenue": {
+      "value": 2442.04,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南昌市统计局、国家统计局南昌调查队《南昌市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nc.gov.cn/ncstjj/tjgb/202604/b6221a4fa0104604bdc4aacaae0f32ba.shtml",
+      "verified": false,
+      "note": "公报第14页「旅游」：全年全市共接待游客 2.4 亿人次，比上年增长 6.6%；旅游收入 2442.04 亿元，增长 17.4%。人工读图转录。"
+    },
+    "port_throughput": null,
+    "airport_passengers": {
+      "value": 1193.6,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "南昌/昌北 11936032 人次；全市 1 个机场旅客吞吐量合计 1193.6 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": {
+      "value": 21.3,
+      "unit": "%",
+      "year": 2025,
+      "source": "南昌市统计局、国家统计局南昌调查队《南昌市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nc.gov.cn/ncstjj/tjgb/202604/b6221a4fa0104604bdc4aacaae0f32ba.shtml",
+      "verified": false,
+      "note": "公报第4页「林业」：全年造林 399 公顷，全市森林覆盖率达 21.3%。人工读图转录。"
+    },
+    "forest_cover_census": null,
+    "water_resources": null,
+    "urbanization_rate": null,
+    "per_capita_income": null,
+    "hospital_beds": {
+      "value": 47300,
+      "unit": "张",
+      "year": 2025,
+      "source": "南昌市统计局、国家统计局南昌调查队《南昌市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.nc.gov.cn/ncstjj/tjgb/202604/b6221a4fa0104604bdc4aacaae0f32ba.shtml",
+      "verified": false,
+      "note": "公报第14页「卫生」：全市拥有各类医疗卫生机构 3703 个，其中医院 160 个；拥有床位 4.73 万张，其中医院床位 4.17 万张——原表是万张，折成 47300 张。人工读图转录。"
+    },
+    "hospital_beds_yearbook": null
+  },
+  "460100": {
+    "population": {
+      "value": 305.63,
+      "unit": "万人",
+      "year": 2025,
+      "source": "海口市统计局普查中心「人口」栏目",
+      "url": "https://www.haikou.gov.cn/sq/hkgk/rkmz/202609/t1547439.shtml",
+      "verified": true,
+      "note": "公报原文：1来源：海口市统计局普查中心更新时间：2026-09-2810:21来源：海口市统计局普查中心【人口】2025年，海口市年末常住人口305.63万人，比上年增加2.49万人，增长0.82%"
+    },
+    "gdp": {
+      "value": 2562.85,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：一、综合经济总量根据地区生产总值统一核算结果，2025年全市实现地区生产总值2562.85亿元，比上年增长4.8%"
+    },
+    "gdp_per_capita": null,
+    "gdp_per_capita_yearbook": null,
+    "gdp_primary": {
+      "value": 111.39,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：其中，第一产业增加值111.39亿元，增长3.1%"
+    },
+    "gdp_secondary": {
+      "value": 425.28,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：第二产业增加值425.28亿元，增长4.9%"
+    },
+    "gdp_tertiary": {
+      "value": 2026.18,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：第三产业增加值2026.18亿元，增长4.9%"
+    },
+    "gdp_tertiary_culture": null,
+    "patents": null,
+    "rnd_spend": null,
+    "universities": {
+      "value": 16.0,
+      "unit": "所",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：教育年末全市共有普通高等学校16所，增加1所"
+    },
+    "universities_yearbook": null,
+    "university_students": {
+      "value": 34.7,
+      "unit": "万人",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：博士学位教师4775人，在校生34.70万人，其中全日制在校生30.28万人"
+    },
+    "university_students_yearbook": null,
+    "grain_output": {
+      "value": 10.15,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：粮食播种面积30.09万亩，增长0.3%，粮食产量10.15万吨，增长4.0%"
+    },
+    "electricity": null,
+    "electricity_local": null,
+    "mineral_output": null,
+    "coal_output": null,
+    "tourism_revenue": {
+      "value": 469.44,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：游客总花费469.44亿元，增长8.2%"
+    },
+    "port_throughput": {
+      "value": 10543.0,
+      "unit": "万吨",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：全年港口货物吞吐量10543万吨，下降7.1%"
+    },
+    "airport_passengers": {
+      "value": 2685.11,
+      "unit": "万人次",
+      "year": 2025,
+      "source": "中国民用航空局《2025年全国民用运输机场吞吐量排名》",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+      "verified": true,
+      "note": "海口/美兰 26851102 人次；全市 1 个机场旅客吞吐量合计 2685.11 万人次（中国民用航空局《2025年全国民用运输机场吞吐量排名》）"
+    },
+    "railway_km": null,
+    "hsr_km": null,
+    "road_km": null,
+    "forest_cover": null,
+    "forest_cover_census": null,
+    "water_resources": null,
+    "urbanization_rate": null,
+    "per_capita_income": {
+      "value": 44427.0,
+      "unit": "元/人",
+      "year": 2025,
+      "source": "海口市统计局、国家统计局海口调查队《2025年海口市国民经济和社会发展统计公报》（《海口日报》刊载）",
+      "url": "https://szb.hkwb.net/epaper/read.do?eid=159460&iid=14286&m=i&sid=1022110",
+      "verified": true,
+      "note": "公报原文：九、人民生活和社会保障人民生活全年全市常住居民人均可支配收入44427元，比上年增长3.8%"
+    },
+    "hospital_beds": null,
+    "hospital_beds_yearbook": null
   }
 }
