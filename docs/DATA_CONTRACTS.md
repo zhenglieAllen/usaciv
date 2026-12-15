@@ -613,6 +613,12 @@ they follow the data instead of going stale.
 * **A gap below 3× is not a gap**, and a metric carried by fewer than 20 provinces is
   not ranked at all — "全国第一" among three reporting provinces usually means "the
   only one that was measured".
+* **A huge ratio gets a different sentence.** When the smallest province holds less
+  than 1% of the largest one, the headline stops being the multiple ("28895.9 倍" —
+  which reads like a broken number, the way the 41756× card did) and says what the
+  multiple actually means: the minimum is negligible. The multiple stays in the body
+  — it is true — but the title carries the story. (`MIN_NEGLIGIBLE_SHARE` in
+  `pipeline/build/discoveries.py`.)
 * **A metric missing in one or two provinces is not a story**; a coverage card needs
   at least three missing provinces.
 * **The year card is per-metric only when a couple of provinces lag.** "26 provinces
