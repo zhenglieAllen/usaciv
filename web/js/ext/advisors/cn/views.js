@@ -495,7 +495,7 @@ const energy = {
   note: "发了多少电、挖了多少矿。",
   // 全国概览里那几块：发电量与表9-19 的三列（同一把尺子、同一时点，能横向比），
   // 再加上各省公报自己报的那一个矿种（各省矿种不同，那一块只说清楚是什么）。
-  national: ["electricity", "coal_output", "natural_gas_output", "coke_output", "mineral_output"],
+  national: ["electricity", "hydro_output", "coal_output", "natural_gas_output", "coke_output", "mineral_output"],
   primary: "electricity",
   colorKey: "mineral_output",
   conclusion: (data) => {
@@ -517,15 +517,16 @@ const energy = {
     // 《中国统计年鉴2025》表9-19 的三列：同一张表、同一时点（2024 年）、同一
     // 口径——**这三列之间可以横向比**（山西的焦炭与河北的焦炭比得）。而下面
     // 那一格（各省公报自己报的矿种）比不了。
-    for (const [key, label] of [
-      ["coal_output", "原煤产量"],
-      ["natural_gas_output", "天然气产量"],
-      ["coke_output", "焦炭产量"],
+    for (const [key, label, tail] of [
+      ["coal_output", "原煤产量", ""],
+      ["natural_gas_output", "天然气产量", ""],
+      ["coke_output", "焦炭产量", ""],
+      ["hydro_output", "水电发电量", "（表头写的是「#水电」，# 是「其中」——水电是发电量里的水电那一部分；上海没有水电，表里那一格是空的）"],
     ]) {
       const rec = data.natRecord(key);
       if (rec && fin(rec.value)) {
         const cov = coverage(data.levels.provinces.rows, key);
-        out.push(p(`《中国统计年鉴2025》表9-19 的「${label}」一列（${rec.year} 年）：全国 ${cnValue(rec.value, rec.unit)}，${cov.n}/${cov.of} 个省级行政区有值，同一张表、同一时点、同一口径，<b>可以横向比</b>。`));
+        out.push(p(`《中国统计年鉴2025》表9-19 的「${label}」一列（${rec.year} 年）：全国 ${cnValue(rec.value, rec.unit)}，${cov.n}/${cov.of} 个省级行政区有值，同一张表、同一时点、同一口径，<b>可以横向比</b>${tail}。`));
       }
     }
     const minCov = coverage(data.levels.provinces.rows, "mineral_output");

@@ -91,6 +91,11 @@ METRICS = (
     # 2464.51 亿立方米与 48927.25 万吨。
     "natural_gas_output",
     "coke_output",
+    # 表9-19 的第五列：**水电**（# 是「其中」——水电是发电量里的水电那一部分）。
+    # 30 个省有（表里上海是空的——上海没有水电），全国一行 14256.82 亿千瓦时。
+    # 同一张表、同一时点、同一口径，**能与别的省横向比**，并且每个省的水电都
+    # 不超过它那一行的发电量（子项不越界）。
+    "hydro_output",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
@@ -565,6 +570,7 @@ CANONICAL_UNITS = {
     "coal_output": "万吨",
     "natural_gas_output": "亿立方米",
     "coke_output": "万吨",
+    "hydro_output": "亿千瓦时",
     "tourism_revenue": "亿元",
     "port_throughput": "万吨",
     "airport_passengers": "万人次",
@@ -610,6 +616,7 @@ METRIC_LABELS = {
     "coal_output": "原煤产量（年鉴表9-19）",
     "natural_gas_output": "天然气产量（年鉴表9-19）",
     "coke_output": "焦炭产量（年鉴表9-19）",
+    "hydro_output": "水电发电量（年鉴表9-19）",
     "tourism_revenue": "旅游总收入",
     "port_throughput": "港口货物吞吐量",
     "airport_passengers": "机场旅客吞吐量",

@@ -68,12 +68,15 @@ export function openStatePanel(idx, ctx) {
   const mineralRows =
     (st.metrics?.mineral_output?.value != null
       ? metricRow(null, "⛏️", "主要矿产品产量（公报口径）", st, "mineral_output")
-      : "") +
-    metricRow(null, "⛏️", "原煤产量（年鉴表9-19）", st, "coal_output");
-  // 表9-19「分地区主要能源产品产量」另外两列：天然气与焦炭。同一张表、同一
-  // 时点（2024 年）、同一口径，**能与别的省横向比**——表里空着的省是空着，
-  // 不写 0。它们同样没有自己的图层（那 23 个图层是用户指定的一套）。
+      : "");
+  // 《中国统计年鉴2025》表9-19「分地区主要能源产品产量」的五列：发电量（全社会）、
+  // #水电、原煤、天然气、焦炭。同一张表、同一时点（2024 年）、同一口径——五列
+  // 之间**能与别的省横向比**。表里空着的省是空着，不写 0（上海没有水电）。
+  // 它们都没有自己的图层（那 23 个图层是用户指定的一套，一个不多一个不少）。
   const energyRows =
+    metricRow(null, "⚡", "发电量（全社会，年鉴表9-19）", st, "electricity") +
+    metricRow(null, "⚡", "其中：水电发电量（年鉴表9-19）", st, "hydro_output") +
+    metricRow(null, "⛏️", "原煤产量（年鉴表9-19）", st, "coal_output") +
     metricRow(null, "⛏️", "天然气产量（年鉴表9-19）", st, "natural_gas_output") +
     metricRow(null, "⛏️", "焦炭产量（年鉴表9-19）", st, "coke_output");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。

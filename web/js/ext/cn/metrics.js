@@ -70,6 +70,9 @@ export const METRICS = [
   // 同样没有自己的图层（那 23 个图层是用户指定的一套，一个不多一个不少）。
   { key: "natural_gas_output", label: "天然气产量（年鉴表9-19）", unit: "亿立方米", lens: null, group: "能源" },
   { key: "coke_output", label: "焦炭产量（年鉴表9-19）", unit: "万吨", lens: null, group: "能源" },
+  // 水电：表9-19 最后一列，表头写的是「#水电」——# 是「其中」，水电是发电量里的
+  // 那一部分。30 个省有（上海没有水电，表里是空的），全国一行 14256.82 亿千瓦时。
+  { key: "hydro_output", label: "水电发电量（年鉴表9-19）", unit: "亿千瓦时", lens: null, group: "能源" },
   { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },

@@ -41,6 +41,7 @@ const nat = {
   coal_output: { value: 478100, unit: "万吨", year: 2024, source: "国家统计局《中国统计年鉴2025》表9-19" },
   natural_gas_output: { value: 2464.51, unit: "亿立方米", year: 2024, source: "国家统计局《中国统计年鉴2025》表9-19" },
   coke_output: { value: 48927.25, unit: "万吨", year: 2024, source: "国家统计局《中国统计年鉴2025》表9-19" },
+  hydro_output: { value: 14256.82, unit: "亿千瓦时", year: 2024, source: "国家统计局《中国统计年鉴2025》表9-19" },
 };
 
 const data = {
@@ -64,6 +65,13 @@ test("三列各带全国那个数与年份", () => {
   assert.match(html, /2,464\.51/);
   assert.match(html, /4\.89 亿吨/);
   assert.match(html, /47\.81 亿吨/);
+});
+
+test("水电是发电量里的那一部分，那句话要说出来", () => {
+  const html = energy.conclusion(data);
+  assert.match(html, /水电发电量/);
+  assert.match(html, /其中/);
+  assert.match(html, /14256\.82|1\.43 万亿千瓦时/);
 });
 
 test("各省公报那一格仍然说「不能横向排名」", () => {

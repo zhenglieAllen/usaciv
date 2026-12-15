@@ -72,6 +72,10 @@ NATIONAL_METRICS = (
     # 2464.51；焦炭相加是 48927.28，差 0.03 是各省给到 0.01 万吨的舍入）。
     "natural_gas_output",
     "coke_output",
+    # 表9-19 的「#水电」一列（2024 年，与发电量同一张表）：# 是「其中」——水电是
+    # 发电量里的水电那一部分。30 个省有（表里上海是空的），全国一行
+    # 14256.82 亿千瓦时；30 个省相加是 14256.81，差 0.01 是各省给到 0.01 的舍入。
+    "hydro_output",
     "tourism_revenue",
     "port_throughput",
     "airport_passengers",
