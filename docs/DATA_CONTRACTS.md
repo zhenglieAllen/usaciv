@@ -613,6 +613,12 @@ they follow the data instead of going stale.
 * **A gap below 3× is not a gap**, and a metric carried by fewer than 20 provinces is
   not ranked at all — "全国第一" among three reporting provinces usually means "the
   only one that was measured".
+* **A near tie is not a crown.** When the largest province holds less than 1.05× the
+  second one, "全国第一" is an empty title — 河南's hospital beds beat 山东's by
+  4,100 (0.54%), that is a tie, not a lead. Such a card says "几乎并列", gives the
+  margin instead of the multiple, and lights up **both** provinces. Hard-crowning a
+  meaningless winner states the difference bigger than it is.
+  (`NEAR_TIE_RATIO` in `pipeline/build/discoveries.py`.)
 * **A huge ratio gets a different sentence.** When the smallest province holds less
   than 1% of the largest one, the headline stops being the multiple ("28895.9 倍" —
   which reads like a broken number, the way the 41756× card did) and says what the
