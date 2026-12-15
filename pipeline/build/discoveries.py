@@ -637,14 +637,26 @@ def contrasts(
                 names=facts.names,
                 cover=len(ranked),
                 year=year,
-                title="经济大省不等于人口大省",
+                # 标题要说清这张卡片量的是什么。原来写的是「经济大省不等于人口大省」
+                # ——但举的例子是北京（GDP 第 12）与广西（第 19），**都不算通常说的
+                # 「经济大省」**，标题与内容对不上。
+                #
+                # 这里挑的两省是**名次差的两端**（差 = 人口名次 − GDP 名次）：北京
+                # +14 位（GDP 名次远在人口前面），广西 −8 位（人口名次远在 GDP 前
+                # 面）。注意**不是差距最大的两个省**——上海 +13 位是同一个方向的
+                # 第二名，压根没进这张卡片。所以标题不能说「差得最远」（读者会以为
+                # 是最大的两个），得说「错位的两端」，跟另一张「城镇化率的两端」
+                # 同一个说法。
+                title=f"GDP 名次与人口名次错位的两端：{rich['name']}与{poor['name']}",
                 text=(
                     f"{rich['name']} GDP 全国第 {rich['gdp_rank']}，人口只排第 {rich['pop_rank']}"
                     f"（差 {rich['gap']} 位）；"
                     f"{poor['name']} GDP 第 {poor['gdp_rank']}，人口却排第 {poor['pop_rank']}"
                     f"（差 {abs(poor['gap'])} 位）。"
                     f"**两个名次都在 {year} 年的 {len(ranked)} 个省里排**，"
-                    f"GDP 与人口都取各省 {year} 年公报里的数。"
+                    f"GDP 与人口都取各省 {year} 年公报里的数；"
+                    f"这两省是两个方向上最极端的两个（{rich['name']}是 GDP 名次"
+                    f"远在人口前面，{poor['name']}是人口名次远在 GDP 前面）。"
                 ),
                 stats=[
                     {"label": "GDP 靠前", "name": rich["name"], "value": f"第 {rich['gdp_rank']}", "unit": ""},

@@ -273,8 +273,49 @@ class RuleTest(unittest.TestCase):
         rank = next(c for c in cards if c["id"] == "contrast:rank")
         self.assertIn("2025 年的", rank["text"])
 
+    def test_the_rank_card_title_says_what_it_measures(self):
+        """标题要说清这张卡片量的是什么。
+
+        原来写的是「经济大省不等于人口大省」——但举的例子是北京（第 12）与广西
+        （第 19），**都不算通常说的「经济大省」**：标题与内容对不上。别的两张
+        对比卡片都是「某件事：省A与省B」，这张也照那个格式。
+        """
+        provinces = _many()
+        provinces[0]["metrics"]["gdp"] = {
+            "value": 99999, "unit": "亿元", "year": 2025, "source": "", "url": "", "verified": True
+        }
+        provinces[0]["metrics"]["population"] = {
+            "value": 1, "unit": "万人", "year": 2025, "source": "", "url": "", "verified": True
+        }
+        card = next(c for c in contrasts(Facts(provinces), {}) if c["id"] == "contrast:rank")
+        self.assertIn("GDP", card["title"])
+        self.assertIn("人口", card["title"])
+        self.assertIn("名次", card["title"])
+        self.assertNotIn("大省", card["title"])
+        # 标题里点出两端那两省
+        for name in card["focus_names"]:
+            self.assertIn(name, card["title"])
+
+    def test_the_rank_card_title_does_not_claim_the_two_biggest_gaps(self):
+        """标题不能说「差得最远」。
+
+        这张卡片挑的是**名次差的两端**：北京 +14 位（GDP 名次远在人口前面）、
+        广西 −8 位（人口名次远在 GDP 前面）。**同一个方向上的第二名上海
+        （+13 位）根本没进这张卡片**——所以标题若写「差得最远」，读者会以为
+        举的是差距最大的两个省，而事实不是。
+        """
+        provinces = _many()
+        for i, p in enumerate(provinces):
+            p["metrics"]["gdp"]["value"] = 100000 - i * 1000
+            p["metrics"]["population"]["value"] = 1000 + (24 - i) * 10
+        card = next(c for c in contrasts(Facts(provinces), {}) if c["id"] == "contrast:rank")
+        self.assertNotIn("差得最远", card["title"])
+        self.assertNotIn("最悬殊", card["title"])
+        # 正文说清这两省是「两个方向上最极端的两个」
+        self.assertIn("两个方向", card["text"])
+
     def test_the_rank_contrast_finds_the_outlier(self):
-        """GDP 排第 1 但人口排最后的那个省——经济大省不等于人口大省。"""
+        """GDP 排第 1 但人口排最后的那个省——两个名次对不上。"""
         provinces = _many()
         # 让 1 号省的 GDP 最高但人口最低。
         provinces[0]["metrics"]["gdp"] = {
