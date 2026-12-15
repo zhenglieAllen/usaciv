@@ -62,16 +62,50 @@ def _many(n=25):
     return out
 
 
+def _clear_lead(provinces, index=-1):
+    """让某个省明显领先。
+
+    造出来的省是**等差数列**——第一名与第二名只差一点点（那是「几乎并列」，
+    焦点会有两个省）。要测「极值指向那个领先的省」，得先把它拉出差距。
+    """
+    provinces[index]["metrics"]["gdp"]["value"] *= 10
+    return provinces
+
+
 class RuleTest(unittest.TestCase):
     """规则本身。"""
 
     def test_the_extreme_is_the_largest_one(self):
-        facts = Facts(_many())
+        facts = Facts(_clear_lead(_many()))
         cards = extremes(facts, {})
         self.assertTrue(cards)
         gdp = next(c for c in cards if c["metric"] == "gdp")
         self.assertEqual(gdp["focus"], ["000025"])
         self.assertIn("省25", gdp["title"])
+        self.assertIn("全国第一", gdp["title"])
+        self.assertNotIn("几乎并列", gdp["title"])
+
+    def test_a_near_tie_is_not_a_crown(self):
+        """第一与第二差得不多时，「全国第一」那个头衔是空的。
+
+        造出来的省是等差数列——第一名只比第二名多一点点（3400 对 3300，1.03
+        倍）。**那是并列不是领先**，卡片改说「几乎并列」，并把两边的省都点亮。
+        """
+        facts = Facts(_many())
+        card = next(c for c in extremes(facts, {}) if c["metric"] == "gdp")
+        self.assertIn("几乎并列", card["title"])
+        self.assertEqual(card["focus"], ["000025", "000024"])
+        self.assertIn("只差 100", card["text"])
+        self.assertIn("2.94%", card["text"])   # 100 / 3400
+
+    def test_a_clear_lead_keeps_the_crown(self):
+        """拉开差距时还是照旧：「全国第一：X，比第二名 Y 多……」。"""
+        facts = Facts(_clear_lead(_many()))
+        card = next(c for c in extremes(facts, {}) if c["metric"] == "gdp")
+        self.assertIn("全国第一：省25", card["title"])
+        self.assertNotIn("几乎并列", card["title"])
+        self.assertIn("比第二名 省24 多", card["text"])
+        self.assertEqual(card["focus"], ["000025"])
 
     def test_the_gap_is_the_ratio_between_the_largest_and_the_smallest(self):
         facts = Facts(_many())
@@ -133,6 +167,9 @@ class RuleTest(unittest.TestCase):
         provinces = _many()
         for p in provinces[22:]:
             p["metrics"].pop("gdp", None)
+        # 剩下的第一名（省22）要与第二名拉开差距——否则那是「几乎并列」，
+        # 焦点会有两个省（这条测试要的是「只指向有数的那个省」）。
+        _clear_lead(provinces, index=21)
         facts = Facts(provinces)
         cards = extremes(facts, {})
         gdp = next(c for c in cards if c["metric"] == "gdp")
@@ -396,6 +433,16 @@ class BuiltArtifactTest(unittest.TestCase):
                     float(m.group(1)), 100,
                     f"{d['title']} —— 倍数大得读起来像数据错了",
                 )
+
+    def test_a_near_tie_card_lights_up_both_provinces(self):
+        """说「几乎并列」就两个省都点亮——卡片讲的是这两个省的事。"""
+        for d in self.data["discoveries"]:
+            if d["kind"] != "extreme":
+                continue
+            if "几乎并列" in (d["title"] or ""):
+                self.assertEqual(len(d["focus"]), 2, f"{d['id']} 说是并列，却只点亮一个省")
+            else:
+                self.assertEqual(len(d["focus"]), 1, f"{d['id']} 说是第一，却点亮了几个省")
 
     def test_the_counts_match_the_list(self):
         counts = {}

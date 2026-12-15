@@ -38,6 +38,16 @@ MIN_COVER = 20
 #: 省际差距要大于这个倍数才值得说。差 1.2 倍不叫差距。
 MIN_RATIO = 3.0
 
+#: 第一与第二差得这么少时，「全国第一」那个头衔就没有意义了。
+#:
+#: 河南的医疗床位 765,100 张，山东 761,000 张——**多 4,100 张（0.54%）**，那是并列
+#: 不是领先；普通高等学校数、河南 174 所对江苏 172 所（多 2 所）；原煤、内蒙古
+#: 130,000 万吨对山西 127,900 万吨（多 2,100 万吨）。这类卡片改说「几乎并列」，
+#: 并把两边的省都点亮——硬捧一个没有意义的冠军，是把差别说大了。
+#:
+#: 与「差 1.02 倍不叫差距」是同一条规矩：差得少到分不出高下，就别分。
+NEAR_TIE_RATIO = 1.05
+
 #: 最低的那个不到最高的这个比例时，那个「几倍」其实在说「最低的几乎为零」。
 #:
 #: 「水电发电量省际差距 28895.9 倍」这种说法，读者第一反应是**数据出错了**
@@ -215,6 +225,29 @@ def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
             unit = top["unit"] or ""
             diff = top["value"] - second["value"]
             r = ratio(top["value"], second["value"])
+            # 第一与第二差得不多时，「全国第一」那个头衔是空的——那是并列不是
+            # 领先（见 NEAR_TIE_RATIO）。这类卡片改说「几乎并列」，并把两边的
+            # 省都点亮。
+            near_tie = r is not None and r < NEAR_TIE_RATIO
+            if near_tie:
+                margin = diff / top["value"] * 100 if top["value"] else None
+                title = f"{label}全国第一：{top['name']}（与{second['name']}几乎并列）"
+                text = (
+                    f"{top['name']} {fmt(top['value'])}{unit}，"
+                    f"{second['name']} {fmt(second['value'])}{unit}——"
+                    f"**两地只差 {fmt(diff)}{unit}"
+                    + (f"（{margin:.2f}%）" if margin is not None else "")
+                    + "**，几乎是并列第一。"
+                )
+                focus = [top["code"], second["code"]]
+            else:
+                title = f"{label}全国第一：{top['name']}"
+                text = (
+                    f"{top['name']} {fmt(top['value'])}{unit}，"
+                    f"比第二名 {second['name']} 多 {fmt(diff)}{unit}"
+                    + (f"（{r:.2f} 倍）。" if r else "。")
+                )
+                focus = [top["code"]]
             out.append(
                 _card(
                     ident=ident_of(year),
@@ -222,16 +255,12 @@ def extremes(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                     metric=metric,
                     unit=unit,
                     lens=lens_of.get(metric),
-                    focus=[top["code"]],
+                    focus=focus,
                     names=facts.names,
                     cover=len(rows),
                     year=top["year"],
-                    title=f"{label}全国第一：{top['name']}",
-                    text=(
-                        f"{top['name']} {fmt(top['value'])}{unit}，"
-                        f"比第二名 {second['name']} 多 {fmt(diff)}{unit}"
-                        + (f"（{r:.2f} 倍）。" if r else "。")
-                    ),
+                    title=title,
+                    text=text,
                     stats=[
                         {"label": "第一", "name": top["name"], "value": fmt(top["value"]), "unit": unit},
                         {"label": "第二", "name": second["name"], "value": fmt(second["value"]), "unit": unit},
