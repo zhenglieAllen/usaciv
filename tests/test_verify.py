@@ -255,6 +255,29 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(status, "unreadable")
         self.assertIn("images", detail)
 
+    def test_a_number_in_the_navigation_of_an_image_page_is_not_proof(self):
+        """页面把公报发布成图片时，导航里撞上的数**不算核对过**。
+
+        太原与南昌那几格读图转录的数曾经就是这样「核对通过」的：注记里那句
+        引文带着「2025 年」，而页面标题正是「太原市2025年国民经济和社会发展
+        统计公报」——撞上了，可它一个字也没核对。
+        """
+        doc = self.doc("太原市2025年国民经济和社会发展统计公报 时间：2026-05-08")
+        doc.images_only = True
+        rec = self.rec(value=97502, note="公报原文：年末全市常住人口为5526060人（2025 年）")
+        status, detail, _ = verify._match([doc], rec)
+        self.assertEqual(status, "unreadable")
+        self.assertIn("images", detail)
+
+    def test_a_quote_verbatim_in_an_image_page_is_still_proof(self):
+        """引文原句逐字出现在页面上，说明这段文字就是正文——导航凑不出这么长
+        的一句，所以那才算核对过。"""
+        doc = self.doc("年末全区常住人口729万人。")
+        doc.images_only = True
+        status, _detail, matched = verify._match([doc], self.rec())
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "quote")
+
     def test_a_source_that_is_a_picture_is_unreadable_not_a_mismatch(self):
         # 中国统计年鉴把表格发布成 .jpg：没有文本层，数字当然"找不到"。
         # 这不是"数字错了"，是"得靠人看"，所以是 unreadable。

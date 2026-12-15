@@ -375,13 +375,21 @@ RULES: tuple[Rule, ...] = (
 
     # 三次产业增加值：全省的三个数在同一句里（"其中，第一产业增加值…；
     # 第二产业增加值…；第三产业增加值…"）。「三次产业结构」不是增加值。
-    Rule("gdp_primary", r"第一产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    #
+    # 括注也得容得下：有的稿子写「第三产业（服务业）增加值3827.59亿元」
+    # （太原 2025 年的经济运行情况），少了那三个字就整句读不出来——
+    # 三次产业加起来的数因此对不上地区生产总值。括注可以夹在产业名与
+    # 「增加值」之间，也可以跟在「增加值」后面。
+    Rule("gdp_primary", r"第一产业(?:\[\d{1,3}\])?(?:\s*[（(][^）)]{0,10}[）)])?增加值(?:\s*[（(][^）)]{0,10}[）)])?",
+         units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第一产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
-    Rule("gdp_secondary", r"第二产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    Rule("gdp_secondary", r"第二产业(?:\[\d{1,3}\])?(?:\s*[（(][^）)]{0,10}[）)])?增加值(?:\s*[（(][^）)]{0,10}[）)])?",
+         units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第二产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
-    Rule("gdp_tertiary", r"第三产业(?:\[\d{1,3}\])?增加值", units=("亿元", "万元"), window=8, year_guard=True,
+    Rule("gdp_tertiary", r"第三产业(?:\[\d{1,3}\])?(?:\s*[（(][^）)]{0,10}[）)])?增加值(?:\s*[（(][^）)]{0,10}[）)])?",
+         units=("亿元", "万元"), window=8, year_guard=True,
          prefer_first=True, forbid_after=("比重",), table_labels=(r"第三产业增加值",),
          table_value=(r"绝对值", r"绝对数")),
 
@@ -476,6 +484,15 @@ RULES: tuple[Rule, ...] = (
     Rule("urbanization_rate", r"(?!)", units=("%", "％"),
          table_labels=(r"其中[:：]城镇$",), table_value=(r"比重",),
          table_only=True),
+    # 《人口主要数据公报》的写法：城乡构成那一节直接说「居住在城镇的人口为
+    # 4995526人，占比90.40%」（太原 2025 年）——**「城镇化率」这三个字一次都
+    # 没出现**，占的分母是「全市常住人口」，也不是字面写出来的。上一条规则
+    # 认的是「占…常住人口…比重」，这里没有那个分母，所以读不出来。
+    # 指示词只认「城镇…人口…占比」，「乡村」那一半自然落选。
+    Rule("urbanization_rate", r"(?:居住在)?城镇(?:的)?人口(?:为|有)?[^。；！？]{0,16}?占比",
+         units=("%", "％"), window=10, year_guard=True, prefer_first=True,
+         forbid_re=r"男性|女性|性别|出生|死亡|乡村|农村|农民工|外来",
+         require_re=r"城镇", strict_forbid=True),
 
     # 医疗床位数：医疗卫生机构（实有）床位。「每千人口床位数」是另一个
     # 指标；养老院、社会服务机构的床位也是「床位」，但不是医疗的。
@@ -684,6 +701,28 @@ def plan() -> list[dict]:
                     "path": path,
                 }
             )
+            # 一座城可以有几份文件：有些城市的公报整篇是图片（读不出一个字），
+            # 同一个数就写在别的官方文件里——太原的《经济运行情况》与《人口
+            # 主要数据公报》，海口的《统计公报》（报纸刊载）与政府网的「人口」
+            # 栏目。主文件先读，它没有的指标由后面的文件补上（见 process()）。
+            for n, extra in enumerate(bulletin.get("more", []) or [], start=1):
+                if not isinstance(extra, dict) or not extra.get("url"):
+                    continue
+                extra_url = extra["url"]
+                extra_path = by_url.get(extra_url)
+                if extra_path is None:
+                    extra_path = f"{scope}_{code}_x{n}{_ext(extra_url)}"
+                    by_url[extra_url] = extra_path
+                out.append(
+                    {
+                        "scope": scope,
+                        "code": code,
+                        "url": extra_url,
+                        "source": extra.get("source"),
+                        "year": extra.get("year"),
+                        "path": extra_path,
+                    }
+                )
     return out
 
 
@@ -1318,7 +1357,12 @@ class ProvinceBulletins(Source):
                     "note": note,
                 }
             if row:
-                records[entry["scope"]][entry["code"]] = row
+                # 一座城有几份文件时（见 plan()），后面的文件只补前面没有的
+                # 指标——主文件说了算；每条指标各自记着自己那份文件的出处，
+                # 所以界面上「这个数出自哪一份」说得清。
+                bucket = records[entry["scope"]].setdefault(entry["code"], {})
+                for metric_name, record in row.items():
+                    bucket.setdefault(metric_name, record)
         return {
             "records": records,
             "conflicts": conflicts,

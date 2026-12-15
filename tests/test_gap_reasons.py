@@ -201,24 +201,36 @@ class BulletinBackedReasonTest(unittest.TestCase):
         from pipeline.sources import province_bulletins as pb
 
         cls.pb = pb
-        cls.plan = {(p["scope"], p["code"]): p for p in pb.plan()}
+        cls.plan = {}
+        for p in pb.plan():
+            cls.plan.setdefault((p["scope"], p["code"]), []).append(p)
         cls._found: dict[tuple[str, str], dict] = {}
 
     @classmethod
     def _mine(cls, scope: str, code: str) -> dict | None:
-        """这个省/市的公报里，挖掘器读得出哪些指标。"""
+        """这个省/市的公报里，挖掘器读得出哪些指标。
+
+        一座城可以有几份文件（见 plan() 里的「more」）：主文件先读，它没有的
+        指标由后面的文件补上——理由要跟**全部**几份文件对得上，才算数。
+        """
         key = (scope, code)
         if key in cls._found:
             return cls._found[key]
-        entry = cls.plan.get(key)
         found = None
-        if entry:
+        for entry in cls.plan.get(key, []):
             path = RAW / entry["path"]
-            if path.exists():
-                text, ok = cls.pb._read_document(path, entry["url"])
-                if ok and text:
-                    grids = cls.pb._read_tables(path, entry["url"])
-                    found = cls.pb.mine_bulletin(text, grids, entry["year"], code, None, scope=scope)
+            if not path.exists():
+                continue
+            text, ok = cls.pb._read_document(path, entry["url"])
+            if not (ok and text):
+                continue
+            grids = cls.pb._read_tables(path, entry["url"])
+            got = cls.pb.mine_bulletin(text, grids, entry["year"], code, None, scope=scope)
+            if not got:
+                continue
+            found = found if found is not None else {}
+            for metric, cands in got.items():
+                found.setdefault(metric, cands)
         cls._found[key] = found
         return found
 

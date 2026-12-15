@@ -648,18 +648,23 @@ class TestTheMinedCityFigures(unittest.TestCase):
             flat = flatten(text)
             m = re.search(r"(20\d{2})年[^。；！？]{0,15}国民经济和社会发展统计公报", flat)
             year = int(m.group(1)) if m else entry.get("year")
-            cls.bulletins[entry["code"]] = (year, text, grids)
+            # 一座城可以有几份文件（见 plan() 里的「more」）：主文件先读，
+            # 它没有的指标由后面的文件补上——这里与管线一样。
+            cls.bulletins.setdefault(entry["code"], []).append((year, text, grids))
         if not cls.bulletins:
             raise unittest.SkipTest("还没有下载统计公报")
         cls.config = load_config("cities")
 
     def test_the_mined_city_figures_are_the_ones_we_reviewed(self):
         checked = 0
-        for code, (year, text, grids) in sorted(self.bulletins.items()):
+        for code, docs in sorted(self.bulletins.items()):
             row = self.config.get(code)
             if not isinstance(row, dict):
                 continue
-            found = mine_bulletin(text, grids, year, code, {}, scope="city")
+            found = {}
+            for year, text, grids in docs:
+                for metric, cands in mine_bulletin(text, grids, year, code, {}, scope="city").items():
+                    found.setdefault(metric, cands)
             for metric, cands in found.items():
                 picked = resolve(cands)
                 if picked is None:
