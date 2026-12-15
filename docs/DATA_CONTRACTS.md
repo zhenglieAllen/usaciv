@@ -620,6 +620,14 @@ they follow the data instead of going stale.
   (31 provinces summed is a *provincial average* — 57.6% against the national
   accounts' 57.7%, the difference being the 0.65% 超核算校正), and every such card
   carries its **year** and how many provinces took part.
+* **A contrast card's title says what it measures.** "经济大省不等于人口大省" was a
+  slogan, not a description — the two provinces it highlighted (北京 GDP #12, 广西 #19)
+  are not "经济大省" by anyone's reckoning, so the headline contradicted its own
+  content. The title now states the measurement: "GDP 名次与人口名次错位的两端：
+  北京与广西". It must not overstate it either: the two provinces are the two **ends**
+  of the signed gap (北京 +14 places, 广西 −8 — the gap being population rank minus
+  GDP rank), **not the two biggest gaps** (上海 +13 is the runner-up in the same
+  direction and never appears in the card), so "差得最远" would be false.
 * **A near tie is not a crown.** When the largest province holds less than 1.05× the
   second one, "全国第一" is an empty title — 河南's hospital beds beat 山东's by
   4,100 (0.54%), that is a tie, not a lead. Such a card says "几乎并列", gives the
