@@ -238,6 +238,41 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(len(card["focus"]), 2)
         self.assertIn("全国", card["text"])
 
+    def test_the_national_figure_is_the_published_one(self):
+        """「全国」那个数取国家统计局公报的全国数，不是 31 个省相加。
+
+        31 个省相加是**省级平均**（本轮 57.6%），全国核算的 57.7%——差的那
+        0.14 个百分点是超核算校正。卡片说「全国」，就该是全国那个数。
+        """
+        card = next(c for c in contrasts(Facts(_many()), {}) if c["id"] == "contrast:structure")
+        self.assertIn("国家统计局公报的全国数", card["text"])
+        self.assertIn("31 个省相加", card["text"])
+        # 「全国」那一格的值就是国家统计局公报那两个数相除
+        nat = json.loads((WEB_DATA / "nation.json").read_text(encoding="utf-8"))["nation"]
+        want = nat["gdp_by_industry"]["gdp_tertiary"] / nat["gdp"] * 100
+        stat = next(s for s in card["stats"] if s["label"] == "全国")
+        self.assertAlmostEqual(float(stat["value"]), want, places=1)
+
+    def test_two_numbers_from_different_years_are_not_paired(self):
+        """拿 2024 年的第三产业配 2025 年的 GDP，那个占比是假的——不配。"""
+        provinces = _many()
+        provinces[0]["metrics"]["gdp_tertiary"]["year"] = 2024
+        card = next(c for c in contrasts(Facts(provinces), {}) if c["id"] == "contrast:structure")
+        self.assertEqual(card["cover"], 24, "那个跨年的省不该被配成一对")
+        self.assertEqual(card["year"], 2025)
+
+    def test_the_contrast_cards_say_the_year_and_the_caliber(self):
+        """三张卡片都要说得出：哪一年、这个数是谁的、几个省有。"""
+        cards = contrasts(Facts(_many()), {})
+        for c in cards:
+            self.assertEqual(c.get("year"), 2025, f"{c['id']} 没写年份")
+        urban = next(c for c in cards if c["id"] == "contrast:urban")
+        self.assertIn("个百分点", urban["text"])
+        self.assertNotIn("个百分。", urban["text"])   # 「个百分」是漏了字的
+        self.assertIn("常住人口城镇化率", urban["text"])
+        rank = next(c for c in cards if c["id"] == "contrast:rank")
+        self.assertIn("2025 年的", rank["text"])
+
     def test_the_rank_contrast_finds_the_outlier(self):
         """GDP 排第 1 但人口排最后的那个省——经济大省不等于人口大省。"""
         provinces = _many()
@@ -444,6 +479,12 @@ class BuiltArtifactTest(unittest.TestCase):
             else:
                 self.assertEqual(len(d["focus"]), 1, f"{d['id']} 说是第一，却点亮了几个省")
 
+    def test_the_contrast_cards_carry_a_year(self):
+        """反差卡片也要有年份——界面上会写「2025 年」。"""
+        for d in self.data["discoveries"]:
+            if d["kind"] == "contrast":
+                self.assertTrue(d.get("year"), f"{d['id']} 没有年份")
+
     def test_the_counts_match_the_list(self):
         counts = {}
         for d in self.data["discoveries"]:
@@ -482,7 +523,12 @@ class BuilderOrderTest(unittest.TestCase):
     def test_it_declares_what_it_needs(self):
         from pipeline.build import discoveries
 
-        self.assertEqual(set(discoveries.REQUIRES), {"provinces.json", "lenses.json"})
+        # nation.json：那张「结构性反差」卡片要**国家统计局公报的全国数**
+        # （第三产业占比那张卡片里的「全国」）。
+        self.assertEqual(
+            set(discoveries.REQUIRES),
+            {"provinces.json", "lenses.json", "nation.json"},
+        )
         self.assertEqual(discoveries.PRODUCES, ["discoveries.json"])
 
 

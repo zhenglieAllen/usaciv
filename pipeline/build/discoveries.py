@@ -28,7 +28,7 @@ from ..core.stats import METRIC_LABELS, NOT_COMPARABLE, canonical
 from ..core.store import load_web, write_web
 
 #: 这两个文件由别的 builder 产出；写在这里，构建顺序就会排在它们后面。
-REQUIRES = ["provinces.json", "lenses.json"]
+REQUIRES = ["provinces.json", "lenses.json", "nation.json"]
 PRODUCES = ["discoveries.json"]
 
 #: 一个指标至少要有这么多省有数字，才谈得上「全国第一」「省际差距」。
@@ -471,10 +471,24 @@ def truths(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
     return out
 
 
-def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
-    """结构性反差：同样两个数放一起，才看得出结构不一样。"""
+def contrasts(
+    facts: Facts, lens_of: dict[str, dict], nation: dict | None = None
+) -> list[dict]:
+    """结构性反差：同样两个数放一起，才看得出结构不一样。
+
+    这一类比的是**两个数之间的关系**（占比、名次），口径上要守住三件事：
+
+      * 两个数**同一年**——拿 2024 年的第三产业配 2025 年的 GDP，那个占比是
+        假的；名次也一样（2024 年的 GDP 名次配 2025 年的人口名次，那个「反差」
+        是年份造出来的）。极值与差距卡片早就只在同一年里比了，这三类得一样。
+      * 「全国」那个数**取官方公布的全国数**（国家统计局公报），不是 31 个省
+        相加——相加是省级平均，与全国核算差那 0.65% 的超核算校正。
+      * 卡片上写明**哪一年、几个省有**——读的人得知道这两个数能不能比。
+    """
     out = []
     by_code = {p["code"]: p for p in facts.provinces}
+    if nation is None:
+        nation = load_web("nation.json")
 
     def metric_of(code: str, metric: str):
         rec = (by_code[code].get("metrics") or {}).get(metric)
@@ -483,12 +497,26 @@ def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
         v = rec.get("value")
         return v if isinstance(v, (int, float)) else None
 
+    def year_of(code: str, metric: str) -> int | None:
+        rec = (by_code[code].get("metrics") or {}).get(metric)
+        return rec.get("year") if isinstance(rec, dict) else None
+
+    def same_year(code: str, a: str, b: str) -> int | None:
+        """两个指标同一年时才可比——否则那个关系是年份造出来的。"""
+        ya, yb = year_of(code, a), year_of(code, b)
+        if ya is None or ya != yb:
+            return None
+        return ya
+
     # 一、产业结构：第三产业占比离全国平均最远的两个省，一高一低
     shares = []
     for code in by_code:
         tert = metric_of(code, "gdp_tertiary")
         gdp = metric_of(code, "gdp")
         if tert is None or gdp is None or gdp <= 0:
+            continue
+        year = same_year(code, "gdp_tertiary", "gdp")
+        if year is None:
             continue
         shares.append(
             {
@@ -497,61 +525,110 @@ def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                 "share": tert / gdp,
                 "tertiary": tert,
                 "gdp": gdp,
+                "year": year,
             }
         )
     if len(shares) >= 10:
-        tot_t = sum(s["tertiary"] for s in shares)
-        tot_g = sum(s["gdp"] for s in shares)
-        nat = tot_t / tot_g if tot_g else None
-        if nat:
-            shares.sort(key=lambda s: s["share"], reverse=True)
-            hi, lo = shares[0], shares[-1]
+        groups: dict[int, list[dict]] = {}
+        for s in shares:
+            groups.setdefault(s["year"], []).append(s)
+        for year, rows in groups.items():
+            if len(rows) < MIN_COVER:
+                continue
+            # 「全国」那个数取国家统计局公报的全国数；31 个省相加是**省级平均**，
+            # 与全国核算差那 0.65% 的超核算校正——不拿它当「全国」。
+            nat = nation.get("nation") or {}
+            nat_gdp = nat.get("gdp")
+            nat_tert = (nat.get("gdp_by_industry") or {}).get("gdp_tertiary")
+            sum_t = sum(r["tertiary"] for r in rows)
+            sum_g = sum(r["gdp"] for r in rows)
+            if nat_gdp and nat_tert:
+                nat_share = nat_tert / nat_gdp
+                nat_note = (
+                    f"**全国那一格取国家统计局公报的全国数**"
+                    f"（31 个省相加是 {sum_t / sum_g * 100:.1f}%，差的那点是超核算校正）。"
+                )
+            elif sum_g:
+                nat_share = sum_t / sum_g
+                nat_note = "（没有官方全国数，这里用的是 31 个省相加的省级平均。）"
+            else:
+                continue
+            rows.sort(key=lambda s: s["share"], reverse=True)
+            hi, lo = rows[0], rows[-1]
             out.append(
                 _card(
-                    ident="contrast:structure",
+                    ident="contrast:structure" if len(groups) == 1 else f"contrast:structure:{year}",
                     kind="contrast",
                     metric="gdp_tertiary",
                     unit="%",
                     lens=lens_of.get("gdp_tertiary"),
                     focus=[hi["code"], lo["code"]],
                     names=facts.names,
-                    cover=len(shares),
+                    cover=len(rows),
+                    year=year,
                     title=f"第三产业占比最悬殊：{hi['name']}与{lo['name']}",
                     text=(
                         f"{hi['name']} 的第三产业占 GDP {hi['share'] * 100:.1f}%，"
-                        f"是全国 {nat * 100:.1f}% 的 {hi['share'] / nat:.2f} 倍；"
-                        f"{lo['name']} 只有 {lo['share'] * 100:.1f}%。"
+                        f"是全国 {nat_share * 100:.1f}% 的 {hi['share'] / nat_share:.2f} 倍；"
+                        f"{lo['name']} 只有 {lo['share'] * 100:.1f}%。{nat_note}"
                     ),
                     stats=[
                         {"label": "偏高", "name": hi["name"], "value": f"{hi['share'] * 100:.1f}", "unit": "%"},
-                        {"label": "全国", "name": "平均", "value": f"{nat * 100:.1f}", "unit": "%"},
+                        {"label": "全国", "name": "平均", "value": f"{nat_share * 100:.1f}", "unit": "%"},
                         {"label": "偏低", "name": lo["name"], "value": f"{lo['share'] * 100:.1f}", "unit": "%"},
                     ],
                 )
             )
 
     # 二、排名反差：GDP 排名比人口排名靠前最多的省，和靠后最多的省
-    gdp_rows = facts.metric_rows("gdp")
-    pop_rows = facts.metric_rows("population")
-    gdp_rank = {r["code"]: i + 1 for i, r in enumerate(gdp_rows)}
-    pop_rank = {r["code"]: i + 1 for i, r in enumerate(pop_rows)}
-    both = [c for c in gdp_rank if c in pop_rank]
-    if len(both) >= 10:
+    # 两个名次必须都在**同一年**里排：拿 2024 年的 GDP 名次配 2025 年的人口
+    # 名次，那个「反差」是年份造出来的。
+    paired = []
+    for code in by_code:
+        g = metric_of(code, "gdp")
+        p = metric_of(code, "population")
+        if g is None or p is None:
+            continue
+        year = same_year(code, "gdp", "population")
+        if year is None:
+            continue
+        paired.append(
+            {
+                "code": code,
+                "name": by_code[code].get("short") or code,
+                "gdp": g,
+                "pop": p,
+                "year": year,
+            }
+        )
+    groups = {}
+    for r in paired:
+        groups.setdefault(r["year"], []).append(r)
+    for year, rows in groups.items():
+        if len(rows) < 10:
+            continue
+        gdp_rank = {
+            r["code"]: i + 1
+            for i, r in enumerate(sorted(rows, key=lambda r: r["gdp"], reverse=True))
+        }
+        pop_rank = {
+            r["code"]: i + 1
+            for i, r in enumerate(sorted(rows, key=lambda r: r["pop"], reverse=True))
+        }
         ranked = [
             {
-                "code": c,
-                "name": by_code[c].get("short") or c,
-                "gdp_rank": gdp_rank[c],
-                "pop_rank": pop_rank[c],
-                "gap": pop_rank[c] - gdp_rank[c],
+                **r,
+                "gdp_rank": gdp_rank[r["code"]],
+                "pop_rank": pop_rank[r["code"]],
+                "gap": pop_rank[r["code"]] - gdp_rank[r["code"]],
             }
-            for c in both
+            for r in rows
         ]
-        ranked.sort(key=lambda x: x["gap"], reverse=True)
+        ranked.sort(key=lambda r: r["gap"], reverse=True)
         rich, poor = ranked[0], ranked[-1]
         out.append(
             _card(
-                ident="contrast:rank",
+                ident="contrast:rank" if len(groups) == 1 else f"contrast:rank:{year}",
                 kind="contrast",
                 metric="gdp",
                 unit="亿元",
@@ -559,10 +636,15 @@ def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
                 focus=[rich["code"], poor["code"]],
                 names=facts.names,
                 cover=len(ranked),
+                year=year,
                 title="经济大省不等于人口大省",
                 text=(
-                    f"{rich['name']} GDP 全国第 {rich['gdp_rank']}，人口只排第 {rich['pop_rank']}；"
-                    f"{poor['name']} GDP 第 {poor['gdp_rank']}，人口却排第 {poor['pop_rank']}。"
+                    f"{rich['name']} GDP 全国第 {rich['gdp_rank']}，人口只排第 {rich['pop_rank']}"
+                    f"（差 {rich['gap']} 位）；"
+                    f"{poor['name']} GDP 第 {poor['gdp_rank']}，人口却排第 {poor['pop_rank']}"
+                    f"（差 {abs(poor['gap'])} 位）。"
+                    f"**两个名次都在 {year} 年的 {len(ranked)} 个省里排**，"
+                    f"GDP 与人口都取各省 {year} 年公报里的数。"
                 ),
                 stats=[
                     {"label": "GDP 靠前", "name": rich["name"], "value": f"第 {rich['gdp_rank']}", "unit": ""},
@@ -574,24 +656,32 @@ def contrasts(facts: Facts, lens_of: dict[str, dict]) -> list[dict]:
         )
 
     # 三、城镇化率的两端
-    urban = facts.metric_rows("urbanization_rate")
-    if len(urban) >= MIN_COVER:
-        hi, lo = urban[0], urban[-1]
+    urban_groups: dict[int, list[dict]] = {}
+    for r in facts.metric_rows("urbanization_rate"):
+        if r.get("year") is None:
+            continue
+        urban_groups.setdefault(r["year"], []).append(r)
+    for year, rows in urban_groups.items():
+        if len(rows) < MIN_COVER:
+            continue
+        hi, lo = rows[0], rows[-1]
         out.append(
             _card(
-                ident="contrast:urban",
+                ident="contrast:urban" if len(urban_groups) == 1 else f"contrast:urban:{year}",
                 kind="contrast",
                 metric="urbanization_rate",
                 unit="%",
                 lens=lens_of.get("urbanization_rate"),
                 focus=[hi["code"], lo["code"]],
                 names=facts.names,
-                cover=len(urban),
-                year=hi["year"],
+                cover=len(rows),
+                year=year,
                 title=f"城镇化率的两端：{hi['name']}与{lo['name']}",
                 text=(
                     f"{hi['name']} {hi['value']:.2f}%，{lo['name']} 只有 {lo['value']:.2f}%，"
                     f"相差 {hi['value'] - lo['value']:.2f} 个百分点。"
+                    f"**两头的城镇化率都是各省公报里的常住人口城镇化率**，"
+                    f"{year} 年，{len(rows)} 个省有这一项。"
                 ),
                 stats=[
                     {"label": "最高", "name": hi["name"], "value": f"{hi['value']:.2f}", "unit": "%"},
