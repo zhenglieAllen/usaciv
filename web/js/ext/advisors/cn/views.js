@@ -382,7 +382,7 @@ const science = {
       out.push(p(`<b>${INSUFFICIENT}</b>`));
       return out.join("");
     }
-    out.push(p(natSentence(data, "patents", "专利授权量") + "。"));
+    out.push(p(natSentence(data, "patents", "有效发明专利") + "。"));
     const rnd = data.natRecord("rnd_spend");
     out.push(say(rnd && fin(rnd.value), rnd ? `全国研发经费支出 ${cnValue(rnd.value, rnd.unit)}。` : ""));
     // 普通高等学校数用**全国一把尺子的那一格**：年鉴表21-15（2024 年，31 个省
@@ -391,7 +391,7 @@ const science = {
     const uni = data.natRecord("universities_yearbook");
     out.push(say(uni && fin(uni.value), uni ? `全国普通高等学校 ${cnValue(uni.value, uni.unit)}（${uni.year} 年，年鉴表21-15）。` : ""));
     const top = describeTop(data.levels.provinces.rows, "patents", 3);
-    out.push(say(!!top, top ? `专利授权量最高的三省级行政区：${esc(top)}。` : ""));
+    out.push(say(!!top, top ? `有效发明专利最多的三省级行政区：${esc(top)}。` : ""));
     // 每万人专利：只用两个数字都有的地区
     const per10k = data.levels.provinces.rows
       .filter((r) => fin(r.v.patents) && fin(r.v.population) && r.v.population > 0)
@@ -402,12 +402,12 @@ const science = {
         .slice(0, 3)
         .map(({ r, v }) => `${r.name}（每万人 ${v.toFixed(1)} 件）`)
         .join("；");
-      out.push(p(`按每万人专利授权量计算（专利 ÷ 常住人口 × 10000，只有 ${per10k.length} 个省级行政区两个数字都齐）：${esc(txt)}。`));
+      out.push(p(`按每万人有效发明专利计算（有效发明专利 ÷ 常住人口 × 10000，只有 ${per10k.length} 个省级行政区两个数字都齐）：${esc(txt)}。`));
     } else {
       out.push(p(`<b>${INSUFFICIENT}</b>`));
     }
     const cov = coverage(data.levels.provinces.rows, "patents");
-    out.push(p(`专利授权量的分省覆盖率为 ${cov.n}/${cov.of}，缺失的地区在表里显示为「${MISSING}」。`));
+    out.push(p(`有效发明专利的分省覆盖率为 ${cov.n}/${cov.of}，缺失的地区在表里显示为「${MISSING}」。`));
     return out.join("");
   },
 };
@@ -812,3 +812,7 @@ export const MOUNTS = {
   ...Object.fromEntries(Object.entries(VIEWS).map(([id, cfg]) => [id, withData((ctx) => dashboard(ctx, cfg))])),
   explorer: withData(explorer),
 };
+
+// 科技顾问那一节单独导出：它有几句**写死的口径说明**（「有效发明专利」还是
+// 「专利授权量」），尺子换过之后那几句话得跟着改——测试要能直接调它。
+export { science };

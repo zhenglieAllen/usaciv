@@ -41,6 +41,19 @@ METRICS = (
     "gdp_tertiary",
     "gdp_tertiary_culture",
     "patents",
+    # 有效发明专利的**第二把尺子**：本市自己报的那一份。
+    #
+    # 国家知识产权局《2025知识产权统计年报》表3-2「分地区国内发明专利有效量」
+    # 是全国一把尺子（同口径、同时点），市与市之间可比——`patents` 那一格
+    # 统一用它（见 `core.stats.merge_ministry`）。**但两个官方数有时对不上**：
+    # 西安本市市场监管局在公报里报的是 124675 件，知识产权局那张表是 126494
+    # 件，差 1819 件（1.46%）——**那不是四舍五入**（两个数都是精确值）。
+    #
+    # 差得看得见时（超过 1%），两个数**并排摆出来**：这一格放本市自己报的那一
+    # 份，注记写明差多少、差在哪两个系统。差得小的（其余 9 座有专利的城，
+    # 差 0.00%～0.10%，是市局与国家局对账的零头）不并排——两行几乎一样的
+    # 数只会让读者问哪个对；那两个数写在 `patents` 那一格的注记里。
+    "patents_local",
     "rnd_spend",
     "universities",
     # 普通高等学校数的**第二把尺子**：《中国统计年鉴2025》表21-15「分地区普通、
@@ -290,7 +303,9 @@ MINISTRY_SOURCES = ("交通运输部", "水利部", "中国民用航空局", "�
 YEARBOOK_SOURCES = ("中国统计年鉴",)
 
 
-def merge_ministry(row: dict, extra: dict, what: str = "部委那一份") -> list[str]:
+def merge_ministry(
+    row: dict, extra: dict, what: str = "部委那一份", scope: str = "省"
+) -> list[str]:
     """部委的表顶掉**同年**的公报值。
 
     与 `merge_newer` 不同：**同一年也顶掉**。
@@ -299,10 +314,10 @@ def merge_ministry(row: dict, extra: dict, what: str = "部委那一份") -> lis
     是各省自己报的——同一件事的两个出处混在一层里，读者点开一个省看到的出处
     与另一个省不同，图上一个颜色底下是两套来源。
 
-    公报原来那个数**不丢**：它被写进新记录的注记里（"该省自己的公报报的是…"），
-    读者看得见两个出处给的是同一个数。真对不上的时候（口径不是一件事，比如
-    西安的专利两个出处差 1.4%，那不是四舍五入），答案写在
-    `known_gaps.json` 的 `exceptions` 里——那一节正是「这一项另有出处」的清单。
+    公报原来那个数**不丢**：它被写进新记录的注记里（"…自己那份公报报的是…"），
+    连**年份**与**差多少**一起写出来。差得看得见时（超过 1%，那不是四舍五入
+    的零头）另设一格把两个数并排摆着（城市侧的 `patents_local` 就是这么来的），
+    注记里那句「两个出处给的是同一件事」也就换成了「两个出处的数对不上」。
 
     `extra` 里没有的那一项（部委的表没有这一格）不动。
     """
@@ -323,7 +338,7 @@ def merge_ministry(row: dict, extra: dict, what: str = "部委那一份") -> lis
             ):
                 continue
             if _is_a_bulletin(cur):
-                new["note"] = _with_the_bulletin_figure(rec, cur, what)
+                new["note"] = _with_the_bulletin_figure(rec, cur, what, scope)
         row[key] = new
         changed.append(key)
     return changed
@@ -345,25 +360,77 @@ def _is_a_bulletin(rec: dict) -> bool:
     return True
 
 
-def _with_the_bulletin_figure(ministry: dict, bulletin: dict, what: str) -> str:
-    """部委那一格的注记后面，接上公报原来报的那个数。"""
+def _with_the_bulletin_figure(
+    ministry: dict, bulletin: dict, what: str, scope: str = "省"
+) -> str:
+    """部委那一格的注记后面，接上公报原来报的那个数。
+
+    注记只说**看得见的事实**：公报那一格是哪一年的、两个出处差多少、这一格
+    用部委那一份。**不写「两个出处给的是同一个数」这种话**——两个数差得看得
+    见时那句话是假的（西安的专利两个官方数差 1.46%，两个数都并排摆着）。
+    年份不同也要说出来（陕西那份公报报的是 2024 年的数，与这一格不是一个时
+    点），否则读者会把它当成同一年的另一个数。
+    """
     value = bulletin.get("value")
     unit = bulletin.get("unit") or ""
     old_note = (bulletin.get("note") or "").strip()
-    source = bulletin.get("source") or "该省自己的公报"
+    source = bulletin.get("source") or f"{scope}自己那份公报"
     # 公报原文那一段原来就带着「公报原文：」这个标记，别再套一层。
     if old_note.startswith("公报原文："):
         quote = old_note
     else:
         quote = f"公报原文：{old_note}" if old_note else ""
+    b_year = bulletin.get("year")
+    m_year = ministry.get("year")
+    year_word = ""
+    if isinstance(b_year, int) and isinstance(m_year, int) and b_year != m_year:
+        year_word = f"{b_year}年的"
     tail = (
         f"【{what}（{ministry.get('source') or ''}）统一了这一格。"
-        f"该省自己的公报报的是 {value} {unit}".rstrip()
+        f"{scope}自己那份{year_word}公报报的是 {value} {unit}".rstrip()
     )
     if quote:
         tail += f"——{quote}"
-    tail += f"（出自{source}）。两个出处给的是同一件事，这一格用部委那一份。】"
+    tail += f"（出自{source}）。"
+    tail += _how_the_two_numbers_compare(ministry, bulletin)
+    tail += "这一格用部委那一份。】"
     return ((ministry.get("note") or "").rstrip() + tail)
+
+
+#: 两个出处的数差到这个比例就算「差得看得见」——超过它就不只是四舍五入的
+#: 零头，读者有权看见两个数（见 `core.stats` 里 `patents_local` 那一格）。
+#: 与城市侧并排规则用的是同一个阈值。
+VISIBLE_DIFFERENCE = 0.01
+
+
+def _how_the_two_numbers_compare(ministry: dict, bulletin: dict) -> str:
+    """两个出处的数差多少——差得看得见就把数写出来。
+
+    **年份不同先说年份不同**：陕西那份公报报的是 2024 年的数，与这一格的
+    2025 年不是一个时点，两个数本来就不该相等——说「对不上」是把年份的事
+    说成口径的事。
+    """
+    a = ministry.get("value")
+    b = bulletin.get("value")
+    unit = ministry.get("unit") or bulletin.get("unit") or ""
+    a_year = ministry.get("year")
+    b_year = bulletin.get("year")
+    if isinstance(a_year, int) and isinstance(b_year, int) and a_year != b_year:
+        return (
+            f"它自己那份不是同一个时点的数（{b_year} 年 vs {a_year} 年），"
+            "两个数不能直接比——"
+        )
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or not b:
+        return "两个出处的数没法比。"
+    diff = abs(a - b)
+    if diff == 0:
+        return "两个出处给的是同一个数，"
+    pct = diff / abs(b) * 100
+    if pct <= VISIBLE_DIFFERENCE * 100:
+        # 差得小：多半是公报取整到「万件」留下的零头——说清楚差多少，但不
+        # 造一个「对不上」的结论。
+        return f"两个出端口径是同一件事、数值差 {diff:g} {unit}（{pct:.2f}%），"
+    return f"两个出处的数对不上——差 {diff:g} {unit}（{pct:.2f}%），"
 
 
 def metric(rec: dict, key: str) -> dict | None:
@@ -478,6 +545,7 @@ CANONICAL_UNITS = {
     "gdp_tertiary": "亿元",
     "gdp_tertiary_culture": "亿元",
     "patents": "件",
+    "patents_local": "件",
     "rnd_spend": "亿元",
     "universities": "所",
     "universities_yearbook": "所",
@@ -520,6 +588,7 @@ METRIC_LABELS = {
     "gdp_tertiary": "第三产业增加值",
     "gdp_tertiary_culture": "文化产业增加值",
     "patents": "有效发明专利",
+    "patents_local": "有效发明专利（本市公报）",
     "rnd_spend": "研发经费支出",
     "universities": "普通高等学校数（公报口径）",
     "universities_yearbook": "普通高等学校数（年鉴表21-15）",
@@ -562,6 +631,7 @@ UNIT_SCALE = {
     "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。
     "patents": {"件": 1.0, "万件": 1e4},
+    "patents_local": {"件": 1.0, "万件": 1e4},
     # 原煤产量：年鉴表9-19 给的是「亿吨」，规范单位是万吨。
     "coal_output": {"吨": 1e-4, "万吨": 1.0, "亿吨": 1e4},
     # 城镇新增就业：有的写「29.9 万人」，有的写「289000 人」。

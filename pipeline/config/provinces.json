@@ -73,6 +73,7 @@
       "verified": true,
       "note": "公报原文：年末拥有有效发明专利74.8万件，增长12.7%。"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -318,6 +319,7 @@
       "verified": true,
       "note": "公报原文：年末有效发明专利8.32万件，增长14.1%，每万人高价值发明专利拥有量达到25件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 56.0,
@@ -570,6 +572,7 @@
       "verified": true,
       "note": "公报原文：截至年末，有效发明专利量85179件，比上年末增长13.1%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 131.0,
@@ -815,6 +818,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 82.0,
@@ -1060,6 +1064,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 54.0,
@@ -1313,6 +1318,7 @@
       "verified": true,
       "note": "公报原文：十一、科学技术和教育年末有效发明专利总量95725件，比上年末增长12.3%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -1542,6 +1548,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -1755,6 +1762,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 80.0,
@@ -2000,6 +2008,7 @@
       "verified": true,
       "note": "公报原文：其中，有效发明专利31.75万件，比上年增长13.9%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 69.0,
@@ -2229,6 +2238,7 @@
       "verified": true,
       "note": "公报原文：年末全省有效发明专利量70.9万件，比上年末增长11.75%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 175.0,
@@ -2482,6 +2492,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 111.0,
@@ -2735,6 +2746,7 @@
       "verified": true,
       "note": "公报原文：年末有效发明专利22.0万件，每万人口有效发明专利拥有量35.9件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 126.0,
@@ -3004,6 +3016,7 @@
       "verified": true,
       "note": "公报原文：截至年末，有效发明专利125161件，比上年末增长17.6%，每万人口高价值发明拥有量11.4件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -3265,6 +3278,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": {
       "value": 666.28,
       "unit": "亿元",
@@ -3502,6 +3516,7 @@
       "verified": true,
       "note": "公报原文：教育全年全省专利授权量206110件，发明专利授权57461件，PCT国际专利申请量1737件、比上年增长0.5%，年末有效发明专利拥有量327603件、比上年末增长14.4%，每万人口有效发明专利量32.36件、比上年末增加4.19件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -3731,6 +3746,7 @@
       "verified": true,
       "note": "公报原文：截至年末，有效发明专利101141件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -3952,6 +3968,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -4181,6 +4198,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 147.0,
@@ -4426,6 +4444,7 @@
       "verified": true,
       "note": "公报原文：截至年末，全省发明专利有效量89.86万件，每万人口高价值发明专利拥有量32.15件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -4663,6 +4682,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -4916,6 +4936,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 28.0,
@@ -5153,6 +5174,7 @@
       "verified": true,
       "note": "公报原文：有效发明专利8.23万件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 75.0,
@@ -5406,6 +5428,7 @@
       "verified": true,
       "note": "公报原文：拥有有效发明专利182958件，商标申请295241件，商标注册174385件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 141,
@@ -5651,6 +5674,7 @@
       "verified": true,
       "note": "公报原文：有效发明专利数27745件，比上年末增长0.1%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 80.0,
@@ -5888,6 +5912,7 @@
       "verified": true,
       "note": "公报原文：全省有效发明专利拥有量35864件，比上年增长12.7%"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 91,
@@ -6141,6 +6166,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -6370,6 +6396,7 @@
       "verified": true,
       "note": "公报原文：截至2024年底，发明专利拥有量118547件，每万人口发明专利拥有量29.97件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 98.0,
@@ -6607,6 +6634,7 @@
       "verified": true,
       "note": "公报原文：有效发明专利20495件，每万人口发明专利拥有量8.34件"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -6836,6 +6864,7 @@
     },
     "gdp_tertiary_culture": null,
     "patents": null,
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {
@@ -7105,6 +7134,7 @@
       "verified": true,
       "note": "公报原文：年末全区有效专利52324件，其中，有效发明专利8924件，高价值发明专利2951件，每万人口有效发明专利、高价值发明专利拥有量[22]分别达12.51件、4.04件，比上年末增"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": {
       "value": 22,
@@ -7382,6 +7412,7 @@
       "verified": true,
       "note": "公报原文：年末有效专利102733件，其中有效发明专利11966件。"
     },
+    "patents_local": null,
     "rnd_spend": null,
     "universities": null,
     "universities_yearbook": {

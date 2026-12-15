@@ -45,6 +45,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     "mineral_output": ("原煤", "原油", "铁矿", "原铝"),
     "new_jobs": ("城镇新增就业",),
     "patents": ("专利",),
+    "patents_local": ("专利",),
     "per_capita_income": ("可支配收入",),
     "population": ("人口",),
     "port_throughput": ("吞吐量",),

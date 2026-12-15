@@ -218,5 +218,143 @@ class TestTheSixCitiesThatStayEmpty(unittest.TestCase):
             self.assertIn(keyword, reason, f"{code} 的理由里没写「{keyword}」")
 
 
+class TestTheCitySideAndTheTwoCells(unittest.TestCase):
+    """城市侧：本市自己报的那一份，与知识产权局那一份，什么时候并排摆着。
+
+    这一层统一用知识产权局那把尺子（表3-2）。但两个官方数**有时对不上**：
+    西安本市市场监管局报 124675 件、知识产权局报 126494 件，差 1.46%——
+    两个数都是精确值，那不是四舍五入。
+
+    规矩（`core/stats.py` 里 `patents_local` 那一格写着）：
+
+      * **同一年**、差得看得见（超过 1%）⇒ 两个数**并排**摆出来，一个都不
+        替读者挑。
+      * 差得小的（其余 9 座有专利的城，差 0.00%～0.10%）⇒ **不并排**——两行
+        几乎一样的数只会让读者问哪个对，那两个数写在主格子的注记里就够了。
+      * **年份不同**的（陕西那份公报报的是 2024 年的数）⇒ 不并排、也不说
+        「对不上」——那不是一个时点的两个数。
+
+    这里守着三头：并排格该在的时候在、不该在的时候不在、并在的时候写清
+    差多少。
+    """
+
+    #: 差得看得见的门槛——与 `core.stats.VISIBLE_DIFFERENCE` 同一个数。
+    THRESHOLD = 0.01
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cities = {
+            row["code"]: row
+            for row in json.loads((WEB_DATA / "cities.json").read_text(encoding="utf-8"))
+        }
+        # 档案里（config）记的是**本市公报自己报的那一个数**——合并之前。
+        cls.config = load_config("cities")
+        cls.provinces = {
+            row["code"]: row
+            for row in json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))
+        }
+
+    def _pair(self, code):
+        """这座城的两个数：地图上那一格与本市公报自己报的那一个。"""
+        product = (self.cities.get(code) or {}).get("metrics") or {}
+        main = product.get("patents")
+        bulletin = (self.config.get(code) or {}).get("patents")
+        return main, bulletin
+
+    def _is_ministry(self, rec) -> bool:
+        return bool(rec) and "国家知识产权局" in (rec.get("source") or "")
+
+    def _diff_pct(self, main, bulletin):
+        a, b = main.get("value"), bulletin.get("value")
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or not b:
+            return None
+        return abs(a - b) / abs(b)
+
+    def test_a_visible_difference_must_be_shown_side_by_side(self):
+        """同年且差得看得见 ⇒ 必须有一格并排放着本市自己报的那个数。"""
+        missing = []
+        for code, city in self.cities.items():
+            main, bulletin = self._pair(code)
+            if not self._is_ministry(main) or not isinstance(bulletin, dict):
+                continue
+            if bulletin.get("value") is None:
+                continue
+            if bulletin.get("year") != main.get("year"):
+                continue
+            pct = self._diff_pct(main, bulletin)
+            if pct is None or pct <= self.THRESHOLD:
+                continue
+            local = (city.get("metrics") or {}).get("patents_local")
+            if not isinstance(local, dict) or local.get("value") is None:
+                missing.append(f"{city.get('name')}（差 {pct * 100:.2f}%）")
+                continue
+            self.assertEqual(
+                local["value"],
+                bulletin["value"],
+                f"{city.get('name')} 并排的那一格不是本市公报自己报的数",
+            )
+        self.assertEqual(missing, [], f"差得看得见却没有并排摆着：{missing}")
+
+    def test_a_difference_too_small_to_see_must_not_be_shown_side_by_side(self):
+        """差得小的（≤1%）不并排——两行几乎一样的数只会让读者问哪个对。"""
+        extra = []
+        for code, city in self.cities.items():
+            main, bulletin = self._pair(code)
+            local = (city.get("metrics") or {}).get("patents_local")
+            if not isinstance(local, dict) or local.get("value") is None:
+                continue
+            if not self._is_ministry(main) or not isinstance(bulletin, dict):
+                extra.append(f"{city.get('name')}（并排的那一格没有对应的部委数）")
+                continue
+            pct = self._diff_pct(main, bulletin)
+            same_year = bulletin.get("year") == main.get("year")
+            if not same_year or pct is None or pct <= self.THRESHOLD:
+                extra.append(
+                    f"{city.get('name')}（差 {pct * 100:.2f}% "
+                    f"{'、年份不同' if not same_year else ''}）"
+                )
+        self.assertEqual(extra, [], f"这些城市不该并排：{extra}")
+
+    def test_the_side_by_side_cell_says_how_far_apart_they_are(self):
+        """并在的那一格要写明：两个数各是多少、差多少、差在哪两个系统。"""
+        local = (self.cities["610100"].get("metrics") or {}).get("patents_local")
+        self.assertIsNotNone(local)
+        note = local.get("note") or ""
+        self.assertIn("124675", note, "没写本市自己报的那个数")
+        self.assertIn("126494", note, "没写知识产权局报的那个数")
+        self.assertIn("1.46%", note, "没写差多少")
+        self.assertIn("市市场监督管理局", note, "没写差在哪两个系统")
+
+    def test_the_main_cell_points_at_the_side_by_side_one(self):
+        """主格子不能还说「两个出处给的是同一件事」——两个数差着 1.46%。"""
+        main = (self.cities["610100"].get("metrics") or {}).get("patents")
+        note = main.get("note") or ""
+        self.assertNotIn("两个出处给的是同一件事", note)
+        self.assertIn("两个出处的数对不上", note)
+        self.assertIn("有效发明专利（本市公报）", note)
+
+    def test_the_province_side_has_no_side_by_side_cell(self):
+        """省那一层没有并排格：陕西那份公报是 2024 年的数，年份不同。
+
+        陕西的公报报 118547 件（2024 年），知识产权局报 140055 件（2025
+        年）——差 18%，但那不是一个时点的两个数，是**两年的数**。年份不同
+        不并排（并排等于假装它们可以比），也不说「对不上」。
+        """
+        for code, row in self.provinces.items():
+            local = (row.get("metrics") or {}).get("patents_local")
+            self.assertTrue(
+                local is None or local.get("value") is None,
+                f"{row.get('name')} 的专利并排格竟然有值——年份不同不并排",
+            )
+
+    def test_a_different_year_is_not_called_a_disagreement(self):
+        """陕西那一格：说清年份不同，不能说「对不上」。"""
+        main = (self.provinces["610000"].get("metrics") or {}).get("patents")
+        note = main.get("note") or ""
+        self.assertIn("2024", note, "没写本市（省）那份公报是哪一年的")
+        self.assertIn("不是同一个时点", note)
+        self.assertNotIn("对不上", note)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -24,11 +24,13 @@ from ..core.hexgrid import HexGrid
 from ..core.specialization import specialize
 from ..core.stats import (
     CITY_NOT_COMPARABLE,
+    METRIC_LABELS,
     METRICS,
     canonical,
     canonical_record,
     load_config,
     merge_missing,
+    merge_ministry,
     merge_newer,
 )
 from ..core.store import load_interim, write_web
@@ -173,15 +175,44 @@ def build() -> None:
     # 有效发明专利：国家知识产权局《2025知识产权统计年报》表3-2「分地区国内
     # 发明专利有效量」。那张表里有 15 个计划单列市与重点城市——广州、长春、
     # 武汉、南京、杭州、西安、济南、沈阳、成都、大连、厦门、哈尔滨、深圳、
-    # 青岛、宁波——正好是本项目名册里那些城市。这是唯一一份官方的分市专利数。
-    # 合并用 merge_newer：同年不动（config 里那个数是人工核对过的），只补
-    # config 里没有或还没更新到 2025 年的。
+    # 青岛、宁波——加上四个直辖市，是唯一一份官方的分市专利数。
+    #
+    # 合并用 merge_ministry（与省那一层同一套）：**同年也顶掉**。这一项原先是
+    # 「本市公报自己报的数」与「知识产权局那一份」混在一层里——读者点开一座城
+    # 看到的出处与另一座不同。图上一个颜色底下两套来源，不能这样。
+    # 本市公报自己报的数不丢：它接在这一格的注记里。
+    #
+    # **两个官方数对得上时没什么可说的，对不上时才是问题**：西安本市市场监管
+    # 局报 124675 件、知识产权局报 126494 件，差 1.46%（两个数都是精确值，
+    # 那不是四舍五入）——这样的城市另设一格 `patents_local`，两个数并排摆
+    # 出来，注记写明差多少（见 `core/stats.py` 里那一格与
+    # `known_gaps.json` 的理由）。
     cnipa = load_interim("cnipa_patents").get("records", {})
     for entry in roster:
         row = _lookup(stats, entry["code"], entry["name"], entry.get("full") or entry["name"])
         if not row:
             row = stats.setdefault(entry["code"], {})
-        merge_newer(row, cnipa.get(entry["name"], {}))
+        merge_ministry(row, cnipa.get(entry["name"], {}), "知识产权局那一份", scope="市")
+        # 并排的那一格在这儿：**两个官方数差得看得见**（超过 1%，那不是四舍五入
+        # 的零头）时，注记里那句「两个出处给的是同一件事」就是假的，得指出去——
+        # 另一个数在旁边的「有效发明专利（本市公报）」那一行里。
+        local = row.get("patents_local")
+        main = row.get("patents")
+        if (
+            isinstance(local, dict)
+            and local.get("value") is not None
+            and isinstance(main, dict)
+            and main.get("value") is not None
+        ):
+            label = METRIC_LABELS.get("patents_local", "本市公报")
+            note = (main.get("note") or "").rstrip()
+            if note.endswith("】"):
+                note = (
+                    note[:-1]
+                    + f"另一个数并排摆在旁边的「{label}」那一行里，两个数都摆着，"
+                    + "不替读者挑一个。】"
+                )
+                main["note"] = note
 
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])

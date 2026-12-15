@@ -123,7 +123,7 @@ function header(m) {
 }
 
 // --- 一条指标行 ---------------------------------------------------------------------------------------------------
-function statRow(c, key, { ic, fallback, max, suffix, label } = {}) {
+function statRow(c, key, { ic, fallback, max, suffix, label, tip: tipOpt } = {}) {
   const r = recOf(c, key);
   const v = r?.value ?? null;
   const unit = r?.unit || metricUnit(key);
@@ -133,7 +133,7 @@ function statRow(c, key, { ic, fallback, max, suffix, label } = {}) {
   // 缺了的那一格要说得出为什么：城市档案里带着理由（gaps）与「本来就没有」
   // （na）。原来这里只写「未获取」三个字，读者只能猜是哪种。
   const why = v == null ? c.gaps?.[key] || c.na?.[key] : null;
-  const tip = why ? plain(why) : r?.source || "尚未获取公开数据";
+  const tip = tipOpt ?? (why ? plain(why) : r?.source || "尚未获取公开数据");
   return `<div class="cv-stat" title="${esc(tip)}">
     <div class="cv-stat-top"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label || metricLabel(key))}</span>
       <span class="sv"><b>${v == null ? MISSING : cnValue(v, unit)}</b>${sub.length ? `<small>${esc(sub.join(" · "))}</small>` : ""}</span></div>
@@ -254,19 +254,27 @@ function industry(m) {
   const pop = valOf(c, "population");
   const patents = valOf(c, "patents");
   const perWan = patents != null && pop ? patents / pop : null;
+  // 专利那两格把记录里的注记当悬停文字：两个官方数差多少、差在哪两个系统，
+  // 都写在那条注记里（出处的名字读者在下面那行已经看得见，不必再悬停一次）。
+  const tipOf = (key) => {
+    const r = recOf(c, key);
+    return r?.note ? plain(r.note) : undefined;
+  };
   return `
   <section class="cv-sec" id="cv-industry" data-sec="industry" aria-labelledby="cv-h-industry">
     <h3 id="cv-h-industry">${icon("y-science", "🔬", { size: 15 })}产业与科技</h3>
     <div class="cv-stats">
       ${statRow(c, "patents", { ic: "y-science", fallback: "🔬", max: maxOf(list, "patents") || 1,
+        tip: tipOf("patents"),
         suffix: (v) => (v == null || !pop ? "" : `每万人 ${round2(v / pop)} 件`) })}
+      ${recOf(c, "patents_local") ? statRow(c, "patents_local", { ic: "y-science", fallback: "🔬", max: maxOf(list, "patents_local") || 1, tip: tipOf("patents_local") }) : ""}
       ${statRow(c, "rnd_spend", { ic: "y-science", fallback: "🧪", max: maxOf(list, "rnd_spend") || 1 })}
       ${statRow(c, "universities", { ic: "pedia", fallback: "🎓", max: maxOf(list, "universities") || 1 })}
       ${statRow(c, "university_students", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students") || 1 })}
       ${statRow(c, "grain_output", { ic: "y-food", fallback: "🌾", max: maxOf(list, "grain_output") || 1 })}
     </div>
     ${perWan == null ? `<p class="muted cv-note">每万人有效发明专利：${MISSING}（缺专利数或常住人口，不估算）。</p>` : ""}
-    <p class="cv-note">「每万人有效发明专利」= 有效发明专利（件）÷ 常住人口（万人）；专利口径取统计公报里的有效发明专利拥有量，统计年份见每项下方的年份。</p>
+    <p class="cv-note">「每万人有效发明专利」= 有效发明专利（件）÷ 常住人口（万人）；专利口径取国家知识产权局《2025知识产权统计年报》表3-2「分地区国内发明专利有效量」（年末仍在有效的国内发明专利）——本市自己报的那一份在个别城市并排摆着（两个官方数差得超过 1% 时），差多少写在注记里；统计年份见每项下方的年份。</p>
   </section>`;
 }
 
@@ -448,4 +456,4 @@ export function render(el, m, h) {
   spy();
 }
 
-export { goToSection, transport };
+export { goToSection, industry, transport };
