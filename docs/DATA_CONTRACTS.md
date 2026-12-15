@@ -613,6 +613,13 @@ they follow the data instead of going stale.
 * **A gap below 3× is not a gap**, and a metric carried by fewer than 20 provinces is
   not ranked at all — "全国第一" among three reporting provinces usually means "the
   only one that was measured".
+* **Contrast cards compare two numbers, so they must be comparable.** The two
+  numbers have to be **from the same year** (a 2024 tertiary share over a 2025 GDP
+  is a made-up share; a 2024 GDP rank against a 2025 population rank is a made-up
+  contrast), the "national" figure comes from the **published national number**
+  (31 provinces summed is a *provincial average* — 57.6% against the national
+  accounts' 57.7%, the difference being the 0.65% 超核算校正), and every such card
+  carries its **year** and how many provinces took part.
 * **A near tie is not a crown.** When the largest province holds less than 1.05× the
   second one, "全国第一" is an empty title — 河南's hospital beds beat 山东's by
   4,100 (0.54%), that is a tie, not a lead. Such a card says "几乎并列", gives the
