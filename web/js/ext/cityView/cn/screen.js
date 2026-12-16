@@ -250,7 +250,7 @@ function economy(m) {
       ${recOf(c, "tourism_revenue_domestic") ? statRow(c, "tourism_revenue_domestic", { ic: "y-culture", fallback: "🧳", max: maxOf(m.cityList, "tourism_revenue_domestic") || 1, tip: noteOf(c, "tourism_revenue_domestic") }) : ""}
       ${statRow(c, "gdp_tertiary_culture", { ic: "y-culture", fallback: "🎭", max: maxOf(m.cityList, "gdp_tertiary_culture") || 1 })}
     </div>
-    <p class="cv-note">旅游收入有两个口径：全口径（含入境游客的花费）与国内口径（只算国内游客那一半）。上面两行分别是这两格——本市只报了哪一格，就只有哪一行有数；名次也只在同一口径的城市里排。</p>
+    <p class="cv-note">旅游收入有两个口径：全口径（含入境游客的花费）与国内口径（只算国内游客那一半）。上面第一行是全口径（本市没发布过全口径的数时写「未获取」，旁边有原因），第二行是国内口径（本市报了这一半才摆出来）；名次也只在同一口径的城市里排。</p>
     <p class="cv-note">产业结构按《统计公报》的三次产业增加值与地区生产总值计算；占比的分母是这座城市的地区生产总值，不是全国。</p>
   </section>`;
 }
@@ -461,4 +461,4 @@ export function render(el, m, h) {
   spy();
 }
 
-export { goToSection, industry, transport };
+export { economy, goToSection, industry, transport };
