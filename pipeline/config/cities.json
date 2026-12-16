@@ -100,6 +100,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 7159.3,
       "unit": "亿元",
@@ -108,6 +111,15 @@
       "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
       "verified": true,
       "note": "公报原文：实现旅游总花费7159.3亿元，增长6.5%。该指标在本市公报 2024 年称作「旅游总收入」、2025 年改称「旅游总花费」，数值连续可比。"
+    },
+    "tourism_revenue_domestic": {
+      "value": 6653.7,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
+      "verified": true,
+      "note": "公报原文：其中，接待国内游客3.8亿人次，增长4.4%，国内旅游花费6653.7亿元，增长4.4%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（7159.3 亿元）在「旅游收入」那一格。两格是同一年、同一件事的两半：7159.3 − 6653.7 = 505.6 亿元，正是公报里那句「入境游客总花费70.8亿美元」（按 7.14 折算约 505.5 亿元）✓。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -279,15 +291,26 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
+      "value": 6723.65,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "上海市文化和旅游局《上海市都市旅游创新发展“十五五”规划》的主要指标表（2026-09-24）",
+      "url": "https://whlyj.sh.gov.cn/jhgh/20260924/e7f3994f460c4852b98dd0b3c05fa1b8.html",
+      "verified": true,
+      "note": "人工核对原文：主要指标表里 2025 年那一列写的是「**旅游总收入（亿元）** 6723.65」——**全口径**（含入境游客的花费）。与本市公报里的「国内旅游收入 5666.81 亿元」是**同一年的两个口径**：5666.81 + 入境那半（148.35 亿美元折人民币约 1056.84）≈ 6723.65 ✓，国内那一半另存在「旅游收入（国内口径）」那一格。**市政府新闻办 2026-10-13 的发布会也是同一个数**：「2025年，本市接待游客4.25亿人次、实现旅游收入6723.65亿元」。原文：旅游总收入（亿元） 6723.65"
+    },
+    "tourism_revenue_domestic": {
       "value": 5666.81,
       "unit": "亿元",
       "year": 2025,
       "source": "上海市统计局、国家统计局上海调查总队《2025年上海市国民经济和社会发展统计公报》",
       "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
       "verified": true,
-      "note": "公报原文：国内旅游收入5666.81亿元，增长14.0%",
-      "caliber": "国内口径"
+      "note": "公报原文：国内旅游收入5666.81亿元，增长14.0%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（6723.65 亿元，市文旅局「“十五五”规划」指标表）在「旅游收入」那一格，两格是同一年、同一件事的两半。⚠️ **本市的「国际旅游收入」是美元**：公报写「全年国际旅游收入148.35**亿美元**，增长33.8%」；文旅局同日一篇新闻稿把它写成「148.35亿元」，那是漏了「美」字的笔误——按 6723.65 − 5666.81 = 1056.84 亿元反证也是美元（隐含汇率约 7.12，与 2024 年的 7.1075 一致）。原文：国内旅游收入5666.81亿元，增长14.0%"
     },
     "port_throughput": {
       "value": 88538.18,
@@ -419,15 +442,18 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 2356.7,
       "unit": "亿元",
       "year": 2025,
       "source": "深圳市统计局、国家统计局深圳调查队《深圳市2025年国民经济和社会发展统计公报》",
       "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12803/post_12803919.html",
       "verified": true,
-      "note": "公报原文：全年旅游外汇收入110.67亿美元，比上年增长51.2%，国内旅游收入2356.70亿元，增长5.7%",
-      "caliber": "国内口径"
+      "note": "公报原文：全年旅游外汇收入110.67亿美元，比上年增长51.2%，国内旅游收入2356.70亿元，增长5.7%。**这一格是国内口径**（带「国内」的只是国内那一半，不含入境）：公报里「旅游外汇收入110.67亿美元」是**另一件事**（入境游客的外汇收入），不是这一格的全口径；本市 2025 年的全口径的数没发布过。"
     },
     "port_throughput": {
       "value": 33402.23,
@@ -584,6 +610,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 3768.16,
       "unit": "亿元",
@@ -593,6 +622,7 @@
       "verified": true,
       "note": "**这一格就在本市《统计公报》正文里**，人工核对原文：「全年城市接待过夜旅游者6128.99万人次……**文旅消费总额3768.16亿元，增长6.8%。入境文旅消费42.31亿美元，增长18.5%。**」口径词是「**文旅消费总额**」——比「旅游收入」略宽（含文旅消费），但统计的仍是全市游客的花费，所以与其他城市放同一组。入境的 42.31 亿美元是**单列**出来的。自洽核对：2024 年的 3528.23 亿元 ×1.068≈3768.15 ✓。注意：公报里的 6128.99 万人次是**过夜**旅游者，市文旅局的「接待游客2.64亿人次」是含一日游的总量，两个口径别混。原文：文旅消费总额3768.16亿元，增长6.8%。入境文旅消费42.31亿美元，增长18.5%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 69859.59,
       "unit": "万吨",
@@ -755,6 +785,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 3387.2,
       "unit": "亿元",
@@ -764,6 +797,7 @@
       "verified": true,
       "note": "杭州市文广旅游局的年度运行情况，人工核对原文：**旅游综合收入3387.2亿元，同比增长9.5%**；同句还有「2025年杭州全域旅游人数23580.3万人次……接待过夜游客13298.2万人次」。口径词是「旅游综合收入」（全口径，含入境）。**本市 2025 年《统计公报》里没有这一项绝对额**——公报只写「全域旅游人次和收入分别增长8.8%、9.5%」和「旅游外汇收入14亿美元」。注意：官方只给**可比口径**的增长率，所以 2024 年的 3450.3 亿元与 2025 年的 3387.2 亿元**不能相减**（官方自己说两年口径不同）。原文：2025年杭州全域旅游人数23580.3万人次，按可比口径（下同）同比增长8.8%。其中，接待过夜游客13298.2万人次，同比增长13.4%。旅游综合收入3387.2亿元，同比增长9.5%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 5045.9,
@@ -918,6 +952,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 4526.01,
       "unit": "亿元",
@@ -927,6 +964,7 @@
       "verified": true,
       "note": "四川省文旅厅网站上、成都市副市长陈志勇发布的数，人工核对原文：「2025年，成都市接待游客3.23亿人次、同比增长5.56%，**旅游总花费4526.01亿元**、同比增长11.15%。」口径词是「旅游总花费」（全口径，含入境）。注意别用年初的**预计值** 4337.73 亿元（成都市政府网 2026-04-07 市委专题会），与最终值差 188.28 亿元（4.34%）。**成都市统计局的公报 PDF 是纯图片扫描件、正文里没有旅游收入**（转录的成都日报全文里也一次都没有「旅游收入」），成都日报电子版只写博物馆、文化馆、广播电视那几个数；成都市政府网与市文广旅局站点对抓取返回 412 反爬，所以这一格取省文旅厅的发布稿。原文：2025年，成都市接待游客3.23亿人次、同比增长5.56%，旅游总花费4526.01亿元、同比增长11.15%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 9020.57,
@@ -1081,14 +1119,17 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 5579,
       "unit": "亿元",
       "year": 2025,
       "source": "重庆市文化和旅游发展委员会《关于市政协六届四次会议第1092号提案答复的函》（渝文旅函字〔2026〕316号，成文 2026-04-13）",
       "url": "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta/zxta/202609/t20260901_16014713.html",
       "verified": true,
-      "caliber": "国内口径",
       "note": "市文旅委的提案答复函，人工核对原文：「2025年全市接待国内游客5.06亿人次、同比增长7.0%，实现**国内旅游花费5579亿元**、同比增长10.9%；接待入境游客214.78万人次，同比增长68.2%」——口径是**国内**（不含入境）。同一口径另有三个官方数：5585 亿元（市文旅委 2025 年生态环境保护履职报告，2026-02-14）、5585.25 亿元（第1041号提案答复函，2026-08-27）、5579.19 亿元（重庆市政府网 2026-05-21，写的「旅游消费」）——**口径相同、只是发布时点不同，最大差 0.11%**，这一格取答复函那个。另有 2025-12-26 冬季冰雪旅游新闻发布会的「游客总花费**突破**5500亿元」——那是**初步预计**、且官方没说含不含入境，不作数。本市《统计公报》里的「旅游及相关产业增加值1471.09亿元」是**增加值**，不是收入，别混用；2025 年《重庆市旅游业统计公报》也**不再公布**国内游客花费（2024 年版有：5031.93 亿元）。原文：2025年全市接待国内游客5.06亿人次、同比增长7.0%，实现国内旅游花费5579亿元、同比增长10.9%；接待入境游客 214.78万人次，同比增长68.2%。"
     },
     "port_throughput": {
@@ -1262,6 +1303,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 4192.15,
       "unit": "亿元",
@@ -1271,6 +1315,7 @@
       "verified": true,
       "note": "**这一格是 2024 年的数**——武汉市的官方文件对 2025 年只给同比增长率，不给绝对额（统计公报只写 A级旅游景区 72 个、旅游厕所 491 座、星级饭店 41 家；市发改委的报告只写目标「旅游综合收入增长 10% 以上」；2026 年全市文化旅游发展大会说「旅游总收入较 5 年前增长 67.9%」）。人工核对原文：**旅游总收入：4192.15亿元**，同栏还有「接待游客人数：3.62亿万人次」。第二个来源互证：《湖北日报》写 2024 年「旅游收入4200亿元」（与市情概览一致，属四舍五入）。**另有一个数不用**：《2024武汉统计年鉴》经媒体引述为 3769.85 亿元，但该年鉴 PDF 的旅游业部分只有星级宾馆数与A级景区数、**没有这一行**，无法复核，故不采用。原文：接待游客人数：3.62亿万人次 旅游总收入：4192.15亿元"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 3133.93,
@@ -1417,6 +1462,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2390.2,
       "unit": "亿元",
@@ -1426,6 +1474,7 @@
       "verified": true,
       "note": "公报原文：全年全市实现游客总花费2390.2亿元，同比增长9.3%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 3137.82,
@@ -1572,6 +1621,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2227.4,
       "unit": "亿元",
@@ -1581,6 +1633,7 @@
       "verified": true,
       "note": "公报原文：全年共接待国内外游客2亿人次，实现旅游总收入2227.4亿元，比上年分别增长10.4%和9.1%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 61300.0,
       "unit": "万吨",
@@ -1743,6 +1796,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 4026.2,
       "unit": "亿元",
@@ -1752,6 +1808,7 @@
       "verified": true,
       "note": "公报原文：游客总花费4026.20亿元，增长7.1%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 4853.56,
@@ -1898,15 +1955,18 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 2930.98,
       "unit": "亿元",
       "year": 2024,
       "source": "天津市统计局、国家统计局天津调查总队《2024年天津市国民经济和社会发展统计公报》",
       "url": "https://stats.tj.gov.cn/tjsj_52032/tjgb/202503/t20250321_6889872.html",
       "verified": true,
-      "note": "2025 年的公报没有给这一项——这一格沿用的是 **2024 年**的数。公报未给出旅游总收入合计，仅披露全年全市共接待国内游客2.61亿人次，国内旅游收入2930.98亿元，分别比上年增长10.9%和32.3%；此处取国内旅游收入（带「国内」的只是国内那一半，与全口径不是一回事）。公报原文：全年全市共接待国内游客2.61亿人次，国内旅游收入2930.98亿元，分别比上年增长10.9%和32.3%",
-      "caliber": "国内口径"
+      "note": "2025 年的公报没有给这一项——这一格沿用的是 **2024 年**的数。公报未给出旅游总收入合计，仅披露全年全市共接待国内游客2.61亿人次，国内旅游收入2930.98亿元，分别比上年增长10.9%和32.3%；此处取国内旅游收入（带「国内」的只是国内那一半，与全口径不是一回事）。公报原文：全年全市共接待国内游客2.61亿人次，国内旅游收入2930.98亿元，分别比上年增长10.9%和32.3%"
     },
     "port_throughput": {
       "value": 59500.0,
@@ -2071,6 +2131,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2206.7,
       "unit": "亿元",
@@ -2080,6 +2143,7 @@
       "verified": true,
       "note": "公报原文（政府工作报告）：接待国内游客1.8亿人次，入境过夜游客32.97万人次，旅游总收入2206.7亿元。2025 年的统计公报里没有这一项（只写了文化设施），数取自政府工作报告。口径提示：2024 年公报用的是「国内旅游总收入2039.8亿元」，这里是全市「旅游总收入」（含入境），措辞略有差别。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 2919.2,
@@ -2226,6 +2290,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2031.14,
       "unit": "亿元",
@@ -2235,6 +2302,7 @@
       "verified": true,
       "note": "市政府新闻办发布会实录里的数，人工核对原文：「**全市旅游收入由2020年末的1019.3亿元增长至2025年末的2031.14亿元**」——**这个数出自发布会实录，不在《青岛市旅游业发展“十五五”规划》PDF 正文里**（规划正文只有定性表述）。口径词是「旅游收入」（全口径，无“国内”二字）。自洽核对：本市 2024 年的最终数是 1795.73 亿元，1795.73×1.131≈2031 ✓。注意别用市文旅局 2024 年工作报告里的**预计值**「旅游收入突破2100亿元」。本市 2025 年《统计公报》里没有这一项（只给景区、酒店、旅行社家数）。原文：全市旅游收入由2020年末的1019.3亿元增长至2025年末的2031.14亿元。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 74000.0,
       "unit": "万吨",
@@ -2389,6 +2457,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 1507.9,
       "unit": "亿元",
@@ -2398,6 +2469,7 @@
       "verified": true,
       "note": "宁波市文化广电旅游局报的数字，人工核对原文：**全域旅游综合收入1507.9亿元**，同年增长9.6%；同一句里还有「全市全域旅游人数达1.17亿人次，入境过夜游客32.3万人次」。口径词是「全域旅游综合收入」（浙江省的全域口径，含境内外）。该市 2025 年《统计公报》正文里**一次都没出现「旅」「游」两个字**——这一项官方确实不在公报里。原文：2025年，我局锚定文旅高质量发展目标，统筹实施宁波文旅“141”工作体系，全市全域旅游人数达1.17亿人次，入境过夜游客32.3万人次，全域旅游综合收入1507.9亿元，同比增长9.6%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 73000.0,
       "unit": "万吨",
@@ -2568,6 +2640,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2135.77,
       "unit": "亿元",
@@ -2576,6 +2651,15 @@
       "url": "https://tjj.xm.gov.cn/tjzl/ndgb/202603/t20260325_2991064.htm",
       "verified": true,
       "note": "公报原文：游客旅游总花费2135.77亿元，增长11.8%"
+    },
+    "tourism_revenue_domestic": {
+      "value": 1956.98,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "厦门市统计局、国家统计局厦门调查队《2025年厦门市国民经济和社会发展统计公报》",
+      "url": "https://tjj.xm.gov.cn/tjzl/ndgb/202603/t20260325_2991064.htm",
+      "verified": true,
+      "note": "公报原文：国内游客旅游总花费1956.98亿元，增长9.6%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（2135.77 亿元）在「旅游收入」那一格：差 178.79 亿元是入境那一半（公报另写「旅游创汇25.09亿美元」）。"
     },
     "port_throughput": {
       "value": 21100.0,
@@ -2723,6 +2807,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2580.47,
       "unit": "亿元",
@@ -2732,6 +2819,7 @@
       "verified": true,
       "note": "公报原文：旅游总花费2580.47亿元，增长6.8%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 3025.37,
@@ -2870,14 +2958,17 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 2177,
       "unit": "亿元",
       "year": 2025,
       "source": "中国人民政治协商会议第十五届合肥市委员会常务委员会关于十五届四次会议以来提案工作情况的报告（合肥市人民政府网，2026-03-06）",
       "url": "https://www.hefei.gov.cn/public/1741/111880014.html",
       "verified": false,
-      "caliber": "国内口径",
       "note": "「初步统计，2025年全市接待国内游客1.53亿人次，带动消费2177亿元」——**用词是「带动消费」**：本市 2025 年政府工作报告把同一件事的目标写成「旅游收入突破2200亿元」，实际完成 2177 亿元，所以这就是本市的旅游收入数；口径是**国内游客在本地的消费**（不含入境）。**这一页挂着人机校验，抓取器过不去**（本机与闸门都只拿到 521），原句是从该页的检索索引里读到的、两次独立检索一致——**发布前需人工核一遍原文**。原文：初步统计，2025年全市接待国内游客1.53亿人次，带动消费2177亿元，文旅产业成为合肥经济增长的新亮点。"
     },
     "port_throughput": {
@@ -3051,15 +3142,18 @@
       "note": "矿种：原煤。公报表11：原煤（万吨）29.5（同比-50.0%），为规模以上企业口径。【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 1399.9,
       "unit": "亿元",
       "year": 2025,
       "source": "济南市统计局、国家统计局济南调查队《2025年济南市国民经济和社会发展统计公报》",
       "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
       "verified": true,
-      "note": "公报原文：全年接待国内游客1.3亿人次，实现国内旅游收入1399.9亿元，分别比上年增长10.4%、10.8%",
-      "caliber": "国内口径"
+      "note": "公报原文：全年接待国内游客1.3亿人次，实现国内旅游收入1399.9亿元，分别比上年增长10.4%、10.8%。**这一格是国内口径**（带「国内」的只是国内那一半，不含入境）——本市 2025 年的全口径的数没发布过。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -3232,6 +3326,9 @@
       "note": "公报原文：表3 2025年昆明市规模以上工业主要产品产量及增长速度：磷矿石 万吨 2963.28（比上年+13.7%）（表是图片，机器读不出文字，人工逐行核对）【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 4015.1,
       "unit": "亿元",
@@ -3241,6 +3338,7 @@
       "verified": true,
       "note": "市文化和旅游局的定稿数，人工核对原文：「2025年，昆明市累计接待游客35834.46万人次，同比增长10.13%，实现**旅游花费4015.10亿元**，同比增长11.77%。」口径词是「旅游花费」（全口径，没有「国内」二字）。注意：市政府门户网站 2026-01-06 那篇转《昆明日报》的稿子给的是**预计值**「实现旅游花费4050亿元」——**预计数不是定稿，这一格取 3 月 24 日文旅局的定稿**。本市《统计公报》正文里**一个旅游数字都没有**（注释却写着「文化、旅游数据来自市文化和旅游局」）。原文：2025年，昆明市累计接待游客35834.46万人次，同比增长10.13%，实现旅游花费4015.10亿元，同比增长11.77%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 4970.57,
@@ -3396,6 +3494,9 @@
       "note": "矿种：原煤。公报原文：规模以上企业原煤产量125.9万吨，增长52.9%。 哈尔滨市人民政府网站发布的《2024年哈尔滨市国民经济和社会发展统计公报》PDF附件（来源：哈尔滨市统计局，发布日期2025-06-11；公报页：https://www.harbin.gov.cn/haerbin/c104569/202506/c01_1063449.shtml）。全部数值取自该官方PDF原文并逐项核对。【口径】这一格各省报的矿种不同：铁矿石原矿（河北、海南）、原煤（山西、内蒙古、安徽、福建、江西、广西、四川、云南、青海、宁夏、新疆）、原油（辽宁、吉林、黑龙江、广东）、原铝（贵州）——单位都是万吨，量的是四种不同的东西，横向排名是假的，所以这一格不排名。"
     },
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2818.4,
       "unit": "亿元",
@@ -3404,6 +3505,15 @@
       "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
       "verified": true,
       "note": "公报原文：全年实现游客花费2818.4亿元，比上年增长21.8%"
+    },
+    "tourism_revenue_domestic": {
+      "value": 2716.8,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "哈尔滨市统计局《哈尔滨市2025年国民经济和社会发展统计公报》",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025%E5%B9%B4%E5%93%88%E5%B0%94%E6%BB%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260603093614665.pdf",
+      "verified": true,
+      "note": "公报原文：其中，国内游客花费2716.8亿元，增长21.8%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（2818.4 亿元）在「旅游收入」那一格：差 101.6 亿元是入境那一半。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -3551,14 +3661,17 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 1567.2,
       "unit": "亿元",
       "year": 2024,
       "source": "石家庄市人民政府《石家庄市2024年国民经济和社会发展统计公报》（2025-04-21）",
       "url": "https://www.sjz.gov.cn/columns/3b027198-9da1-4d9f-90e5-278a79356d57/202504/21/c2fe435d-eed7-44b0-82dd-b309d165bbb1.html",
       "verified": true,
-      "caliber": "国内口径",
       "note": "人工核对原文：**全年接待国内游客13438.8万人次,比上年增长5.4%；国内游客总花费1567.2亿元，比上年增长3.9%。****这一格是 2024 年的数**——2025 年的《统计公报》（三个官方版本逐字读过，都是文字版、不是图片）里「七、交通、邮电和旅游」那一节**一个旅游数字都没有**：2024 年那一节有的那两句**整段被删掉了**；2026 年《政府工作报告》、市发改委的「2025年计划执行情况」报告、《石家庄市国民经济和社会发展第十五个五年规划纲要》（169 页全文检索）、市文旅局官网的动态与产业发展栏目，都没有全市旅游收入的绝对额。口径词是「**国内游客总花费**」——**只有国内那一半**（不含入境），所以名次排在「国内口径」那一组里。原文：全年接待国内游客13438.8万人次,比上年增长5.4%；国内游客总花费1567.2亿元，比上年增长3.9%。"
     },
     "port_throughput": null,
@@ -3717,14 +3830,18 @@
     },
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 920.2,
       "unit": "亿元",
       "year": 2025,
       "source": "呼和浩特市统计局《呼和浩特市2025年国民经济和社会发展统计公报》",
       "url": "http://tjj.huhhot.gov.cn/tjyw/tjsj/tjgb/202604/t20260418_1991686.html",
       "verified": true,
-      "note": "公报原文：全年全市累计接待国内旅游人数6001.2万人次，实现旅游收入920.2亿元"
+      "note": "人工核对原文：全年全市累计接待国内旅游人数6001.2万人次，实现旅游收入920.2亿元。**这一格是国内口径**（只算国内游客的花费，不含入境）——那一句写的是「接待国内旅游人数」，所以这个收入是那批国内游客的花费（与河北那一格同一写法）；本市 2025 年的全口径的数没发布过。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -3864,14 +3981,17 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 2200,
       "unit": "亿元",
       "year": 2025,
       "source": "沈阳市发展和改革委员会《关于沈阳市2025年国民经济和社会发展计划执行情况与2026年国民经济和社会发展计划草案的报告（书面）》（2026-01-21）",
       "url": "https://fgw.shenyang.gov.cn/fggz/202603/t20260303_4994090.html",
       "verified": true,
-      "caliber": "国内口径",
       "note": "沈阳市发改委的计划执行情况报告里的数，人工核对原文：「接待国内游客突破2.3亿人次，**旅游总花费突破2200亿元**，入境游客增长43.5%」——**「突破」是下限，不是精确值**。口径是**国内**（那一句写的是「接待国内游客」，本市 2024 年报的也是「国内游客花费2000亿元」）。另有一个官方数：党报《人民日报海外版》2026-07-17 写「2025年，沈阳市全年接待游客突破2.3亿人次，实现游客花费超2400亿元」——**两个官方数差 200 亿元（9%）**，这一格取发改委那个（政府文件），党报那个数记在这里。原文：接待国内游客突破2.3亿人次，旅游总花费突破2200亿元，入境游客增长43.5%。"
     },
     "port_throughput": null,
@@ -4013,6 +4133,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2000,
       "unit": "亿元",
@@ -4022,6 +4145,7 @@
       "verified": true,
       "note": "市文化和旅游局答复政协提案时说的数，人工核对原文：「2025年，我市文体旅融合发展取得显著成效。全年国内游客突破2亿人次，增长20.01%；**旅游收入突破2000亿元，增长20.38%**；入境游客157.57万人次，增长70.22%，创历史新高。」——**「突破」是下限，不是精确值**：按官方给的增速 20.38% 与 2024 年的 1765.3 亿元推，实际约 2125 亿元（本市 2026 年《政府工作报告》也只给增速「旅游综合收入增长20.4%」，不给绝对额）。**这一格记的是官方发布的那个下限**。口径：与 2024 年《政府工作报告》里的「旅游综合收入1765.3亿元」是同一系列（全口径）。本市《统计公报》的旅游一节只有星级饭店、旅行社、A级景区各多少家，没有这一项。原文：全年国内游客突破2亿人次，增长20.01%；旅游收入突破2000亿元，增长20.38%；入境游客157.57万人次，增长70.22%，创历史新高。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 30000.0,
       "unit": "万吨",
@@ -4144,6 +4268,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 3609.9,
       "unit": "亿元",
@@ -4152,6 +4279,15 @@
       "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
       "verified": true,
       "note": "公报原文：全年游客出游总花费3609.9亿元人民币，比上年增长19.3%"
+    },
+    "tourism_revenue_domestic": {
+      "value": 3603.3,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "长春市统计局《长春市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.changchun.gov.cn/tjgb/202605/t20260509_3486019.html",
+      "verified": true,
+      "note": "公报原文：其中，国内游客出游总花费3603.3亿元人民币，增长19.3%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（3609.9 亿元）在「旅游收入」那一格：差 6.6 亿元是入境那一半。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -4300,6 +4436,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 1416.4,
       "unit": "亿元",
@@ -4309,6 +4448,7 @@
       "verified": true,
       "note": "公报原文：游客旅游总花费1416.40亿元，比上年增长19.4%，入境游客旅游花费18.03亿美元，增长149.8%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 24496.45,
       "unit": "万吨",
@@ -4488,6 +4628,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2215.94,
       "unit": "亿元",
@@ -4496,6 +4639,15 @@
       "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
       "verified": true,
       "note": "公报原文：实现游客总花费（旅游总收入）2215.94亿元，同比增长12.5%"
+    },
+    "tourism_revenue_domestic": {
+      "value": 2209.25,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "南宁市统计局《2025年南宁市国民经济和社会发展统计公报》",
+      "url": "https://tj.nanning.gov.cn/tjsj/tjgb/t6627301.html",
+      "verified": true,
+      "note": "公报原文：实现国内旅游收入2209.25亿元，增长12.4%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（2215.94 亿元）在「旅游收入」那一格：差 6.69 亿元是入境那一半（公报另写「入境旅游收入9391.05万美元」）。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -4651,6 +4803,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2444.75,
       "unit": "亿元",
@@ -4660,6 +4815,7 @@
       "verified": true,
       "note": "公报原文：旅游总收入2444.75亿元，增长9.2%，其中旅游外汇收入4132.86万美元，下降49.8%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 2273.17,
@@ -4782,6 +4938,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 606.23,
       "unit": "亿元",
@@ -4791,6 +4950,7 @@
       "verified": true,
       "note": "公报原文：旅游总收入606.23亿元，比上年增长14.5%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 628.48,
@@ -4905,6 +5065,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 406.1,
       "unit": "亿元",
@@ -4913,6 +5076,15 @@
       "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
       "verified": true,
       "note": "公报原文：实现旅游总花费406.1亿元，比上年增长20.1%"
+    },
+    "tourism_revenue_domestic": {
+      "value": 404.6,
+      "unit": "亿元",
+      "year": 2025,
+      "source": "西宁市统计局《西宁市2025年国民经济和社会发展统计公报》",
+      "url": "http://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202605/P020260630366794547088.pdf",
+      "verified": true,
+      "note": "公报原文：其中，国内旅游花费404.6亿元，增长20.0%。**这一格只是国内那一半**（不含入境）——本市 2025 年的全口径数（406.1 亿元）在「旅游收入」那一格：差 1.5 亿元是入境那一半。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -5060,14 +5232,18 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 485.01,
       "unit": "亿元",
       "year": 2025,
       "source": "银川市统计局《银川市2025年国民经济和社会发展统计公报》",
       "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
       "verified": true,
-      "note": "公报原文：国内旅游总收入485.01亿元，增长10.3%"
+      "note": "公报原文：国内旅游总收入485.01亿元，增长10.3%。**这一格是国内口径**（带「国内」的只是国内那一半，不含入境）——本市 2025 年的全口径的数没发布过。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -5200,6 +5376,9 @@
     },
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 1345.76,
       "unit": "亿元",
@@ -5209,6 +5388,7 @@
       "verified": true,
       "note": "公报原文：全年实现旅游总收入1345.76亿元，增长9.5%，其中实现国内过夜旅游收入918.46亿元，增长7.3%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 2917.97,
@@ -5356,15 +5536,18 @@
     },
     "mineral_output": null,
     "coal_output": null,
-    "tourism_revenue": {
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
+    "tourism_revenue": null,
+    "tourism_revenue_domestic": {
       "value": 1000.12,
       "unit": "亿元",
       "year": 2025,
       "source": "兰州市统计局《2025年兰州市国民经济和社会发展统计公报》（红黑统计公报库转载）",
       "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/76063.html",
       "verified": true,
-      "note": "公报原文：国内旅游收入1000.12亿元，增长22.48%",
-      "caliber": "国内口径"
+      "note": "公报原文：国内旅游收入1000.12亿元，增长22.48%。**这一格是国内口径**（带「国内」的只是国内那一半，不含入境）——本市 2025 年的全口径的数没发布过。"
     },
     "port_throughput": null,
     "airport_passengers": {
@@ -5537,6 +5720,9 @@
       "note": "矿种：原煤。公报第6页「四、能源」：原煤产量 5077.34 万吨，下降 1.3%。人工读图转录。"
     },
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 1299.49,
       "unit": "亿元",
@@ -5546,6 +5732,7 @@
       "verified": true,
       "note": "**这一格是 2024 年的数**——2025 年查不到全市口径的旅游收入：市统计局的《2025年太原市经济运行情况》与 2025 年《统计公报》（图片版，16 张）里，文旅那一段是「全市重点监测景区共接待游客1842.72万人次，实现门票总收入4.26亿元，旅游经营收入5.82亿元」——**那是景区的门票与经营收入，不是全市旅游收入**；2026 年《政府工作报告》、市文旅局的答复件也都没有全市绝对额。人工核对原文：「2024年太原接待游客1.06亿人次，同比增长5%；**旅游收入1299.49亿元**，同比增长58.5%。」口径词是「旅游收入」（全口径）。**官方文件之间有出入**：《太原市“十五五”规划纲要》里写「年旅游总花费突破500亿元」，与这一格（1299.49 亿元）、与 2026 年《政府工作报告》的「十五五」目标（1000 亿元）都冲突，年份归属不明，**不作数**。原文：2024年太原接待游客1.06亿人次，同比增长5%；旅游收入1299.49亿元，同比增长58.5%。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 1457.35,
@@ -5692,6 +5879,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 2442.04,
       "unit": "亿元",
@@ -5701,6 +5891,7 @@
       "verified": false,
       "note": "公报第14页「旅游」：全年全市共接待游客 2.4 亿人次，比上年增长 6.6%；旅游收入 2442.04 亿元，增长 17.4%。人工读图转录。"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": null,
     "airport_passengers": {
       "value": 1193.6,
@@ -5823,6 +6014,9 @@
     "electricity_local": null,
     "mineral_output": null,
     "coal_output": null,
+    "natural_gas_output": null,
+    "coke_output": null,
+    "hydro_output": null,
     "tourism_revenue": {
       "value": 469.44,
       "unit": "亿元",
@@ -5832,6 +6026,7 @@
       "verified": true,
       "note": "公报原文：游客总花费469.44亿元，增长8.2%"
     },
+    "tourism_revenue_domestic": null,
     "port_throughput": {
       "value": 10543.0,
       "unit": "万吨",

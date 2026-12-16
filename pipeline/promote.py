@@ -51,13 +51,13 @@ PROVINCE_METRICS = [m for m in METRICS if m != "employed"]
 #: 城市的指标字段：与省的一样，只是没有「城镇新增就业」「城镇调查失业率」
 #: （城市的公报不报这两个）与「就业人员」。挖掘器读到的这三项不写进城市
 #: 档案——档案的字段是固定的，浏览器与测试都按这个字段表走。
-# 城市那一层的旅游收入**一个格**装两种口径（`tourism_revenue` + 每条记录里的
-# `caliber` 字段），不另设「国内口径」那一格——那是省档案的做法：省那一层要把
-# 两个口径分成两格，因为地图「旅游」图层要画其中一口径。
+#: 旅游收入的两个口径**城市也是两格**（`tourism_revenue` 全口径、
+#: `tourism_revenue_domestic` 国内口径）：城市档案把两个口径分开摆，界面上
+#: 也是两行，读者看得见本市报的是哪一格。
 CITY_METRICS = [
     m
     for m in METRICS
-    if m not in ("new_jobs", "employed", "unemployment", "tourism_revenue_domestic")
+    if m not in ("new_jobs", "employed", "unemployment")
 ]
 
 

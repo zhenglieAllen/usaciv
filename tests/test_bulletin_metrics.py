@@ -76,9 +76,9 @@ METRICS = [
 ]
 
 
-def one(text, metric, year=2024):
+def one(text, metric, year=2024, scope="province"):
     """The candidates one metric has in a piece of text."""
-    return mine(text, year).get(metric, [])
+    return mine(text, year, scope=scope).get(metric, [])
 
 
 class TestTheNewRules(unittest.TestCase):
@@ -331,6 +331,31 @@ class TestTheNewRules(unittest.TestCase):
         # ——那个花费是**国内游客**的，不能进全口径那一格。
         text = "全年接待国内游客9.37亿人次，比上年增长11.1%，创收（旅游总花费）11148.3亿元，比上年增长10.2%。"
         self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
+
+    def test_the_overnight_and_day_trip_spending_are_not_the_tourism_revenue(self):
+        # 郑州 2020：「国内旅游总收入1401.1亿元……其中过夜游客总花费936.2亿元，
+        # 一日游游客总花费464.8亿元」——后两个是**分项**，加起来才是 1401.1。
+        text = ("国内旅游总收入1401.1亿元，下降11.5%，其中过夜游客总花费936.2亿元，"
+                "下降10.6%，一日游游客总花费464.8亿元，下降12.2%")
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue_domestic")], [1401.1])
+
+    def test_a_city_bulletin_splits_the_two_calibers_too(self):
+        # 城市那一层与省同一套：济南 2025「全年接待国内游客1.3亿人次，实现国内
+        # 旅游收入1399.9亿元」——国内那一半进国内口径那一格，全口径那一格空着。
+        text = "全年接待国内游客1.3亿人次，实现国内旅游收入1399.9亿元，分别比上年增长10.4%、10.8%"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue", scope="city")], [])
+        self.assertEqual(
+            [c["value"] for c in one(text, "tourism_revenue_domestic", scope="city")], [1399.9]
+        )
+
+    def test_the_domestic_total_revenue_is_read_by_the_city_rule_too(self):
+        # 银川 2025「国内旅游总收入485.01亿元」——「总」在「国内」与「收入」中间，
+        # 这一种写法也要认。
+        text = "国内旅游总收入485.01亿元，增长10.3%"
+        self.assertEqual(
+            [c["value"] for c in one(text, "tourism_revenue_domestic", scope="city")], [485.01]
+        )
 
     # --- 城镇化率 ---
 

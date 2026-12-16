@@ -112,10 +112,16 @@ class CityYieldYears(unittest.TestCase):
     省那一层的图层有 year_note（「17 个省有这一项：13 个是 2025 年的，4 个是
     2024 年的」）。城市这一层没有图层对象——那 9 个产出是每座城市一张卡片——
     所以年份不是最新那一年的城市，卡片上得写一句（长沙的粮食是 2024 年的，
-    哈尔滨与呼和浩特的发电量也是）。
+    天津与石家庄的旅游收入也是）。
 
     名次已经按年份分组了（见上面那一组测试），但读者看见的是一个数——
     不写出来，他会把 2024 与 2025 的数当成同一年比。
+
+    **那句话只数同一把尺子、同一口径的那些城市**（分组键去掉年份那一项就是
+    「同类」）：旅游收入有两个口径，拿全口径的城市去数「有几座是 2025 年的」，
+    数的是另一件事；组里只有自己一座城的时候（呼和浩特的发电量用的是全国一把
+    尺子，别的城市用的是本市公报那一把），那句话就不必说——年份本来就写在
+    格子里。
     """
 
     @classmethod
@@ -128,11 +134,22 @@ class CityYieldYears(unittest.TestCase):
         group = (city.get("yield_group") or {}).get(key)
         return group[1] if group else None
 
-    def _newest(self, key: str) -> int | None:
+    def _peer(self, city: dict, key: str) -> tuple:
+        """同一把尺子、同一口径的那些城市。
+
+        分组键是 `[指标, 年份, 口径]`（旅游收入有两个口径），去掉**年份**那一
+        项就是「同类」。年份那句话只对同类数——拿全口径的城市去数「有几座是
+        2025 年的」，数的是另一件事。
+        """
+        group = (city.get("yield_group") or {}).get(key) or ()
+        return (group[0], *group[2:]) if len(group) >= 2 else ()
+
+    def _newest(self, key: str, peer: tuple | None = None) -> int | None:
         years = [
             self._year_of(c, key)
             for c in self.cities
             if (c.get("yields") or {}).get(key) is not None
+            and (peer is None or self._peer(c, key) == peer)
         ]
         years = [y for y in years if isinstance(y, int)]
         return max(years) if years else None
@@ -142,7 +159,7 @@ class CityYieldYears(unittest.TestCase):
         for c in self.cities:
             for key in (c.get("yield_group") or {}):
                 year = self._year_of(c, key)
-                newest = self._newest(key)
+                newest = self._newest(key, self._peer(c, key))
                 if not isinstance(year, int) or not isinstance(newest, int) or year == newest:
                     continue
                 note = (c.get("yield_notes") or {}).get(key)

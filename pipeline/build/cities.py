@@ -82,6 +82,19 @@ CITY_YIELDS = [
 #: 尺子，其余城市退到本市公报那一把。
 ENERGY_FALLBACK = "electricity_local"
 
+#: 城市那一层的「旅游产出」先用哪一格，没有再退到哪一格。
+#:
+#: 旅游收入**有两个口径**：全口径（含入境游客的花费）与国内口径（只算国内
+#: 游客那一半）。城市档案把两个口径**分成两格**（与省档案同一套做法）：
+#: `tourism_revenue` 是全口径，`tourism_revenue_domestic` 是国内口径。
+#:
+#: 于是：先用 `tourism_revenue`（全口径，有就填），没有再退到
+#: `tourism_revenue_domestic`（国内口径）。退回来的那些（天津、沈阳、合肥…）
+#: 格子上要写明用的是哪一口径，排名也只在**同一口径、同一时点**的城市之间
+#: 进行——把两个口径排成一条线，名次是假的（深圳报的是国内口径 2356.70 亿元，
+#: 它的实际数还多四分之一）。
+TOURISM_FALLBACK = "tourism_revenue_domestic"
+
 
 def _norm(name: str) -> str:
     """A city name without its 市/区/县 suffix, for tolerant lookups."""
@@ -294,36 +307,46 @@ def build() -> None:
                             + f"{caliber}）。省那一层是全社会发电量"
                             "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
                         )
-            yields[yield_key] = v
-            if yield_key == "tourism" and v is not None:
+            if yield_key == "tourism":
                 # 旅游收入有**两个口径**：全口径（含入境游客的花费）与「国内旅
                 # 游收入」（只有国内那一半）。上海报的是国内 5666.81 亿元、国
                 # 际另记 148.35 亿美元；深圳报的是国内 2356.70 亿元、外汇
                 # 110.67 亿美元——**把这两类排在一条线上，名次是假的**（深圳的
-                # 实际数比它报的国内口径多约四分之一）。所以这一项按「同一口
-                # 径、同一时点」分组排名，跟发电量那一项一个做法：档案里写了
-                # `caliber` 的城自成一组。
+                # 实际数比它报的国内口径多约四分之一）。
+                #
+                # 所以这一项先用全口径那一格（`tourism_revenue`），没有再退到
+                # 国内口径那一格（`tourism_revenue_domestic`）——退回来的那些城
+                # 市，格子与名次都要写明是哪一口径。
                 #
                 # 分组键是 `(指标, 年份, 口径)`——年份留在第 1 位，后面那段
                 # 「这一格画的是哪一年的数」按 `yield_group[1]` 取年份。
-                rec = metrics.get(metric) or {}
-                caliber = rec.get("caliber") or ""
-                year = rec.get("year")
-                yield_group[yield_key] = (metric, year, caliber)
-                if caliber:
-                    yield_notes[yield_key] = (
-                        f"本市旅游收入 {v:,.2f} 亿元（"
-                        + (f"{year} 年，" if year else "")
-                        + f"{caliber}）——**这一格与全口径的城市不是一回事**，"
-                        "名次只在同一口径的城市里排。"
-                    )
+                if v is None:
+                    v, _u = canonical(row, TOURISM_FALLBACK)
+                    if v is not None:
+                        yield_source[yield_key] = TOURISM_FALLBACK
                 else:
-                    yield_notes[yield_key] = (
-                        f"本市旅游收入 {v:,.2f} 亿元（"
-                        + (f"{year} 年，" if year else "")
-                        + "全口径：含入境游客的花费）——有的城市只报「国内旅游收"
-                        "入」（不含入境），那一半的名次在另一组里。"
-                    )
+                    yield_source[yield_key] = metric
+                if v is not None:
+                    rec = metrics.get(yield_source[yield_key]) or {}
+                    year = rec.get("year")
+                    domestic = yield_source[yield_key] == TOURISM_FALLBACK
+                    caliber = "国内口径" if domestic else "全口径"
+                    yield_group[yield_key] = (yield_source[yield_key], year, caliber)
+                    if domestic:
+                        yield_notes[yield_key] = (
+                            f"本市旅游收入 {v:,.2f} 亿元（"
+                            + (f"{year} 年，" if year else "")
+                            + "**国内口径**：只算国内游客的花费，不含入境"
+                            "——本市没发布过全口径的数；名次只在同一口径的城市里排。"
+                        )
+                    else:
+                        yield_notes[yield_key] = (
+                            f"本市旅游收入 {v:,.2f} 亿元（"
+                            + (f"{year} 年，" if year else "")
+                            + "全口径：含入境游客的花费）——只报国内口径的城市"
+                            "（天津、沈阳、合肥…）在另一组里，名次不与它们混排。"
+                        )
+            yields[yield_key] = v
             if v is not None and yield_key not in yield_group:
                 # 排名的分组键：**同一把尺子、同一时点**。
                 #
@@ -501,29 +524,40 @@ def build() -> None:
     # 城市一张卡片——所以这句话挂在**年份不是最新的那几座城市**的卡片上：
     # 读者看见「粮食 213.49 万吨」时，得知道它是 2024 年的数，别的城市是
     # 2025 年的。原有的说明（哪把尺子）不动，年份这句接在后面。
+    #
+    # 统计**按同一把尺子、同一口径**的那几座城（分组键去掉年份就是它们的
+    # 「同类」）：旅游收入有两个口径，拿全口径的城市去数「有几座是 2025 年的」
+    # 是在数另一件事。
     for yield_key, _metric in CITY_YIELDS:
-        years = [
-            ((c.get("yield_group") or {}).get(yield_key) or [None, None])[1]
-            for c in cities
-            if c["yields"].get(yield_key) is not None
-        ]
-        years = [y for y in years if isinstance(y, int)]
-        if not years:
-            continue
-        newest = max(years)
-        older = len(years) - sum(1 for y in years if y == newest)
-        if not older:
-            continue  # 全是同一年，不用说
+        peers: dict[tuple, list[int]] = {}
         for c in cities:
-            group = (c.get("yield_group") or {}).get(yield_key)
-            if not group or not isinstance(group[1], int) or group[1] == newest:
+            if c["yields"].get(yield_key) is None:
                 continue
-            sentence = (
-                f"这一格是 {group[1]} 年的数——这一层 {len(years)} 座城市里，"
-                f"有 {len(years) - older} 座是 {newest} 年的。"
-            )
-            note = (c.get("yield_notes") or {}).get(yield_key)
-            c.setdefault("yield_notes", {})[yield_key] = f"{note} {sentence}" if note else sentence
+            group = (c.get("yield_group") or {}).get(yield_key) or ()
+            if len(group) < 2:
+                continue
+            # 分组键是 `[指标, 年份, 口径]`——去掉**年份**那一项就是「同类」。
+            peers.setdefault((group[0], *group[2:]), []).append(group[1])
+        for key, years in peers.items():
+            years = [y for y in years if isinstance(y, int)]
+            if not years:
+                continue
+            newest = max(years)
+            older = len(years) - sum(1 for y in years if y == newest)
+            if not older:
+                continue  # 全是同一年，不用说
+            for c in cities:
+                group = (c.get("yield_group") or {}).get(yield_key) or ()
+                if len(group) < 2 or (group[0], *group[2:]) != key:
+                    continue
+                if not isinstance(group[1], int) or group[1] == newest:
+                    continue
+                sentence = (
+                    f"这一格是 {group[1]} 年的数——同一把尺子、同一口径的那 "
+                    f"{len(years)} 座城市里，有 {len(years) - older} 座是 {newest} 年的。"
+                )
+                note = (c.get("yield_notes") or {}).get(yield_key)
+                c.setdefault("yield_notes", {})[yield_key] = f"{note} {sentence}" if note else sentence
 
     # Nearest peers by population (the browser shows them as "similar cities").
     pops = [c for c in cities if c["population"] is not None]

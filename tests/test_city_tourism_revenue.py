@@ -1,50 +1,52 @@
-"""城市那一层的「旅游收入」。
+"""城市那一层的「旅游收入」：**两个口径，分成两格**。
 
 这一层的数来自**十来种叫法**——旅游总收入、旅游总花费、游客总花费、游客旅游总
 花费、旅游业总收入、国内旅游收入、国内旅游花费、全域旅游综合收入、文旅消费
-总额、带动消费……**带「总」的是全口径，带「国内」的只是国内那一半**：上海 2025
-年报的是「国内旅游收入 5666.81 亿元」，国际那一半另记在「国际旅游收入 148.35 亿
-美元」里；深圳报的「国内旅游收入 2356.70 亿元」，国际那一半是「旅游外汇收入
-110.67 亿美元」。**这两个数不是一回事**，所以每一格都要说清它用的是哪一个词
-——不然读者拿着「北京的旅游总花费」和「上海的国内旅游收入」比大小，比的是两件
-事。
+总额、带动消费……而且这些叫法里**藏着两个口径**：
 
-所以这一层的名次**按口径分组排**：全口径的城市一组、国内口径的城市一组，年份
-不同再分开一组（和发电量那一层一个做法）。第三道测试守的就是「名次不许混口
-径」——这是这一层最容易出的错：数据本身都对，名次是假的。
+* **全口径**（含入境游客的花费）：「旅游总收入」「旅游总花费」「游客旅游总花费」
+  「旅游综合收入」「文旅消费总额」……37 座城里 27 座报的是这一口；
+* **国内口径**（只算国内游客那一半）：「国内旅游收入」「国内游客总花费」……
 
-这一组测试守的是这三件事：每一格都要有官方出处与原文引用；**注记里要写明它
-用的是哪个口径词**；名次只在同一口径、同一年的城市里排。
+**这两个数不是一回事**：上海 2025 年报的是「国内旅游收入 5666.81 亿元」，国际那
+一半另记在「国际旅游收入 148.35 亿美元」里；深圳报的「国内旅游收入 2356.70 亿
+元」，国际那一半是「旅游外汇收入 110.67 亿美元」。**把这两类排成一条线，名次是
+假的**——所以城市档案把两个口径**分成两格**（`tourism_revenue` 与
+`tourism_revenue_domestic`），城市面板上也是两行，读者看得见本市报的是哪一格。
+
+这一组测试守的就是这件事：
+
+* 每一格都要有官方出处、原文引用与**口径词**（它量的是哪一半）；
+* 一座城的两格里，全口径的那一格**不小于**国内那一半（对不上就是抄错了）；
+* **名次不混口径**——全口径的城市一组、国内口径的城市一组，年份不同再分开
+  一组；产出那一格（文明属性里的「旅游」）取的是哪一格、是哪一年，也得写明；
+* 没有全口径的城市（天津、沈阳、合肥…）也不许空着：理由写在档案里。
 """
 
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DATA = ROOT / "web" / "data"
 
-#: 这一层出现过的官方叫法。注记里至少要出现一个，读者才知道这一格量的是什么。
-CALIBERS = (
-    "旅游总收入",
-    "旅游总花费",
-    "游客旅游总花费",
-    "游客总花费",
-    "旅游业总收入",
-    "国内旅游收入",
-    "国内旅游花费",
-    "国内游客花费",
-    "游客旅游花费",
-    "旅游花费",
-    "游客花费",
-    "游客出游总花费",
-    "旅游收入",
-    "旅游综合收入",
-    "全域旅游综合收入",
-    "文旅消费总额",
-    "带动消费",
+#: 全口径那一格的口径词。**前面不许是「国内」**——「国内旅游收入」是另一半，
+#: 不是这一格（与挖掘器那条规则同一把尺子：挖掘器也是这么分的）。
+FULL_CALIBER = re.compile(
+    r"(?<!国内)(?:"
+    r"游客旅游总花费|游客出游总花费|全域旅游综合收入|旅游综合收入|文旅消费总额|"
+    r"游客总花费|旅游总花费|旅游总收入|旅游业总收入|游客花费|"
+    r"旅游花费|旅游收入|带动消费"
+    r")"
+)
+
+#: 国内口径那一格的口径词。
+DOMESTIC_CALIBER = re.compile(
+    r"国内旅游(?:综合)?(?:总)?(?:收入|花费)|国内游客[^，。；！？]{0,10}(?:花费|收入|消费)"
+    r"|国内口径|国内那一半|只是国内"
 )
 
 #: 出处里必须出现的机构名——全是政府或事业单位，不含媒体与商业网站。
@@ -60,75 +62,131 @@ OFFICIAL_BODIES = (
     "委员会",
 )
 
+#: 两格的名字：全口径那一格与国内口径那一格。
+FULL = "tourism_revenue"
+DOMESTIC = "tourism_revenue_domestic"
+
 
 def _cities() -> list[dict]:
     doc = json.loads((WEB_DATA / "cities.json").read_text(encoding="utf-8"))
     return doc if isinstance(doc, list) else list(doc.values())
 
 
+def _rec(city: dict, key: str) -> dict | None:
+    rec = (city.get("metrics") or {}).get(key)
+    return rec if isinstance(rec, dict) and rec.get("value") is not None else None
+
+
+def _plain(note: str) -> str:
+    """注记去掉强调的星号——界面上那些星号是排版，不是内容。"""
+    return (note or "").replace("*", "")
+
+
 class CityTourismRevenueTest(unittest.TestCase):
-    """城市旅游收入这一格的不变量。"""
+    """城市旅游收入这两格的不变量。"""
 
     def test_every_value_is_published_by_an_official_source(self) -> None:
         """每一格都要有官方出处，并逐字引了原文。"""
         checked = 0
         for city in _cities():
-            rec = (city.get("metrics") or {}).get("tourism_revenue")
-            if not rec or rec.get("value") is None:
-                continue
-            checked += 1
-            where = f"{city['name']} 的 tourism_revenue"
-            self.assertEqual(rec.get("unit"), "亿元", f"{where} 的单位不是亿元")
-            self.assertIsInstance(rec.get("year"), int, f"{where} 没有统计年份")
-            self.assertGreater(float(rec["value"]), 0, f"{where} 是 0 或负数")
-            self.assertTrue(rec.get("source"), f"{where} 没有出处")
-            self.assertTrue(
-                any(k in rec["source"] for k in OFFICIAL_BODIES),
-                f"{where} 的出处不像官方发布：{rec['source']!r}",
-            )
-            self.assertTrue(
-                str(rec.get("url", "")).startswith(("http://", "https://")), f"{where} 没有原文链接"
-            )
-            note = rec.get("note") or ""
-            self.assertTrue(note, f"{where} 没有注记")
-            self.assertTrue(
-                "原文" in note or "人工" in note,
-                f"{where} 的注记既没有原文也没有写明是人工核对：{note[:60]!r}",
-            )
-        self.assertGreaterEqual(checked, 25, "这一层几乎没有数，这道闸门没在干活")
+            for key in (FULL, DOMESTIC):
+                rec = _rec(city, key)
+                if rec is None:
+                    continue
+                checked += 1
+                where = f"{city['name']} 的 {key}"
+                self.assertEqual(rec.get("unit"), "亿元", f"{where} 的单位不是亿元")
+                self.assertIsInstance(rec.get("year"), int, f"{where} 没有统计年份")
+                self.assertGreater(float(rec["value"]), 0, f"{where} 是 0 或负数")
+                self.assertTrue(rec.get("source"), f"{where} 没有出处")
+                self.assertTrue(
+                    any(k in rec["source"] for k in OFFICIAL_BODIES),
+                    f"{where} 的出处不像官方发布：{rec['source']!r}",
+                )
+                self.assertTrue(
+                    str(rec.get("url", "")).startswith(("http://", "https://")), f"{where} 没有原文链接"
+                )
+                note = rec.get("note") or ""
+                self.assertTrue(note, f"{where} 没有注记")
+                self.assertTrue(
+                    "原文" in note or "人工" in note,
+                    f"{where} 的注记既没有原文也没有写明是人工核对：{note[:60]!r}",
+                )
+        self.assertGreaterEqual(checked, 40, "这一层几乎没有数，这道闸门没在干活")
 
-    def test_every_value_says_which_measure_it_is(self) -> None:
-        """每一格都要说清它用的是哪个口径词。"""
+    def test_every_cell_says_which_measure_it_is(self) -> None:
+        """每一格都要说清它量的是哪一半。
+
+        全口径那一格不许拿国内口径的数来充数（「国内旅游收入」的前面是「国内」，
+        那个词组不算全口径的口径词）；国内那一格不许只写一句「旅游收入」——
+        读者看不出它是国内那一半。
+        """
         for city in _cities():
-            rec = (city.get("metrics") or {}).get("tourism_revenue")
-            if not rec or rec.get("value") is None:
+            full = _rec(city, FULL)
+            if full is not None:
+                note = _plain(full.get("note"))
+                self.assertTrue(
+                    FULL_CALIBER.search(note),
+                    f"{city['name']} 的全口径那一格没有写明全口径的口径词"
+                    f"（{note[:80]!r}）——它要么把国内口径的数放进了这一格，"
+                    f"要么注记里没写清它量的是什么",
+                )
+            domestic = _rec(city, DOMESTIC)
+            if domestic is not None:
+                note = _plain(domestic.get("note"))
+                self.assertTrue(
+                    DOMESTIC_CALIBER.search(note),
+                    f"{city['name']} 的国内口径那一格没有写明它是国内那一半：{note[:80]!r}",
+                )
+
+    def test_the_full_caliber_is_never_below_the_domestic_half(self) -> None:
+        """一座城的两格里，全口径的那一格不小于国内那一半。
+
+        全口径含入境、国内口径不含——**全口径必然不小于国内口径**。反过来说，
+        就是抄错了：把国内那一半当全口径（上海、深圳），或者把全口径当国内那一
+        半（那就小了）。
+        """
+        both = 0
+        for city in _cities():
+            full = _rec(city, FULL)
+            domestic = _rec(city, DOMESTIC)
+            if full is None or domestic is None:
                 continue
-            note = rec.get("note") or ""
-            self.assertTrue(
-                any(word in note for word in CALIBERS),
-                f"{city['name']} 的旅游收入这一格没写清用的是哪个口径词"
-                f"（{', '.join(CALIBERS)}）：{note[:80]!r}",
+            both += 1
+            self.assertGreaterEqual(
+                float(full["value"]),
+                float(domestic["value"]),
+                f"{city['name']} 的全口径（{full['value']}）比国内那一半"
+                f"（{domestic['value']}）还小——全口径含入境，不可能更小",
             )
+        self.assertGreaterEqual(both, 5, "两格都有的城市太少，这道闸门没在干活")
 
     def test_the_rank_never_mixes_two_calibers(self) -> None:
         """名次只能在同一口径、同一年的城市里排。
 
         这一层最隐蔽的错是：每个数都对，名次是假的。全口径的城市和国内口径的
         城市排在一条线上，读者比的是两件事。所以名次必须**分组**排，而分组键
-        （年份 + 口径）必须真的被用上——这一格就是守着这件事的。
+        （指标 + 年份 + 口径）必须真的被用上——这一格就是守着这件事的。
         """
         groups: dict[tuple, list[dict]] = {}
         for city in _cities():
-            rec = (city.get("metrics") or {}).get("tourism_revenue")
-            if not rec or rec.get("value") is None:
+            group_key = tuple((city.get("yield_group") or {}).get("tourism") or ())
+            value = (city.get("yields") or {}).get("tourism")
+            if value is None:
                 continue
-            key = tuple((city.get("yield_group") or {}).get("tourism") or ())
-            self.assertTrue(key, f"{city['name']} 的旅游收入没有分组键")
-            self.assertEqual(key[0], "tourism_revenue", f"{city['name']} 的分组键不对")
-            self.assertEqual(
-                key[1], rec.get("year"), f"{city['name']} 的分组键里的年份与这一格不一致"
+            self.assertEqual(len(group_key), 3, f"{city['name']} 的旅游分组键不完整：{group_key}")
+            metric, year, caliber = group_key
+            self.assertIn(metric, (FULL, DOMESTIC), f"{city['name']} 的分组键里的指标不对")
+            self.assertIn(caliber, ("全口径", "国内口径"), f"{city['name']} 的口径没登记")
+            # 分组键里的那一格，得真是这座城有数的那一格。
+            source = _rec(city, metric)
+            self.assertIsNotNone(source, f"{city['name']} 的分组键指向一个空着的格子")
+            self.assertEqual(source.get("year"), year, f"{city['name']} 的分组键里的年份与那一格不一致")
+            self.assertAlmostEqual(
+                float(source["value"]), float(value), places=6,
+                msg=f"{city['name']} 的旅游产出与它那一格对不上",
             )
-            groups.setdefault(key, []).append(city)
+            groups.setdefault(group_key, []).append(city)
 
         for key, members in groups.items():
             where = f"分组 {key}"
@@ -146,12 +204,53 @@ class CityTourismRevenueTest(unittest.TestCase):
                 order, list(range(1, len(members) + 1)), f"{where} 的名次不是 1..{len(members)}"
             )
 
-        # 两种口径都真的存在时，它们必须分成两组、不能共用名次。
-        calibers = {key[2] for key in groups if len(key) > 2}
-        self.assertTrue(
-            calibers <= {"", "国内口径"},
-            f"这一层出现了没登记过的口径：{sorted(calibers)}",
+        # 两个口径必须真的分成两组，不能共用名次。
+        by_caliber: dict[str, set] = {}
+        for key in groups:
+            by_caliber.setdefault(key[2], set()).add(key[0])
+        self.assertEqual(
+            sorted(by_caliber), ["全口径", "国内口径"],
+            f"这一层出现的口径不对：{sorted(by_caliber)}",
         )
+        self.assertEqual(by_caliber["全口径"], {FULL}, "全口径那一组里混进了别的指标")
+        self.assertEqual(by_caliber["国内口径"], {DOMESTIC}, "国内口径那一组里混进了别的指标")
+
+    def test_the_yield_says_which_caliber_it_is(self) -> None:
+        """产出那一格（文明属性里的「旅游」）取的是哪一格，写在说明里。
+
+        只报国内口径的城市（天津、沈阳、合肥…）没有全口径的数，它们的产出取的是
+        国内那一格——格子上要写明，否则读者以为那 27 座城与这 10 座城是一回事。
+        """
+        checked = 0
+        for city in _cities():
+            value = (city.get("yields") or {}).get("tourism")
+            if value is None:
+                continue
+            checked += 1
+            note = (city.get("yield_notes") or {}).get("tourism") or ""
+            self.assertTrue(note, f"{city['name']} 的旅游产出没有说明")
+            key = tuple((city.get("yield_group") or {}).get("tourism") or ())
+            caliber = key[2] if len(key) > 2 else ""
+            self.assertIn(
+                caliber,
+                note,
+                f"{city['name']} 的旅游产出说明里没有说它是哪一口径（{caliber}）：{note[:60]!r}",
+            )
+            self.assertIn("名次", note, f"{city['name']} 的旅游产出说明里没说不与别的口径混排")
+        self.assertGreaterEqual(checked, 30, "产出那一格几乎没有数，这道闸门没在干活")
+
+    def test_a_city_without_the_full_caliber_says_why(self) -> None:
+        """没有全口径的城市，空着的格子要说得清为什么。
+
+        这 10 座城（天津、沈阳、合肥…）报的是国内那一半——理由写在档案里，
+        读者在界面上看得见「未获取：……」，而不是一个光秃秃的空格。
+        """
+        without = [c for c in _cities() if _rec(c, FULL) is None]
+        self.assertGreaterEqual(len(without), 5, "没有全口径的城市太少，这道闸门没在干活")
+        for city in without:
+            reason = (city.get("gaps") or {}).get(FULL)
+            self.assertTrue(reason, f"{city['name']} 的全口径那一格空着，却没写理由")
+            self.assertGreater(len(reason), 20, f"{city['name']} 的理由太短，说不清")
 
 
 if __name__ == "__main__":

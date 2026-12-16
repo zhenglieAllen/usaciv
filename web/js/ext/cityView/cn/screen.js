@@ -59,6 +59,12 @@ function maxOf(list, key) {
   return m;
 }
 
+/** 这一格的注记（当悬停文字用）：这一格是哪一口径、两个官方数差多少，都写在那里。 */
+const noteOf = (c, key) => {
+  const n = recOf(c, key)?.note;
+  return n ? plain(n) : undefined;
+};
+
 /** 有这个指标的城市数（百分位规则要拿它当「同类地区」的数量）。 */
 function countWith(list, key) {
   let n = 0;
@@ -240,9 +246,11 @@ function economy(m) {
     <div class="cv-inds">${rows}</div>
     <h4 class="cv-h4">文旅</h4>
     <div class="cv-stats">
-      ${statRow(c, "tourism_revenue", { ic: "y-culture", fallback: "🧳", max: maxOf(m.cityList, "tourism_revenue") || 1 })}
+      ${statRow(c, "tourism_revenue", { ic: "y-culture", fallback: "🧳", max: maxOf(m.cityList, "tourism_revenue") || 1, tip: noteOf(c, "tourism_revenue") })}
+      ${recOf(c, "tourism_revenue_domestic") ? statRow(c, "tourism_revenue_domestic", { ic: "y-culture", fallback: "🧳", max: maxOf(m.cityList, "tourism_revenue_domestic") || 1, tip: noteOf(c, "tourism_revenue_domestic") }) : ""}
       ${statRow(c, "gdp_tertiary_culture", { ic: "y-culture", fallback: "🎭", max: maxOf(m.cityList, "gdp_tertiary_culture") || 1 })}
     </div>
+    <p class="cv-note">旅游收入有两个口径：全口径（含入境游客的花费）与国内口径（只算国内游客那一半）。上面两行分别是这两格——本市只报了哪一格，就只有哪一行有数；名次也只在同一口径的城市里排。</p>
     <p class="cv-note">产业结构按《统计公报》的三次产业增加值与地区生产总值计算；占比的分母是这座城市的地区生产总值，不是全国。</p>
   </section>`;
 }
@@ -256,10 +264,7 @@ function industry(m) {
   const perWan = patents != null && pop ? patents / pop : null;
   // 专利那两格把记录里的注记当悬停文字：两个官方数差多少、差在哪两个系统，
   // 都写在那条注记里（出处的名字读者在下面那行已经看得见，不必再悬停一次）。
-  const tipOf = (key) => {
-    const r = recOf(c, key);
-    return r?.note ? plain(r.note) : undefined;
-  };
+  const tipOf = (key) => noteOf(c, key);
   return `
   <section class="cv-sec" id="cv-industry" data-sec="industry" aria-labelledby="cv-h-industry">
     <h3 id="cv-h-industry">${icon("y-science", "🔬", { size: 15 })}产业与科技</h3>
