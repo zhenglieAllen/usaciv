@@ -162,6 +162,13 @@ class TestTheNewRules(unittest.TestCase):
         cands = one("全年人均地区生产总值132143元，比上年增长5.9%。", "gdp_per_capita")
         self.assertEqual([c["value"] for c in cands], [132143.0])
 
+    def test_the_gdp_per_capita_written_as_gdp_is_read(self):
+        # 合肥 2024 年的公报写「按常住人口计算，人均GDP136063元（折合19105美元）」——
+        # 「人均GDP」也是官方的写法，规则原来只认「人均(地区)生产总值」，这一格
+        # 只能人工抄。
+        cands = one("按常住人口计算，人均GDP136063元（折合19105美元），比上年增长4.1%。", "gdp_per_capita")
+        self.assertEqual([c["value"] for c in cands], [136063.0])
+
     # --- 三次产业 ---
 
     def test_the_three_industries_are_read(self):

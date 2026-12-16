@@ -20,7 +20,11 @@ export const METRICS = [
   // 表3-9 的分省值（31 个省同一时点、同一口径，2024 年）。图层画的是年鉴那
   // 一把（31 个省齐全，可以横向比）；公报那一把只与它并排摆着，不指着一个
   // 不相干的图层。
-  { key: "gdp_per_capita", label: "人均地区生产总值（公报口径）", unit: "元/人", lens: null, group: "经济" },
+  // 标签不写「（公报口径）」了：城市这一层的数，2026-12-15 那一轮之后来源
+  // 不止一种——本市的公报、本市/本省的统计年鉴、「十五五」规划纲要、省统计局的
+  // 综述，都给得出人均地区生产总值，都按年平均常住人口算。写死「公报口径」
+  // 会对着一格年鉴的数说假话。出处与年份本来就写在每一格旁边。
+  { key: "gdp_per_capita", label: "人均地区生产总值", unit: "元/人", lens: null, group: "经济" },
   { key: "gdp_per_capita_yearbook", label: "人均地区生产总值（年鉴表3-9）", unit: "元/人", lens: "gdp_per_capita", group: "经济" },
   { key: "gdp_primary", label: "第一产业增加值", unit: "亿元", lens: "agriculture", group: "经济" },
   { key: "gdp_secondary", label: "第二产业增加值", unit: "亿元", lens: "industry", group: "经济" },
