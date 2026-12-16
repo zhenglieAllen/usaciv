@@ -59,6 +59,10 @@
 
 - [ ] 特性分支上做完，**一次性快进合并**进 `chinaciv`（在 `chinaciv` 上分几次
       提交 = 发布几次）。
+- [ ] ⚠️ **推上去就会发布**：`deploy.yml` 的 `paths` 里有 `web/**` 与 `README.md`
+      ——push 到 `chinaciv` 命中这些路径，**部署工作流自己就跑起来了**。所以合并
+      推送之后**不要再跑 `pipeline publish`**（那是 `workflow_dispatch`，会**再发
+      一次**）。要等结果就 `gh run watch <id>`，不要重复触发。
 - [ ] 合并之后看 Actions：跑绿了、Pages 部署成功了。
 - [ ] **上线再核对一遍**第一、二节——发布之后的核对才是最后一道。
 
