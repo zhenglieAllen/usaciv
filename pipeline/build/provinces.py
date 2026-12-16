@@ -22,6 +22,7 @@ from ..core.specialization import specialize
 from ..core.stats import (
     METRICS,
     canonical,
+    canonical_record,
     load_config,
     merge_bulletins,
     merge_ministry,
@@ -239,6 +240,19 @@ def build() -> None:
         m = meta.get(code, {})
         row = stat.get(code, {})
         yields = {k: canonical(row, metric)[0] for k, metric in YIELD_METRICS}
+        # 名次按「同一把尺子、同一时点」分组（和城市那一层一个做法）。
+        #
+        # 这一层原先是「有数的省排一条线」——**旅游收入那一格混着口径**：有的省
+        # 报的是含入境游客的花费（全口径），有的报的是「国内旅游收入」（只是国
+        # 内那一半），还有的停在 2024 年。混着排的名次是假的，所以它分成两格
+        # （`tourism_revenue` 全口径、`tourism_revenue_domestic` 国内口径），名次
+        # 再按年份分组。
+        yield_group = {}
+        for yield_key, metric in YIELD_METRICS:
+            if yields.get(yield_key) is None:
+                continue
+            rec = canonical_record(row, metric) or {}
+            yield_group[yield_key] = (metric, rec.get("year"), rec.get("caliber") or "")
         pop, _ = canonical(row, "population")
         gdp, _ = canonical(row, "gdp")
         pop_rec = row.get("population") or {}
@@ -252,6 +266,21 @@ def build() -> None:
             for k, v in row.items()
             if isinstance(v, dict) and "value" in v
         }
+        # 每一格用的是哪把尺子：写在格子的悬停说明里（构建时算好，前端只负责
+        # 显示）。旅游收入这一格有两个口径，所以要说清这一格是哪一口径。
+        yield_notes: dict[str, str] = {}
+        if "tourism" in yield_group:
+            yield_notes["tourism"] = (
+                "这一格是**全口径**：含入境游客的花费。有的省只报「国内旅游收入」"
+                "（只是国内那一半），那另一半在「旅游收入（国内口径）」那一格——"
+                "两格不是一回事，不放在一起比。"
+            )
+        elif "tourism_revenue_domestic" in metrics:
+            yield_notes["tourism"] = (
+                "这一格是**全口径**（含入境游客的花费），本省报的是"
+                "「国内旅游收入」「国内游客总花费」那一类说法——只是国内那一半，"
+                "那个数在「旅游收入（国内口径）」那一格，不与这一格比。"
+            )
         provinces.append(
             {
                 "code": code,
@@ -271,6 +300,9 @@ def build() -> None:
                 "gdp_year": gdp_rec.get("year") if isinstance(gdp_rec, dict) else None,
                 "gdp_per_capita": canonical(row, "gdp_per_capita")[0],
                 "yields": yields,
+                # 名次的分组键与格子的悬停说明（城市那一层早就是这么做的）。
+                "yield_group": {k: list(v) for k, v in yield_group.items()},
+                "yield_notes": yield_notes,
                 "ranks": {},
                 "metrics": metrics,
                 # 这一省这一批数的小结：面板底部那一行（构建时算好的句子）。
@@ -287,12 +319,29 @@ def build() -> None:
             }
         )
 
-    # Ranks among the provinces that carry each metric.
+    # 名次：只在**同一把尺子、同一时点**的省之间排。
+    #
+    # 原先这一层是「有数的省排一条线」——旅游收入那一格混着口径（含入境 vs
+    # 只是国内那一半）与年份，混着排的名次是假的。分组键在上面算好了
+    # （`yield_group`），和城市那一层一个做法。组里只有一座时不给名次：没有
+    # 可比的对手，名次是空的。
     for yield_key, _metric in YIELD_METRICS:
-        have = [p for p in provinces if p["yields"].get(yield_key) is not None]
-        have.sort(key=lambda p: p["yields"][yield_key], reverse=True)
-        for i, p in enumerate(have):
-            p["ranks"][yield_key] = {"rank": i + 1, "value": p["yields"][yield_key], "of": len(have)}
+        groups: dict = {}
+        for p in provinces:
+            if p["yields"].get(yield_key) is None:
+                continue
+            key = tuple((p.get("yield_group") or {}).get(yield_key) or ())
+            groups.setdefault(key, []).append(p)
+        for group in groups.values():
+            if len(group) < 2:
+                continue
+            group.sort(key=lambda p: p["yields"][yield_key], reverse=True)
+            for i, p in enumerate(group):
+                p["ranks"][yield_key] = {
+                    "rank": i + 1,
+                    "value": p["yields"][yield_key],
+                    "of": len(group),
+                }
 
     # The province's own character, computed from its numbers by the rules in
     # pipeline/config/specialization.json — never written by hand.

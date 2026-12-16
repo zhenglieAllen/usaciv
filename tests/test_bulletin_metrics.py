@@ -312,9 +312,25 @@ class TestTheNewRules(unittest.TestCase):
         text = "实现国内游客旅游花费8065.16亿元，增长17.6%。游客旅游总花费8351.14亿元。"
         self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [8351.14])
 
-    def test_the_domestic_tourism_is_read_when_it_is_all_there_is(self):
-        cands = one("实现国内旅游收入10879.2亿元，按可比口径，比上年分别增长11.3%和12.0%。", "tourism_revenue")
-        self.assertEqual([c["value"] for c in cands], [10879.2])
+    def test_the_domestic_tourism_goes_to_its_own_cell(self):
+        # 「实现国内旅游收入10879.2亿元」是**只是国内那一半**的数——它不能进全口径
+        # 那一格（地图「旅游」图层画的是全口径），另存在「旅游收入（国内口径）」。
+        text = "实现国内旅游收入10879.2亿元，按可比口径，比上年分别增长11.3%和12.0%。"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue_domestic")], [10879.2])
+
+    def test_the_two_calibers_of_tourism_are_read_into_two_cells(self):
+        # 湖南 2025：一句「国内外游客总花费11576.3亿元」（全口径），下一句
+        # 「国内游客总花费11476.0亿元」（国内那一半）——两句里的数各归各的格。
+        text = "国内外游客总花费11576.3亿元，增长9.0%。其中，国内游客总花费11476.0亿元，增长8.9%"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [11576.3])
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue_domestic")], [11476.0])
+
+    def test_the_domestic_scope_in_the_same_sentence_excludes_the_full_caliber(self):
+        # 河北 2024：「全年接待国内游客9.37亿人次……创收（旅游总花费）11148.3亿元」
+        # ——那个花费是**国内游客**的，不能进全口径那一格。
+        text = "全年接待国内游客9.37亿人次，比上年增长11.1%，创收（旅游总花费）11148.3亿元，比上年增长10.2%。"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
 
     # --- 城镇化率 ---
 

@@ -53,6 +53,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     "rnd_spend": ("研究与试验发展", "R&D", "研发费用"),
     "road_km": ("公路",),
     "tourism_revenue": ("旅游", "游客"),
+    "tourism_revenue_domestic": ("旅游", "游客"),
     "unemployment": ("失业率",),
     "universities": ("高等学校", "高等院校", "高校", "大学"),
     "university_students": ("在校生", "在校学生", "大学生", "本专科", "高等教育", "高等学校"),

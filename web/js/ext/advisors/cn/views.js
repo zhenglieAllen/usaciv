@@ -577,23 +577,25 @@ const culture = {
   id: "culture",
   title: "文旅顾问",
   note: "旅游收入与文化产业：钱和文化往哪儿走。",
-  national: ["tourism_revenue", "gdp_tertiary_culture"],
+  national: ["tourism_revenue", "tourism_revenue_domestic", "gdp_tertiary_culture"],
   primary: "tourism_revenue",
   colorKey: "gdp_tertiary_culture",
   conclusion: (data) => {
     const out = [];
-    const tur = data.natRecord("tourism_revenue");
+    // 全国那个数是**国内口径**（国家统计局公报的原话是「国内游客出游总花费」，
+    // 只算国内游客的花费）；省份那一层排的是**全口径**（含入境游客的花费）。
+    // 两者不是一回事，所以全国数与下面那三个省不放在一句话里比。
+    const tur = data.natRecord("tourism_revenue_domestic");
     if (!tur || !fin(tur.value)) {
       out.push(p(`<b>${INSUFFICIENT}</b>`));
       return out.join("");
     }
-    // 全国那个数的官方用词是「国内游客出游总花费」——**只是国内那一半**。
-    // 写死「旅游总收入」（那是含入境的说法）就是在替统计局改口径。
-    out.push(p(natSentence(data, "tourism_revenue", "国内游客出游总花费") + "。"));
+    out.push(p(natSentence(data, "tourism_revenue_domestic", "国内游客出游总花费") + "。"));
+    out.push(p("全国这个数是**国内口径**（只算国内游客的花费）；下面这行是**全口径**（含入境游客的花费）——不是一回事，不能相互比较。"));
     const top = describeTop(data.levels.provinces.rows, "tourism_revenue", 3);
-    out.push(say(!!top, top ? `旅游收入最高的三省级行政区：${esc(top)}。` : ""));
+    out.push(say(!!top, top ? `全口径旅游收入最高的三省级行政区：${esc(top)}。` : ""));
     const cov = coverage(data.levels.provinces.rows, "tourism_revenue");
-    out.push(p(`分省旅游收入覆盖 ${cov.n}/${cov.of} 个省级行政区。`));
+    out.push(p(`全口径旅游收入覆盖 ${cov.n}/${cov.of} 个省级行政区。`));
     // 文化产业：数据太少，说清楚
     const cc = coverage(data.levels.provinces.rows, "gdp_tertiary_culture");
     out.push(

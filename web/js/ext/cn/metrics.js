@@ -82,6 +82,8 @@ export const METRICS = [
   // 口径，格子里的注记写着另一个，就自相矛盾了。通称是「旅游收入」，具体用的是
   // 哪个官方叫法写在那一格的注记里。
   { key: "tourism_revenue", label: "旅游收入", unit: "亿元", lens: "tourism", group: "文化" },
+  // 国内口径那一半（省档案里另存一格）：只有国内游客的花费，不含入境。
+  { key: "tourism_revenue_domestic", label: "旅游收入（国内口径）", unit: "亿元", lens: null, group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },
   { key: "railway_km", label: "铁路营业里程", unit: "公里", lens: "railway", group: "交通" },

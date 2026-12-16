@@ -59,6 +59,10 @@
     7159.3,
     "亿元"
    ],
+   "tourism_revenue_domestic": [
+    6653.7,
+    "亿元"
+   ],
    "unemployment": [
     4.1,
     "%"
@@ -331,7 +335,7 @@
     2374.0,
     "万人"
    ],
-   "tourism_revenue": [
+   "tourism_revenue_domestic": [
     4536.8,
     "亿元"
    ],
@@ -571,7 +575,7 @@
     88538.18,
     "万吨"
    ],
-   "tourism_revenue": [
+   "tourism_revenue_domestic": [
     5666.81,
     "亿元"
    ],
@@ -651,6 +655,10 @@
    ],
    "tourism_revenue": [
     14773.5,
+    "亿元"
+   ],
+   "tourism_revenue_domestic": [
+    14472.9,
     "亿元"
    ],
    "unemployment": [
@@ -1209,6 +1217,10 @@
     11576.3,
     "亿元"
    ],
+   "tourism_revenue_domestic": [
+    11476.0,
+    "亿元"
+   ],
    "universities": [
     147.0,
     "所"
@@ -1280,6 +1292,10 @@
     "公里"
    ],
    "tourism_revenue": [
+    11500.0,
+    "亿元"
+   ],
+   "tourism_revenue_domestic": [
     11500.0,
     "亿元"
    ],
@@ -1683,6 +1699,10 @@
     816.81,
     "亿元"
    ],
+   "tourism_revenue_domestic": [
+    803.68,
+    "亿元"
+   ],
    "university_students": [
     4.3916,
     "万人"
@@ -1885,6 +1905,10 @@
     620.12,
     "亿元"
    ],
+   "tourism_revenue_domestic": [
+    618.12,
+    "亿元"
+   ],
    "unemployment": [
     5.4,
     "%"
@@ -2015,6 +2039,10 @@
    ],
    "tourism_revenue": [
     3700.89,
+    "亿元"
+   ],
+   "tourism_revenue_domestic": [
+    3553.6,
     "亿元"
    ],
    "university_students": [

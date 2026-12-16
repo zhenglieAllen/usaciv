@@ -96,7 +96,13 @@ METRICS = (
     # 同一张表、同一时点、同一口径，**能与别的省横向比**，并且每个省的水电都
     # 不超过它那一行的发电量（子项不越界）。
     "hydro_output",
+    # 旅游收入**有两个口径**。`tourism_revenue` 是全口径（含入境游客的花费），
+    # 地图「旅游」图层画的就是它；`tourism_revenue_domestic` 是**只是国内那一
+    # 半**的那一格（上海、河北、内蒙古、天津的公报报的是这个）——另存一格，
+    # 不与全口径混在一层里比（两类的数差得可不少：上海的国际那半就占它国内
+    # 那半的四分之一）。
     "tourism_revenue",
+    "tourism_revenue_domestic",
     "port_throughput",
     "airport_passengers",
     "railway_km",
@@ -572,6 +578,7 @@ CANONICAL_UNITS = {
     "coke_output": "万吨",
     "hydro_output": "亿千瓦时",
     "tourism_revenue": "亿元",
+    "tourism_revenue_domestic": "亿元",
     "port_throughput": "万吨",
     "airport_passengers": "万人次",
     "railway_km": "公里",
@@ -621,6 +628,9 @@ METRIC_LABELS = {
     # 国内那一半），有的是「旅游总花费」（含入境游客的花费）。标签断言一个口径，
     # 格子里的注记写着另一个，就自相矛盾了。通称是「旅游收入」。
     "tourism_revenue": "旅游收入",
+    # 国内口径那一半：只有国内游客的花费，不含入境。与全口径那一格不是一回事，
+    # 不混在一层里比。
+    "tourism_revenue_domestic": "旅游收入（国内口径）",
     "port_throughput": "港口货物吞吐量",
     "airport_passengers": "机场旅客吞吐量",
     "railway_km": "铁路营业里程",
@@ -647,6 +657,7 @@ UNIT_SCALE = {
     "gdp_tertiary": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "gdp_tertiary_culture": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "tourism_revenue": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "tourism_revenue_domestic": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "rnd_spend": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},

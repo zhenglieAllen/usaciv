@@ -26,6 +26,7 @@ export const UNIT_SCALE = {
   gdp_tertiary: { 元: 1e-8, 万元: 1e-4, 亿元: 1, 万亿元: 1e4 },
   gdp_tertiary_culture: { 元: 1e-8, 万元: 1e-4, 亿元: 1, 万亿元: 1e4 },
   tourism_revenue: { 元: 1e-8, 万元: 1e-4, 亿元: 1, 万亿元: 1e4 },
+  tourism_revenue_domestic: { 元: 1e-8, 万元: 1e-4, 亿元: 1, 万亿元: 1e4 },
   rnd_spend: { 元: 1e-8, 万元: 1e-4, 亿元: 1, 万亿元: 1e4 },
   university_students: { 人: 1e-4, 万人: 1, 亿人: 1e4 },
   university_students_yearbook: { 人: 1e-4, 万人: 1, 亿人: 1e4 },

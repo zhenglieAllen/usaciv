@@ -79,6 +79,14 @@ export function openStatePanel(idx, ctx) {
     metricRow(null, "⛏️", "原煤产量（年鉴表9-19）", st, "coal_output") +
     metricRow(null, "⛏️", "天然气产量（年鉴表9-19）", st, "natural_gas_output") +
     metricRow(null, "⛏️", "焦炭产量（年鉴表9-19）", st, "coke_output");
+  // 旅游收入有两个口径：全口径（含入境游客的花费，地图「旅游」图层画的就是
+  // 它）与国内口径（只是国内那一半）。天津、河北、内蒙古报的只有国内那一半，
+  // 它们的数在这一格里，不与全口径那一格比。
+  const tourismRows =
+    metricRow(null, "🧳", "旅游收入（全口径）", st, "tourism_revenue") +
+    (st.metrics?.tourism_revenue_domestic?.value != null
+      ? metricRow(null, "🧳", "旅游收入（国内口径）", st, "tourism_revenue_domestic")
+      : "");
   // 县级行政区（方格归属）：本省每个县有多少方格中心落在境内、这些方格的人口合计。
   const counties = (w.raw.counties || []).filter((c) => c.province === geo.fips);
   const prefName = (code) => (w.raw.prefectures || []).find((p) => p.code === code)?.name || "";
@@ -92,8 +100,8 @@ export function openStatePanel(idx, ctx) {
     sub: `${esc(abbr)}${geo.fips ? ` · 行政区划代码 ${esc(geo.fips)}` : ""}`,
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
-      st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows + energyRows },
+      st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count, "省级行政区", st.yield_notes)}</div>` },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows + energyRows + tourismRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },
