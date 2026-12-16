@@ -295,6 +295,35 @@ def build() -> None:
                             "（《中国统计年鉴2025》表9-19，2024 年）——两把尺子，不能直接比。"
                         )
             yields[yield_key] = v
+            if yield_key == "tourism" and v is not None:
+                # 旅游收入有**两个口径**：全口径（含入境游客的花费）与「国内旅
+                # 游收入」（只有国内那一半）。上海报的是国内 5666.81 亿元、国
+                # 际另记 148.35 亿美元；深圳报的是国内 2356.70 亿元、外汇
+                # 110.67 亿美元——**把这两类排在一条线上，名次是假的**（深圳的
+                # 实际数比它报的国内口径多约四分之一）。所以这一项按「同一口
+                # 径、同一时点」分组排名，跟发电量那一项一个做法：档案里写了
+                # `caliber` 的城自成一组。
+                #
+                # 分组键是 `(指标, 年份, 口径)`——年份留在第 1 位，后面那段
+                # 「这一格画的是哪一年的数」按 `yield_group[1]` 取年份。
+                rec = metrics.get(metric) or {}
+                caliber = rec.get("caliber") or ""
+                year = rec.get("year")
+                yield_group[yield_key] = (metric, year, caliber)
+                if caliber:
+                    yield_notes[yield_key] = (
+                        f"本市旅游收入 {v:,.2f} 亿元（"
+                        + (f"{year} 年，" if year else "")
+                        + f"{caliber}）——**这一格与全口径的城市不是一回事**，"
+                        "名次只在同一口径的城市里排。"
+                    )
+                else:
+                    yield_notes[yield_key] = (
+                        f"本市旅游收入 {v:,.2f} 亿元（"
+                        + (f"{year} 年，" if year else "")
+                        + "全口径：含入境游客的花费）——有的城市只报「国内旅游收"
+                        "入」（不含入境），那一半的名次在另一组里。"
+                    )
             if v is not None and yield_key not in yield_group:
                 # 排名的分组键：**同一把尺子、同一时点**。
                 #

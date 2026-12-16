@@ -237,7 +237,7 @@
       "emoji": "🧳",
       "civ": "Tourism",
       "priority": 75,
-      "description": "旅游总收入占地区生产总值的 5% 以上",
+      "description": "旅游收入占地区生产总值的 5% 以上",
       "conditions": [
         {
           "metric": "tourism_revenue",
@@ -257,7 +257,7 @@
       "emoji": "🧳",
       "civ": "Tourism",
       "priority": 75,
-      "description": "旅游总收入占地区生产总值的 5% 以上",
+      "description": "旅游收入占地区生产总值的 5% 以上",
       "conditions": [
         {
           "metric": "tourism_revenue",

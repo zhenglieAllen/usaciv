@@ -77,7 +77,11 @@ export const METRICS = [
   // 水电：表9-19 最后一列，表头写的是「#水电」——# 是「其中」，水电是发电量里的
   // 那一部分。30 个省有（上海没有水电，表里是空的），全国一行 14256.82 亿千瓦时。
   { key: "hydro_output", label: "水电发电量（年鉴表9-19）", unit: "亿千瓦时", lens: null, group: "能源" },
-  { key: "tourism_revenue", label: "旅游总收入", unit: "亿元", lens: "tourism", group: "文化" },
+  // 标签不写「总收入」：这一层有**两个口径**——有的城市报的是「国内旅游收入」
+  // （只是国内那一半），有的是「旅游总花费」（含入境游客的花费）。标签断言一个
+  // 口径，格子里的注记写着另一个，就自相矛盾了。通称是「旅游收入」，具体用的是
+  // 哪个官方叫法写在那一格的注记里。
+  { key: "tourism_revenue", label: "旅游收入", unit: "亿元", lens: "tourism", group: "文化" },
   { key: "port_throughput", label: "港口货物吞吐量", unit: "万吨", lens: "ports", group: "交通" },
   { key: "airport_passengers", label: "机场旅客吞吐量", unit: "万人次", lens: "airports", group: "交通" },
   { key: "railway_km", label: "铁路营业里程", unit: "公里", lens: "railway", group: "交通" },

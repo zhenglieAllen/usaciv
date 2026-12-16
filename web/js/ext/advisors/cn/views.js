@@ -587,9 +587,11 @@ const culture = {
       out.push(p(`<b>${INSUFFICIENT}</b>`));
       return out.join("");
     }
-    out.push(p(natSentence(data, "tourism_revenue", "旅游总收入") + "。"));
+    // 全国那个数的官方用词是「国内游客出游总花费」——**只是国内那一半**。
+    // 写死「旅游总收入」（那是含入境的说法）就是在替统计局改口径。
+    out.push(p(natSentence(data, "tourism_revenue", "国内游客出游总花费") + "。"));
     const top = describeTop(data.levels.provinces.rows, "tourism_revenue", 3);
-    out.push(say(!!top, top ? `旅游总收入最高的三省级行政区：${esc(top)}。` : ""));
+    out.push(say(!!top, top ? `旅游收入最高的三省级行政区：${esc(top)}。` : ""));
     const cov = coverage(data.levels.provinces.rows, "tourism_revenue");
     out.push(p(`分省旅游收入覆盖 ${cov.n}/${cov.of} 个省级行政区。`));
     // 文化产业：数据太少，说清楚

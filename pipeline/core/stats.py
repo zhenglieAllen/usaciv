@@ -617,7 +617,10 @@ METRIC_LABELS = {
     "natural_gas_output": "天然气产量（年鉴表9-19）",
     "coke_output": "焦炭产量（年鉴表9-19）",
     "hydro_output": "水电发电量（年鉴表9-19）",
-    "tourism_revenue": "旅游总收入",
+    # 标签不写「总收入」：这一层有**两个口径**——有的报的是「国内旅游收入」（只是
+    # 国内那一半），有的是「旅游总花费」（含入境游客的花费）。标签断言一个口径，
+    # 格子里的注记写着另一个，就自相矛盾了。通称是「旅游收入」。
+    "tourism_revenue": "旅游收入",
     "port_throughput": "港口货物吞吐量",
     "airport_passengers": "机场旅客吞吐量",
     "railway_km": "铁路营业里程",
