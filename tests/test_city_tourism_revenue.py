@@ -161,6 +161,43 @@ class CityTourismRevenueTest(unittest.TestCase):
             )
         self.assertGreaterEqual(both, 5, "两格都有的城市太少，这道闸门没在干活")
 
+    def test_a_summed_figure_writes_out_its_operands(self) -> None:
+        """人工加总的格子：注记里要写得出「= A + B」，而且加出来就是这一格。
+
+        有些城市官方**从没有发布过合计数**——重庆的旅游收入就是这样：市文旅委
+        只分列国内游客花费与入境游客花费（《2025年重庆市旅游业统计公报》里
+        只有入境那半 24.83 亿美元），所以那一格是把两个官方数加起来得来的。
+        注记里写不出那两个操作数，读者就没法自己验；写出来了却加不出这一格，
+        就是抄错了。
+
+        容差 1%：济南那一格是官方自己发布的合计（1405.5），注记里的加法算出
+        1405.58——差的是两个官方数各自四舍五入到 0.1 亿元。
+        """
+        checked = 0
+        for city in _cities():
+            for key in (FULL, DOMESTIC):
+                rec = _rec(city, key)
+                if rec is None:
+                    continue
+                note = _plain(rec.get("note") or "")
+                m = re.search(
+                    r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
+                    note,
+                )
+                if not m:
+                    continue
+                checked += 1
+                a, b = float(m.group(1)), float(m.group(2))
+                total = a + b
+                self.assertAlmostEqual(
+                    total,
+                    float(rec["value"]),
+                    delta=max(abs(float(rec["value"])) * 0.01, 0.01),
+                    msg=f"{city['name']} 的 {key} 是加总的：注记里的操作数 {a} + {b} = {total}，"
+                    f"加不出这一格 {rec['value']}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一层没有人工加总的格子了——那道闸门没在干活")
+
     def test_the_rank_never_mixes_two_calibers(self) -> None:
         """名次只能在同一口径、同一年的城市里排。
 
