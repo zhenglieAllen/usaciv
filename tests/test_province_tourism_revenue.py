@@ -29,6 +29,21 @@ WEB_DATA = ROOT / "web" / "data"
 FULL = "tourism_revenue"
 DOMESTIC = "tourism_revenue_domestic"
 
+#: 出处必须点名一个官方发布渠道。
+#:
+#: 「机关报」「日报」也在名单里：省委机关报（贵州日报、云南日报、宁夏日报……）
+#: 是官方发布渠道，仓库里早有先例（宁夏那一格取的是宁夏日报数字报上刊的
+#: 统计公报），这一层有些绝对额只在党报上发布（贵州的 9320.26 亿元）。
+OFFICIAL = re.compile(
+    r"统计局|人民政府|政府网|政府工作报告|发展改革|文化和旅游|文化广电|委员会|地方志"
+    r"|新闻办|商务局|机关报|日报"
+)
+
+#: 注记里「= 甲 + 乙」那种写法：两个操作数加起来必须是这一格（容差 1%）。
+SUM = re.compile(
+    r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
+)
+
 
 def _provinces() -> list[dict]:
     doc = json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))
@@ -132,6 +147,111 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             note = (p.get("yield_notes") or {}).get("tourism")
             self.assertTrue(note, f"{p['name']} 的旅游收入格子没有口径说明")
             self.assertIn("全口径", note, f"{p['name']} 的口径说明没说是哪一口径：{note[:60]!r}")
+
+    def test_every_cell_is_published_by_an_official_source(self) -> None:
+        """每一格都要说得出是谁发布的、发布在哪儿、原文长什么样。
+
+        这一层各省各报各的——绝对额常常不在《统计公报》里（省文旅厅的报告、
+        省新闻办的发布会、党报的数字报……），所以「出处」这一栏格外要紧：
+        它是读者核对那一个数的唯一线索。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                checked += 1
+                where = p.get("name") or p.get("code")
+                self.assertEqual(rec.get("unit"), "亿元", f"{where} 的 {metric} 单位不是亿元")
+                self.assertGreater(float(rec.get("value")), 0, f"{where} 的 {metric} 不是正数")
+                self.assertIsInstance(rec.get("year"), int, f"{where} 的 {metric} 没写年份")
+                source = rec.get("source") or ""
+                self.assertRegex(
+                    source, OFFICIAL, f"{where} 的 {metric} 的出处没点名官方机构：{source[:60]!r}"
+                )
+                self.assertTrue(
+                    str(rec.get("url") or "").startswith("http"),
+                    f"{where} 的 {metric} 没有可核对的地址",
+                )
+                note = rec.get("note") or ""
+                self.assertTrue(
+                    "原文" in note or "人工" in note,
+                    f"{where} 的 {metric} 的注记里没有逐字原文：{note[:60]!r}",
+                )
+        self.assertGreaterEqual(checked, 20, "有数的格子太少了，这道闸门没在干活")
+
+    def test_the_full_cell_says_it_is_the_full_caliber(self) -> None:
+        """全口径那一格的注记必须说清：它是**含入境**的那一整个。
+
+        这一层的名次与地图图层都按这一格排——读者若不知道它是含入境还是只算
+        国内，看到的名次就会读成另一件事。
+        """
+        checked = 0
+        for p in _provinces():
+            rec = (p.get("metrics") or {}).get(FULL)
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "全口径", note, f"{p.get('name')} 的全口径那一格没说清口径：{note[:60]!r}"
+            )
+        self.assertGreaterEqual(checked, 15, "全口径那一格几乎是空的，这道闸门没在干活")
+
+    def test_the_two_cells_are_from_the_same_year(self) -> None:
+        """两格都有数的省，两个数必须说的是同一年。
+
+        全口径与国内那一半是**同一件事的两半**——跨年配对，比的就不是一件事了。
+        """
+        both = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            full = m.get(FULL) or {}
+            dom = m.get(DOMESTIC) or {}
+            if not (isinstance(full, dict) and isinstance(dom, dict)):
+                continue
+            if full.get("value") is None or dom.get("value") is None:
+                continue
+            both += 1
+            self.assertEqual(
+                full.get("year"),
+                dom.get("year"),
+                f"{p.get('name')} 的两格不是同一年：全口径 {full.get('year')}、"
+                f"国内 {dom.get('year')}",
+            )
+        self.assertGreaterEqual(both, 5, "两格都有数的省太少了，这道闸门没在干活")
+
+    def test_a_summed_figure_writes_out_its_operands(self) -> None:
+        """人工加总的那一格：注记里两个操作数加起来必须是这一格。
+
+        重庆那一格是加出来的（官方从没有发布过合计数），贵州那一格是用年鉴的
+        两个分项验抄的——**注记里写了「= 甲 + 乙」，那两个数就得真的加起来是
+        这一格**，否则读者按注记核对会算出一个不一样的数。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                hit = SUM.search(note)
+                if not hit:
+                    continue
+                checked += 1
+                a, b = float(hit.group(1)), float(hit.group(2))
+                want = float(rec.get("value"))
+                self.assertAlmostEqual(
+                    a + b,
+                    want,
+                    delta=want * 0.01,
+                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} + {b} = {a + b}，"
+                    f"这一格是 {want}",
+                )
+        self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
 
 
 if __name__ == "__main__":
