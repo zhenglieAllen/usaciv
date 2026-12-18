@@ -197,6 +197,39 @@ class Rule:
     #: 项读不出来。这一条挡的是「职业本专科」这种写法，「普通、职业本科
     #: 专」（河北、辽宁、吉林、黑龙江、陕西）是合计，留着。
     forbid_near_re: str = ""
+    #: A pattern that must not appear in the **previous sentence** — the one
+    #: before the figure's own, reached over a 。 or ； but never over a ，.
+    #:
+    #: 「全年共接待国内游客5.02亿人次，比上年增长11.3%；实现旅游花费4036亿元」
+    #: ——「旅游花费」那一句的主语是上一句的「国内游客」，所以那个花费是**国内**
+    #: 那一半。But 分号 is a sentence end (`_SENT_END`), so the near context
+    #: (`_CONTEXT`) never reaches back to it. 甘肃 2025 年的公报就是这么写的，
+    #: 而它的 4036 亿元被当成了含入境的全口径。
+    #:
+    #: 只跨 `。；`、**不跨 `，`**，是因为逗号分隔的是并列的两个数（福建：「国内
+    #: 游客旅游花费8065.16亿元，游客旅游总花费8351.14亿元」）——前一个带「国内」
+    #: 不能把后一个否掉。
+    forbid_prev_re: str = ""
+    #: When the **indicator itself** matches this, the previous sentence is not
+    #: consulted at all — the word says what the figure is, in both directions.
+    #:
+    #: 西藏 2025 年的公报：「全年接待国内外游客7073.37万人次…接待国内游客
+    #: 7029.64万人次。**旅游总花费**816.81亿元…其中，国际旅游收入18547万美元；
+    #: 国内旅游花费803.68亿元」——816.81 带「总」字，它自己就是含入境的全口径，
+    #: 前一句那句「国内游客」说的是分项，不该把它否掉。甘肃的「旅游花费
+    #: 4036亿元」不带「总」也不带「国内」，那才是要看前一句的那种。
+    #:
+    #: 反过来，「国内游客总花费11476.0亿元」（湖南）这类**词里自带「国内」**的，
+    #: 它的口径是自己说清的，也不需要前一句来作证。
+    prev_exempt_indicator: str = ""
+    #: A pattern that **must** appear in the previous sentence for the figure
+    #: to be read at all — the mirror image of `forbid_prev_re`.
+    #:
+    #: 甘肃 2025 年：「全年共接待国内游客5.02亿人次，比上年增长11.3%；实现
+    #: 旅游花费4036亿元」——那个「旅游花费」不带「国内」也不带「总」，光看它
+    #: 自己是判不出口径的；但**前一句的主语是「国内游客」**，所以它是国内那
+    #: 一半。宁夏 2025 年写的是同一个形状。
+    require_prev_re: str = ""
     #: How many characters in front of the indicator the forbid words are
     #: looked for in. 8 is enough for a qualifier that sits right next to the
     #: indicator; some metrics need more ("（含不满15周岁）常住人口").
@@ -297,6 +330,17 @@ _TOURISM_FULL = Rule(
     r"(?<!过夜)(?<!一日游)游客[^，。；！？]{0,4}花费|旅游花费|旅总花费)",
     units=("万亿元", "亿元"), window=14, year_guard=True, prefer_first=True,
     forbid_re=r"国内(?!外)",
+    # 「全年共接待国内游客5.02亿人次，比上年增长11.3%；实现旅游花费4036亿元」
+    # （甘肃 2025 年）——「国内」在**前一句**里（分号隔开），近邻窗口够不着，
+    # 所以那个 4036 亿元是**国内**那一半，不是含入境的全口径。宁夏 2025 年
+    # 写的是同一个形状，只是隔的是句号。
+    forbid_prev_re=r"国内(?!外)(?:游客|旅游人数|旅游人次|游客人数)",
+    # 「旅游总花费」「旅游总收入」「游客旅游总花费」自带一个「总」字——那个词自己
+    # 就说了它是含入境的全口径，不必再看前一句主语是谁（西藏 2025 年：
+    # 「旅游总花费816.81亿元」，前一句是「接待国内游客7029.64万人次」，那是分项）。
+    # 「国内」同理：词里自带「国内」的（湖南「国内游客总花费11476.0亿元」、
+    # 福建「国内游客旅游花费8065.16亿元」），口径是自己说清的，前一句不参与判断。
+    prev_exempt_indicator=r"总|国内",
     prefer_order=(r"(?<!国内)游客.*花费", r"旅游总花费", r"旅总花费", r"旅游总收入", r"旅游业总收入",
                   r"旅游收入", r"旅游花费"),
     table_labels=(r"旅游总收入", r"旅游收入"), table_value=(r"收入", r"绝对数", r"绝对值"),
@@ -518,8 +562,15 @@ RULES: tuple[Rule, ...] = (
     # `tourism_revenue_domestic` 国内口径），只是城市没有自己的图层，所以两格
     # 都摆在城市的文旅那两行里。
     Rule("tourism_revenue_domestic",
-         r"(?:国内旅游(?:综合)?(?:总)?(?:收入|花费)|国内游客[^，。；！？]{0,6}(?:花费|收入))",
+         r"(?:国内旅游(?:综合)?(?:总)?(?:收入|花费)|国内游客[^，。；！？]{0,6}(?:花费|收入)"
+         r"|(?<!总)旅游(?:综合)?收入|(?<!总)旅游花费)",
          units=("万亿元", "亿元"), window=14, year_guard=True, prefer_first=True,
+         # 第三支（「不带『总』的旅游花费/旅游收入」）只在**前一句的主语是国内游客**
+         # 时才算数——那种写法里这个数自己没说是哪一口径（甘肃 2025：「全年共接待
+         # 国内游客5.02亿人次；实现旅游花费4036亿元」），是前一句告诉你的。
+         # 前两支（词里自带「国内」）口径是自己说清的，前一句不参与判断。
+         require_prev_re=r"国内(?!外)(?:游客|旅游人数|旅游人次|游客人数)",
+         prev_exempt_indicator=r"总|国内",
          scopes=("province", "city")),
 
     # 城镇化率：三种写法——「常住人口城镇化率为X%」「城镇化率为X%」
@@ -844,6 +895,25 @@ def _clause_before(sent: str, start: int) -> str:
     return sent[cut + 1 : start]
 
 
+def _prev_sentence(flat: str, at: int) -> str:
+    """The sentence before the one the indicator stands in.
+
+    「全年共接待国内游客5.02亿人次，比上年增长11.3%；实现旅游花费4036亿元」
+    ——「旅游花费」那一句的主语是上一句的「国内游客」，所以那个花费是**国内**
+    那一半，不是含入境的全口径。
+
+    分号也是句子结束符（`_SENT_END`），所以近邻窗口（`_CONTEXT`）只看得到本
+    句，看不到上一句。这一条把上一句取出来：**只跨 `。；`、不跨 `，`**——逗号
+    分隔的是并列的两个数（福建：「国内游客旅游花费8065.16亿元，游客旅游总花费
+    8351.14亿元」），前一个带「国内」不能把后一个否掉。
+    """
+    cut = max(flat.rfind(c, 0, at) for c in _SENT_END)
+    if cut < 0:
+        return ""
+    prev = max(flat.rfind(c, 0, cut) for c in _SENT_END)
+    return flat[prev + 1 : cut]
+
+
 def _keep_qualified(cands: list[dict]) -> list[dict]:
     """Drop the unqualified figures of a sentence that has a qualified one.
 
@@ -984,6 +1054,27 @@ def mine(
                     if rule.forbid_re and (not qualified or rule.strict_forbid) and re.search(rule.forbid_re, forbid_scope):
                         continue
                     if rule.forbid_near_re and re.search(rule.forbid_near_re, near):
+                        continue
+                    # The **previous sentence** may say what the figure is
+                    # about: 甘肃 2025 年的公报把「国内游客」与它的花费分在
+                    # 两句里（分号隔开），近邻窗口看不到它。
+                    if (
+                        rule.forbid_prev_re
+                        and not (
+                            rule.prev_exempt_indicator
+                            and re.search(rule.prev_exempt_indicator, m.group("ind"))
+                        )
+                        and re.search(rule.forbid_prev_re, _prev_sentence(flat, at))
+                    ):
+                        continue
+                    if (
+                        rule.require_prev_re
+                        and not (
+                            rule.prev_exempt_indicator
+                            and re.search(rule.prev_exempt_indicator, m.group("ind"))
+                        )
+                        and not re.search(rule.require_prev_re, _prev_sentence(flat, at))
+                    ):
                         continue
                     if rule.require_re and not qualified and not re.search(rule.require_re, wide):
                         continue

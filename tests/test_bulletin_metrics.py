@@ -357,6 +357,38 @@ class TestTheNewRules(unittest.TestCase):
             [c["value"] for c in one(text, "tourism_revenue_domestic", scope="city")], [485.01]
         )
 
+    def test_a_spending_whose_subject_is_the_domestic_visitors_is_the_domestic_half(self):
+        """「接待国内游客X人次；实现旅游花费Y亿元」——那个 Y 是**国内**那一半。
+
+        甘肃 2025 年：「全年共接待国内游客5.02亿人次，比上年增长11.3%；实现
+        旅游花费4036亿元，增长16.9%」。**「旅游花费」这个词既不带「总」也不带
+        「国内」，光看它自己是判不出口径的**——是**前一句的主语**告诉你的，
+        而分号把两句隔开了，近邻窗口看不到前一句。
+
+        佐证是公报自己给的：「旅游人均花费804元」＝ 4036 亿元 ÷ 5.02 亿**国内**
+        人次 ＝ 803.98 元 ✓（分母是国内人次）。这一格曾经被当成了含入境的全口径。
+        """
+        text = "全年共接待国内游客5.02亿人次，比上年增长11.3%；实现旅游花费4036亿元，增长16.9%。"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue_domestic")], [4036.0])
+
+    def test_the_same_shape_across_a_full_stop(self):
+        """宁夏 2025 年是同一个形状，只是隔的是句号：「……接待国内游客9233.9
+        万人次，比上年增长13.6%。旅游花费857.3亿元，增长11.8%。」"""
+        text = "全年全区接待国内游客9233.9万人次，比上年增长13.6%。旅游花费857.3亿元，增长11.8%。"
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [])
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue_domestic")], [857.3])
+
+    def test_a_total_spending_says_its_own_caliber_whatever_the_previous_sentence_says(self):
+        """西藏 2025 年：「全年接待**国内外**游客7073.37万人次……接待国内游客
+        7029.64万人次。**旅游总花费**816.81亿元」——816.81 带「总」字，它自己
+        就是含入境的全口径，前一句那句「国内游客」说的是分项，不该把它否掉。"""
+        text = (
+            "全年接待国内外游客7073.37万人次，比上年增长10.71%。其中，接待入境游客43.74万人次，"
+            "增长36.5%；接待国内游客7029.64万人次，增长10.6%。旅游总花费816.81亿元，增长9.5%。"
+        )
+        self.assertEqual([c["value"] for c in one(text, "tourism_revenue")], [816.81])
+
     # --- 城镇化率 ---
 
     def test_the_urbanization_rate_is_read(self):
@@ -628,6 +660,44 @@ class TestTheMinedFiguresMatchTheHandTranscribedOnes(unittest.TestCase):
             40,
             "对照到的数太少，这一层测试等于没跑——config 里 2025 年的数只有"
             "试点的那几个省，其余各省靠下面那一层（快照）守着",
+        )
+
+    def test_the_full_caliber_is_not_the_domestic_half(self):
+        """「旅游收入（全口径）」那一格，不许就是「国内那一半」那个数。
+
+        甘肃 2025 年的公报：「全年共接待国内游客5.02亿人次；实现旅游花费4036亿元」
+        ——那个 4036 是**国内**那一半（主语是「接待国内游客」，而公报自己给的
+        「旅游人均花费804元」＝4036 ÷ 5.02 亿国内人次 ＝ 803.98 元 ✓）。宁夏
+        2025 年是同一个形状（857.3）。两处都曾经把这一个国内口径的数当成了
+        含入境的全口径——地图图层画的就是那一格，名次也按它排。
+
+        判据：挖掘器读出的**国内口径**候选里，那一句原文**不含「国内」二字**的，
+        说明它是承接「国内游客」主语来的——那么档案里的全口径那一格就**不许**
+        是同一个数。广西不受牵连：它那一句是「实现国内旅游收入（花费）1.15
+        万亿元」，官方自己把两半分列着说，只是精度不够（两格报的是同一个数）。
+        """
+        checked = 0
+        for code, (year, text, grids, _flat) in sorted(self.bulletins.items()):
+            row = self.config.get(code)
+            if not isinstance(row, dict):
+                continue
+            full = row.get("tourism_revenue") or {}
+            if full.get("value") is None or full.get("year") != year:
+                continue
+            found = mine_bulletin(text, grids, year, code, {})
+            for cand in found.get("tourism_revenue_domestic", []):
+                if "国内" in (cand.get("quote") or ""):
+                    continue  # 官方自己分列着说的（广西），不算
+                checked += 1
+                self.assertNotAlmostEqual(
+                    float(full["value"]),
+                    float(cand["value"]),
+                    places=1,
+                    msg=f"{code} 的「旅游收入（全口径）」是 {full['value']}，"
+                    f"而它公报里那一句「{cand['quote'][:60]}」说的是**国内**那一半",
+                )
+        self.assertGreaterEqual(
+            checked, 1, "没有可对照的省，这道闸门等于没跑"
         )
 
     def test_every_mined_figure_is_quoted_from_the_bulletin(self):
