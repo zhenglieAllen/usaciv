@@ -44,6 +44,83 @@ SUM = re.compile(
     r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
 )
 
+#: 国家统计局《中华人民共和国2025年国民经济和社会发展统计公报》：「全年人民币
+#: 平均汇率为1美元兑7.1429元人民币」——折美元那半时用它。
+USD_RATE_2025 = 7.1429
+
+#: 2025 年《统计公报》里**把入境那半的花费单独给了**的那些省：出处、原文、金额、币种。
+#:
+#: 两格都有数的省，「全口径 − 国内那一半」应当**正好是这一半**——对不上，说明某一格
+#: 抄错了口径，或两格根本不是同一件事。31 个省里只有这 9 个省给了入境那半的花费，
+#: 所以这道闸门守的是那 9 个省；其余 22 个省只给国内那一半或只给增速。
+INBOUND_SPEND = {
+    "110000": (
+        "北京市统计局 国家统计局北京调查总队《北京市2025年国民经济和社会发展统计公报》",
+        "接待入境游客548.0万人次，增长39.0%，入境游客总花费70.8亿美元，增长44.3%",
+        70.8, "亿美元",
+    ),
+    "310000": (
+        "上海市统计局 国家统计局上海调查总队《上海市2025年国民经济和社会发展统计公报》",
+        "全年国际旅游收入148.35亿美元，增长33.8%",
+        148.35, "亿美元",
+    ),
+    "320000": (
+        "江苏省统计局 国家统计局江苏调查总队《江苏省2025年国民经济和社会发展统计公报》",
+        "旅游外汇收入42.2亿美元，增长24.3%",
+        42.2, "亿美元",
+    ),
+    "430000": (
+        "湖南省统计局 国家统计局湖南调查总队《湖南省2025年国民经济和社会发展统计公报》",
+        "入境游客总花费14.1亿美元，增长25.5%",
+        14.1, "亿美元",
+    ),
+    "500000": (
+        "重庆市文化和旅游发展委员会《2025年重庆市旅游业统计公报》",
+        "实现入境游客花费24.83亿美元，同比增长93.0%",
+        24.83, "亿美元",
+    ),
+    "540000": (
+        "西藏自治区统计局 国家统计局西藏调查总队《西藏自治区2025年国民经济和社会发展统计公报》",
+        "其中，国际旅游收入18547万美元，增长22.9%",
+        18547, "万美元",
+    ),
+    "620000": (
+        "甘肃省统计局 国家统计局甘肃调查总队《甘肃省2025年国民经济和社会发展统计公报》",
+        "国际旅游外汇收入1.77亿美元，增长80.3%",
+        1.77, "亿美元",
+    ),
+    "630000": (
+        "青海省统计局 国家统计局青海调查总队《青海省2025年国民经济和社会发展统计公报》",
+        "国际旅游收入2.00亿元，增长1.1倍",
+        2.0, "亿元人民币",
+    ),
+    "650000": (
+        "新疆维吾尔自治区统计局 国家统计局新疆调查总队"
+        "《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
+        "国际旅游收入20.65亿美元，增长6.2%",
+        20.65, "亿美元",
+    ),
+    # 陕西不在《统计公报》里——入境那半出自省人大常委会的《旅游法》《旅游
+    # 条例》执法检查报告（陕西省人民政府网转载《陕西日报》2026-11-25），
+    # 而且**这一半直接就是人民币**，不必折美元。
+    "610000": (
+        "陕西省人民代表大会常务委员会第二十六次会议听取的省人大常委会执法检查组"
+        "《关于检查《中华人民共和国旅游法》《陕西省旅游条例》实施情况的报告》"
+        "（2026-11-23，陕西省人民政府网转载《陕西日报》2026-11-25）",
+        "接待入境游客92.67万人次、总花费100.56亿元",
+        100.56, "亿元人民币",
+    ),
+}
+
+
+def _inbound_cny(amount: float, unit: str) -> float:
+    """公报里那半，成人民币（亿元）。"""
+    if unit == "亿元人民币":
+        return amount
+    if unit == "万美元":
+        return amount * USD_RATE_2025 / 10000
+    return amount * USD_RATE_2025
+
 
 def _provinces() -> list[dict]:
     doc = json.loads((WEB_DATA / "provinces.json").read_text(encoding="utf-8"))
@@ -121,6 +198,42 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 f"{p['name']} 的全口径（{full['value']}）比国内那一半（{dom['value']}）还小",
             )
         self.assertGreaterEqual(both, 5, "两格都有数的省太少了，这道闸门没在干活")
+
+    def test_the_two_cells_differ_by_exactly_the_inbound_half(self) -> None:
+        """两格都有数的省：「全口径 − 国内那一半」就是入境那半。
+
+        9 个省 2025 年的《统计公报》把入境那半的花费单独给了（人民币或美元）——
+        两格相减应当与它对得上（美元按国家统计局 2025 年的平均汇率 7.1429 折成
+        人民币，容差 1%）。差得多，就说明某一格抄错了口径，或两格根本不是同一件事。
+        """
+        checked = 0
+        for p in _provinces():
+            code = str(p.get("fips") or p.get("code"))
+            if code not in INBOUND_SPEND:
+                continue
+            m = p.get("metrics") or {}
+            full = m.get(FULL) or {}
+            dom = m.get(DOMESTIC) or {}
+            if full.get("value") is None:
+                continue
+            _src, quote, amount, unit = INBOUND_SPEND[code]
+            cny = _inbound_cny(amount, unit)
+            if dom.get("value") is None:
+                # 只有全口径那一格：入境那半不能比它还多。
+                self.assertLess(
+                    cny, float(full["value"]), f"{p.get('name')} 的入境那半比全口径还大"
+                )
+                continue
+            checked += 1
+            implied = float(full["value"]) - float(dom["value"])
+            self.assertAlmostEqual(
+                implied,
+                cny,
+                delta=cny * 0.01,
+                msg=f"{p.get('name')}：全口径 {full['value']} − 国内 {dom['value']} = "
+                f"{implied:.2f}，而公报说入境那半是 {cny:.2f} 亿元（原文：{quote[:40]}…）",
+            )
+        self.assertGreaterEqual(checked, 5, "能这样两两对上的省太少了，这道闸门没在干活")
 
     def test_the_domestic_cell_always_says_it_is_the_domestic_half(self) -> None:
         """国内口径那一格，每一格都要说得出它是国内那一半。"""
@@ -252,6 +365,69 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     f"这一格是 {want}",
                 )
         self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
+
+    def test_a_derived_figure_says_how_it_was_added_up(self) -> None:
+        """标了「人工加总」的那一格，注记里**必须**写出两个操作数。
+
+        上一道闸门有个漏洞：它只查「注记里**出现了**加法式」的那些格子——
+        标了 `derived` 却没写操作数的，它反倒当这一格不是加出来的，跳过去了。
+        读者按注记核对时无从下手：这一格到底是怎么加出来的？
+
+        这道闸门把那个漏洞堵上：`derived` 是档案对读者的一句承诺（这一格是
+        人工加总的），承诺了就得把加法写在注记里。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                if not rec.get("derived"):
+                    continue
+                checked += 1
+                note = rec.get("note") or ""
+                hit = SUM.search(note)
+                self.assertIsNotNone(
+                    hit,
+                    f"{p.get('name')} 的 {metric} 标了 derived（人工加总），"
+                    f"注记里却没有写出两个操作数：{note[:80]!r}",
+                )
+                a, b = float(hit.group(1)), float(hit.group(2))
+                want = float(rec.get("value"))
+                self.assertAlmostEqual(
+                    a + b,
+                    want,
+                    delta=want * 0.01,
+                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} + {b} = {a + b}，"
+                    f"这一格是 {want}",
+                )
+        self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
+
+    def test_the_full_cell_names_the_inbound_half_it_contains(self) -> None:
+        """全口径那一格的注记必须点明「入境」——读者要知道它含的是哪一半。
+
+        这一层各省各报各的词：「旅游总花费」「旅游业总收入」「游客总花费」
+        「全域旅游综合收入」「旅游综合收入」……**光看词看不出含不含入境**。
+        所以每一格都得在自己的注记里说清：这一格是含入境游客的花费。
+
+        这道闸门是 2026-12-17 那一轮加的：湖北那一格用的是一个谁也没见过的词
+        「旅游综合收入」，读者若不点明「含入境」，就只能靠猜；而它的口径还得
+        靠湖北自己 2019 年那张分列表（总收入 = 入境 + 国内）才坐得实。
+        """
+        checked = 0
+        for p in _provinces():
+            rec = (p.get("metrics") or {}).get(FULL)
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "入境",
+                note,
+                f"{p.get('name')} 的全口径那一格没说清它含入境的那一半：{note[:70]!r}",
+            )
+        self.assertGreaterEqual(checked, 15, "全口径那一格几乎是空的，这道闸门没在干活")
 
 
 if __name__ == "__main__":
