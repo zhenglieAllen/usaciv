@@ -429,6 +429,38 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             )
         self.assertGreaterEqual(checked, 15, "全口径那一格几乎是空的，这道闸门没在干活")
 
+    def test_a_cell_read_from_another_document_is_not_labelled_machine_read(self) -> None:
+        """出处不是《统计公报》的那几格，不许标成「机器读出」。
+
+        页面上每一格都带一枚标记，五档里「机器读出」写的是「由程序从这份公报的
+        正文或表格里读出来，附了原文那一句」。**这一层有一半的格子的出处不是
+        公报**——省文旅厅的报告、新闻办的发布会、党报专栏、省人大常委会的执法
+        检查报告——那些数是**人**对着原文核对出来的，标成「机器读出」就是给读者
+        撒了一个谎（而且这类谎很难被发现：数是对的，只有那枚标记不对）。
+
+        判据就是出处本身：出处里点着《统计公报》的，程序确实是从它读出来的；
+        出处是别的文件的，那一格必须写明是人工核对的（`core/provenance.py` 靠
+        注记里的「人工」两个字判这一档）。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                source = rec.get("source") or ""
+                if "统计公报" in source:
+                    continue  # 出处就是本省公报：程序确实是从它读出来的
+                checked += 1
+                self.assertNotEqual(
+                    rec.get("level"),
+                    "mined",
+                    f"{p.get('name')} 的 {metric} 的出处不是《统计公报》"
+                    f"（{source[:40]}…），却标着「机器读出」——那一格是人核对出来的",
+                )
+        self.assertGreaterEqual(checked, 5, "出处非公报的格子太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
