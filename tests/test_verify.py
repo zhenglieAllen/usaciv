@@ -230,7 +230,7 @@ class TestMatching(unittest.TestCase):
         )
         self.assertEqual(status, "ok")
         self.assertEqual(matched, "sum")
-        self.assertIn("sum", detail)
+        self.assertIn("177653", detail)
 
     def test_a_sum_whose_operands_are_not_in_the_page_is_not_proof(self):
         """两个操作数有一个不在原文里，就还是没核对上。"""
@@ -245,6 +245,40 @@ class TestMatching(unittest.TestCase):
         rec = self.rec(value=999999, note=note)
         status, _detail, _ = verify._match(
             [self.doc("浙江 沿海 177653\n浙江 内河 44076")], rec
+        )
+        self.assertEqual(status, "mismatch")
+
+    def test_a_figure_that_is_the_difference_of_two_printed_figures_is_proof(self):
+        """有的省只报合计与入境那半，不报国内那一半——国内那半是减出来的。
+
+        黑龙江 2025 年：省文旅厅给「游客总花费 4312.4 亿元」（含入境），另给
+        「入境旅游收入 191.9 亿元」，国内那一半官方**从没有单独发布过**——它
+        是「= 4312.4 − 191.9」。原文里没有这个差值，闸门要认注记里写下的两个
+        操作数：两个都在原文里，且相减就是发布的数。
+        """
+        note = "国内口径 = 全口径 4312.4 − 入境那半 191.9（官方从没有单独发布过国内那一半）"
+        rec = self.rec(value=4120.5, note=note)
+        status, detail, matched = verify._match(
+            [self.doc("2025年接待国内外游客31155.6万人次，游客总花费4312.4亿元；入境旅游收入191.9亿元")],
+            rec,
+        )
+        self.assertEqual(status, "ok")
+        self.assertEqual(matched, "sum")
+        self.assertIn("4312.4", detail)
+
+    def test_a_difference_whose_operands_are_not_in_the_page_is_not_proof(self):
+        """两个操作数有一个不在原文里，就还是没核对上。"""
+        note = "国内口径 = 全口径 4312.4 − 入境那半 191.9（官方从没有单独发布过国内那一半）"
+        rec = self.rec(value=4120.5, note=note)
+        status, _detail, _ = verify._match([self.doc("游客总花费4312.4亿元")], rec)
+        self.assertEqual(status, "mismatch")
+
+    def test_a_difference_that_does_not_work_out_is_not_proof(self):
+        """注记里两个数相减不是发布的数——那是注记错了，不是原文对了。"""
+        note = "国内口径 = 全口径 4312.4 − 入境那半 191.9（官方从没有单独发布过国内那一半）"
+        rec = self.rec(value=999999, note=note)
+        status, _detail, _ = verify._match(
+            [self.doc("游客总花费4312.4亿元；入境旅游收入191.9亿元")], rec
         )
         self.assertEqual(status, "mismatch")
 

@@ -44,6 +44,29 @@ SUM = re.compile(
     r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
 )
 
+#: 注记里「= 甲 − 乙」那种写法：**有些省只报合计与入境那半，不报国内那一半**，
+#: 国内那一半是减出来的（黑龙江：全口径 4312.4 − 入境 191.9 ＝ 4120.5）。
+DIFF = re.compile(
+    r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*[-−–]\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
+)
+
+
+def _operands(note: str):
+    """注记里写下的算式：两个操作数、那把运算符（加或减），以及匹配到的那一段。
+
+    两种写法都是同一句承诺——「这一格是人工算出来的」，只是方向不同：加是
+    「国内那一半 + 入境那一半」（重庆、甘肃），减是「全口径 − 入境那一半」
+    （黑龙江、福建：这两省官方只报合计与入境那半，国内那一半没有单独发布过）。
+    """
+    hit = SUM.search(note)
+    if hit:
+        return float(hit.group(1)), float(hit.group(2)), "+", hit
+    hit = DIFF.search(note)
+    if hit:
+        return float(hit.group(1)), float(hit.group(2)), "-", hit
+    return None
+
+
 #: 一个**钱数**。人次是人的个数，花费是钱，两回事——这一层最常见的错就是把
 #: 「接待入境游客 114.6 万人次」当成入境那一半的花费。
 MONEY = re.compile(r"[0-9]+(?:\.[0-9]+)?\s*(?:万亿元|亿元|亿美元|万美元|万元|元)")
@@ -118,6 +141,32 @@ INBOUND_SPEND = {
         "《新疆维吾尔自治区2025年国民经济和社会发展统计公报》",
         "国际旅游收入20.65亿美元，增长6.2%",
         20.65, "亿美元",
+    ),
+    # 黑龙江也不在《统计公报》里：全口径出自省文旅厅，入境那半出自省政府
+    # 新闻办转发的那场旅发大会新闻发布会（省文旅厅副厅长发布）——**直接就是
+    # 人民币**，不必折美元。
+    "230000": (
+        "黑龙江省人民政府网《释放旅发红利、优化文旅服务 黑龙江入境旅游量质齐升》"
+        "（2026-07-01，报道 2026-06-30 第八届黑龙江省旅游产业发展大会新闻发布会上"
+        "省文旅厅的发布）",
+        "2025年，黑龙江省接待入境游客177.4万人次，同比增长47.8%，实现入境旅游收入191.9亿元，同比增长52.3%",
+        191.9, "亿元人民币",
+    ),
+    # 海南与福建的入境那半也不在《统计公报》里：海南是省旅文厅的统计表
+    # （「入境游客总花费」一行，单位万美元），福建是省文旅厅人大建议答复
+    # （「入境游客旅游花费65.61亿美元」）。两处都是全年定稿。
+    "460000": (
+        "海南省旅游和文化广电体育厅《2025年12月旅游统计》（2026-01-16，"
+        "「全省旅游接待情况表」）",
+        "（二）入境游客总花费（万美元） 14140.02 63.1 101045.88 62.8",
+        101045.88, "万美元",
+    ),
+    "350000": (
+        "福建省文化和旅游厅《关于省十四届人大四次会议第1607号建议的答复》"
+        "（闽文旅建议〔2026〕108号，2026-05-22）",
+        "2025年，全省接待入境旅游人数555.25万人次、比上年增长51.2%，"
+        "入境游客旅游花费65.61亿美元、同比增长63.2%，位于全国前列",
+        65.61, "亿美元",
     ),
     # 陕西不在《统计公报》里——入境那半出自省人大常委会的《旅游法》《旅游
     # 条例》执法检查报告（陕西省人民政府网转载《陕西日报》2026-11-25），
@@ -356,11 +405,12 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
         self.assertGreaterEqual(both, 5, "两格都有数的省太少了，这道闸门没在干活")
 
     def test_a_summed_figure_writes_out_its_operands(self) -> None:
-        """人工加总的那一格：注记里两个操作数加起来必须是这一格。
+        """人工算出来的那一格：注记里两个操作数算出来必须是这一格。
 
-        重庆那一格是加出来的（官方从没有发布过合计数），贵州那一格是用年鉴的
-        两个分项验抄的——**注记里写了「= 甲 + 乙」，那两个数就得真的加起来是
-        这一格**，否则读者按注记核对会算出一个不一样的数。
+        重庆那一格是加出来的（官方从没有发布过合计数），黑龙江那一格是减出来
+        的（官方只报合计与入境那半，国内那一半没有单独发布过）——**注记里写了
+        「= 甲 + 乙」或「= 甲 − 乙」，那两个数就得真的算出这一格**，否则读者按
+        注记核对会算出一个不一样的数。
         """
         checked = 0
         for p in _provinces():
@@ -370,30 +420,31 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
                 note = rec.get("note") or ""
-                hit = SUM.search(note)
-                if not hit:
+                ops = _operands(note)
+                if not ops:
                     continue
                 checked += 1
-                a, b = float(hit.group(1)), float(hit.group(2))
+                a, b, op, _hit = ops
+                got = a + b if op == "+" else a - b
                 want = float(rec.get("value"))
                 self.assertAlmostEqual(
-                    a + b,
+                    got,
                     want,
                     delta=want * 0.01,
-                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} + {b} = {a + b}，"
+                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} {op} {b} = {got}，"
                     f"这一格是 {want}",
                 )
-        self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
+        self.assertGreaterEqual(checked, 2, "人工算出来的格子太少了，这道闸门没在干活")
 
     def test_a_derived_figure_says_how_it_was_added_up(self) -> None:
         """标了「人工加总」的那一格，注记里**必须**写出两个操作数。
 
-        上一道闸门有个漏洞：它只查「注记里**出现了**加法式」的那些格子——
-        标了 `derived` 却没写操作数的，它反倒当这一格不是加出来的，跳过去了。
-        读者按注记核对时无从下手：这一格到底是怎么加出来的？
+        上一道闸门有个漏洞：它只查「注记里**出现了**算式」的那些格子——
+        标了 `derived` 却没写操作数的，它反倒当这一格不是算出来的，跳过去了。
+        读者按注记核对时无从下手：这一格到底是怎么算出来的？
 
         这道闸门把那个漏洞堵上：`derived` 是档案对读者的一句承诺（这一格是
-        人工加总的），承诺了就得把加法写在注记里。
+        人工算出来的），承诺了就得把算式写在注记里。
         """
         checked = 0
         for p in _provinces():
@@ -406,22 +457,23 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     continue
                 checked += 1
                 note = rec.get("note") or ""
-                hit = SUM.search(note)
+                ops = _operands(note)
                 self.assertIsNotNone(
-                    hit,
-                    f"{p.get('name')} 的 {metric} 标了 derived（人工加总），"
+                    ops,
+                    f"{p.get('name')} 的 {metric} 标了 derived（人工算出来的），"
                     f"注记里却没有写出两个操作数：{note[:80]!r}",
                 )
-                a, b = float(hit.group(1)), float(hit.group(2))
+                a, b, op, _hit = ops
+                got = a + b if op == "+" else a - b
                 want = float(rec.get("value"))
                 self.assertAlmostEqual(
-                    a + b,
+                    got,
                     want,
                     delta=want * 0.01,
-                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} + {b} = {a + b}，"
+                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} {op} {b} = {got}，"
                     f"这一格是 {want}",
                 )
-        self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
+        self.assertGreaterEqual(checked, 2, "人工算出来的格子太少了，这道闸门没在干活")
 
     def test_the_full_cell_names_the_inbound_half_it_contains(self) -> None:
         """全口径那一格的注记必须点明「入境」——读者要知道它含的是哪一半。
@@ -519,6 +571,37 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             )
         self.assertGreaterEqual(checked, 15, "全口径那一格几乎是空的，这道闸门没在干活")
 
+    def test_the_operands_are_not_so_coarse_that_the_arithmetic_is_fake(self) -> None:
+        """人工算出来的那一格：操作数不许是「万亿」那种粗数。
+
+        2026-12-18 那一轮查 8 个省的国内口径时，撞上了这个坑：广东报的是
+        「旅游总花费 **1.24 万亿元**」、河南是「旅游收入 **1.08 万亿元**」——
+        「万亿」只有两三位有效数字，把它当成操作数去相减，减出来的是**假精度**
+        （1.24 万亿的真值在 12350—12450 之间，差 ±50 亿；减出来的「10267.1」
+        看着精确到一位小数，其实连一个亿都靠不住）。
+
+        所以相减只在两个操作数都是精确值时才成立（黑龙江 4312.4 − 191.9、
+        贵州 9320.26 − 30.52）；被写成「万亿」的数不能参与算术。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                if not rec.get("derived"):
+                    continue
+                checked += 1
+                note = rec.get("note") or ""
+                self.assertNotIn(
+                    "万亿",
+                    note,
+                    f"{p.get('name')} 的 {metric} 是人工算出来的，操作数里却有「万亿」"
+                    f"那种粗数——减出来的是假精度：{note[:90]!r}",
+                )
+        self.assertGreaterEqual(checked, 2, "人工算出来的格子太少了，这道闸门没在干活")
+
     def test_the_operands_are_not_partial_or_estimated(self) -> None:
         """人工加总的那一格，两个操作数**都得是全年的定稿数**。
 
@@ -539,13 +622,14 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 if not rec.get("derived"):
                     continue
                 note = rec.get("note") or ""
-                hit = SUM.search(note)
+                ops = _operands(note)
                 self.assertIsNotNone(
-                    hit,
-                    f"{p.get('name')} 的 {metric} 标了 derived（人工加总），"
+                    ops,
+                    f"{p.get('name')} 的 {metric} 标了 derived（人工算出来的），"
                     f"注记里却没有写出两个操作数：{note[:80]!r}",
                 )
                 checked += 1
+                hit = ops[3]
                 window = note[max(0, hit.start() - 30) : hit.end() + 15]
                 bad = PARTIAL.search(window)
                 self.assertIsNone(

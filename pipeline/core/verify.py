@@ -174,7 +174,7 @@ def _quote_of(note: str) -> str:
 
 
 def _sum_operands(note: str) -> list[float]:
-    """The two figures a published figure is the sum of, if the note says so.
+    """The two figures a published figure is built from, if the note says so.
 
     Some tables print a figure in two rows instead of printing the total: the
     交通运输部's port table lists every province once under 沿海 and once under
@@ -183,6 +183,12 @@ def _sum_operands(note: str) -> list[float]:
     operands down ("全省合计 = 沿海 177653 + 内河 44076"), and that is what
     the gate checks: both operands in the text, and they add up to what we
     published.
+
+    A **difference** is the same promise written the other way round: some
+    provinces publish the total and the inbound half separately and never the
+    domestic half, so that half is "= 4312.4 − 191.9"（全口径 − 入境那半）.
+    The second operand comes back negative, so the two still add up to the
+    figure we published — one rule, two ways of writing it.
     """
     if not note:
         return []
@@ -190,9 +196,15 @@ def _sum_operands(note: str) -> list[float]:
         r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
         note,
     )
-    if not m:
-        return []
-    return [float(m.group(1)), float(m.group(2))]
+    if m:
+        return [float(m.group(1)), float(m.group(2))]
+    m = re.search(
+        r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*[-−–]\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
+        note,
+    )
+    if m:
+        return [float(m.group(1)), -float(m.group(2))]
+    return []
 
 
 def _numbers_in(text: str) -> list[str]:
@@ -551,11 +563,12 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
                 detail = "" if doc.url == rec.url else f"found in attachment {doc.url}"
                 return "ok", detail, "quote"
             continue
-        if is_sum and all(_key(f"{o:g}") in flat for o in operands):
+        if is_sum and all(_key(f"{abs(o):g}") in flat for o in operands):
+            written = f"{abs(operands[0]):g} {'+' if operands[1] >= 0 else '−'} {abs(operands[1]):g}"
             return (
                 "ok",
-                f"the figure is the sum of two figures printed in the source "
-                f"({' + '.join(f'{o:g}' for o in operands)})",
+                f"the figure is built from two figures printed in the source "
+                f"({written})",
                 "sum",
             )
         if quote_hit:
