@@ -44,6 +44,25 @@ SUM = re.compile(
     r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
 )
 
+#: 一个**钱数**。人次是人的个数，花费是钱，两回事——这一层最常见的错就是把
+#: 「接待入境游客 114.6 万人次」当成入境那一半的花费。
+MONEY = re.compile(r"[0-9]+(?:\.[0-9]+)?\s*(?:万亿元|亿元|亿美元|万美元|万元|元)")
+
+#: 「人次」被写成了钱——「接待入境游客 114.6 万人次（合 114.6 亿元）」这种。
+#: 读者按注记一算，「入境那半」就成了 114.6 元。
+BAD_UNIT = re.compile(r"[0-9.]+\s*万人次[^。；]{0,8}(?:亿元|万元|美元|元)")
+
+#: 区间数与下界：**不能**拿来拼出一个「全年数」。
+#:
+#: 「上半年 9125.05 亿元」「前三季度 1.27 万亿元」「1—8 月 2.6 亿美元」是区间；
+#: 「超 8243 亿元」「预计突破万亿元」「将达」是下界。两者都不是全年定稿，
+#: 加起来也不是全年数。
+PARTIAL = re.compile(
+    r"上半年|前三季度|前三个季度|前八个月|前8个月|前11个月|前十一个月"
+    r"|1\s*[-—－~至]\s*(?:8|9|10|11)\s*月"
+    r"|预计|将达|超\s*[0-9]|超过\s*[0-9]|突破\s*[0-9]"
+)
+
 #: 国家统计局《中华人民共和国2025年国民经济和社会发展统计公报》：「全年人民币
 #: 平均汇率为1美元兑7.1429元人民币」——折美元那半时用它。
 USD_RATE_2025 = 7.1429
@@ -460,6 +479,81 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     f"（{source[:40]}…），却标着「机器读出」——那一格是人核对出来的",
                 )
         self.assertGreaterEqual(checked, 5, "出处非公报的格子太少了，这道闸门没在干活")
+
+    def test_the_inbound_half_has_a_money_amount_not_only_a_visitor_count(self) -> None:
+        """全口径那一格的注记里，得有一个**钱数**；人次不许被写成钱。
+
+        这一层最容易出的错，是把「接待入境游客 114.6 万人次」当成入境那一半的
+        花费——人次是人的个数，花费是钱，两回事；读者按注记一算，「入境那半」
+        就成了 114.6 元。
+
+        2026-12-18 那一轮专门查 8 个省的入境花费绝对额时，这件事撞得很实：
+        好几省（河北、辽宁、江西、安徽、内蒙古）的官方材料里入境**只给人次**，
+        花钱的那一半压根没有——它们那一格之所以空着，缺的就是这个钱数。
+
+        这道闸门两头都守：注记里有一个钱数（这一格的值本身就是个钱数，所以
+        第一头几乎恒真；第二头才要紧——「人次」与「钱」不许混着写）。
+        """
+        checked = 0
+        for p in _provinces():
+            rec = (p.get("metrics") or {}).get(FULL)
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "入境",
+                note,
+                f"{p.get('name')} 的全口径那一格没说清它含入境的那一半：{note[:70]!r}",
+            )
+            self.assertRegex(
+                note,
+                MONEY,
+                f"{p.get('name')} 的全口径那一格的注记里一个钱数都没有：{note[:90]!r}",
+            )
+            bad = BAD_UNIT.search(note)
+            self.assertIsNone(
+                bad,
+                f"{p.get('name')} 的全口径那一格把人次写成了钱"
+                f"（{bad.group(0) if bad else ''}）：{note[:90]!r}",
+            )
+        self.assertGreaterEqual(checked, 15, "全口径那一格几乎是空的，这道闸门没在干活")
+
+    def test_the_operands_are_not_partial_or_estimated(self) -> None:
+        """人工加总的那一格，两个操作数**都得是全年的定稿数**。
+
+        「上半年 9125.05 亿元」「前三季度 1.27 万亿元」「1—8 月 2.6 亿美元」是
+        区间，「超 8243 亿元」「预计突破万亿元」是下界——它们都不是全年数，
+        两个这样的数加起来更不是。
+
+        上一道闸门只守「两个操作数加起来等于这一格」，没管这两个数**从哪来**；
+        这道闸门把那一头堵上：注记里紧挨着操作数的地方不许出现区间词与下界词。
+        """
+        checked = 0
+        for p in _provinces():
+            m = p.get("metrics") or {}
+            for metric in (FULL, DOMESTIC):
+                rec = m.get(metric)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                if not rec.get("derived"):
+                    continue
+                note = rec.get("note") or ""
+                hit = SUM.search(note)
+                self.assertIsNotNone(
+                    hit,
+                    f"{p.get('name')} 的 {metric} 标了 derived（人工加总），"
+                    f"注记里却没有写出两个操作数：{note[:80]!r}",
+                )
+                checked += 1
+                window = note[max(0, hit.start() - 30) : hit.end() + 15]
+                bad = PARTIAL.search(window)
+                self.assertIsNone(
+                    bad,
+                    f"{p.get('name')} 的 {metric}：操作数旁边有区间数或下界"
+                    f"（{bad.group(0) if bad else ''}）——那不是全年定稿：{window!r}",
+                )
+        self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
 
 
 if __name__ == "__main__":
