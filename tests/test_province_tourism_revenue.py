@@ -23,6 +23,8 @@ import re
 import unittest
 from pathlib import Path
 
+from pipeline.core.verify import _expression
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DATA = ROOT / "web" / "data"
 
@@ -39,32 +41,29 @@ OFFICIAL = re.compile(
     r"|新闻办|商务局|机关报|日报"
 )
 
-#: 注记里「= 甲 + 乙」那种写法：两个操作数加起来必须是这一格（容差 1%）。
-SUM = re.compile(
-    r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
-)
-
-#: 注记里「= 甲 − 乙」那种写法：**有些省只报合计与入境那半，不报国内那一半**，
-#: 国内那一半是减出来的（黑龙江：全口径 4312.4 − 入境 191.9 ＝ 4120.5）。
-DIFF = re.compile(
-    r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*[-−–]\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)"
-)
-
-
 def _operands(note: str):
-    """注记里写下的算式：两个操作数、那把运算符（加或减），以及匹配到的那一段。
+    """注记里写下的算式：算出来的数、每一项、运算符，以及那一段文字。
 
-    两种写法都是同一句承诺——「这一格是人工算出来的」，只是方向不同：加是
-    「国内那一半 + 入境那一半」（重庆、甘肃），减是「全口径 − 入境那一半」
-    （黑龙江、福建：这两省官方只报合计与入境那半，国内那一半没有单独发布过）。
+    「= 甲 + 乙」（重庆、甘肃：国内那一半 ＋ 入境那一半）与「= 甲 − 乙」
+    （黑龙江、福建：全口径 − 入境那一半）都是同一句承诺——「这一格是人工算出来
+    的」，只是方向不同。**项数也不限两个**：哪几项加起来是这一格，注记里就写
+    哪几项。
+
+    ⚠️ **贵州那一格一度让人以为要靠「九个市州相加」才算出来——不是。** 那一格
+    是《贵州统计年鉴2026》表18-1 印的数；而九个市州的数相加**不等于**全省
+    （人次多 11.34%、花费多 2.11%，2024 年同向同量级——市州的人次被重复计，
+    省里那一格是去重后的口径）。详见 `docs/CHINACIV_ROADMAP.md` 那一轮。
+
+    解析器只有一份，在 `pipeline/core/verify.py` 里（闸门与 `verify` 用同一套）。
     """
-    hit = SUM.search(note)
-    if hit:
-        return float(hit.group(1)), float(hit.group(2)), "+", hit
-    hit = DIFF.search(note)
-    if hit:
-        return float(hit.group(1)), float(hit.group(2)), "-", hit
-    return None
+    parsed = _expression(note)
+    if parsed is None:
+        return None
+    nums, signs, hit = parsed
+    got = nums[0]
+    for sign, num in zip(signs, nums[1:]):
+        got = got + num if sign == "+" else got - num
+    return got, nums, signs, hit
 
 
 #: 一个**钱数**。人次是人的个数，花费是钱，两回事——这一层最常见的错就是把
@@ -177,6 +176,16 @@ INBOUND_SPEND = {
         "（2026-11-23，陕西省人民政府网转载《陕西日报》2026-11-25）",
         "接待入境游客92.67万人次、总花费100.56亿元",
         100.56, "亿元人民币",
+    ),
+    # 贵州也不在《统计公报》里——**官方从不把境内与入境分列**：省《统计公报》、
+    # 省文旅厅的发布、省委机关报的专栏都只给合计或只给增速。唯一分开列着的
+    # 是《贵州统计年鉴2026》表18-1「旅游业」（贵州省统计局宏观数据库在线版）：
+    # 「旅游总花费 9320.26｜入境旅游花费 42719.80 万美元｜国内旅游花费 9289.9」。
+    # **这一格是读图转录的**——年鉴的表是图片，没有文字层。
+    "520000": (
+        "贵州省统计局《贵州统计年鉴2026》表18-1「旅游业」（贵州宏观数据库在线版）",
+        "入境旅游花费（万美元）42719.80",
+        42719.80, "万美元",
     ),
 }
 
@@ -424,14 +433,13 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 if not ops:
                     continue
                 checked += 1
-                a, b, op, _hit = ops
-                got = a + b if op == "+" else a - b
+                got, nums, _signs, _hit = ops
                 want = float(rec.get("value"))
                 self.assertAlmostEqual(
                     got,
                     want,
                     delta=want * 0.01,
-                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} {op} {b} = {got}，"
+                    msg=f"{p.get('name')} 的 {metric}：注记里那几项加起来是 {got}，"
                     f"这一格是 {want}",
                 )
         self.assertGreaterEqual(checked, 2, "人工算出来的格子太少了，这道闸门没在干活")
@@ -461,16 +469,15 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 self.assertIsNotNone(
                     ops,
                     f"{p.get('name')} 的 {metric} 标了 derived（人工算出来的），"
-                    f"注记里却没有写出两个操作数：{note[:80]!r}",
+                    f"注记里却没有写出算式：{note[:80]!r}",
                 )
-                a, b, op, _hit = ops
-                got = a + b if op == "+" else a - b
+                got, nums, _signs, _hit = ops
                 want = float(rec.get("value"))
                 self.assertAlmostEqual(
                     got,
                     want,
                     delta=want * 0.01,
-                    msg=f"{p.get('name')} 的 {metric}：注记里 {a} {op} {b} = {got}，"
+                    msg=f"{p.get('name')} 的 {metric}：注记里那几项加起来是 {got}，"
                     f"这一格是 {want}",
                 )
         self.assertGreaterEqual(checked, 2, "人工算出来的格子太少了，这道闸门没在干活")
@@ -626,7 +633,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 self.assertIsNotNone(
                     ops,
                     f"{p.get('name')} 的 {metric} 标了 derived（人工算出来的），"
-                    f"注记里却没有写出两个操作数：{note[:80]!r}",
+                    f"注记里却没有写出算式：{note[:80]!r}",
                 )
                 checked += 1
                 hit = ops[3]

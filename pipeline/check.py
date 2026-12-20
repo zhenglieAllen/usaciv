@@ -1324,9 +1324,12 @@ def check_publish_readiness(r: Report, web_dir: Path, docs: dict) -> None:
             r.fail(f"yearbook_tables.json 不是合法的 JSON：{exc}")
             reg = None
         if reg is not None:
+            # 索引分两段：《中国统计年鉴》的分地区表（全国一把尺子）与各省
+            # 自己的年鉴里那一张只覆盖本省的表（一省一把尺子）。两段都算数。
             indexed = {
                 col.get("metric")
-                for table in reg.get("tables") or []
+                for section in ("tables", "provincial_tables")
+                for table in reg.get(section) or []
                 for col in table.get("columns") or []
             }
             used = set()

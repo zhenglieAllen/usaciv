@@ -173,8 +173,46 @@ def _quote_of(note: str) -> str:
     return (m.group(1) if m else note).strip()
 
 
+def _expression(note: str) -> tuple[list[float], list[str], "re.Match[str]"] | None:
+    """The arithmetic a note writes down: its terms and its operators.
+
+    The note of a figure somebody worked out says how it was worked out:
+    "= 甲 + 乙"（重庆、甘肃）, "= 甲 − 乙"（黑龙江、福建）.  **The number of
+    terms is not fixed at two**——whatever terms add up to the figure are the
+    ones the note names.
+
+    A term may carry a label ("全口径 9406.45", "沿海 177653"); the figure is
+    the last number in it.  The expression ends at the first bracket or the
+    second "=", so the sentence after the arithmetic is not part of it.
+    """
+    if not note:
+        return None
+    # 注记里可能有别的「=」（「× 1.099 = 3221 ✓」那一类验算），所以逐个试：
+    # **第一个能解析成算式的那个**才是这一格自己的算式。
+    for m in re.finditer(r"=\s*([^（(＝=]+)", note):
+        parts = re.split(r"\s*([+\-−])\s*", m.group(1))
+        if len(parts) < 3:
+            continue
+        nums: list[float] = []
+        signs: list[str] = []
+        bad = False
+        for i, part in enumerate(parts):
+            if i % 2 == 0:
+                found = re.findall(r"([0-9]+(?:\.[0-9]+)?)", part)
+                if not found:
+                    bad = True
+                    break
+                nums.append(float(found[-1]))
+            else:
+                signs.append(part)
+        if bad:
+            continue
+        return nums, signs, m
+    return None
+
+
 def _sum_operands(note: str) -> list[float]:
-    """The two figures a published figure is built from, if the note says so.
+    """The figures a published figure is built from, if the note says so.
 
     Some tables print a figure in two rows instead of printing the total: the
     交通运输部's port table lists every province once under 沿海 and once under
@@ -189,22 +227,18 @@ def _sum_operands(note: str) -> list[float]:
     domestic half, so that half is "= 4312.4 − 191.9"（全口径 − 入境那半）.
     The second operand comes back negative, so the two still add up to the
     figure we published — one rule, two ways of writing it.
+
+    The expression may have **any number of terms**: a province's figure
+    summed over its cities is written the same way, with one term each.
     """
-    if not note:
+    parsed = _expression(note)
+    if parsed is None:
         return []
-    m = re.search(
-        r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
-        note,
-    )
-    if m:
-        return [float(m.group(1)), float(m.group(2))]
-    m = re.search(
-        r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*[-−–]\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
-        note,
-    )
-    if m:
-        return [float(m.group(1)), -float(m.group(2))]
-    return []
+    nums, signs, _m = parsed
+    out = [nums[0]]
+    for sign, num in zip(signs, nums[1:]):
+        out.append(num if sign == "+" else -num)
+    return out
 
 
 def _numbers_in(text: str) -> list[str]:
@@ -564,11 +598,14 @@ def _match(docs: list[Document], rec: Record) -> tuple[str, str, str]:
                 return "ok", detail, "quote"
             continue
         if is_sum and all(_key(f"{abs(o):g}") in flat for o in operands):
-            written = f"{abs(operands[0]):g} {'+' if operands[1] >= 0 else '−'} {abs(operands[1]):g}"
+            written = " ".join(
+                (f"+ {abs(o):g}" if o >= 0 else f"− {abs(o):g}")
+                for o in operands[1:]
+            )
             return (
                 "ok",
-                f"the figure is built from two figures printed in the source "
-                f"({written})",
+                f"the figure is built from figures printed in the source "
+                f"({abs(operands[0]):g} {written})",
                 "sum",
             )
         if quote_hit:
