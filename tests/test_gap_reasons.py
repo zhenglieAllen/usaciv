@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -262,6 +263,59 @@ class BulletinBackedReasonTest(unittest.TestCase):
                             f"但挖掘器在 2025 年公报原文里读出了它：{found[metric][:1]}"
                         )
         self.assertGreater(checked, 50, "回查的格子太少，说明这条闸门没在干活")
+
+
+    def test_the_numbers_the_readme_quotes_are_the_numbers_in_the_ledger(self) -> None:
+        """README 里写死的那些数，必须是账本里那个数。
+
+        **文档里的数会自己变旧**，这是这一层最容易被忽略的坏处。2026-12-19
+        那一轮发现 README 里「另有 1065 项没拿到」已经比账本的 `gaps`（1060）
+        多了 5——那是上一轮的陈数，连着几轮没人重算。**数字在文档里说假话，
+        与界面上的数字说假话是一回事**（后者改了会被人看见，前者不会）。
+
+        这道闸门把那几个数钉住：README 里写的「N 项没拿到」「N 项不适用」
+        「当前 N 个数」，都要与 `web/data/provenance.json` 的 `summary` 对得上——
+        那个 `summary` 是**构建时算出来的**，不是手抄的。
+
+        ⚠️ 比对前先把换行与空格去掉（README 是折行的），免得换个行就误判。
+        """
+        prov = json.loads((WEB_DATA / "provenance.json").read_text(encoding="utf-8"))
+        summary = prov.get("summary") or {}
+        flat = re.sub(r"\s+", "", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+        want = {
+            "项没拿到": summary.get("gaps"),
+            "项**不适用**": summary.get("na"),
+            "个数里": summary.get("total"),
+        }
+        for tail, n in want.items():
+            self.assertIsNotNone(n, "账本的 summary 里没有这个数")
+            self.assertIn(
+                f"{n}{tail}",
+                flat,
+                f"README 里那个「{n}{tail}」与账本对不上——文档里的数会自己变旧，"
+                f"这一条要跟着 `web/data/provenance.json` 的 summary 改",
+            )
+
+        levels = summary.get("by_level") or {}
+        for key, label in (
+            ("mined", "个机器读出"),
+            ("manual", "个人工核对"),
+            ("carried", "个沿用旧值"),
+            ("ministry", "个部委口径"),
+            ("yearbook", "个年鉴口径"),
+        ):
+            n = levels.get(key)
+            self.assertIsNotNone(n, f"账本的 summary 里没有 {key} 这一档")
+            self.assertIn(f"{n}{label}", flat, f"README 里「{n}{label}」与账本对不上")
+
+        years = summary.get("by_year") or {}
+        latest = max(years)
+        self.assertIn(
+            f"{years[latest]}个是{latest}年的",
+            flat,
+            f"README 里「{years[latest]} 个是 {latest} 年的」与账本对不上",
+        )
 
 
 if __name__ == "__main__":
