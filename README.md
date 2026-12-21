@@ -103,7 +103,7 @@ node --test tests/js/*.test.js           # 152 项 JavaScript 测试（需要 no
 
 - 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
   （`web/` 目录就是成品，纯静态，没有后端）。
-- 跑测试：839 项 Python + 152 项 JavaScript，不需要联网。
+- 跑测试：885 项 Python + 152 项 JavaScript，不需要联网。
 - 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
   `web/api/` 里有同一批数据的 API 形状。
 - 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。
