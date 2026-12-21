@@ -633,6 +633,111 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
+    def test_the_monitoring_object_must_say_where_hkmacao_taiwan_goes(self) -> None:
+        """「监测对象＝国内游客」的格子，**必须写明港澳台算哪一半**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**，因为那一轮填上了一个**真实的口径
+        缝隙**：这一族的监测对象写的是「来浙旅游的**国内游客**」，而《大数据监测制度》
+        全篇「港澳台」**0 次**——**「国内游客」含不含港澳台，制度文本回答不了**。
+        ⭐⭐⭐ **答案在《浙江省旅游统计调查制度》2018-05-30 版 72 页全文的 59 个主要指标
+        解释里**，逐字：「**入境游客**：…**外国人、港澳台同胞**等游客(即入境旅游人数)」
+        ／「**国内游客**：…**中国(大陆)居民**」／「判定一个游客是国际游客、还是国内游客，
+        **不是根据这个游客的国籍，而是根据他的常住国或常住地而定**」——
+        ⭐ **港澳台同胞算入境、不算国内**。
+
+        ⭐ 所以「监测对象＝国内游客」**既不含入境、也不含港澳台**；⭐ **全口径那一格把
+        境内那半与入境那半相加，不会把港澳台算两遍**——**这一格如果没有这句话，读的人
+        无从知道两个操作数在身份口径上分不分得开**。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "监测对象" not in note or "国内游客" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "港澳台",
+                    note,
+                    f"{p['name']} 的 {key} 拿「来浙旅游的国内游客」当监测对象，"
+                    f"却没写明**港澳台算哪一半**——官方定义是「港澳台同胞算入境、"
+                    f"不算国内」：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
+
+    def test_the_classification_must_carry_its_scope_and_its_absence(self) -> None:
+        """引用《浙江全域旅游产业统计分类》的格子，**必须给出它的统计范围与「原件不公开」**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**：那一轮把分类（2019）**原件仍不
+        公开**这件事查实了（省统计局「国家（地方）制度」栏目 1088 条、「规定标准」252 条
+        全量枚举**零命中**；省文旅厅站检索**零命中**；全省检索 44 条逐条核对无原件），
+        ⭐⭐⭐ **但它的统计范围查到了**——官方落地形态是《浙江省旅游消费结构调查方案
+        （2020年专项调查）》（省统计局，2019-08-26）里的**表1（消费者 25 个类目）＋表2
+        （经营者 70 个类目）＝95 个涉旅类目**，并有**三源交叉验证**（方案表格程序化计数、
+        表3「涉及行业代码」去重、2026-08-31 温州市文旅局比选公告逐字）。
+
+        ⭐ 所以注记里**既不能只说「查不到」**（那会低估已经拿到的东西），**也不能只写
+        「95 个类目」**（那会让人以为原件公开了）——**两句都要有**。
+        """
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游产业统计分类" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("95 个", "95个", "25 ＋ 70", "涉旅行业")),
+                    f"{p['name']} 的 {key} 引用了《浙江全域旅游产业统计分类》，"
+                    f"却没给出它的**统计范围**——官方落地形态是《旅游消费结构调查方案》的"
+                    f"表1（消费者 25 个类目）＋表2（经营者 70 个类目）＝95 个涉旅类目"
+                    f"：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("不公开", "未公开", "取不到", "零命中")),
+                    f"{p['name']} 的 {key} 引用了《浙江全域旅游产业统计分类》，"
+                    f"却没写明**原件不公开**——那份文件在公开渠道查不到，"
+                    f"档案引的是它的官方落地形态：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_headcount_must_say_it_is_deduplicated(self) -> None:
+        """「全域旅游人数」与「接待…人次」放在一起时，**必须出现「去重」**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**，因为那一轮撞到了官方自己写的
+        「去重后」三个字（温州市文化广电旅游局 2026-02-25 稿逐字）：「温州市各县（市、区）
+        **合计接待游客1262.8万人次**、接待过夜游客591.2万人次，**去重后全域旅游人数
+        719万人次**」——⭐ **官方明写「去重后」**：**各县接待人次不能相加当全域旅游人数**。
+
+        ⭐ **这是「加法验口径」的一条反例**：数都出自官方稿，但**接待人次与全域人数不是
+        同一口径**，中间隔着一个去重。注记里两个数并排却不写「去重」，读者一加就错。
+        """
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游人数" not in note or "接待" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "去重",
+                    note,
+                    f"{p['name']} 的 {key} 把「全域旅游人数」与「接待…人次」放在一起，"
+                    f"却没写**去重**——官方明写「去重后全域旅游人数」，"
+                    f"**各县接待人次不能相加当全域旅游人数**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
+
     def test_every_province_says_which_caliber_its_cell_is(self) -> None:
         """格子的悬停说明要说清这一格是哪一口径（构建时算好，前端只负责显示）。"""
         for p in _provinces():
