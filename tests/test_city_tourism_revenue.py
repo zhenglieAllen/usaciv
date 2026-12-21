@@ -53,10 +53,16 @@ FULL_CALIBER = re.compile(
 
 #: 国内口径那一格的口径词。
 #: 国内口径的口径词——除了全国制度那套「国内旅游收入」，还有浙江那一族的
-#: 「全域旅游综合收入」「旅游综合收入」（境内游客那一半，2026-12-20 查清）。
+#: 「**全域旅游综合收入**」（境内游客那一半，2026-12-20 查清）。
+#:
+#: ⚠️ **裸的「旅游综合收入」不能进这张表**：⭐ **同一个词在不同省是不同的口径**——
+#: 湖北说的「旅游综合收入1.05万亿元」**含入境**（它自己给的人次9.95亿明确含入境
+#: 205.74万人次，2019年那张表也是「总收入 ＝ 国内旅游收入 ＋ 入境旅游外汇收入」
+#: 分列着、加法验抄 6743.99 ＋ 183.10 ≈ 6927.38 ✓）；浙江说的「全域旅游综合收入」
+#: **不含入境**。⭐ **口径词不能判口径**——所以只收**不带歧义**的那个词。
 DOMESTIC_CALIBER = re.compile(
     r"国内旅游(?:综合)?(?:总)?(?:收入|花费)|国内游客[^，。；！？]{0,10}(?:花费|收入|消费)"
-    r"|国内口径|国内那一半|只是国内|全域旅游综合收入|旅游综合收入"
+    r"|国内口径|国内那一半|只是国内|全域旅游综合收入"
 )
 
 #: 出处里必须出现的机构名——全是政府或事业单位，不含媒体与商业网站。
@@ -212,6 +218,32 @@ class CityTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一层没有人工加总的格子了——那道闸门没在干活")
 
+    def test_the_full_caliber_cell_says_it_holds_the_inbound_half(self) -> None:
+        """全口径那一格的注记必须点明「入境」——读者要知道它含的是哪一半。
+
+        ⭐ **这道闸门是 2026-12-21 那一轮加的**，因为那天查出了一件事：
+        **同一个词在不同省是不同的口径**——湖北说的「旅游综合收入1.05万亿元」
+        **含入境**（它给的人次9.95亿明确含入境205.74万人次），浙江说的
+        「全域旅游综合收入」**不含入境**。⭐ **所以「口径词」判不了口径**，
+        每一格只能靠**自己的注记**说清它含不含入境——这一层原来没有这道闸门
+        （省那层有）。
+
+        这一层现在有 30 座城的全口径格，读者得能在悬停里看到「它含入境那半」。
+        """
+        checked = 0
+        for city in _cities():
+            rec = _rec(city, FULL)
+            if rec is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "入境",
+                note,
+                f"{city.get('name')} 的全口径那一格没说清它含入境的那一半：{note[:70]!r}",
+            )
+        self.assertGreaterEqual(checked, 20, "全口径那一格几乎没数，这道闸门没在干活")
+
     def test_a_summed_up_full_caliber_has_its_domestic_half_next_to_it(self) -> None:
         """人工加总出来的**全口径**那一格，同一个地方必须另有一格「国内口径」。
 
@@ -236,6 +268,63 @@ class CityTourismRevenueTest(unittest.TestCase):
                 f"却没有「旅游收入（国内口径）」那一格——那个操作数是从哪来的？",
             )
         self.assertGreaterEqual(checked, 3, "人工加总出来的格子太少了，这道闸门没在干活")
+
+    def test_the_domestic_cell_names_the_half_it_leaves_out(self) -> None:
+        """国内口径那一格，注记里必须点名它**排除掉的那一半**——「入境」两个字。
+
+        与全口径那一格那道闸门是一对：全口径那一格说清它**含着**谁，国内这一
+        格就得说清它**排除了**谁。读者看悬停时得知道有个入境的那一半被扣在外头
+        ——否则这一格和全口径那一格摆在一起，看着像两个数，其实一个是另一个
+        扣掉了一块。
+
+        ⭐ 判据是「入境」两个字，**不要求写法统一**（北京写「不含入境」、天津写
+        「只是国内那一半」、苏州写「其中旅游外汇收入」——各省各报各的）。
+        """
+        checked = 0
+        for city in _cities():
+            rec = _rec(city, DOMESTIC)
+            if rec is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "入境",
+                note,
+                f"{city.get('name')} 的国内口径那一格没说清它**排除掉的**是哪一半：{note[:70]!r}",
+            )
+        self.assertGreaterEqual(checked, 15, "国内口径那一格几乎是空的，这道闸门没在干活")
+
+    def test_a_self_made_caliber_word_needs_a_measurement_basis(self) -> None:
+        """拿「全域旅游综合收入」这种**自创系列的词**当口径依据的格子，
+        必须给出官方**怎么调查的**根据——只凭这个词定口径，不作数。
+
+        ⭐ **这道闸门是 2026-12-21 那一轮加的**：那天查清楚了「口径词能不能判
+        口径，取决于那个词是不是全国制度的词」——浙江与浙江各市的
+        「全域旅游综合收入」是**自创**的一套监测（手机信令测人数＋短信抽样调查
+        测花费），官方从来没有写过它含不含入境；查省文旅厅的采购文件才查出来：
+        **入境那半在浙江是另一个项目**（口岸现场抽样＋住宿单位/旅行社抽样，测
+        「来浙入境游客人均天花费」），而「全域旅游综合收入」是短信调查测算的。
+
+        ⭐ **所以注记里必须写出「官方怎么调查的」**（抽样调查／采购需求／
+        统计调查制度／官方分列的表／客源分解穷尽）——能复查的东西不是一个词。
+        """
+        basis = ("抽样调查", "短信调查", "采购", "统计调查制度", "分列", "客源分解")
+        checked = 0
+        for city in _cities():
+            for key in (FULL, DOMESTIC):
+                rec = _rec(city, key)
+                if rec is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(b in note for b in basis),
+                    f"{city.get('name')} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没写官方是怎么调查的（{note[:70]!r}）",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
 
     def test_the_rank_never_mixes_two_calibers(self) -> None:
         """名次只能在同一口径、同一年的城市里排。

@@ -352,6 +352,69 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             )
         self.assertGreaterEqual(checked, 5, "国内口径那一格几乎是空的，这道闸门没在干活")
 
+    def test_the_domestic_cell_names_the_half_it_leaves_out(self) -> None:
+        """国内口径那一格，注记里必须点名它**排除掉的那一半**——「入境」两个字。
+
+        这一层原来只有一道「说了『国内』没有」的闸门：国内那一半说清了，可**被
+        排除掉的另一半一个字都没提**。读者在悬停里看到「国内旅游花费 618.12
+        亿元」，无从知道还有个入境的那一半被扣在外头——而这一层最重要的名次
+        （全口径那一格）恰恰是含入境的那一整个。
+
+        2026-12-21 那一轮补上这道闸门的时候，一口气改了六个省（京苏湘藏青新）
+        的注记——它们的注记原本只有机器读出的那一句引文。
+
+        ⭐ 判据是「入境」两个字，**不要求写法统一**：各省各报各的，官方怎么写
+        怎么说（江苏写「国内旅游收入」、新疆写「国内旅游花费」）。
+        """
+        checked = 0
+        for p in _provinces():
+            rec = (p.get("metrics") or {}).get(DOMESTIC)
+            if not isinstance(rec, dict) or rec.get("value") is None:
+                continue
+            checked += 1
+            note = rec.get("note") or ""
+            self.assertIn(
+                "入境",
+                note,
+                f"{p['name']} 的国内口径那一格没说清它**排除掉的**是哪一半：{note[:70]!r}",
+            )
+        self.assertGreaterEqual(checked, 20, "国内口径那一格几乎是空的，这道闸门没在干活")
+
+    def test_a_self_made_caliber_word_needs_a_measurement_basis(self) -> None:
+        """拿「全域旅游综合收入」这种**自创系列的词**当口径依据的格子，
+        必须给出官方**怎么调查的**根据——只凭这个词定口径，不作数。
+
+        ⭐ **这道闸门是 2026-12-21 那一轮加的**，因为那天查到了这件事的根：
+        **「口径词能不能判口径，取决于那个词是不是全国制度的词。」**
+        「旅游总收入」「旅游总花费」是那套制度的词（含入境）；而浙江的
+        「全域旅游综合收入」是浙江**自创**的一套监测（手机信令测人数＋短信抽样
+        调查测花费），**它含不含入境，官方从来没有写过一句话**——查采购文件才
+        查出来：入境那半在浙江是**另一个项目**（口岸现场抽样＋住宿单位/旅行社
+        抽样，测「来浙入境游客人均天花费」），而「全域旅游综合收入」是短信调查
+        测算的。
+
+        ⭐ **所以注记里必须写出「官方怎么调查的」**（抽样调查／采购需求／
+        统计调查制度／官方分列的表／客源分解穷尽）——这才是能复查的东西，
+        一个词不是。
+        """
+        basis = ("抽样调查", "短信调查", "采购", "统计调查制度", "分列", "客源分解")
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(b in note for b in basis),
+                    f"{p['name']} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没写官方是怎么调查的（{note[:70]!r}）",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
+
     def test_every_province_says_which_caliber_its_cell_is(self) -> None:
         """格子的悬停说明要说清这一格是哪一口径（构建时算好，前端只负责显示）。"""
         for p in _provinces():
