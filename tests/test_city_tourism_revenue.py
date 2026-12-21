@@ -326,6 +326,81 @@ class CityTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
 
+    def test_a_self_made_indicator_needs_the_official_parallel_evidence(self) -> None:
+        """拿「全域旅游综合收入」这个**自创系列词**当口径依据的格子，必须再给出
+        两样东西：①**官方自己把另一半单列**的证据，或②**官方自己的测算办法**——
+        **一个词不是证据，办法才是。**
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**：那一轮查到了这个指标在**制度层**的
+        位置——⭐ **「全域旅游综合收入」这个指标名，在浙江的统计调查制度里一次都没出现过**
+        （《浙江省旅游统计调查制度》2018-05-30 版**72 页全文**：「全域」**0 次**、
+        「综合收入」**0 次**，59 个主要指标解释里没有它；2024-03-28 版《主要内容》把
+        「旅游消费结构调查」与「入境游客抽样调查」列为**两项并列的调查**）。
+        ⭐ **它不是制度里的指标，是手机信令＋短信抽样那套大数据监测的产物**——
+        **所以「这个词属于哪一族」只能靠官方自己怎么发布来判断**。
+
+        ⭐ 官方发布层的证据有两条：①**官方把入境那半分列在另一段**（杭州市文广旅游局
+        《2025年1-9月杭州市旅游经济形势分析》：「一、总体情况」给境内那一半、
+        「二、主要特点 2.入境旅游增长强劲…」给入境那一半）；②**官方自己点明了测算办法**
+        （同稿：「根据省文化广电和旅游厅**手机信令旅游大数据监测**…全域旅游综合收入…」）。
+
+        ⚠️ 这道闸门**只守「词有歧义」的那一族**。
+        """
+        parallel = ("单列", "分列", "另列", "两个并列指标", "两项并列")
+        how = ("信令", "短信抽样调查", "人均花费")
+        checked = 0
+        for city in _cities():
+            for key in (FULL, DOMESTIC):
+                rec = _rec(city, key)
+                if rec is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "入境",
+                    note,
+                    f"{city.get('name')} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没点名入境那半：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in parallel) or any(k in note for k in how),
+                    f"{city.get('name')} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没给出官方把另一半单列的证据、也没给出官方自己的测算办法"
+                    f"（{note[:70]!r}）",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
+
+    def test_the_two_look_alike_names_are_told_apart(self) -> None:
+        """同一格里若同时提到「全域旅游统计」与「全域旅游综合收入」，**必须把两者分清**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**：那一轮查出了一处**必须更正的说法**——
+        **「全域旅游统计」＝全域旅游*产业*统计**（测旅游产业增加值、防统计对象漏统），
+        **「全域旅游综合收入」＝手机信令＋短信抽样的大数据监测**（在统计调查制度里一次都
+        没出现过）——**两个名字长得很像，但不是一套东西**。
+
+        ⚠️ 上一轮的注记把 21 号文说成「这一族口径的源头文件」，那是错的：21 号文是
+        「全域旅游统计」这个**制度**的工作部署文件（**全文公开渠道不可得**，只能据
+        武义询标书与云和办法转引），**不是「全域旅游综合收入」这个指标的源头文件**。
+        """
+        checked = 0
+        for city in _cities():
+            for key in (FULL, DOMESTIC):
+                rec = _rec(city, key)
+                if rec is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游统计" not in note or "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("产业统计", "增加值", "不是一回事")),
+                    f"{city.get('name')} 的 {key} 同时提到「全域旅游统计」与「全域旅游综合收入」，"
+                    f"却没把两者分清——**它们不是一套东西**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
     def test_the_rank_never_mixes_two_calibers(self) -> None:
         """名次只能在同一口径、同一年的城市里排。
 

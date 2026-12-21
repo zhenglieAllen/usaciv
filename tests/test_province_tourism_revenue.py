@@ -415,6 +415,91 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
 
+    def test_a_self_made_indicator_needs_the_official_parallel_evidence(self) -> None:
+        """拿「全域旅游综合收入」这个**自创系列词**当口径依据的格子，必须再给出
+        两样东西：①**官方自己把另一半单列**的证据，或②**官方自己的测算办法**——
+        **一个词不是证据，办法才是。**
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**，因为那一轮查到了这个指标在**制度层**
+        的位置：⭐ **「全域旅游综合收入」这个指标名，在浙江的统计调查制度里一次都没出现过**
+        ——《浙江省旅游统计调查制度》2018-05-30 版**72 页全文**里「全域」**0 次**、
+        「综合收入」**0 次**，**59 个主要指标解释里没有它**；2024-03-28 版《主要内容》
+        把「旅游消费结构调查」与「入境游客抽样调查」列为**两项并列的调查**。
+        ⭐ **也就是说：它不是统计调查制度里的指标，是手机信令＋短信抽样那套大数据监测的
+        产物**——**所以「这个词属于哪一族」只能靠官方自己怎么发布来判断，不能靠制度名
+        去找**。
+
+        ⭐ 而官方发布层的证据有两条（这一轮补上的）：
+        * **官方把入境那半分列在另一段**（省文旅厅发布稿：「一、总体情况」给境内那一半、
+          「入境游方面，根据抽样调查推算…」给入境那一半）；
+        * **官方自己点明了测算办法**（同稿：「根据**手机信令大数据监测**…全域旅游人数…
+          根据**短信抽样调查测算**…旅游综合收入…」）。
+
+        ⚠️ 这道闸门**只守「词有歧义」的那一族**：别的词（旅游总收入、旅游总花费）是
+        全国制度的词，制度里查得到；**只有自创系列的词才需要额外的证据**。
+        """
+        parallel = ("单列", "分列", "另列", "两个并列指标", "两项并列")
+        how = ("信令", "短信抽样调查", "人均花费")
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "入境",
+                    note,
+                    f"{p['name']} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没点名入境那半：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in parallel) or any(k in note for k in how),
+                    f"{p['name']} 的 {key} 拿「全域旅游综合收入」当口径依据，"
+                    f"却没给出官方把另一半单列的证据、也没给出官方自己的测算办法"
+                    f"（{note[:70]!r}）",
+                )
+        self.assertGreaterEqual(checked, 2, "这一族太少了，这道闸门没在干活")
+
+    def test_the_two_look_alike_names_are_told_apart(self) -> None:
+        """同一格里若同时提到「全域旅游统计」与「全域旅游综合收入」，**必须把两者分清**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮加的**，因为那一轮查出了一处**必须更正的说法**：
+        **「全域旅游统计」与「全域旅游综合收入」不是一回事，名字长得很像而已。**
+        * 「全域旅游统计」＝**全域旅游产业统计**——测**旅游产业增加值**、防**统计对象漏统**
+          （省统计局 2017 三篇稿：「五个统一」；「旅游消费结构调查是推算涉旅行业旅游消费
+          比例、**测算旅游产业增加值**的一项基础性工作」）；
+        * 「全域旅游综合收入」＝**手机信令＋短信抽样的大数据监测**——**在统计调查制度里
+          一次都没出现过**（2018 版 72 页全文：「全域」0 次、「综合收入」0 次）。
+
+        ⚠️ **上一轮的注记把 21 号文说成「这一族口径的源头文件」——那是错的**，那一轮已经
+        改成「21 号文是『全域旅游统计』这个**制度**的工作部署文件，不是『全域旅游综合
+        收入』这个**指标**的源头文件」（21 号文全文公开渠道不可得，只能据武义询标书与
+        云和办法转引）。
+
+        所以：两个名字同处一格时，必须出现「产业统计」「增加值」或「不是一回事」这类
+        分清的话——**不许让读者以为它们是一套东西**。
+        """
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游统计" not in note or "全域旅游综合收入" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("产业统计", "增加值", "不是一回事")),
+                    f"{p['name']} 的 {key} 同时提到「全域旅游统计」与「全域旅游综合收入」，"
+                    f"却没把两者分清——**它们不是一套东西**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
     def test_every_province_says_which_caliber_its_cell_is(self) -> None:
         """格子的悬停说明要说清这一格是哪一口径（构建时算好，前端只负责显示）。"""
         for p in _provinces():
