@@ -1180,6 +1180,77 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
+    def test_the_consumption_structure_survey_must_carry_its_local_name(self) -> None:
+        """引用「旅游消费结构调查」的格子，**必须写出它在市县层的另一个叫法**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮之三加的**：那一轮把政采云那 295 个扫描件
+        OCR 了一遍，挖出的条款逐条回公告页核对了清晰原文——⭐⭐⭐ **三份不同的官方
+        文件（诸暨 2018 招标公告、越城区 2021 合同公告、萧山 2024 交易公告）里，
+        同一件事被写成三个样子**：
+
+        * 「**旅游消费系数测算**」（诸暨市《全域旅游产业名录库创建服务采购》公开招标公告）
+        * 「**旅游消费结构系数调查**」（绍兴市越城区《全域旅游产业统计调查项目》合同公告）
+        * 「**旅游消费系数补充调查**」（杭州市萧山区《2024年萧山区文旅局旅游统计项目》交易公告）
+
+        ⭐⭐⭐ **「旅游消费系数」＝「旅游消费结构调查」**——**查市县文件时按「消费系数」
+        搜，按「消费结构」搜是搜不到的**。⇒ **档案只写「旅游消费结构调查」，读者拿着
+        这个词去市县文件里找，就找不到它指的是同一件事**。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "旅游消费结构调查" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "旅游消费系数",
+                    note,
+                    f"{p.get('name')} 的 {key} 引用了「旅游消费结构调查」，"
+                    f"却没写它在市县层的另一个叫法「旅游消费系数」——"
+                    f"三份官方文件（诸暨 2018、越城区 2021、萧山 2024）都这么写，"
+                    f"读者按档案里的词去市县文件里搜会搜不到：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_holiday_data_must_say_which_level_it_is(self) -> None:
+        """说「假日旅游监测报表」的格子，**必须分清省里与市县两个层级**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮之三加的**：那一轮 OCR 出来的市县合同
+        逐字写着三件市县层的事——**现场问卷里的一场**（南浔「要求法定节假日一场」）、
+        **假日分析报告**（衢州市《大数据赋能旅游统计》竞争性磋商公告「月度分析报告、
+        年度分析报告2份、**假日分析报告**」）、**对49家单位做假日统计**（萧山 2024）；
+        而**省里**是《浙江省旅游经济运行监测制度》里的**假日旅游监测报表（浙旅监测4表）**
+        （春节假日开始前15日-5日、国庆假日9月15日-25日网上填报）。
+
+        ⭐⭐⭐ **一个填的是表，一个是把数据催上来**——**名字像，不是同一件事**。
+        ⇒ **档案只写省里那一层，读者会以为市县也是这么测的**。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "假日旅游监测报表" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "市县",
+                    note,
+                    f"{p.get('name')} 的 {key} 说了「假日旅游监测报表」（省里那一层），"
+                    f"却没写**市县那一层**——市县是现场问卷里的一场、假日分析报告、"
+                    f"对49家单位做假日统计，**一个填表、一个催数据，名字像不是同一件事**："
+                    f"{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
