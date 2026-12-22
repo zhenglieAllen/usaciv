@@ -1100,6 +1100,86 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 2, "加总的格子太少了，这道闸门没在干活")
 
+    def test_the_two_nines_fives_are_not_taken_for_one_and_the_same(self) -> None:
+        """引用「95 个涉旅类目」的格子，**必须写清这两个「95」不是同一集合**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮之二加的**：那一轮把上一轮写错的一处
+        掰正了——上一轮在档案里写「表3「涉及行业代码」去重后**正好 95 个代码**，
+        与表1/表2 **一一对应**」，⭐ **那是错的，两个「95」数值相同、成员不同**：
+        ① 表1（消费者 25）＋表2（经营者 70）＝95，但**这 70 与那 25 有 4 个类目
+        重叠**（5411 公共电汽车客运、5412 城市轨道交通、5414 公共自行车服务、
+        5419 其他城市公共交通——它们既是消费者又是经营者）⇒ 不重复的只有 **91 个**；
+        ② 表3 用的是**实施代码**（层级更细），去重后 95 个＝**91 − {62, 713} ＋
+        {6210, 6220, 623, 6241, 6291, 7130}**。⭐⭐⭐ **两个 95 是巧合，不是互相印证**。
+
+        ⭐ 所以注记里**光写「95 个涉旅类目」不够**——读者会默认它是**一个**清单；
+        档案必须同时给出 **25 ＋ 70** 这个官方算法**和**去重后的 91／重叠这件事。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "涉旅类目" not in note or "95 个" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    re.search(r"25\s*[＋+]\s*70", note),
+                    f"{p.get('name')} 的 {key} 引用了 95 个涉旅类目，"
+                    f"却没写出官方的算法「25（消费者）＋ 70（经营者）」——"
+                    f"读的人无从知道这 95 个是怎么来的：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    "91" in note and ("重叠" in note or "差" in note),
+                    f"{p.get('name')} 的 {key} 引用了 95 个涉旅类目，"
+                    f"却没写明**表1 与表2 有 4 个类目重叠（不重复的只有 91 个）**——"
+                    f"**表3 那个 95 与表1/表2 那个 95 成员不同，别当互相印证**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_a_cited_approval_number_must_say_if_its_text_is_obtainable(self) -> None:
+        """引用了批准文号的格子，**必须写明那份制度的正文取不取得到**。
+
+        ⭐ **这道闸门是 2026-12-22 那一轮之二加的**：那一轮攻的是《浙江省旅游
+        统计调查制度》2019-04-08 版（**浙统制〔2019〕17号**），⭐⭐⭐ **正文不可得，
+        而且是做过校准的不可得**——那份附件在 `/cms_files/jcms1/web3077/site/attach/0/`
+        静态路径下同样 404，而**同路径下确实存在的 2018 版能拿到 1,345,867 字节**⇒
+        **文件本身被删了，不是路由失效**；检索索引里附件正文字段长度为 0；Wayback
+        没有它的快照；老域名不解析。
+
+        ⭐ 所以「引用了某个批准文号」这句话本身是**不够的**——**读者会以为那份制度
+        是公开可查的**。档案必须同时写明**取不到**（以及查过哪儿、怎么查的）。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "浙统制〔2019〕17号" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("不可得", "取不到", "404", "未公开", "已删")),
+                    f"{p.get('name')} 的 {key} 引用了浙统制〔2019〕17号，"
+                    f"却没写明**那份制度的正文取不到**——它已被从存储里删掉，"
+                    f"档案引的是别的官方文件里对它的逐字转述：{note[:70]!r}",
+                )
+                self.assertIn(
+                    "正文",
+                    note,
+                    f"{p.get('name')} 的 {key} 说这份制度「取不到」，却没说是**哪一部分**取不到"
+                    f"——**正文（总说明／统计范围／指标解释）与报表部分要分开说**："
+                    f"报表部分在省文旅厅自己的招标文件里拿到了 13 张表（连表头都抄了），"
+                    f"正文那几章才真的没有：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
