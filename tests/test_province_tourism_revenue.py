@@ -1251,6 +1251,122 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
+    def test_the_holiday_system_must_carry_its_approval_number_and_deadline(self) -> None:
+        """引了「全国假日旅游统计调查制度」的格子，**必须写出它的批准文号与有效期**。
+
+        ⭐ **这道闸门是 2026-12-23 那一轮加的**：那一轮把这份母制度取到了——正文六条
+        逐字在国家统计局官网上（https://www.stats.gov.cn/fw/bmdcxmsp/bmzd/202302/
+        t20230215_1907070.html ），批准文号与有效期在《公告：2020 年 12 月》的审批
+        目录里（https://www.stats.gov.cn/fw/bmdcxmsp/bmdcspgg/202302/t20230215_1906886.html ）。
+
+        ⭐⭐⭐ **为什么必须写**：档案里引的母制度是《**全国文化文物和旅游统计调查制度**》
+        （国统制〔2024〕65号），而衢州那份招标文件提到的是《**全国假日旅游统计调查制度**》
+        （**国统制〔2020〕196号**，至 2023 年 12 月）——⭐ **这是两部不同的制度**。
+        ⇒ **只写制度名不写文号，读者会以为它们是同一份**，而它们的有效期与内容都不一样。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全国假日旅游统计调查制度" not in note:
+                    continue
+                checked += 1
+                self.assertIn(
+                    "国统制〔2020〕196号",
+                    note,
+                    f"{p.get('name')} 的 {key} 引了《全国假日旅游统计调查制度》，"
+                    f"却没写它的批准文号——**它跟档案里引的《全国文化文物和旅游统计调查制度》"
+                    f"（国统制〔2024〕65号）是两部不同的制度**，只写名字会让人当成同一份："
+                    f"{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("2023 年 12 月", "2023年12月")),
+                    f"{p.get('name')} 的 {key} 引了这份制度，却没写它的有效期至 2023 年 12 月——"
+                    f"**有效期是这一轮最要紧的一条**（它已经不在国家统计局的年度有效目录里了）："
+                    f"{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_holiday_system_must_say_it_left_the_valid_catalogue(self) -> None:
+        """引了「国统制〔2020〕196号」的格子，**必须写明它已不在有效目录里**。
+
+        ⭐ **这道闸门是 2026-12-23 那一轮加的**：那一轮逐期查了国家统计局「部门统计
+        调查项目审批公示」栏目 2025 年 3 月至 2026 年 6 月共 14 期，⭐⭐ **逐期的项目表里
+        都没有「文化和旅游部」这一行**；⭐⭐⭐ 又查了《公告：2025 年政府部门统计调查项目
+        目录》（2026-04-02），它逐字写「截至 2025 年 12 月 31 日……**在有效时限内的**」，
+        而**文旅部在有效目录里只有 1 项**（全国文化文物和旅游统计调查制度），⭐ **「假日」
+        在这份年度有效目录里出现 0 次**。
+
+        ⚠️⭐⭐⭐ **但数据还在照发**——文旅部 2025、2026 两年的春节发布稿逐字同构
+        （「经文化和旅游部数据中心测算，春节假日9天，全国国内出游5.96亿人次……」），
+        ⭐⭐ **文旅部《文化和旅游统计管理办法》第二十二条写的是「对未标明规定标志或者
+        超过有效期限的统计调查表，统计调查对象有权拒绝填报」**。
+        ⇒ **这两件事必须分开写**：不能因为制度过期就说数据是假的，也不能因为数据照发
+        就说制度还在有效期内。**只写文号不写有效期状态，读者会以为它还在有效期内。**
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "国统制〔2020〕196号" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("不在有效目录", "有效目录里", "有效期至", "有效期", "过期")),
+                    f"{p.get('name')} 的 {key} 引了国统制〔2020〕196号，"
+                    f"却没写**这份制度已经不在国家统计局的年度有效目录里**"
+                    f"（文旅部在有效目录里只有 1 项）——⭐ **读者会以为它还在有效期内**："
+                    f"{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_holiday_numbers_must_say_which_caliber_they_are(self) -> None:
+        """注记里同时出现全国与浙江的假日数，**必须说清一个「出游」、一个「接待」**。
+
+        ⭐ **这道闸门是 2026-12-23 那一轮加的**：那一轮把母制度的正文取到了，⭐⭐⭐
+        **「三、调查对象和范围」逐字写的是「对全国国内游客开展假日旅游测算」**——
+        **国家那一套测的是「出游」**；而浙江省文化广电和旅游厅发的是「**累计全域旅游
+        人数**」「全域旅游综合收入」——**测的是「接待」**。
+
+        ⚠️⭐⭐⭐ **两个数一个 5.96 亿人次、一个 4604.3 万人次，量级接近，最容易被写成
+        「浙江占全国 7.7%」**——⭐ **但一个是出游人次、一个是接待人次，不能相除**。
+        ⇒ 档案只要同时引了这两个数，就必须把口径差写出来。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "5.96 亿" not in note and "4604.3" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    "出游" in note and "接待" in note,
+                    f"{p.get('name')} 的 {key} 引了假日的全国数与浙江数，"
+                    f"却没把两个口径说清——⭐ **国家那一套是「出游」（制度逐字写的是"
+                    f"「对全国国内游客开展假日旅游测算」），浙江那一套是「接待」"
+                    f"（「累计全域旅游人数」）**，⭐ **一个是 5.96 亿人次、一个是 4604.3 万人次，"
+                    f"不能相除、不能写成占比**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("不能相除", "不可相除", "不可比", "不能互相印证")),
+                    f"{p.get('name')} 的 {key} 引了两个口径不同的假日数，"
+                    f"却没写明**它们不可相除**——⚠️ **两个数量级接近，最容易被误写成占比**："
+                    f"{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
