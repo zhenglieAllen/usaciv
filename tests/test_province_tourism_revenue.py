@@ -23,6 +23,7 @@ import re
 import unittest
 from pathlib import Path
 
+from pipeline.core.stats import METRIC_LABELS
 from pipeline.core.verify import _expression
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1571,6 +1572,105 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     f"却没写**这一族跨年不能直接比**——⚠️⭐⭐⭐ **官方自己的两期数"
                     f"对不上（3108 ÷ 3005 只等于 1.034，官方却写「增长 10.9%」）"
                     f"⇒ 基数被重算过 ⇒ 相减或相除都是错的**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_provincial_value_added_share_must_say_it_has_no_caliber(self) -> None:
+        """引了省级那个「旅游产业增加值占GDP比重」的格子，必须写明**官方没给口径**。
+
+        ⭐⭐ **这道闸门是 2026-12-23 那一轮之四加的**：那一轮把「省里那张全域旅游产业
+        测算表」在公开层面的形态找到了——**省级规划里的那张指标表**
+        （《浙江省"十五五"旅游业发展规划》，**浙政办发〔2026〕21号**，2026-05-07 印发）
+        第 1 行：「旅游产业增加值占GDP比重（%）」2024 年实际值 **6.4**、2030 年目标 7.0 左右。
+
+        ⭐⭐⭐⭐⭐ **而官方没给这一族的任何口径说明**——那张表只有指标名与数，**没有统计
+        范围、没有计算方法**。⇒ ⭐⭐⭐⭐⭐ **所以本库不把它当一个数据格入库**：规矩要求
+        每一个数有官方出处、逐字原文与**口径词**，而官方恰恰没给这一族的口径词；
+        而且它与「全域旅游综合收入」（信令＋短信）是不是两个不同的东西，官方一个字
+        也没说 ⇒ 「口径真的不同才并排」在这里无法判定。
+
+        ⚠️⭐⭐⭐⭐⭐ **这条闸门还守着「不新增数据格」这个决定**：指标字典里不许出现
+        「旅游产业增加值」这一族——将来谁想随手加一格 6.4%，这道闸门会挡住。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "旅游产业增加值占GDP比重" not in note:
+                    continue
+                checked += 1
+                where = f"{p.get('name')} 的 {key}"
+                self.assertTrue(
+                    any(k in note for k in ("没给", "没有统计范围", "口径说明")),
+                    f"{where} 引了省级那个「旅游产业增加值占GDP比重」，"
+                    f"却没写**官方没给这一族的口径说明**——⚠️⭐⭐⭐⭐ **那张表只有指标名与数，"
+                    f"没有统计范围、没有计算方法；官方连它与「全域旅游综合收入」是不是两个"
+                    f"东西都没说 ⇒ 不能当一个有口径词的数入库**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("7.6", "6.1", "动过好几轮", "换过好几轮")),
+                    f"{where} 引了 6.4%，却没写**这一族的比重官方自己动过好几轮**"
+                    f"——⚠️⭐⭐⭐⭐ **省统计局 2018 前三季度 7.6%、2019 前三季度 7.8%、"
+                    f"2022 目标 7.5%、2023 实绩 6.1%、2024 实绩 6.4% ⇒ 不是一条稳定的序列**："
+                    f"{note[:70]!r}",
+                )
+                self.assertTrue(
+                    "年鉴" in note and any(k in note for k in ("没有", "没在", "未")),
+                    f"{where} 引了 6.4%，却没写**绝对额官方没在年鉴里发布**"
+                    f"——⭐⭐⭐⭐⭐ **《浙江统计年鉴2024》11-14 与 17-16 逐条核过，"
+                    f"都没有这一族 ⇒ 省里没发布绝对额，本库也就没有可入的数**：{note[:70]!r}",
+                )
+
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+        # ⭐⭐⭐⭐⭐ **守住「不新增数据格」**：指标字典里不许出现这一族。
+        for label in METRIC_LABELS.values():
+            self.assertNotIn(
+                "旅游产业增加值",
+                label,
+                f"指标字典里多出了「{label}」——⚠️⭐⭐⭐⭐⭐ **官方没给这一族的口径词，"
+                f"本库不把它当数据格入库**（那一轮的决定）：{label!r}",
+            )
+
+    def test_the_yearbook_city_sum_must_say_people_are_double_counted(self) -> None:
+        """引了年鉴那两组分市加总的数，必须写明**人次不可加、收入可加**。
+
+        ⭐⭐⭐⭐⭐⭐ **这道闸门是 2026-12-23 那一轮之四加的**：那一轮把
+        《浙江统计年鉴2024》11-14（全省）与 17-16（分市）逐字核了，并对 2023 年做了
+        加法验算——**分市国内旅游收入相加 6913 亿元 ≈ 全省 6853 亿元（差 0.88%，在
+        四舍五入范围内）✔；但分市国内游客相加 51115 万人次 ≠ 全省 45759 万人次
+        （多 11.7%）⇒ 人次被重复计了**。
+
+        ⇒ ⭐⭐⭐⭐⭐ **⇒ 若引用年鉴这一族：收入可加、人次不可加。**
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "51115" not in note and "6913" not in note:
+                    continue
+                checked += 1
+                where = f"{p.get('name')} 的 {key}"
+                self.assertIn(
+                    "51115",
+                    note,
+                    f"{where} 引了分市加总的数，就得把两组数一起给出——"
+                    f"⭐⭐ **只给一组，读者看不出哪一组被重复计了**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("人次被重复计", "人次不可加", "重复计")),
+                    f"{where} 引了年鉴分市加总的数，"
+                    f"却没写**人次被重复计**——⚠️⭐⭐⭐⭐⭐ **分市人数相加 51115 比全省 "
+                    f"45759 多 11.7%，而分市收入相加 6913 对全省 6853 只差 0.88% "
+                    f"⇒ 收入可加、人次不可加**：{note[:70]!r}",
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
