@@ -1367,6 +1367,92 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
+    def test_the_classification_must_carry_its_three_levels(self) -> None:
+        """引了《全域旅游产业统计分类》的格子，**必须写出它的三层结构与三个数**。
+
+        ⭐ **这道闸门是 2026-12-23 那一轮之二加的**：那一轮把**文件本体**拿到了——
+        浙旅政法〔2017〕66 号《关于开展全省全域旅游统计工作的通知》**附件 2**
+        《浙江全域旅游产业统计分类（试行）》（PDF 全文 6 页、62,757 字、有文字层），
+        ⭐⭐⭐ 「三、结构编码」逐字：「第一层为大类……共 **13 个大类**；第二层为中类……
+        共 **34 个中类**；第三层为小类……共 **92 个小类**」。
+
+        ⭐⭐⭐ **而档案原先只写了「13 个行业大类、92 个行业小类」，漏了中间那层「34 个中类」**——
+        三层结构缺一层，读者按「13／92」去数会对不上，也解释不了为什么抽样方案里写
+        「按**行业中类（小类）**进行分层」。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "全域旅游产业统计分类" not in note:
+                    continue
+                checked += 1
+                for label, token in (
+                    ("大类数", "13 个大类"),
+                    ("中类数", "34 个中类"),
+                    ("小类数", "92 个小类"),
+                ):
+                    self.assertIn(
+                        token,
+                        note,
+                        f"{p.get('name')} 的 {key} 引了《全域旅游产业统计分类》，"
+                        f"却没写它的{label}（{token}）——⭐⭐ **它是三层结构"
+                        f"（大类／中类／小类），漏掉中间那层，读者按两个数去数会对不上**："
+                        f"{note[:70]!r}",
+                    )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_ninety_two_and_the_ninety_five_must_not_be_read_as_one_series(self) -> None:
+        """注记里同时出现 92 与 95，**必须说清它们不是同一序列的前后两期**。
+
+        ⭐ **这道闸门是 2026-12-23 那一轮之二加的**：那一轮核出来的结论是——⭐⭐⭐
+        **「2019 年去掉『试行』之后类目数从 92 变成 95」这个说法不成立**：
+
+        * **92** ＝ 试行版分类表**第三层（小类）**的个数（三层结构 13／34／92），
+          数的是**全域旅游产业的统计范围**；
+        * **95** ＝ 消费结构调查方案**表 1（消费者 25 个）＋表 2（经营者 70 个）**的
+          涉旅行业条目数，数的是**消费结构调查的调查范围**；⭐⭐ **去重后只有 91**
+          （交集是 5411／5412／5414／5419 这 4 个公共交通类目）；
+        * ⭐⭐⭐ **而那份表 1/表 2 的底稿是「2017 年 5 月 10 日修改稿」**（方案的 Word
+          域代码里逐字留着工作簿路径）——比《分类（2019）》还早两年。
+
+        ⚠️⭐⭐⭐ **一个是小类、一个是行业条目，层级不同、口径不同，不能相减、不能当成
+        版本演进**。⇒ 档案只要同时引了这两个数，就必须把它们的来路分开写。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "92 个小类" not in note:
+                    continue
+                checked += 1
+                self.assertTrue(
+                    any(k in note for k in ("25 个", "25＋", "25 ＋", "表 1")),
+                    f"{p.get('name')} 的 {key} 写了「92 个小类」，"
+                    f"却没写另一个数「95」是怎么来的——⭐⭐ **95 是消费结构调查方案表 1"
+                    f"（消费者）与表 2（经营者）列的涉旅行业条目数，不是分类表的类目数**："
+                    f"{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(
+                        k in note
+                        for k in ("不可比", "不是同一", "不能相减", "不构成", "同一个序列")
+                    ),
+                    f"{p.get('name')} 的 {key} 同时写了 92 与 95，"
+                    f"却没写明**它们不是同一序列的前后两期**——⚠️⭐⭐ **一个是分类表的小类数、"
+                    f"一个是调查方案的行业条目数，相减或当成版本演进都是错的**："
+                    f"{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
