@@ -1453,6 +1453,127 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
 
+    def test_the_lishui_thirteen_thirty_eight_eighty_eight_must_come_with_its_qualifiers(
+        self,
+    ) -> None:
+        """引了丽水那套「13／38／88」的格子，必须把它**来路与不可比**写全。
+
+        ⭐⭐ **这道闸门是 2026-12-23 那一轮之三加的**：那一轮把丽水这套查清了——
+        它**不是分类表**，是丽水市自编的《全域旅游产业增加值测算方案》里的一套
+        行业划分；那三个数目前**只在第三方文库**（xiexiebang／daodoc／xiaomilidoc
+        三处同源），**正本未获**。
+
+        ⭐⭐⭐⭐⭐ **而最要紧的一条，读者只看数字是看不出来的**：那份逐字写着
+        「该层对应《国民经济行业分类》的行业代码有 **363 个小类**」——**丽水那 88 个
+        小类，是把 363 个国标行业小类归并出来的**；而省版那 92 个小类与
+        GB/T 4754-2011 的四位码一一对应。⇒ **88 看着比 92 少 4 个，实际覆盖的
+        国标行业码多 271 个 ⇒ 两个数不是一把尺子，不可比、不可相减。**
+
+        ⚠️⭐⭐ **还有一句自述自己就对不齐**：「比国家分类标准增加4类／多21个小类」
+        ——大类那栏 13 减 4 得 9（国家 **2018** 版的大类数），小类那栏 88 减 21 得
+        67（国家 **2015** 版的小类数）⇒ **引用它必须写清版本**，否则读者按 2018
+        版算会得 23 而不是 21。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "88 个小类" not in note:
+                    continue
+                checked += 1
+                where = f"{p.get('name')} 的 {key}"
+                self.assertIn(
+                    "363",
+                    note,
+                    f"{where} 写了「88 个小类」，却没写**它对应 363 个国标行业小类**——"
+                    f"⭐⭐⭐ **不写这一条，读者会以为「88」比省版的「92」少 4 个、"
+                    f"是同一把尺子下的子集**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(
+                        k in note
+                        for k in ("不可比", "不是同一把尺子", "不可相减", "不能相减", "更不能相减")
+                    ),
+                    f"{where} 同时写了 88 与 92，"
+                    f"却没写明**这两个数不是一把尺子**——⚠️⭐⭐⭐ **市级归并口径与省级"
+                    f"分类口径不能相减**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(k in note for k in ("正本未获", "第三方")),
+                    f"{where} 引了丽水那套 13／38／88，"
+                    f"却没写**它的出处性质**——⭐⭐ **那三个数目前只在第三方文库站上，"
+                    f"丽水市政府网与市统计局站内检索均无此件 ⇒ 正本未获，"
+                    f"不能当官方数用**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    "2015" in note and "2018" in note,
+                    f"{where} 写了「比国家分类标准多 21 个小类」，"
+                    f"却没写**它比的是哪一版**——⚠️⭐⭐ **大类那栏对国家 2018 版、"
+                    f"小类那栏对国家 2015 版，两版混在一句话里；读者按 2018 版算"
+                    f"会得 23 而不是 21**：{note[:70]!r}",
+                )
+                self.assertIn(
+                    "丽水",
+                    note,
+                    f"{where} 写了「88 个小类」，却没点出**这是丽水市那套**——"
+                    f"读者会当成浙江省级分类：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
+    def test_the_value_added_family_must_carry_the_cross_year_warning(self) -> None:
+        """引了「全域旅游产业增加值」那两个省域数的格子，必须写明**跨年不可比**。
+
+        ⭐⭐ **这道闸门是 2026-12-23 那一轮之三加的**：那一轮从省统计局官网拿到
+        两篇一手发布——2018-11-24 逐字「前三季度，全域旅游产业增加值**3005亿元**
+        ……占全省GDP的**7.6%**」、2019-11-04 逐字「前三季度，全域旅游产业增加值
+        **3108亿元**……**比上年同期增长10.9%**……占全省GDP的**7.8%**」。
+
+        ⭐⭐⭐⭐⭐ **而这两个数自己就对不上**：3108 ÷ 3005 只等于 1.034（实涨
+        3.4%），与官方「增长 10.9%」差 7.5 个百分点 ⇒ **两期的数不是同一个测算
+        版本（基数被重算过）**。⇒ 这一族**不可跨年相减、不可拿两期直接算增长率**。
+
+        ⭐⭐ 仙居县统计局 2024-04-12 逐字正对应这件事：「准确把握**年报的新变化、
+        新要求和新口径**」。
+        """
+
+        checked = 0
+        for p in _provinces():
+            for key in (FULL, DOMESTIC):
+                rec = (p.get("metrics") or {}).get(key)
+                if not isinstance(rec, dict) or rec.get("value") is None:
+                    continue
+                note = rec.get("note") or ""
+                if "3005" not in note and "3108" not in note:
+                    continue
+                checked += 1
+                where = f"{p.get('name')} 的 {key}"
+                self.assertIn(
+                    "3108",
+                    note,
+                    f"{where} 引了「3005」这个数，就得把两期一起给出——"
+                    f"⭐⭐ **单期数看不出口径变了**：{note[:70]!r}",
+                )
+                self.assertTrue(
+                    any(
+                        k in note
+                        for k in (
+                            "不可跨年相减",
+                            "不是同一个测算版本",
+                            "新口径",
+                            "不可拿两期直接算增长率",
+                        )
+                    ),
+                    f"{where} 引了省统计局那两期「全域旅游产业增加值」，"
+                    f"却没写**这一族跨年不能直接比**——⚠️⭐⭐⭐ **官方自己的两期数"
+                    f"对不上（3108 ÷ 3005 只等于 1.034，官方却写「增长 10.9%」）"
+                    f"⇒ 基数被重算过 ⇒ 相减或相除都是错的**：{note[:70]!r}",
+                )
+        self.assertGreaterEqual(checked, 1, "这一族太少了，这道闸门没在干活")
+
 
 if __name__ == "__main__":
     unittest.main()
