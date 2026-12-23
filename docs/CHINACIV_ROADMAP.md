@@ -5326,12 +5326,13 @@ vs 全域约 8.4 亿人次（差 **46.3%**）⇒ ⭐⭐⭐⭐⭐ **差距从 46.
   「各省年鉴旅游表的断点提示」（四省对照、那条保留、分市可加性）；② 浙江全口径格**加一句限定**
   （「只限浙江本省」）；③ 广东全口径格**补上这一族的断点与年份列断开**；④ 广东国内口径格**补上
   「国内这一半也跨了 2020」**。⭐⭐⭐ **`yearbook_tables.json` 里广东那条也补了表注断点与三道新验抄**。
-- ⭐⭐⭐⭐⭐ **闸门 +14**（913 → 927）：
+- ⭐⭐⭐⭐⭐ **闸门 +15**（913 → 928）：
   * 广东测试 **+6**：`test_the_overnight_cities_add_up_to_the_province`／
     `test_the_overnight_regions_add_up_to_the_province`／
     `test_the_fx_cities_add_up_to_the_province`／`test_the_year_columns_are_broken_at_2020`／
     `test_the_archive_says_where_its_own_breakpoint_is`／
-    `test_the_indicators_page_defines_inbound_without_saying_guoye`；
+    `test_the_indicators_page_defines_inbound_without_saying_guoye`／
+    `test_the_archive_must_quote_the_city_totals_it_relies_on`；
   * **新文件 `tests/test_cross_province_yearbook_breakpoints.py` 7 项**：四省对照、那条保留、
     读图转录的数与其加法验算；
   * 浙江测试 **+1**：`test_the_breakpoint_must_be_limited_to_this_province`。
@@ -5344,6 +5345,12 @@ vs 全域约 8.4 亿人次（差 **46.3%**）⇒ ⭐⭐⭐⭐⭐ **差距从 46.
 * ⭐⭐⭐⭐⭐⭐⭐ **⭐⭐⭐ 我自己在档案里写过头了三处**（「分毫不差」）：17-14 的国内列城市和差
   **0.01**、入境25 差 **0.02**；17-16 的 2010 年那列差 **4**、2022 与 2023 那两列差 **2** ⇒
   ⭐⭐⭐⭐⭐⭐ **⇒ 规矩：照实写——差 0.01 也是差**（与「两个官方数打架照实写」同一条）。
+* ⭐⭐⭐⭐⭐⭐⭐⭐⭐ **⭐⭐⭐⭐⭐⭐ 第一次 push 之后自查才发现：档案引用了「21 个市相加 ＝ 全省行」
+  这个以数为依据的结论，却没把 36306.95／38489.45 写出来** ⇒ ⭐⭐⭐⭐⭐ **⇒ 规矩：结论要有数**
+  （与「每个数都要有官方出处」是同一条规矩的两面：引了结论就得给出那几个数，给了数就得给出处）
+  ⇒ ⭐⭐⭐⭐⭐ **⇒ 补成一道闸门**：`test_the_archive_must_quote_the_city_totals_it_relies_on`
+  （⭐⭐⭐ **按「引了哪一列的结论就给哪一列的数」分别要求**：全口径那格给合计列、
+  国内口径那格给国内列）。
 * ⭐⭐⭐⭐⭐ **⭐⭐⭐ 解析 Excel 导出的 HTML 时，行分类必须按标签而不是按位置**——我第一版把
   「按经济区域分」下面的四个区域行也算进了城市行（21 市算成 25 行），又把表头行「市别」当成
   了一座城市 ⇒ ⭐⭐⭐⭐⭐ **⇒ 分市相加验抄前，先把「全省行／表头行／区域行／城市行」分清**。

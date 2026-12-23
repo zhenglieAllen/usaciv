@@ -450,6 +450,36 @@ class GuangdongYearbookTourismTest(unittest.TestCase):
         self.assertIn("在岸逗留不过夜人员", INBOUND_TOURISTS_DEFINITION)
         self.assertIn("外国人、华侨、港澳台同胞", INBOUND_TOURISTS_DEFINITION)
 
+    def test_the_archive_must_quote_the_city_totals_it_relies_on(self) -> None:
+        """⭐⭐⭐⭐⭐ **档案引用「分市相加 ＝ 全省」这个结论时，必须把那些数写出来。**
+
+        ⭐⭐⭐⭐⭐ **这道闸门是 2026-12-23 那一轮之六补的**——那一轮自查时发现：
+        档案写了「21 个市相加 ＝ 全省行」，却**没把 36306.95／38489.45 这些数
+        写出来** ⇒ 读者看不到结论的依据。
+
+        ⇒ 规矩：**结论要有数**（与「每个数都要有官方出处」是同一条规矩的两面：
+        引了结论，就得给出那几个数；给了数，就得给出处）。
+
+        ⭐⭐⭐ **按「引了哪一列的结论，就要给哪一列的数」分别要求**：全口径那格引的是
+        **合计**列（36306.95／38489.45），国内口径那格引的是**国内**列
+        （33946.42／35247.67）——各给各的，不许张冠李戴。
+        """
+        wanted = {
+            "tourism_revenue": ("36306.95", "38489.45"),
+            "tourism_revenue_domestic": ("33946.42", "35247.67"),
+        }
+        for key, texts in wanted.items():
+            note = (self.gd.get(key) or {}).get("note") or ""
+            where = f"广东 {key}"
+            for text in texts:
+                self.assertIn(
+                    text,
+                    note,
+                    f"{where} 引用了「21 个市相加 ＝ 全省行」这个结论，"
+                    f"却没把 {text} 写出来——⭐⭐⭐⭐⭐ **结论要有数**："
+                    f"读者看不到依据：{note[-80:]!r}",
+                )
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

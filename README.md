@@ -103,7 +103,7 @@ node --test tests/js/*.test.js           # 152 项 JavaScript 测试（需要 no
 
 - 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
   （`web/` 目录就是成品，纯静态，没有后端）。
-- 跑测试：927 项 Python + 152 项 JavaScript，不需要联网。
+- 跑测试：928 项 Python + 152 项 JavaScript，不需要联网。
 - 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
   `web/api/` 里有同一批数据的 API 形状。
 - 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。
@@ -832,7 +832,7 @@ data.stats.gov.cn 对非浏览器请求一律 403；《中国城市统计年鉴�
 ④ ⭐⭐⭐⭐⭐⭐⭐ **广东那两格因此补上了「这一族的可比性」**：2025 年的 12413.56 与 10280.66 与 2020／2022／2023／2024 同侧可比，**与 2015 年那一列（9080.76／7976.60）不可比** ⇒ 跨 2020 去相减或说「十年间增长多少」是在跨断点。
 ⑤ ⭐⭐⭐⭐⭐⭐⭐⭐⭐ **「分市人数不可加」不是普遍规律**：浙江那一族分市人数相加 **51115** ≠ 全省 **45759**（多 11.7%）；⭐⭐⭐ 广东表 17-14／17-15／17-16 三张分市表 **21 个市相加都等于全省行**（表 17-14 合计 2024 年 **36306.95**、2025 年 **38489.45**；表 17-16 九列全部落在 ±4 万美元之内）；⭐⭐⭐ 广西表 17-6 2024 年 **14 个市相加 1361234**，与表 17-5 全省那一列 **分毫不差**（2023 年 437278 vs 437662，差 384）⇒ ⭐⭐⭐⭐⭐ **那是浙江本省数据的性质，不是这一族方法的性质。**
 ⑥ ⭐⭐⭐⭐⭐⭐⭐⭐⭐ **「入境过夜」这个口径词，各省官方写出来的字面并不统一**：广东第十七篇「指标解释」里「**入境旅游人数**」那一条逐字**不含「过夜」二字**（只排除「在岸逗留不过夜人员」）；浙江表 11-15 写的是「住宿单位接待入境过夜游客」；天津表 18-8 另有「接待人数总计（含不过夜）」与「接待入境旅游者人数（过夜）」两行（2024 年 369853 与 366224，差 3629）⇒ ⭐⭐⭐⭐⭐ **浙江年鉴在线版没有《主要统计指标解释》章节这一条仍然成立 ⇒ 这一族仍然不入库。**
-⑦ ⭐⭐⭐⭐⭐⭐⭐⭐⭐ **闸门 +14**（913 → 927）：广东测试 **+6**（`test_the_overnight_cities_add_up_to_the_province`／`test_the_overnight_regions_add_up_to_the_province`／`test_the_fx_cities_add_up_to_the_province`／`test_the_year_columns_are_broken_at_2020`／`test_the_archive_says_where_its_own_breakpoint_is`／`test_the_indicators_page_defines_inbound_without_saying_guoye`）｜**新文件 `tests/test_cross_province_yearbook_breakpoints.py` 7 项**（四省对照、那条保留、读图转录的数与其加法验算）｜浙江测试 **+1**（`test_the_breakpoint_must_be_limited_to_this_province`）——⭐⭐ **数值一个没动**（12485.9／12179.5／3487.2／1507.9／12413.56／10280.66）。
+⑦ ⭐⭐⭐⭐⭐⭐⭐⭐⭐ **闸门 +15**（913 → 928）：广东测试 **+7**（`test_the_overnight_cities_add_up_to_the_province`／`test_the_overnight_regions_add_up_to_the_province`／`test_the_fx_cities_add_up_to_the_province`／`test_the_year_columns_are_broken_at_2020`／`test_the_archive_says_where_its_own_breakpoint_is`／`test_the_indicators_page_defines_inbound_without_saying_guoye`／`test_the_archive_must_quote_the_city_totals_it_relies_on`）｜**新文件 `tests/test_cross_province_yearbook_breakpoints.py` 7 项**（四省对照、那条保留、读图转录的数与其加法验算）｜浙江测试 **+1**（`test_the_breakpoint_must_be_limited_to_this_province`）——⭐⭐ **数值一个没动**（12485.9／12179.5／3487.2／1507.9／12413.56／10280.66）。
 ⑧ ⭐⭐⭐⭐⭐ **这一族仍然不入库，理由不变**：浙江表 11-14 自己的表注是**空的**、浙江年鉴在线版**没有《主要统计指标解释》章节** ⇒ **官方没给「国内旅游人数／收入」的统计范围** ⇒ **没有口径词** ⇒ 只作辨析，不当数据格入库。
 ⭐ **所以「全域」是地域口径，不是含入境的口径**。这一格于是：
 **国内口径 ＝ 12179.5 亿元**（境内游客那一半）；**全口径 ＝ 12485.9 亿元**
