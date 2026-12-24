@@ -89,8 +89,14 @@ class CrossProvinceYearbookBreakpointsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.provinces = _config()
-        cls.zj_full = (cls.provinces["330000"].get(FULL) or {}).get("note") or ""
-        cls.zj_dom = (cls.provinces["330000"].get(DOMESTIC) or {}).get("note") or ""
+        # ⭐ 2026-12-24 那一轮之八起档案分两栏：界面注记（≤800 字）＋ 档案全文。
+        # 「档案里必须写着 X」查的是**整条记录**——档案全文就是档案本身。
+        def _record(key: str) -> str:
+            rec = cls.provinces["330000"].get(key) or {}
+            return (rec.get("note") or "") + (rec.get("archive") or "")
+
+        cls.zj_full = _record(FULL)
+        cls.zj_dom = _record(DOMESTIC)
 
     def test_the_zhejiang_note_must_compare_the_four_provinces(self) -> None:
         """⭐⭐⭐⭐⭐ 浙江档案里必须写明四省对照与「不相似」这个结论。

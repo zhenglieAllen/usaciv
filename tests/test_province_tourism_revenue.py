@@ -42,6 +42,17 @@ OFFICIAL = re.compile(
     r"|新闻办|商务局|机关报|日报"
 )
 
+def _full(rec: dict) -> str:
+    """这一格的正文：界面注记 ＋ 档案全文（`archive`）。
+
+    ⭐ **2026-12-24 那一轮之八起档案分两栏**：界面注记（≤800 字，读者在悬停
+    提示里读的那一段）与档案全文（这一格几轮攒下来的完整查证链，折叠在面板的
+    「展开完整查证链」里）。**「档案里必须写着 X」查的是整条记录**——档案全文
+    不是可选的装饰，它是档案本身。
+    """
+    return (rec.get("note") or "") + (rec.get("archive") or "")
+
+
 def _operands(note: str):
     """注记里写下的算式：算出来的数、每一项、运算符，以及那一段文字。
 
@@ -347,7 +358,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             if not isinstance(rec, dict) or rec.get("value") is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "国内", note, f"{p['name']} 的国内口径那一格没说清它是国内那一半：{note[:60]!r}"
             )
@@ -373,7 +384,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             if not isinstance(rec, dict) or rec.get("value") is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "入境",
                 note,
@@ -405,7 +416,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -451,7 +462,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -494,7 +505,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游统计" not in note or "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -527,7 +538,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 # ⭐ **用「全域客流」当触发器，不用「全域旅游综合收入」**——
                 # 后者是**各省都在用的自创系列词**：湖北那一格就提到它，可是那是
                 # **在对比浙江这一族**（「注意别把这一族的词与浙江那一族混起来」：
@@ -578,7 +589,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if not (
                     any(k in note for k in system_side)
                     and any(k in note for k in release_side)
@@ -622,7 +633,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if not (any(k in note for k in family_a) and any(k in note for k in family_b)):
                     continue
                 checked += 1
@@ -657,7 +668,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "监测对象" not in note or "国内游客" not in note:
                     continue
                 checked += 1
@@ -690,7 +701,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游产业统计分类" not in note:
                     continue
                 checked += 1
@@ -726,7 +737,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游人数" not in note or "接待" not in note:
                     continue
                 checked += 1
@@ -778,7 +789,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     str(rec.get("url") or "").startswith("http"),
                     f"{where} 的 {metric} 没有可核对的地址",
                 )
-                note = rec.get("note") or ""
+                note = _full(rec)
                 self.assertTrue(
                     "原文" in note or "人工" in note,
                     f"{where} 的 {metric} 的注记里没有逐字原文：{note[:60]!r}",
@@ -797,7 +808,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             if not isinstance(rec, dict) or rec.get("value") is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "全口径", note, f"{p.get('name')} 的全口径那一格没说清口径：{note[:60]!r}"
             )
@@ -841,7 +852,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = m.get(metric)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 ops = _operands(note)
                 if not ops:
                     continue
@@ -877,7 +888,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 if not rec.get("derived"):
                     continue
                 checked += 1
-                note = rec.get("note") or ""
+                note = _full(rec)
                 ops = _operands(note)
                 self.assertIsNotNone(
                     ops,
@@ -937,7 +948,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             if not isinstance(rec, dict) or rec.get("value") is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "入境",
                 note,
@@ -997,7 +1008,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
             if not isinstance(rec, dict) or rec.get("value") is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "入境",
                 note,
@@ -1047,7 +1058,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 if not rec.get("derived"):
                     continue
                 checked += 1
-                note = rec.get("note") or ""
+                note = _full(rec)
                 parsed = _operands(note)
                 self.assertIsNotNone(
                     parsed,
@@ -1083,7 +1094,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                     continue
                 if not rec.get("derived"):
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 ops = _operands(note)
                 self.assertIsNotNone(
                     ops,
@@ -1123,7 +1134,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "涉旅类目" not in note or "95 个" not in note:
                     continue
                 checked += 1
@@ -1161,7 +1172,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "浙统制〔2019〕17号" not in note:
                     continue
                 checked += 1
@@ -1204,7 +1215,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "旅游消费结构调查" not in note:
                     continue
                 checked += 1
@@ -1238,7 +1249,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "假日旅游监测报表" not in note:
                     continue
                 checked += 1
@@ -1272,7 +1283,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全国假日旅游统计调查制度" not in note:
                     continue
                 checked += 1
@@ -1316,7 +1327,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "国统制〔2020〕196号" not in note:
                     continue
                 checked += 1
@@ -1348,7 +1359,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "5.96 亿" not in note and "4604.3" not in note:
                     continue
                 checked += 1
@@ -1388,7 +1399,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游产业统计分类" not in note:
                     continue
                 checked += 1
@@ -1431,7 +1442,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "92 个小类" not in note:
                     continue
                 checked += 1
@@ -1482,7 +1493,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "88 个小类" not in note:
                     continue
                 checked += 1
@@ -1547,7 +1558,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "3005" not in note and "3108" not in note:
                     continue
                 checked += 1
@@ -1599,7 +1610,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "旅游产业增加值占GDP比重" not in note:
                     continue
                 checked += 1
@@ -1654,7 +1665,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "51115" not in note and "6913" not in note:
                     continue
                 checked += 1
@@ -1696,7 +1707,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 # ⭐⭐⭐ **触发词必须限定在「浙江年鉴」这一族**：别的省年鉴里也有同名的
                 # ⭐⭐⭐ 「旅游事业发展情况」（内蒙古年鉴 2025 表 12-10 就是一张），
                 # ⭐⭐⭐ **那道断点是浙江年鉴的断点，与它们无关**。
@@ -1758,7 +1769,7 @@ class ProvinceTourismRevenueTest(unittest.TestCase):
                 rec = (p.get("metrics") or {}).get(key)
                 if not isinstance(rec, dict) or rec.get("value") is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 # ⭐⭐⭐ 触发词限定在「浙江年鉴」这一族（与上一道闸门同一条理由：
                 # ⭐⭐⭐ 别的省年鉴里也有同名的「旅游事业发展情况」）。
                 if "浙江统计年鉴" not in note:

@@ -131,13 +131,22 @@ class TestEveryNumberSaysWhereItCameFrom(unittest.TestCase):
 
         所以每条记录的统计年份必须能在出处或原文里找到——年鉴的「（2024年底）」、
         公报脚注里的「为 2024 年末数据」都算找到。找不到的，就是年份写错了。
+
+        ⭐ **2026-12-24 那一轮之八起，「原文」分两栏**：界面注记（`note`，
+        ≤800 字）与档案全文（`archive`，几轮攒下来的查证链，折叠在面板的
+        「展开完整查证链」里）。**两栏都是这一格的正文**，年份出现在哪一栏
+        都算数——面板上那个「（2025 年）」本来就是从 `year` 字段印出来的，
+        这一道闸门查的是「年份字段与正文对不对得上」，正文有多栏不影响它。
         """
         bad = []
         for _name, code, metric, rec in self._all_records():
             year = rec.get("year")
             if not isinstance(year, int):
                 continue
-            blob = f"{rec.get('source') or ''} {rec.get('note') or ''}"
+            blob = (
+                f"{rec.get('source') or ''} {rec.get('note') or ''} "
+                f"{rec.get('archive') or ''}"
+            )
             if str(year) not in blob:
                 bad.append(f"{code}·{metric}（year={year}）")
         self.assertEqual(bad, [], f"这些记录的年份在出处与原文里都找不到：{', '.join(bad[:6])}")

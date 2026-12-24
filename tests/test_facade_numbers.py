@@ -105,6 +105,23 @@ class FacadeNumbersTest(unittest.TestCase):
             f"README 里「{js} 项 JavaScript」那一处不见了——它写着多少项能跑的测试，"
             f"改了用例就得跟着改",
         )
+        # ⭐⭐ **路线图的「阶段总览」那一张表也是当前状态的声明**（2026-12-24
+        # 那一轮之八加的）：它写着「889 项 Python + 152 项 JavaScript 测试」——
+        # 那是好几轮前的数了。⚠️ **只查总览，不查逐轮日志**——日志里那些数是
+        # **当时的记录**（每一轮写下它那一刻的数），改它们等于篡改历史。
+        roadmap = (ROOT / "docs" / "CHINACIV_ROADMAP.md").read_text(encoding="utf-8")
+        # ⭐ 取「## 阶段总览」那一节本身（它是第一个二级标题，
+        # 所以不能按「第一个 \n## 」切——那样切掉的正是这张表）。
+        overview = roadmap.split("## 阶段总览", 1)[1].split("\n## ", 1)[0]
+        overview = re.sub(r"\s+", "", overview)
+        for needle, what in ((f"{py}项Python", "Python"), (f"{js}项JavaScript", "JavaScript")):
+            self.assertIn(
+                needle,
+                overview,
+                f"⭐⭐ **路线图的「阶段总览」表里那个「{what} 测试数」是陈的**——"
+                f"它写着 {needle}，可现在真跑的是 {py} 项 Python + {js} 项 JavaScript。"
+                f"⚠️ **只改总览那一张表**，逐轮日志里的数是当时的记录，不要动",
+            )
 
 
 if __name__ == "__main__":

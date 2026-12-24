@@ -416,7 +416,10 @@ class GuangdongYearbookTourismTest(unittest.TestCase):
         与 2025 年这一格还能比。**这道闸门要求档案把断点与「不可比」写出来。**
         """
         for key in ("tourism_revenue", "tourism_revenue_domestic"):
-            note = (self.gd.get(key) or {}).get("note") or ""
+            # ⭐ 档案分两栏：界面注记（≤800 字）＋ 档案全文（查证链）。
+            # 这里查的是**整条记录**——档案全文不是可选的装饰，它是档案本身。
+            _rec = self.gd.get(key) or {}
+            note = (_rec.get("note") or "") + (_rec.get("archive") or "")
             where = f"广东 {key}"
             self.assertIn(
                 "2020年起，接待过夜旅游者人数统计口径调整",
@@ -469,7 +472,10 @@ class GuangdongYearbookTourismTest(unittest.TestCase):
             "tourism_revenue_domestic": ("33946.42", "35247.67"),
         }
         for key, texts in wanted.items():
-            note = (self.gd.get(key) or {}).get("note") or ""
+            # ⭐ 档案分两栏：界面注记（≤800 字）＋ 档案全文（查证链）。
+            # 这里查的是**整条记录**——档案全文不是可选的装饰，它是档案本身。
+            _rec = self.gd.get(key) or {}
+            note = (_rec.get("note") or "") + (_rec.get("archive") or "")
             where = f"广东 {key}"
             for text in texts:
                 self.assertIn(

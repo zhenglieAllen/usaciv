@@ -143,3 +143,39 @@ test("县表：没有县就返回空字符串", () => {
   assert.equal(countyTable([], prefName), "");
   assert.equal(countyTable(null, prefName), "");
 });
+
+// 注记的两栏（2026-12-24 那一轮之八）。
+//
+// 界面注记（note）进 `title`（悬停提示）；档案全文（archive）**绝不进 `title`**——
+// 浙江「旅游收入（国内口径）」那一格的档案是 5.8 万字，进 `title` 就是五万八千字
+// 的悬停提示。它进一个折叠区。
+
+import { metricRow } from "../../web/js/ui/infoPanel.js";
+
+const ROW_WITH_ARCHIVE = {
+  metrics: {
+    tourism_revenue_domestic: {
+      value: 12179.5,
+      unit: "亿元",
+      year: 2025,
+      source: "省文化和广电和旅游厅《2025年浙江省旅游经济报告》",
+      note: "人工核对：这一格是国内口径。\n\n原文：根据短信抽样调查测算，全省旅游综合收入12179.5亿元",
+      archive: "⭐⭐⭐ 这一格是历轮查证链的第一段，历历可查的原文在这里。".repeat(40),
+    },
+  },
+};
+
+test("档案全文进折叠区，不进 title", () => {
+  const html = metricRow(null, "💰", "旅游收入（国内口径）", ROW_WITH_ARCHIVE, "tourism_revenue_domestic");
+  assert.match(html, /<details class="note-archive">/, "档案全文该有一个折叠区");
+  assert.match(html, /展开完整查证链/, "折叠区要点明这是完整查证链");
+  const title = (html.match(/title="([^"]*)"/) || [])[1] || "";
+  assert.ok(!title.includes("历历可查的原文"), "⭐ 档案全文被塞进 title 属性了——那是 DOM 属性，浏览器拿它当悬停提示");
+  assert.ok(!title.includes("完整查证链"), "⭐ 折叠区的标题也不该进 title");
+});
+
+test("没有档案全文时不加折叠区", () => {
+  const html = metricRow(null, "💰", "人口", { metrics: { population: { value: 2180, unit: "万人", year: 2025, source: "北京市统计局", note: "公报原文：年末全市常住人口2180.0万人。" } } }, "population");
+  assert.ok(!html.includes("note-archive"), "没有档案就不该有折叠区");
+  assert.match(html, /class="stat-row"/, "指标行照旧要渲染");
+});

@@ -92,6 +92,11 @@ def _record(metrics: dict, key: str) -> tuple[dict | None, str]:
         rec["converted_from"] = m["unit"]
     if m.get("note"):
         rec["note"] = m["note"]
+    # 档案全文（`archive`）：这一格的完整查证链。**界面上它折叠着，
+    # 但 API 必须带上**——API 是「这个数能追到出处」这条承诺的机器可读那一份，
+    # 藏起来等于把最硬的证据挪到读者看不见的地方。
+    if m.get("archive"):
+        rec["archive"] = m["archive"]
     if m.get("verified"):
         rec["verified"] = True
     return rec, ""

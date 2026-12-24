@@ -33,6 +33,7 @@
 | 精选故事 | 两条线索，一步一步跟着看：每一步地图跟着走（切图层、点亮涉及的省），故事里的数由构建时从省档案算出，正文里不写死任何一个数字 |
 | 导出与 API | 顶栏「导出」把当前图层或全部指标拿成 CSV；站点同时发布最小数据 API（`/api/index.json` + `/api/regions.json`），每个数带单位、年份与出处 |
 | 年鉴（Almanac） | 每个文明属性、每个图层、每个数据源都写明出处 |
+| 完整查证链 | 每个数都带**完整的查证链**：面板里「展开完整查证链」可展开逐字引文、制度文本、加法验抄与历轮勘误。⭐ **悬停提示里是短的那一段**（≤ 800 字）——五万六千字的悬停提示不是给人读的 |
 
 ---
 
@@ -82,8 +83,8 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 936 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
-node --test tests/js/*.test.js           # 152 项 JavaScript 测试（需要 node，仅测试用）
+python3 -m unittest discover -s tests   # 945 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+node --test tests/js/*.test.js           # 154 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
 测试覆盖：行政区层级判定、六边形网格（含 **JS 侧黄金样本回放**，保证 Python 与
@@ -103,7 +104,7 @@ node --test tests/js/*.test.js           # 152 项 JavaScript 测试（需要 no
 
 - 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
   （`web/` 目录就是成品，纯静态，没有后端）。
-- 跑测试：936 项 Python + 152 项 JavaScript，不需要联网。
+- 跑测试：945 项 Python + 154 项 JavaScript，不需要联网。
 - 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
   `web/api/` 里有同一批数据的 API 形状。
 - 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。

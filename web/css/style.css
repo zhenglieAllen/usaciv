@@ -286,6 +286,14 @@ button.chip:hover { background: rgba(201,164,92,.2); }
 .stat-row .sl svg, .stat-row .sl .emoji { color: var(--ink-dim); width: 14px; }
 .stat-row > span:last-child { text-align: right; }
 .stat-row .cmp { font-size: 11px; color: var(--ink-dim); margin-left: 6px; white-space: nowrap; }
+/* 完整查证链（`archive`）：默认收着，展开才读得到。
+   ⚠️ 它**不进 `title` 属性**——浙江那一格是 5.8 万字，进 `title` 就是五万八千字的悬停提示。 */
+.note-archive { margin: 2px 0 6px; }
+.note-archive > summary { cursor: pointer; color: var(--ink-dim); font-size: 11px; list-style: none; }
+.note-archive > summary::-webkit-details-marker { display: none; }
+.note-archive > summary::before { content: "▸ "; }
+.note-archive[open] > summary::before { content: "▾ "; }
+.note-archive .na-body { margin-top: 4px; padding: 6px 8px; max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: 11px; line-height: 1.6; color: var(--ink-dim); background: rgba(255,255,255,.03); border-left: 2px solid rgba(201,164,92,.25); }
 .good { color: #9fd76a !important; } .bad { color: #f08a6a !important; }
 /* 来源等级：数后面那一枚小标记（机器读出 / 人工核对 / 沿用旧值 / 部委口径 / 年鉴口径）。
    颜色只是用来分开「哪一类」，不是好坏的排序——人工核对不比机器读出差。 */

@@ -89,7 +89,21 @@ export function metricRow(ic, fallback, label, o, key) {
     body = `<b>${unit === "%" ? pctRaw(v) : num(v)}${unit && unit !== "%" ? " " + esc(unit) : ""}</b>${
         yr ? ` <span class="muted">（${yr} 年）</span>` : ""}${levelTag(rec?.level)}`;
   }
-  return `<div class="stat-row" title="${esc(tip)}"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span>${body}</span></div>`;
+  const row = `<div class="stat-row" title="${esc(tip)}"><span class="sl">${icon(ic, fallback, { size: 14 })}${esc(label)}</span><span>${body}</span></div>`;
+  // 档案全文（`archive`）：这一格几轮攒下来的完整查证链。
+  //
+  // ⚠️ **它绝不进 `title`**——`title` 是 DOM 属性，浏览器拿它当悬停提示：
+  // 浙江「旅游收入（国内口径）」那一格的档案是 **58,663 字**，进 `title` 就是
+  // 五万八千字的悬停提示（2026-12-24 那一轮之八就是为这个拆的栏）。
+  // 它进一个折叠区：默认看不见，展开才读得到。
+  const archive = rec?.archive;
+  if (!archive) return row;
+  const chars = String(archive).length;
+  return (
+    row +
+    `<details class="note-archive"><summary>展开完整查证链（${chars.toLocaleString("en-US")} 字）</summary>` +
+    `<div class="na-body">${esc(plain(archive))}</div></details>`
+  );
 }
 
 // 民生与经济：人口、经济总量、人均、收入、公共服务，全部来自统计公报。

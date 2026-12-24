@@ -125,7 +125,20 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
         cls.provinces = _config()
 
     def _note(self, code: str, key: str) -> str:
+        """界面注记（读者在悬停提示里看到的那一段）。"""
         return (self.provinces[code].get(key) or {}).get("note") or ""
+
+    def _record(self, code: str, key: str) -> str:
+        """**整条记录**：界面注记 ＋ 档案全文（`archive`）。
+
+        ⭐ **2026-12-24 那一轮之八起，档案分成了两栏**：界面注记（≤800 字）与
+        档案全文（几万字的查证链，折叠在面板的「展开完整查证链」里）。
+        「档案里必须写着 X」这种断言查的是**整条记录**——档案全文不是可选的装饰，
+        它是档案本身。⚠️ **唯独「不能出现『人工』」那道必须只查界面注记**：
+        `provenance.method_of` 判档位读的是 `note`，不是 `archive`。
+        """
+        rec = self.provinces[code].get(key) or {}
+        return (rec.get("note") or "") + (rec.get("archive") or "")
 
     # ------------------------------------------------------------ 1
 
@@ -135,7 +148,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
         这正是本轮要回答的问题：**这一族的口径词，国家到底给没给**。档案里若
         只有一句「国家给了」，读者无从核对；逐字原文与出处必须落在档案里。
         """
-        note = _plain(self._note("330000", DOMESTIC))
+        note = _plain(self._record("330000", DOMESTIC))
         for text in (
             NAT_INBOUND_4,
             NAT_OVERNIGHT_5,
@@ -157,7 +170,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
 
     def test_the_two_national_sources_must_be_named(self) -> None:
         """⭐⭐⭐⭐⭐ 两处出处的名字与地址都要在档案里。"""
-        note = self._note("330000", DOMESTIC)
+        note = self._record("330000", DOMESTIC)
         for text in (
             "国统制〔2024〕65 号",
             "中国统计年鉴",
@@ -180,7 +193,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
 
         它已经**错了**——国家给了。留着它，读者会以为国家没定义这一族。
         """
-        note = self._note("330000", DOMESTIC)
+        note = self._record("330000", DOMESTIC)
         self.assertNotIn(
             STALE_CLAIM,
             note,
@@ -204,7 +217,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
 
     def test_the_three_new_reasons_must_be_written_down(self) -> None:
         """⭐⭐⭐⭐⭐ 换了理由，就得把三条都写全。"""
-        note = self._note("330000", DOMESTIC)
+        note = self._record("330000", DOMESTIC)
         for text in (
             "浙江年鉴在线版没有《主要统计指标解释》章节",
             "同名不等于同口径",
@@ -232,7 +245,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
 
     def test_the_guangdong_note_must_say_it_is_not_the_same_wording(self) -> None:
         """⭐⭐⭐⭐⭐⭐ 广东那份「指标解释」与国家那份**不是同一段文字**。"""
-        note = self._note("440000", FULL)
+        note = self._record("440000", FULL)
         for text in (
             "不是同一段文字",
             "照抄",
@@ -252,7 +265,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
 
     def test_the_guangdong_domestic_note_must_name_the_renamed_indicators(self) -> None:
         """⭐⭐⭐⭐⭐ 国家那两个口径词 2024 年起改了名，广东追的是制度那一刀。"""
-        note = self._note("440000", DOMESTIC)
+        note = self._record("440000", DOMESTIC)
         for text in (
             "入境游客总花费",
             "国内游客出游总花费",
@@ -284,6 +297,7 @@ class NationalTourismCaliberTermsTest(unittest.TestCase):
         `method` 从 machine 悄悄改成 manual，账本对不上。
         """
         for key in (FULL, DOMESTIC):
+            # ⚠️ 只查界面注记：`method_of` 读的是 `note`，不是 `archive`。
             note = self._note("440000", key)
             self.assertNotIn(
                 "人工",

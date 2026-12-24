@@ -97,6 +97,16 @@ def _rec(city: dict, key: str) -> dict | None:
     return rec if isinstance(rec, dict) and rec.get("value") is not None else None
 
 
+def _full(rec: dict) -> str:
+    """这一格的正文：界面注记 ＋ 档案全文（`archive`）。
+
+    ⭐ **2026-12-24 那一轮之八起档案分两栏**：界面注记（≤800 字，读者在悬停
+    提示里读的那一段）与档案全文（这一格几轮攒下来的完整查证链，折叠在面板的
+    「展开完整查证链」里）。**「档案里必须写着 X」查的是整条记录**。
+    """
+    return (rec.get("note") or "") + (rec.get("archive") or "")
+
+
 def _plain(note: str) -> str:
     """注记去掉强调的星号——界面上那些星号是排版，不是内容。"""
     return (note or "").replace("*", "")
@@ -126,7 +136,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 self.assertTrue(
                     str(rec.get("url", "")).startswith(("http://", "https://")), f"{where} 没有原文链接"
                 )
-                note = rec.get("note") or ""
+                note = _full(rec)
                 self.assertTrue(note, f"{where} 没有注记")
                 self.assertTrue(
                     "原文" in note or "人工" in note,
@@ -144,7 +154,7 @@ class CityTourismRevenueTest(unittest.TestCase):
         for city in _cities():
             full = _rec(city, FULL)
             if full is not None:
-                note = _plain(full.get("note"))
+                note = _plain(_full(full))
                 self.assertTrue(
                     FULL_CALIBER.search(note),
                     f"{city['name']} 的全口径那一格没有写明全口径的口径词"
@@ -153,7 +163,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 )
             domestic = _rec(city, DOMESTIC)
             if domestic is not None:
-                note = _plain(domestic.get("note"))
+                note = _plain(_full(domestic))
                 self.assertTrue(
                     DOMESTIC_CALIBER.search(note),
                     f"{city['name']} 的国内口径那一格没有写明它是国内那一半：{note[:80]!r}",
@@ -199,7 +209,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = _plain(rec.get("note") or "")
+                note = _plain(_full(rec))
                 m = re.search(
                     r"=\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)\s*\+\s*[^（(＝=]*?([0-9]+(?:\.[0-9]+)?)",
                     note,
@@ -236,7 +246,7 @@ class CityTourismRevenueTest(unittest.TestCase):
             if rec is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "入境",
                 note,
@@ -286,7 +296,7 @@ class CityTourismRevenueTest(unittest.TestCase):
             if rec is None:
                 continue
             checked += 1
-            note = rec.get("note") or ""
+            note = _full(rec)
             self.assertIn(
                 "入境",
                 note,
@@ -315,7 +325,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -354,7 +364,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -393,7 +403,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游统计" not in note or "全域旅游综合收入" not in note:
                     continue
                 checked += 1
@@ -426,7 +436,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 # ⭐ **用「全域客流」当触发器，不用「全域旅游综合收入」**——
                 # 后者是**各省都在用的自创系列词**，别的省提到它常常是在**对比**
                 # 浙江这一族，不是自称（看主语判口径）。「全域客流」是这一族在
@@ -475,7 +485,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if not (
                     any(k in note for k in system_side)
                     and any(k in note for k in release_side)
@@ -511,7 +521,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "监测对象" not in note or "国内游客" not in note:
                     continue
                 checked += 1
@@ -541,7 +551,7 @@ class CityTourismRevenueTest(unittest.TestCase):
                 rec = _rec(city, key)
                 if rec is None:
                     continue
-                note = rec.get("note") or ""
+                note = _full(rec)
                 if "全域旅游人数" not in note or "接待" not in note:
                     continue
                 checked += 1
