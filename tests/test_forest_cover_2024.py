@@ -235,6 +235,18 @@ class NationTest(unittest.TestCase):
         note = self.nation["forest_cover_2024"].get("note") or ""
         self.assertIn("分毫不差", note)
 
+    def test_the_national_figure_reaches_the_built_artifact(self):
+        """⚠️ **配置里有还不够——产物里也要有。**
+
+        全国档案带哪些指标是**手写清单**（`pipeline/build/nation.py`）⇒ 新加一个
+        全国指标却忘了登记，页面上就没有这一格（这一轮就踩过：配置里有 25.09，
+        产物里没有）。"""
+        built = json.loads((ROOT / "web" / "data" / "nation.json").read_text(encoding="utf-8"))
+        recs = built["nation"]["records"]
+        self.assertIn("forest_cover_2024", recs, "产物里没有全国那一格")
+        self.assertEqual(recs["forest_cover_2024"]["value"], NATIONAL)
+        self.assertEqual(recs["forest_cover_2024"]["year"], YEAR)
+
 
 class ScopeTest(unittest.TestCase):
     """这一格在哪些层出现、哪些层不出现。"""

@@ -91,6 +91,31 @@ class StructureTest(unittest.TestCase):
         distinct = {tuple(row.keys()) for row in provinces.values()}
         self.assertEqual(len(distinct), 1, "省份的指标字段不统一")
 
+    def test_a_national_metric_is_not_silently_dropped(self):
+        """⚠️ 全国档案带哪些指标是**手写清单**（`pipeline/build/nation.py` 的
+        `NATIONAL_METRICS`）⇒ 新加一个全国指标却忘了登记，**页面上就没有这一格**
+        ——2026-12-25 那一轮之四就踩过：配置里有 25.09，产物里没有。
+
+        ⇒ 下面这几项是**有意不进全国档案**的（清单是决策表，产物里只有清单上
+        的那些）；**除此之外**，配置里每个全国指标都必须在产物里。
+        """
+        excluded = {
+            # 各省报的矿种不同（煤／油／矿石／铝），全国数没有意义。
+            "mineral_output",
+            # 各省的床位口径不同（新疆是「医院、卫生院实有床位」，窄一层）。
+            "hospital_beds",
+            # 既有：全国档案里本来就没有这一格（不是本轮引入的）。
+            "tourism_revenue_domestic",
+        }
+        built = json.loads(
+            (CONFIG.parent.parent / "web" / "data" / "nation.json").read_text(encoding="utf-8")
+        )
+        records = (built.get("nation") or {}).get("records") or {}
+        for key in load("nation"):
+            if key in excluded:
+                continue
+            self.assertIn(key, records, f"全国那一格 {key} 在配置里有、产物里没有")
+
     def test_city_codes_are_adcodes(self):
         for code in load("cities"):
             self.assertRegex(code, r"^\d{6}$", f"{code} 不是 GB/T 2260 行政区划代码")
