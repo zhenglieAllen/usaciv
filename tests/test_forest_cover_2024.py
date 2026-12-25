@@ -291,19 +291,20 @@ class ReasonTest(unittest.TestCase):
 
     def test_jiangsu_is_a_caliber_change(self):
         """江苏 −7.67＝**口径变化**：面积与蓄积量一起掉，掉的正是四旁林木那一块。"""
-        note = self.rows["320000"]["forest_cover_2024"]["note"]
+        rec = self.rows["320000"]["forest_cover_2024"]
+        note = rec["note"]
         self.assertIn("江苏是口径变化", note, "江苏的注记里没写这是口径变化")
-        self.assertIn("155.99", note, "江苏的注记里没有清查那一轮的森林面积")
         self.assertIn("80.16", note, "江苏的注记里没有普查的森林面积")
         self.assertIn("4327.41", note, "江苏的注记里没有普查的森林蓄积量")
         self.assertIn("自然资发〔2022〕5号", note, "江苏的注记里没有引用普查的口径文件")
+        self.assertIn("155.99", rec.get("archive") or "", "档案里没有清查那一轮的森林面积")
 
     def test_the_other_three_are_real_growth(self):
         """重庆、贵州、陕西＝**真实的森林增长**：各自的官方数比这一格还高。"""
         cases = {
             "500000": ("重庆", "55.06", "3.62"),   # 自报 55.06% 比普查高 3.62
             "520000": ("贵州", "63.30", "6.13"),   # 官方 63.30% 比普查高 6.13
-            "610000": ("陕西", "49% 以上", "6.4 亿"),  # 省林业局「十四五」发布会
+            "610000": ("陕西", "49.69", "6.46 亿"),  # 省林业局「十四五」发布会（与这一格同一把尺子）
         }
         for code, (name, official, gap) in cases.items():
             note = self.rows[code]["forest_cover_2024"]["note"]
@@ -312,39 +313,101 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(gap, note, f"{name} 的注记里没有那个差")
 
     def test_the_other_27_now_have_a_reason_of_their_own(self):
-        """⭐⭐⭐ **2026-12-25 那一轮之六：那 27 个省也都有成因了**。
-
-        上一轮它们写的是「本轮只逐个互证了差得大的四个」；这一轮用**两轮「森林蓄积量」
-        列的逐省对照 ＋ 官方口径文件 ＋ 逐省的口径面积块**给每个省定了性：
-
-          * **净增的省** ⇒ 「真实增长压过了口径损失」（普查口径更窄，只会压低 ⇒ 净增
-            只能是真实增长）；
-          * **净减的省** ⇒ 「净减是口径缩小，不是森林少了」（净减里必然含口径损失 ⇒
-            净减幅度 ≥ 口径损失）；
-          * **三个矛盾格**（山东／新疆／西藏：覆盖率与蓄积量方向相反）⇒ 「不给结论」。
+        """⭐⭐⭐ **2026-12-25 那一轮之七：判据换了**——上一轮说「口径只会把数压低 ⇒ 净增＝
+        真实增长」，**这一轮证明那错了**：**「三调林地」这个地类比林业的「森林」这个林分宽**
+        （三调技术实施细则 TD/T 1055-2019 8.5.4 把林粮间作、混合生长、村庄防风林、道路两侧
+        行树带也划进林地）⇒ **口径效应有两个方向相反的机制** ⇒ **净差是合成值，不能只凭它
+        判方向**。⇒ 改用**第二把尺子**判：**本省官方现行覆盖率 vs 这一格**（官方口径更宽 ⇒
+        官方 > 普查 ⇒ 真实增长 > 0；官方 ≤ 普查 ⇒ 真实增长 ≤ 0）；**没有官方现行值的省
+        就明写「不判方向」**。
         """
         CONFLICT = ("370000", "540000", "650000")
-        BIG4 = ("320000", "500000", "520000", "610000")
         for code, row in self.rows.items():
             rec = (row or {}).get("forest_cover_2024")
             if not isinstance(rec, dict):
                 continue
             note = rec.get("note") or ""
-            self.assertIn("旧口径森林面积", note, f"{code} 的注记里没有口径面积块")
-            self.assertIn("四旁林木/农田林网", note, f"{code} 的注记里没有四旁林木那块")
             self.assertIn("两轮蓄积量", note, f"{code} 的注记里没有两轮的蓄积量对照")
             if code in CONFLICT:
                 self.assertIn("矛盾格", note, f"{code} 是矛盾格却没写明")
-                self.assertIn("不给结论", note, f"{code} 是矛盾格却给了结论")
-            elif code in BIG4:
-                continue      # 四个大差省上一轮已有官方互证的成因
+                continue
+            if code in ("320000", "500000", "520000", "610000"):
+                # 这四个省上一轮就各自有官方互证 ⇒ 注记里写的是它自己的结论
+                self.assertIn("两个方向相反的机制", note, f"{code} 的注记里没写口径的两个方向")
+                continue
+            # 有官方现行值的 ⇒ 必须给出「真实增长 > 0 / ≤ 0」的判定
+            if "真实增长 > 0" in note or "真实增长 ≤ 0" in note:
+                self.assertIn("官方现行覆盖率", note, f"{code} 判了方向却没说是跟哪个官方数比的")
             else:
-                census = row["forest_cover_census"]["value"]
-                survey = rec["value"]
-                if survey > census:
-                    self.assertIn("真实增长压过了口径损失", note, f"{code} 净增却没说是真实增长")
-                else:
-                    self.assertIn("净减是口径缩小，不是森林少了", note, f"{code} 净减却没说是口径")
+                self.assertIn("不判方向", note, f"{code} 既没判方向也没写明为什么不判")
+            self.assertIn("两个方向相反的机制", note, f"{code} 的注记里没写口径的两个方向")
+
+    def test_the_three_contradictory_ones_carry_their_official_numbers(self):
+        """⭐⭐⭐ **三个矛盾格（山东／新疆／西藏）本轮定案了**，各自要有官方数。
+
+        * 山东：三调乔木林地 133.95 万 ha vs 清查乔木林 10.40 万 ha；官方《2025年生态环境
+          状况公报》森林覆盖率 18.7%、森林面积 4430.9 万亩。
+        * 新疆：官方现行覆盖率 5.05%（林草局）／5.07%（统计公报）比这一格 5.96% 低、官方蓄积量
+          4.45 亿 m³ ⇒ **真实增长 ≤ 0** ⇒ 净增是口径变化。
+        * 西藏：自治区「十五五」规划纲要 12.31（2020）→ 12.54（2025 预计）＝ 这一格
+          ⇒ 分解成 **口径 +0.17 ＋ 真实增长 +0.23**。
+        """
+        expect = {
+            "370000": ("133.95", "10.40", "18.7", "4430.9"),
+            "650000": ("5.05", "4.45", "122.93", "真实增长 ≤ 0"),
+            "540000": ("12.31", "12.54", "972.78", "真实增长 +0.23"),
+        }
+        for code, tokens in expect.items():
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            for token in tokens:
+                self.assertIn(token, note, f"{code} 的注记里没有 {token}")
+
+    def test_how_many_provinces_can_be_judged_and_which_ones_cannot(self):
+        """⭐⭐⭐ **判方向的省数要数得出来**（2026-12-25 那一轮之七）。
+
+        **13 个省查到了本省官方的现行覆盖率/普查值**，但**能当第二把尺子的只有 12 个**——
+        **天津那个 28.5% 是「一级管控区内」的覆盖率、范围不是全市 ⇒ 不能拿来比** ⇒
+        天津明写「不判方向」。⇒ **19 个省不判方向**。
+        """
+        note_tj = self.rows["120000"]["forest_cover_2024"]["note"]
+        self.assertIn("一级管控区内", note_tj, "天津的注记里没有说清那个官方值的范围")
+        self.assertIn("不判方向", note_tj, "天津那个官方值的范围不是全市 ⇒ 不能拿来判方向")
+
+        judged, no_judge = [], []
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            if "不判方向" in note:
+                no_judge.append(code)
+            else:
+                judged.append(code)
+        self.assertEqual(len(judged), 12, f"能判方向的不是 12 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 19, f"不判方向的不是 19 个：{sorted(no_judge)}")
+        # 判了方向的 12 个，每个都得说清是跟哪个官方数比的
+        for code in judged:
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            if code in ("320000", "610000", "370000", "540000"):
+                continue  # 江苏/陕西/山东/西藏：各自写的是官方互证或分解，见各自的用例
+            self.assertIn("官方现行", note, f"{code} 判了方向却没说是跟哪个官方数比的")
+
+    def test_the_wrong_judgement_must_not_come_back(self):
+        """⚠️⚠️ **防回退**：上一轮（之六）那句「口径变化只会把数压低」**是错的**，不许再回来。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            for field in ("note", "archive"):
+                text = rec.get(field) or ""
+                self.assertNotIn("只会把数压低 ⇒", text, f"{code} 的 {field} 里又出现了那个错判")
+                self.assertNotIn("真实增长压过了口径损失", text,
+                                 f"{code} 的 {field} 里又出现了「净增＝真实增长」那个结论")
+                self.assertNotIn("净减 ⇒ 净减里必然含口径损失", text,
+                                 f"{code} 的 {field} 里又出现了那个结论")
+        archive = self.rows["110000"]["forest_cover_2024"]["archive"]
+        self.assertIn("两个方向相反的机制", archive, "档案里没有写清口径的两个方向")
+        self.assertIn("判据已更正", archive, "档案里没有记下这次更正")
 
     def test_the_two_rounds_of_stem_volume_cross_check_each_other(self):
         """⭐⭐⭐ **两轮的「森林蓄积量」列：两表独立互证**（2026-12-25 那一轮之六）。
@@ -363,6 +426,23 @@ class ReasonTest(unittest.TestCase):
                 self.assertIn(token, note, f"{code} 的注记里没有两轮的蓄积量 {token}")
         self.assertAlmostEqual(sum(STEM_OLD.values()), 1756022.99 - 50203.4, places=2)
         self.assertAlmostEqual(sum(STEM_NEW.values()), 2098792.43 - 50203.4, places=2)
+
+    def test_the_national_caliber_effect_is_plus_not_minus(self):
+        """⚠️⚠️ **2026-12-25 那一轮之七更正过的数字**：全国口径效应是 **+1.06** 个点
+        （22.96→24.02），**不是 −2.06**（上一轮算错了）⇒ 22.96→25.09 ＝ ＋1.06 ＋ ＋1.07 ＝ ＋2.13 闭合。
+        ⭐ 而且**口径效应有正有负、依省而异**：全国 +1.06、四川 −2.31。
+        """
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            archive = rec.get("archive") or ""
+            self.assertNotIn("口径效应 −2.06", archive, f"{code} 的档案里还是那个算错的数")
+            self.assertIn("口径效应 +1.06", archive, f"{code} 的档案里没有写清全国的口径效应")
+            self.assertIn("依省而异", archive, f"{code} 的档案里没写「口径效应依省而异」")
+        nation = load_config("nation")["forest_cover_2024"].get("note") or ""
+        self.assertIn("+1.06", nation, "全国注记里没有 +1.06")
+        self.assertNotIn("−2.06", nation, "全国注记里还是那个算错的 −2.06")
 
     def test_the_national_decomposition_is_in_the_archive(self):
         """⭐ 全国层面的分解与四川的省级官方说明，要写进档案。"""
