@@ -66,15 +66,8 @@
       "note": "公报原文：年末拥有有效发明专利74.8万件，增长12.7%。"
     },
     "patents_local": null,
-    "rnd_spend": {
-      "value": 4298.8,
-      "unit": "亿元",
-      "year": 2025,
-      "source": "北京市统计局、国家统计局北京调查总队《2025年北京市国民经济和社会发展统计公报》",
-      "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202603/t20260326_4566469.html",
-      "verified": true,
-      "note": "公报原文：全年规模以上大中型重点企业研发费用合计4298.8亿元，比上年增长7.5%"
-    },
+    "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -258,6 +251,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 69.0,
       "unit": "所",
@@ -417,6 +411,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 16.0,
       "unit": "所",
@@ -584,6 +579,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -760,6 +756,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 40.0,
       "unit": "所",
@@ -938,6 +935,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 66.0,
       "unit": "所",
@@ -1105,6 +1103,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 75.0,
       "unit": "所",
@@ -1297,6 +1296,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -1457,6 +1457,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 54.0,
       "unit": "所",
@@ -1616,6 +1617,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 27.0,
       "unit": "所",
@@ -1791,6 +1793,7 @@
       "note": "本市自己报的那一份（这份公报的「资料来源」里写着「专利数据来自市市场监督管理局」）。**两个官方数对不上**：国家知识产权局《2025知识产权统计年报》表3-2「分地区国内发明专利有效量」给的是 126494 件，这一格是 124675 件，差 1819 件（1.46%）——两个数都是精确值，那不是四舍五入。两个都摆出来，不替读者挑一个；差在哪两套系统：一份是西安市市场监督管理局报的，一份是国家局的年报，原因未核到。公报原文：年末有效发明专利124675件，比上年末增长17.5%。"
     },
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 63.0,
       "unit": "所",
@@ -1950,6 +1953,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 56.0,
       "unit": "所",
@@ -2134,6 +2138,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -2294,6 +2299,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 28.0,
       "unit": "所",
@@ -2461,6 +2467,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 16.0,
       "unit": "所",
@@ -2645,6 +2652,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 17.0,
       "unit": "所",
@@ -2812,6 +2820,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 58.0,
       "unit": "所",
@@ -2963,6 +2972,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 59,
       "unit": "所",
@@ -3130,6 +3140,7 @@
       "verified": true,
       "note": "[10]研究与试验发展（R&D）经费投入相关指标错年使用2024年数据 公报原文：全年研究与试验发展（R&D）经费支出[[10]]405.2亿元，比上年增长8.1%，占GDP比重达到3.00%，比上年提高0.12个百分点"
     },
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 52.0,
       "unit": "所",
@@ -3322,6 +3333,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 53.0,
       "unit": "所",
@@ -3490,6 +3502,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 50.0,
       "unit": "所",
@@ -3674,6 +3687,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 46.0,
       "unit": "所",
@@ -3825,6 +3839,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 24.0,
       "unit": "所",
@@ -3994,6 +4009,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 45.0,
       "unit": "所",
@@ -4137,6 +4153,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 31.0,
       "unit": "所",
@@ -4297,6 +4314,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": null,
@@ -4448,6 +4466,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -4648,6 +4667,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": null,
@@ -4816,6 +4836,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 38.0,
       "unit": "所",
@@ -4967,6 +4988,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": null,
@@ -5094,6 +5116,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": null,
@@ -5245,6 +5268,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 17.0,
       "unit": "所",
@@ -5380,6 +5404,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 24.0,
       "unit": "所",
@@ -5548,6 +5573,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": null,
     "universities_yearbook": null,
     "university_students": {
@@ -5716,6 +5742,7 @@
     },
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 46,
       "unit": "所",
@@ -5892,6 +5919,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 50,
       "unit": "所",
@@ -6027,6 +6055,7 @@
     "patents": null,
     "patents_local": null,
     "rnd_spend": null,
+    "rnd_spend_industrial": null,
     "universities": {
       "value": 16.0,
       "unit": "所",

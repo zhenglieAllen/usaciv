@@ -55,6 +55,11 @@ METRICS = (
     # 数只会让读者问哪个对；那两个数写在 `patents` 那一格的注记里。
     "patents_local",
     "rnd_spend",
+    # 研发经费的**第二把尺子**：《中国统计年鉴2025》表20-7「分地区规模以上工业企业
+    # 研究与试验发展(R&D)活动及专利情况(2024年)」——31 个省同一时点（2024 年）、
+    # 同一口径。它是**规模以上工业企业**的 R&D 经费，**不是全社会**；全社会那一把
+    # （`rnd_spend`）各省自己报，没有全国分地区表可对照 ⇒ 两把尺子不并排。
+    "rnd_spend_industrial",
     "universities",
     # 普通高等学校数的**第二把尺子**：《中国统计年鉴2025》表21-15「分地区普通、
     # 职业高等学校情况(2024年)」——31 个省同一时点（2024 年）、同一口径
@@ -177,7 +182,7 @@ def load_config(name: str) -> dict:
 #: 全国 100868.81 与 31 个省相加的 100868.83 只差 0.02（四舍五入）——读者
 #: 自己就能验。各省公报自己报的那个数没有丢，另有单独一格
 #: （`electricity_local`——本省公报口径发电量）。
-YEARBOOK_CALIBER = {"road_km", "railway_km", "electricity"}
+YEARBOOK_CALIBER = {"road_km", "railway_km", "electricity", "rnd_spend_industrial"}
 
 #: 部委口径：这两项不由各省自己的公报说了算，全国一把尺子。
 #:
@@ -222,6 +227,11 @@ NOT_COMPARABLE = {
     # 排出来的名次可能是错的，所以这一格不排名；可横向比的是年鉴那一格
     # （31 个省同一把尺子，地图上「普通高等学校数」图层画的就是它）。
     "universities",
+    # 研发经费支出（全社会口径）：**各省自己报**，没有全国分地区表可对照——
+    # 《中国统计年鉴》第二十章分地区的那张表是**规模以上工业企业**口径（另存
+    # `rnd_spend_industrial`），全社会的分地区数据在《中国科技统计年鉴》里，要订阅。
+    # ⇒ 这一格不出名次（目前只有江西一省有值：2024 年 666.28 亿元）。
+    "rnd_spend",
 }
 
 #: 城市这一层**不出名次**的产出（产出键，不是指标名）。
@@ -565,6 +575,7 @@ CANONICAL_UNITS = {
     "patents": "件",
     "patents_local": "件",
     "rnd_spend": "亿元",
+    "rnd_spend_industrial": "亿元",
     "universities": "所",
     "universities_yearbook": "所",
     "university_students": "万人",
@@ -612,6 +623,7 @@ METRIC_LABELS = {
     "patents": "有效发明专利",
     "patents_local": "有效发明专利（本市公报）",
     "rnd_spend": "研发经费支出",
+    "rnd_spend_industrial": "规模以上工业企业 R&D 经费",
     "universities": "普通高等学校数（公报口径）",
     "universities_yearbook": "普通高等学校数（年鉴表21-15）",
     "university_students": "在校大学生（公报口径）",
@@ -659,6 +671,7 @@ UNIT_SCALE = {
     "tourism_revenue": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "tourism_revenue_domestic": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "rnd_spend": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
+    "rnd_spend_industrial": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。

@@ -311,7 +311,12 @@ class MergeBulletinsTest(unittest.TestCase):
     def test_the_constant_lives_in_one_place(self):
         # 发电量也在里面：年鉴给的是全社会发电量，各省公报报的多半是规模以
         # 上工业发电量——两把尺子不能混，公报里的数一律不采信。
-        self.assertEqual(YEARBOOK_CALIBER, {"road_km", "railway_km", "electricity"})
+        # 研发经费也在里面：年鉴表20-7 给的是**规模以上工业企业**的 R&D 经费，
+        # 那一格的口径由年鉴说了算，公报里读到的数不采信。
+        self.assertEqual(
+            YEARBOOK_CALIBER,
+            {"road_km", "railway_km", "electricity", "rnd_spend_industrial"},
+        )
 
     def test_a_bulletin_never_overwrites_the_yearbook_electricity(self):
         row = {"electricity": self.rec(4629.49, 2024)}
