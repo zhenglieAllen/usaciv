@@ -83,7 +83,7 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 945 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+python3 -m unittest discover -s tests   # 952 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
 node --test tests/js/*.test.js           # 154 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
@@ -104,7 +104,7 @@ node --test tests/js/*.test.js           # 154 项 JavaScript 测试（需要 no
 
 - 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
   （`web/` 目录就是成品，纯静态，没有后端）。
-- 跑测试：945 项 Python + 154 项 JavaScript，不需要联网。
+- 跑测试：952 项 Python + 154 项 JavaScript，不需要联网。
 - 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
   `web/api/` 里有同一批数据的 API 形状。
 - 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。
@@ -1036,8 +1036,8 @@ data.stats.gov.cn 对非浏览器请求一律 403；《中国城市统计年鉴�
 铁矿石原矿、原铝这三个矿种，全国没有分省的年鉴表**。
 
 **这一批数里有多少是机器读出来的**：账本在 `web/data/provenance.json`（逐省逐市逐指标），
-年鉴页的「数据怎么来的」有一句总览。当前 1590 个数里，938 个机器读出、94 个人工核对、26 个沿用旧值、176 个部委口径、356 个年鉴口径；其中 1194 个是 2025 年的；
-另有 1058 项没拿到——每一个都写明了为什么（记在 `pipeline/config/known_gaps.json` 里，
+年鉴页的「数据怎么来的」有一句总览。当前 1620 个数里，937 个机器读出、94 个人工核对、26 个沿用旧值、176 个部委口径、387 个年鉴口径；其中 1193 个是 2025 年的；
+另有 1096 项没拿到——每一个都写明了为什么（记在 `pipeline/config/known_gaps.json` 里，
 页面上写在「未获取」后面）；还有 44 项**不适用**：这一项对那个地方本来就没有
 （内陆省份没有主要港口、西藏至今没有高速铁路、不产原煤的那 8 个省），与「没取到」分开标。
 （2026-12-13 之前，这 588 处空值里有 267 处是「裸空」——界面上写着「未获取」却没有任何
@@ -1217,7 +1217,7 @@ Sentinel 影像，许可 **CC BY 4.0**），原始分辨率 10 m 的全球土地
 
 ```
 https://zhenglieallen.github.io/usaciv/api/index.json     索引：有哪些数据、什么口径、怎么取
-https://zhenglieallen.github.io/usaciv/api/regions.json   省级统计数据：31 个省 × 28 项指标
+https://zhenglieallen.github.io/usaciv/api/regions.json   省级统计数据：31 个省 × 30 项指标
 ```
 
 ```bash
