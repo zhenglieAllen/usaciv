@@ -1,0 +1,301 @@
+"""森林覆盖率：第三把尺子（2024 年全国森林草原湿地荒漠化普查）。
+
+森林覆盖率在本项目里有**三把尺子**，各管一件事：
+
+  * `forest_cover`——**各省自己报**的现行值（8 个省有）。口径与时点各省都不同
+    （天津报的是「一级管控区内」的覆盖率，北京的按年度普查成果），横向比是假的。
+  * `forest_cover_census`——**第九次全国森林资源清查**（2014—2018），31 个省
+    同一把尺子、同一时点，全国一行 22.96%。它取的是 2025 版年鉴的表8-21。
+  * `forest_cover_2024`——**2024 年全国森林草原湿地荒漠化普查**（2026 版年鉴的
+    表8-21，**同名表换了内容**：从「分地区森林资源情况」变成「分地区森林、草原
+    资源情况(2024年)」）。31 个省同一把尺子、同一时点，全国一行 25.09%
+    （**含港澳台**，表注2）。
+
+⭐ **为什么是「另起一格」而不是「换版」**：第九次清查与 2024 年普查**是两轮不同的
+普查**，不是同一把尺子的新数据 ⇒ 换过去就是把两个时点混成一层。
+
+这一格是照着图片一张表抄的，所以这里守八件事：
+
+  * **31 个省都有**，而且是同一把尺子：年份、口径、单位、来源、链接都一样；
+  * **抄的值就是发表的值**：31 个覆盖率逐个写死在下面，抄错一位小数就露出来；
+  * **两条加法验抄的数写在注记里**：草原面积 31 省相加＝全国那一行（分毫不差）；
+    蓄积量 31 省相加比全国少的那 50203.4 万立方米是**港澳台**（表注2 的口径）；
+  * **全国那一格是 25.09，且写着「含港澳台」**——百分比不能相加，全国值只能来自
+    表里全国那一行；
+  * **与《2025年国土绿化状况公报》分毫不差**（同一个数、两个出处）；
+  * **前两把尺子原封不动**：第九次清查那一格没动，各省现行值那一格也没动；
+  * **城市层不设这一格**（表8-21 是分省表，没有分市数据）；
+  * **图层仍画第九次清查那一把**（23 个图层是用户指定的一套，不动它）。
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.core.panel import rendered_metrics
+from pipeline.core.paths import CONFIG
+from pipeline.promote import CITY_METRICS
+from pipeline.core.provenance import level_of, vintage
+from pipeline.core.stats import NOT_COMPARABLE, load_config
+
+ROOT = Path(__file__).resolve().parents[1]
+
+#: 《中国统计年鉴2026》表8-21 的 31 个分省森林覆盖率（%），逐行抄自原表。
+#:
+#: 照着图片抄的，所以这份表就是「抄对没有」的判据。最高的是福建 65.85，最低的是
+#: 青海 2.60。
+TABLE = {
+    "110000": 44.95,  # 北京
+    "120000": 12.56,  # 天津
+    "130000": 26.52,  # 河北
+    "140000": 22.83,  # 山西
+    "150000": 21.98,  # 内蒙古
+    "210000": 35.36,  # 辽宁
+    "220000": 44.51,  # 吉林
+    "230000": 45.77,  # 黑龙江
+    "310000": 13.59,  # 上海
+    "320000": 7.53,   # 江苏
+    "330000": 58.55,  # 浙江
+    "340000": 26.67,  # 安徽
+    "350000": 65.85,  # 福建
+    "360000": 60.81,  # 江西
+    "370000": 19.14,  # 山东
+    "410000": 20.63,  # 河南
+    "420000": 43.96,  # 湖北
+    "430000": 54.11,  # 湖南
+    "440000": 56.91,  # 广东
+    "450000": 60.74,  # 广西
+    "460000": 57.08,  # 海南
+    "500000": 51.44,  # 重庆
+    "510000": 40.47,  # 四川
+    "520000": 57.17,  # 贵州
+    "530000": 57.87,  # 云南
+    "540000": 12.54,  # 西藏
+    "610000": 49.69,  # 陕西
+    "620000": 12.97,  # 甘肃
+    "630000": 2.60,   # 青海
+    "640000": 12.98,  # 宁夏
+    "650000": 5.96,   # 新疆
+}
+
+SOURCE = "国家统计局《中国统计年鉴2026》表8-21 分地区森林、草原资源情况（2024年）"
+URL = "https://www.stats.gov.cn/sj/ndsj/2026/html/C08-21.jpg"
+YEAR = 2024
+NATIONAL = 25.09
+
+#: 第九次清查那一格的值（2018 年）——只用来证明**两轮不是同一把尺子**。
+CENSUS = {
+    "110000": 43.77, "120000": 12.07, "130000": 26.78, "140000": 20.5, "150000": 22.1,
+    "210000": 39.24, "220000": 41.49, "230000": 43.78, "310000": 14.04, "320000": 15.2,
+    "330000": 59.43, "340000": 28.65, "350000": 66.8, "360000": 61.16, "370000": 17.51,
+    "410000": 24.14, "420000": 39.61, "430000": 49.69, "440000": 53.52, "450000": 60.17,
+    "460000": 57.36, "500000": 43.11, "510000": 38.03, "520000": 43.77, "530000": 55.04,
+    "540000": 12.14, "610000": 43.06, "620000": 11.33, "630000": 5.82, "640000": 12.63,
+    "650000": 4.87,
+}
+
+#: 各省自己报的现行值（8 个省有）。⭐ **福建与这一格分毫不差**——那是这一轮普查
+#: 的数；天津差 15.94 是因为它报的是「一级管控区内」的覆盖率。
+LOCAL = {
+    "110000": 45.04, "120000": 28.5, "140000": 22.8, "330000": 58.58,
+    "350000": 65.85, "500000": 55.06, "640000": 11.55, "650000": 5.6,
+}
+
+
+class ConfigTest(unittest.TestCase):
+    """`pipeline/config/provinces.json` 里这一格本身。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_config("provinces")
+
+    def test_every_province_has_the_2024_figure(self):
+        have = [
+            code
+            for code, row in self.rows.items()
+            if isinstance((row or {}).get("forest_cover_2024"), dict)
+            and (row["forest_cover_2024"].get("value") is not None)
+        ]
+        self.assertEqual(sorted(have), sorted(TABLE), "31 个省都要有这一格")
+
+    def test_it_is_one_ruler_for_all_of_them(self):
+        """同一把尺子：年份、单位、口径、来源、链接、等级都一样。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            self.assertEqual(rec.get("year"), YEAR, f"{code} 的年份不对")
+            self.assertEqual(rec.get("unit"), "%", f"{code} 的单位不对")
+            self.assertEqual(rec.get("source"), SOURCE, f"{code} 的出处不对")
+            self.assertEqual(rec.get("url"), URL, f"{code} 的链接不对")
+            self.assertIn("普查", rec.get("caliber") or "", f"{code} 没写口径")
+            self.assertEqual(level_of(rec, vintage()), "yearbook", f"{code} 的等级不是年鉴口径")
+
+    def test_the_values_are_the_published_ones(self):
+        for code, value in TABLE.items():
+            rec = self.rows[code]["forest_cover_2024"]
+            self.assertEqual(rec["value"], value, f"{code} 的覆盖率抄错了")
+
+    def test_the_extremes_are_the_published_ones(self):
+        values = {
+            code: r["forest_cover_2024"]["value"]
+            for code, r in self.rows.items()
+            if isinstance(r.get("forest_cover_2024"), dict)
+        }
+        self.assertEqual(max(values, key=values.get), "350000")   # 福建
+        self.assertEqual(min(values, key=values.get), "630000")   # 青海
+
+    def test_no_value_is_zero_or_missing(self):
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            value = rec.get("value")
+            self.assertIsNotNone(value, f"{code} 的值是空的")
+            self.assertGreater(value, 0, f"{code} 的值是 0")
+            self.assertLessEqual(value, 100, f"{code} 的值超过 100")
+
+    def test_it_is_not_the_ninth_census_ruler(self):
+        """**两轮不同的普查**：年份不同、值也不同——不能把两个时点混成一层。"""
+        for code in TABLE:
+            census = self.rows[code]["forest_cover_census"]["value"]
+            self.assertNotEqual(TABLE[code], census, f"{code} 两轮的值变成了同一个")
+            self.assertEqual(self.rows[code]["forest_cover_census"]["year"], 2018)
+
+    def test_the_two_older_rulers_are_left_alone(self):
+        """前两把尺子原封不动：第九次清查那一格、各省现行值那一格都没被顶掉。"""
+        have = {}
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover")
+            if isinstance(rec, dict) and rec.get("value") is not None:
+                have[code] = rec["value"]
+        self.assertEqual(have, LOCAL, "各省现行值那一格不该被这一格顶掉")
+        for code, value in CENSUS.items():
+            self.assertEqual(
+                self.rows[code]["forest_cover_census"]["value"], value,
+                f"{code} 的第九次清查那一格被改了",
+            )
+
+    def test_the_note_says_how_it_was_checked(self):
+        """注记里必须写着验抄的办法——图片表不能只给一个数。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            self.assertIn("人工", note, f"{code} 的注记里没有「人工」")
+            self.assertIn("26077.51", note, f"{code} 的注记里没有草原面积的加法验抄")
+            self.assertIn("50203.4", note, f"{code} 的注记里没有蓄积量那一条（港澳台）")
+            self.assertIn("25.09", note, f"{code} 的注记里没有全国那一行")
+            self.assertIn("2024", note, f"{code} 的注记里没有内容年")
+
+    def test_the_note_fits_the_interface_budget(self):
+        """界面注记 ≤ 800 字；长的查证链放 `archive`。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            self.assertLessEqual(len(rec.get("note") or ""), 800, f"{code} 的注记太长")
+            self.assertTrue((rec.get("archive") or "").strip(), f"{code} 没有档案全文")
+
+    def test_the_local_ruler_difference_is_written_down(self):
+        """天津那 15.94 个百分点的差是**口径不同**（一级管控区内），要写出来。"""
+        note = self.rows["120000"]["forest_cover_2024"]["note"]
+        self.assertIn("一级管控区内", note, "天津的注记里没写清那是另一个范围")
+        self.assertIn("15.94", note, "天津的注记里没有那个差")
+
+
+class NationTest(unittest.TestCase):
+    """全国那一格。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.nation = load_config("nation")
+
+    def test_the_national_figure_is_the_tables_own_row(self):
+        rec = self.nation["forest_cover_2024"]
+        self.assertEqual(rec["value"], NATIONAL)
+        self.assertEqual(rec["year"], YEAR)
+        self.assertEqual(rec["unit"], "%")
+        self.assertEqual(rec["source"], SOURCE)
+        self.assertEqual(level_of(rec, vintage()), "yearbook")
+
+    def test_the_national_row_includes_hong_kong_macao_and_taiwan(self):
+        """表注2：全国那一行含港澳台 ⇒ 31 个省加不到它。"""
+        note = self.nation["forest_cover_2024"].get("note") or ""
+        self.assertIn("香港", note)
+        self.assertIn("台湾", note)
+        self.assertIn("50203.4", note, "全国注记里没有写蓄积量那一条")
+
+    def test_it_matches_the_greening_bulletin_to_the_point(self):
+        """全国 25.09 与《2025年国土绿化状况公报》分毫不差——同一个数、两个出处。"""
+        self.assertEqual(self.nation["forest_cover"]["value"], NATIONAL)
+        note = self.nation["forest_cover_2024"].get("note") or ""
+        self.assertIn("分毫不差", note)
+
+
+class ScopeTest(unittest.TestCase):
+    """这一格在哪些层出现、哪些层不出现。"""
+
+    def test_it_is_comparable(self):
+        """31 个省同一把尺子、同一时点 ⇒ 可以排先后，不进 NOT_COMPARABLE。"""
+        self.assertNotIn("forest_cover_2024", NOT_COMPARABLE)
+
+    def test_cities_do_not_have_this_cell(self):
+        """表8-21 是分省表，没有分市数据 ⇒ 城市层不设这一格（与 employed 同处理）。"""
+        self.assertNotIn("forest_cover_2024", CITY_METRICS)
+        cities = load_config("cities")
+        for code, row in cities.items():
+            self.assertNotIn("forest_cover_2024", row or {}, f"{code} 的城市档案里多了一格")
+
+    def test_the_panel_renders_it(self):
+        """省面板上要有一行——读者得看得见这把尺子。"""
+        prov_keys, _city_keys = rendered_metrics(ROOT)
+        self.assertIn("forest_cover_2024", prov_keys)
+
+
+class MappingTest(unittest.TestCase):
+    """图层与索引：这一格不画地图、也不动第九次清查那一把。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mapping = json.loads((CONFIG / "civ_mapping.json").read_text(encoding="utf-8"))
+        cls.registry = json.loads((CONFIG / "yearbook_tables.json").read_text(encoding="utf-8"))
+
+    def test_the_layer_still_draws_the_ninth_census(self):
+        """23 个图层是用户指定的一套 ⇒ 图层仍画第九次清查那一把。"""
+        used = []
+        for section in ("yields", "lenses"):
+            obj = self.mapping.get(section) or {}
+            items = obj.values() if isinstance(obj, dict) else obj
+            for it in items:
+                if isinstance(it, dict):
+                    used.append(it.get("metric"))
+        self.assertIn("forest_cover_census", used, "图层不画第九次清查那一把了")
+        self.assertNotIn("forest_cover_2024", used, "图层不该改画 2024 年普查那一把")
+
+    def test_the_registry_has_two_rows_for_table_8_21(self):
+        """年鉴索引里表8-21 是两条：2025 版给第九次清查、2026 版给 2024 普查。"""
+        rows = [t for t in self.registry["tables"] if t["table"] == "8-21"]
+        self.assertEqual(len(rows), 2, "表8-21 在索引里应当是两条")
+        by_edition = {t.get("edition"): t for t in rows}
+        self.assertIn("中国统计年鉴2025", by_edition)
+        self.assertIn("中国统计年鉴2026", by_edition)
+        metrics = [col["metric"] for t in rows for col in t.get("columns", [])]
+        self.assertIn("forest_cover_census", metrics)
+        self.assertIn("forest_cover_2024", metrics)
+
+    def test_the_registry_says_same_name_is_not_the_same_caliber(self):
+        self.assertIn("同名不是同口径", self.registry["almanac"]["next"])
+
+    def test_the_registry_row_is_guarded_by_this_file(self):
+        for t in self.registry["tables"]:
+            for col in t.get("columns", []):
+                if col["metric"] == "forest_cover_2024":
+                    self.assertIn("tests/test_forest_cover_2024.py", t.get("guarded_by") or "")
+
+
+if __name__ == "__main__":
+    unittest.main()

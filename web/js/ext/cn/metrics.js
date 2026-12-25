@@ -102,6 +102,12 @@ export const METRICS = [
   // 可以横向比；与各省自己报的现行值不是同一个时点，所以另起一格。图层画的
   // 就是它。
   { key: "forest_cover_census", label: "森林覆盖率（第九次清查）", unit: "%", lens: "forest", group: "地理" },
+  // 森林覆盖率的**第三把尺子**：《中国统计年鉴2026》表8-21 的「森林覆盖率」
+  // 一列（2024 年全国森林草原湿地荒漠化普查）——31 个省同一把尺子、同一时点，
+  // 可以横向比。与第九次清查那一把**不是同一轮普查**，不混比；与各省自己报的
+  // 现行值（8 个省，口径与时点各省都不同）也不是一把尺子。图层画的是第九次
+  // 清查那一把（23 个图层是定死的一套），这一把只在档案里并排摆着。
+  { key: "forest_cover_2024", label: "森林覆盖率（2024 年普查）", unit: "%", lens: null, group: "地理" },
   { key: "water_resources", label: "水资源总量", unit: "亿立方米", lens: "water", group: "地理" },
   { key: "urbanization_rate", label: "城镇化率", unit: "%", lens: "urbanization", group: "人口" },
   { key: "per_capita_income", label: "人均可支配收入", unit: "元/人", lens: "income", group: "民生" },

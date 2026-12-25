@@ -50,8 +50,9 @@ CITIES = CONFIG / "cities.json"
 PROVINCE_METRICS = list(METRICS)
 
 #: 城市的指标字段：与省的一样，只是没有「城镇新增就业」「城镇调查失业率」
-#: （城市的公报不报这两个）与「就业人员」（**表4-3 是分省表，没有分市数据**）。
-#: 挖掘器读到的这三项不写进城市档案——档案的字段是固定的，浏览器与测试都按
+#: （城市的公报不报这两个）、与「就业人员」「森林覆盖率（2024 年普查）」
+#: （**那两张都是分省表，没有分市数据**）。
+#: 挖掘器读到的这几项不写进城市档案——档案的字段是固定的，浏览器与测试都按
 #: 这个字段表走。
 #: 旅游收入的两个口径**城市也是两格**（`tourism_revenue` 全口径、
 #: `tourism_revenue_domestic` 国内口径）：城市档案把两个口径分开摆，界面上
@@ -59,7 +60,7 @@ PROVINCE_METRICS = list(METRICS)
 CITY_METRICS = [
     m
     for m in METRICS
-    if m not in ("new_jobs", "employed", "unemployment")
+    if m not in ("new_jobs", "employed", "unemployment", "forest_cover_2024")
 ]
 
 

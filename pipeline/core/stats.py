@@ -118,6 +118,12 @@ METRICS = (
     # 时点，可以横向比。各省公报自己报的那个数（有的按年度监测、有的按本省
     # 现行口径）口径与时点都不同，另起一格，不混进同一层里比。
     "forest_cover_census",
+    # 森林覆盖率（2024 年全国森林草原湿地荒漠化普查）：**又一把尺子**——
+    # 《中国统计年鉴2026》表8-21 的「森林覆盖率」一列，31 个省同一把尺子、
+    # 同一时点（2024 年），可以横向比。与 `forest_cover_census`（第九次清查
+    # 2014—2018）**不是同一轮普查**，不混比；与 `forest_cover`（各省自己报的
+    # 现行值，8 个省，口径与时点各省都不同）也不是一把尺子。
+    "forest_cover_2024",
     "water_resources",
     "urbanization_rate",
     "per_capita_income",
@@ -223,8 +229,8 @@ CALIBER_GUARD = YEARBOOK_CALIBER | MINISTRY_CALIBER
 #:     另一些省只给本专科，横向比是假的。
 #:
 #: 它们的**全国一把尺子**另有一格（`hospital_beds_yearbook`、
-#: `forest_cover_census`、`electricity`、`university_students_yearbook`），
-#: 那一格可以排。
+#: `forest_cover_census`、`forest_cover_2024`、`electricity`、
+#: `university_students_yearbook`），那一格可以排。
 NOT_COMPARABLE = {
     "hospital_beds",
     "forest_cover",
@@ -607,6 +613,7 @@ CANONICAL_UNITS = {
     "road_km": "公里",
     "forest_cover": "%",
     "forest_cover_census": "%",
+    "forest_cover_2024": "%",
     "water_resources": "亿立方米",
     "urbanization_rate": "%",
     "per_capita_income": "元/人",
@@ -660,6 +667,7 @@ METRIC_LABELS = {
     "road_km": "公路里程",
     "forest_cover": "森林覆盖率",
     "forest_cover_census": "森林覆盖率（第九次清查）",
+    "forest_cover_2024": "森林覆盖率（2024 年普查）",
     "water_resources": "水资源总量",
     "urbanization_rate": "城镇化率",
     "per_capita_income": "人均可支配收入",
