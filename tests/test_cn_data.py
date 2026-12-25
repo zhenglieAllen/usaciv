@@ -313,9 +313,11 @@ class MergeBulletinsTest(unittest.TestCase):
         # 上工业发电量——两把尺子不能混，公报里的数一律不采信。
         # 研发经费也在里面：年鉴表20-7 给的是**规模以上工业企业**的 R&D 经费，
         # 那一格的口径由年鉴说了算，公报里读到的数不采信。
+        # 就业人员也在里面：年鉴表4-3 给的是**年末就业人员**（全部就业人员），
+        # 各省公报给的多半是**城镇**就业人员——混进来就是换了一个口径。
         self.assertEqual(
             YEARBOOK_CALIBER,
-            {"road_km", "railway_km", "electricity", "rnd_spend_industrial"},
+            {"road_km", "railway_km", "electricity", "rnd_spend_industrial", "employed"},
         )
 
     def test_a_bulletin_never_overwrites_the_yearbook_electricity(self):

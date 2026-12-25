@@ -61,6 +61,13 @@ export function openStatePanel(idx, ctx) {
       ? metricRow(null, "🎓", "普通高等学校数（公报口径）", st, "universities")
       : "") +
     metricRow(null, "🎓", "普通高等学校数（年鉴表21-15）", st, "universities_yearbook");
+  // 就业人员：这一格**只有一把尺子**——《中国统计年鉴2026》表4-3「分地区就业人员
+  // 构成（2025年底数）」的**年末就业人员**（全部就业人员）：31 个省同一把尺子、
+  // 同一时点，全国一行 72504 万人，与《2025年统计公报》的「年末全国就业人员
+  // 72504万人」逐字相同（31 个省相加也正好是 72504）⇒ 能横向比。
+  // ⚠️ **城镇就业人员是另一回事**（各省公报常报的那个），本库没有那一格；
+  // 表4-3 里「城镇」那一列是同一个口径的子项，不能混进来当另一个指标。
+  const employmentRows = metricRow(null, "👷", "就业人员（年鉴表4-3）", st, "employed");
   // 矿产也有两把尺子：各省公报自己报的那一个矿种（河北与海南是铁矿石原矿，
   // 山西等 12 个省是原煤，辽宁等 4 个省是原油，贵州是原铝——单位都是万吨，量的
   // 却是四种不同的东西，横向排名是假的）与《中国统计年鉴2025》表9-19 的「原煤」
@@ -101,7 +108,7 @@ export function openStatePanel(idx, ctx) {
     headExtra: hasEcon ? popLine(st) : "",
     sections: [
       st.yields && { title: "文明属性 · 在省级行政区中的排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count, "省级行政区", st.yield_notes)}</div>` },
-      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + forestRows + studentRows + campusRows + mineralRows + energyRows + tourismRows },
+      hasEcon && { title: "民生与经济", html: amenities(st, n) + gdpRow(st) + employmentRows + forestRows + studentRows + campusRows + mineralRows + energyRows + tourismRows },
       st.jobs && { title: "主要产业 · 就业分布", html: industries(st, nation, 8) },
       histHtml && { title: "历年", html: histHtml },
       { title: "主要城市", html: cityRows },

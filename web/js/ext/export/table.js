@@ -37,6 +37,7 @@ export const UNIT_SCALE = {
   coke_output: { 吨: 1e-4, 万吨: 1 },
   coal_output: { 吨: 1e-4, 万吨: 1, 亿吨: 1e4 },
   new_jobs: { 人: 1e-4, 万人: 1 },
+  employed: { 人: 1e-4, 万人: 1 },
 };
 
 const NEEDS_QUOTE = /[",\r\n]/;
