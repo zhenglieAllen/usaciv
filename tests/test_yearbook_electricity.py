@@ -4,7 +4,7 @@
 以上工业发电量**），12 个省用的是《中国统计年鉴》表9-19 的**全社会发电量**，
 两种口径差 8%—12%，画在一张图上比是假的。
 
-现在这一层统一成全国一把尺子：31 个省都用表9-19 的全社会发电量（2024 年），
+现在这一层统一成全国一把尺子：31 个省都用表9-19 的全社会发电量（2025 年），
 全国那一行是 100868.81，31 个省相加是 100868.83——差 0.02 是各行四舍五入。
 各省公报自己报的那个数没有丢，另有单独一格（`electricity_local`）。
 
@@ -31,19 +31,42 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB_DATA = ROOT / "web" / "data"
 
 #: 全国那一行：表9-19 里「全国」的发电量。
-NATIONAL = 100868.81
+NATIONAL = 105752.49
 
-#: 表9-19「分地区主要能源产品产量（2024年）」的发电量列，人工逐行核对。
+#: 表9-19「分地区主要能源产品产量（2025年）」的发电量列，人工逐行核对。
 YEARBOOK = {
-    "110000": 455.64, "120000": 879.95, "130000": 4334.58, "140000": 4629.49,
-    "150000": 8344.00, "210000": 2379.37, "220000": 1179.62, "230000": 1372.34,
-    "310000": 1078.02, "320000": 6807.37, "330000": 4983.55, "340000": 3863.46,
-    "350000": 3584.41, "360000": 1963.38, "370000": 6773.25, "410000": 3832.45,
-    "420000": 3498.65, "430000": 1900.11, "440000": 7354.51, "450000": 2602.85,
-    "460000": 515.29, "500000": 1210.10, "510000": 5307.27, "520000": 2556.10,
-    "530000": 4646.34, "540000": 171.63, "610000": 3374.06, "620000": 2271.50,
-    "630000": 1153.50, "640000": 2368.02, "650000": 5478.02,
-}
+        "110000": 471.92,  # 北京
+        "120000": 854.29,  # 天津
+        "130000": 4674.04,  # 河北
+        "140000": 4748.55,  # 山西
+        "150000": 8756.97,  # 内蒙古
+        "210000": 2552.54,  # 辽宁
+        "220000": 1196.08,  # 吉林
+        "230000": 1438.28,  # 黑龙江
+        "310000": 1085.24,  # 上海
+        "320000": 7175.27,  # 江苏
+        "330000": 5436.38,  # 浙江
+        "340000": 3980.06,  # 安徽
+        "350000": 3756.6,  # 福建
+        "360000": 2058.61,  # 江西
+        "370000": 6963.87,  # 山东
+        "410000": 3990.66,  # 河南
+        "420000": 3620.53,  # 湖北
+        "430000": 1901.42,  # 湖南
+        "440000": 7638.76,  # 广东
+        "450000": 2756.85,  # 广西
+        "460000": 540.63,  # 海南
+        "500000": 1210.99,  # 重庆
+        "510000": 5367.0,  # 四川
+        "520000": 2734.57,  # 贵州
+        "530000": 4939.1,  # 云南
+        "540000": 187.05,  # 西藏
+        "610000": 3595.71,  # 陕西
+        "620000": 2590.43,  # 甘肃
+        "630000": 1217.49,  # 青海
+        "640000": 2502.96,  # 宁夏
+        "650000": 5809.66,  # 新疆
+    }
 
 #: 各省公报自己报的那个数是**规模以上工业**口径的——表题写着「规模以上工业企业
 #: 主要产品产量」，或那句话跟在「规模以上工业原煤产量」后面。它们比年鉴的全
@@ -75,7 +98,7 @@ class TestOneRuler(unittest.TestCase):
             rec = self.cfg[code]["electricity"]
             self.assertEqual(rec["value"], value, f"{code} 的发电量不对")
             self.assertEqual(rec["unit"], "亿千瓦时")
-            self.assertEqual(rec["year"], 2024)
+            self.assertEqual(rec["year"], 2025)
             self.assertIn("表9-19", rec["source"])
             self.assertEqual(level_of(rec, vintage()), "yearbook")
 
@@ -89,7 +112,7 @@ class TestOneRuler(unittest.TestCase):
         拿两把尺子比。"""
         nation = load_config("nation")["electricity"]
         self.assertEqual(nation["value"], NATIONAL)
-        self.assertEqual(nation["year"], 2024)
+        self.assertEqual(nation["year"], 2025)
         self.assertIn("表9-19", nation["source"])
 
     def test_the_layer_and_the_profile_are_the_same_numbers(self):
@@ -98,14 +121,14 @@ class TestOneRuler(unittest.TestCase):
         values = {v for v in lens["values"] if v is not None}
         for code, value in YEARBOOK.items():
             self.assertIn(value, values, f"{code} 的发电量没画到图上")
-        self.assertEqual(lens["year"], 2024)
-        self.assertIn("都是 2024 年的", lens["year_note"])
+        self.assertEqual(lens["year"], 2025)
+        self.assertIn("都是 2025 年的", lens["year_note"])
 
     def test_the_built_profiles_carry_the_yearbook_figure(self):
         for code, value in YEARBOOK.items():
             rec = self.rows[code]["metrics"]["electricity"]
             self.assertEqual(rec["value"], value)
-            self.assertEqual(rec["year"], 2024)
+            self.assertEqual(rec["year"], 2025)
 
 
 class TestTheOtherRulerIsKept(unittest.TestCase):
@@ -127,9 +150,9 @@ class TestTheOtherRulerIsKept(unittest.TestCase):
     def test_the_industrial_figures_are_really_smaller(self):
         """规上口径高不过全社会。
 
-        同年的（2024 那几个）直接比：规上 ≤ 全社会。浙江与宁夏几乎一样高
+        同年的（2025 那几个）直接比：规上 ≤ 全社会。浙江与宁夏几乎一样高
         （那个省的规上与全社会几乎重合），黑龙江与青海低一截。
-        2025 年的那几个与年鉴差一年，所以拿「全社会基准 + 一年」做上限——
+        2026 年的那几个与年鉴差一年，所以拿「全社会基准 + 一年」做上限——
         高过 10% 就不是同一个量了。
         """
         same_year = ("230000", "330000", "630000", "640000")
@@ -143,13 +166,26 @@ class TestTheOtherRulerIsKept(unittest.TestCase):
             self.assertLess(local, yearbook * 1.1, f"{code} 的规上数高得不像规上")
 
     def test_the_whole_society_figures_are_not_smaller(self):
-        """那 3 个省公报报的就是全社会——它们的数与年鉴那个数相等或更高
-        （年份更新）。"""
+        """那 3 个省公报报的就是全社会。
+
+        ⚠️ **2026-12-25 那一轮之二重抄之后，两边都是 2025 年的数**，于是这道
+        比较从「谁更大」变成了「同年的两个官方数差多少」：内蒙古（8757.0 vs
+        8756.97）与吉林（1196.08 vs 1196.08）**分毫不差**；山西的公报（4704.5）
+        比年鉴（4748.55）**小 0.93%**——年鉴表注写着「表中数据为初步核算数」，
+        公报是发布后修订过的，差在哪里没能核到 ⇒ **两个数都留着**。
+        """
         for code in WHOLE_SOCIETY:
             local = self.cfg[code]["electricity_local"]["value"]
             yearbook = self.cfg[code]["electricity"]["value"]
-            self.assertGreaterEqual(local * 0.99, yearbook, f"{code} 低了，那不是全社会口径")
+            self.assertLess(
+                abs(local - yearbook) / yearbook, 0.01,
+                f"{code} 同年的两个官方数差得超过 1%",
+            )
             self.assertIn("全社会口径", self.cfg[code]["electricity_local"]["note"])
+        # 山西那一格写明了这个差——读者看得见为什么两个数不一样。
+        sx = self.cfg["140000"]["electricity_local"]["note"]
+        self.assertIn("4748.55", sx)
+        self.assertIn("对不上", sx)
 
     def test_the_caliber_is_written_down(self):
         """每一条都写明它是什么口径——读者不能靠猜。"""
@@ -167,7 +203,7 @@ class TestTheTimeline(unittest.TestCase):
         cls.history = _built("history.json")["provinces"]
 
     def test_no_province_has_a_one_year_electricity_line(self):
-        """年鉴只有 2024 一年，所以「发电量」这一行不该出现（只有两点以上
+        """年鉴只有 2025 一年，所以「发电量」这一行不该出现（只有两点以上
         才上时间轴）。"""
         with_line = [
             code

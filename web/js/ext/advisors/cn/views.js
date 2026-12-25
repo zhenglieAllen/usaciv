@@ -325,7 +325,7 @@ const economy = {
     const top = describeTop(data.levels.provinces.rows, "gdp", 3);
     out.push(say(!!top, top ? `地区生产总值最高的三省级行政区：${esc(top)}。` : ""));
     const pc = describeTop(data.levels.provinces.rows, "gdp_per_capita_yearbook", 3);
-    out.push(say(!!pc, pc ? `人均地区生产总值最高的三省级行政区：${esc(pc)}（2024 年，《中国统计年鉴2025》表3-9，31 个省同一把尺子）。` : ""));
+    out.push(say(!!pc, pc ? `人均地区生产总值最高的三省级行政区：${esc(pc)}（2025 年，《中国统计年鉴2026》表3-9，31 个省同一把尺子）。` : ""));
     const cov = coverage(data.levels.provinces.rows, "gdp_per_capita_yearbook");
     if (cov.n < cov.of) out.push(p(`注意：人均地区生产总值只有 ${cov.n}/${cov.of} 个省级行政区有数据，缺少的地区在表里显示为「${MISSING}」，没有用估算值补齐。`));
     // 另一把尺子：各省公报自己报的那个数（2025 年）。它缺 4 个省——那 4 个省的
@@ -385,8 +385,8 @@ const science = {
     out.push(p(natSentence(data, "patents", "有效发明专利") + "。"));
     const rnd = data.natRecord("rnd_spend");
     out.push(say(rnd && fin(rnd.value), rnd ? `全国研发经费支出 ${cnValue(rnd.value, rnd.unit)}。` : ""));
-    // 普通高等学校数用**全国一把尺子的那一格**：年鉴表21-15（2024 年，31 个省
-    // 同一时点、同一口径，全国 2870 所）。各省公报自己报的那个数另存一格——
+    // 普通高等学校数用**全国一把尺子的那一格**：年鉴表21-15（2025 年，31 个省
+    // 同一时点、同一口径，全国 2919 所）。各省公报自己报的那个数另存一格——
     // 湖南的口径不含独立学院，混在一起排名次会排错，所以那一格不排名。
     const uni = data.natRecord("universities_yearbook");
     out.push(say(uni && fin(uni.value), uni ? `全国普通高等学校 ${cnValue(uni.value, uni.unit)}（${uni.year} 年，年鉴表21-15）。` : ""));
@@ -514,7 +514,7 @@ const energy = {
     // 是原煤，辽宁、吉林、黑龙江、广东是原油，贵州是原铝。单位都是万吨，量的
     // 却是四种不同的东西，横向排名是假的，所以这里不排名，只说清楚这一格量的
     // 是什么：每个省那一格的注记里也写着同一句话。
-    // 《中国统计年鉴2025》表9-19 的三列：同一张表、同一时点（2024 年）、同一
+    // 《中国统计年鉴2026》表9-19 的三列：同一张表、同一时点（2025 年）、同一
     // 口径——**这三列之间可以横向比**（山西的焦炭与河北的焦炭比得）。而下面
     // 那一格（各省公报自己报的矿种）比不了。
     for (const [key, label, tail] of [
@@ -526,7 +526,7 @@ const energy = {
       const rec = data.natRecord(key);
       if (rec && fin(rec.value)) {
         const cov = coverage(data.levels.provinces.rows, key);
-        out.push(p(`《中国统计年鉴2025》表9-19 的「${label}」一列（${rec.year} 年）：全国 ${cnValue(rec.value, rec.unit)}，${cov.n}/${cov.of} 个省级行政区有值，同一张表、同一时点、同一口径，<b>可以横向比</b>${tail}。`));
+        out.push(p(`《中国统计年鉴2026》表9-19 的「${label}」一列（${rec.year} 年）：全国 ${cnValue(rec.value, rec.unit)}，${cov.n}/${cov.of} 个省级行政区有值，同一张表、同一时点、同一口径，<b>可以横向比</b>${tail}。`));
       }
     }
     const minCov = coverage(data.levels.provinces.rows, "mineral_output");

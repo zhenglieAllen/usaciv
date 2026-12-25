@@ -288,8 +288,8 @@ function reportUnemployment(rep, n, st, metros) {
 
 function reportGold(rep, nation, n, st, metros) {
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
-  // 人均地区生产总值有两把尺子：各省用《中国统计年鉴2025》表3-9 的分省值
-  // （2024 年，31 个省同一时点、同一口径——地图上「人均 GDP」图层画的就是
+  // 人均地区生产总值有两把尺子：各省用《中国统计年鉴2026》表3-9 的分省值
+  // （2025 年，31 个省同一时点、同一口径——地图上「人均 GDP」图层画的就是
   // 它），各城市用本市公报公布的那个数。没有的一律不列：这里**不**拿「地区
   // 生产总值 ÷ 常住人口」在浏览器里换算——那是年末人口这把尺子，与公报按年
   // 平均人口算的人均不是一回事，混进同一张排名表里是假的。
@@ -332,7 +332,7 @@ function reportGold(rep, nation, n, st, metros) {
     { id: "abs", label: "总量最大", states: rank(st, gdp, { fmt: fmtGdp, exact: fmtGdp }), metros: rank(metros, gdp, { fmt: fmtGdp, exact: fmtGdp }) },
     {
       id: "rel", label: "人均最高",
-      hint: "各省用《中国统计年鉴2025》表3-9 的人均地区生产总值（2024 年，31 个省同一把尺子），各城市用本市公报公布的那个数；没有公布的一律不列，不拿「地区生产总值 ÷ 常住人口」换算。",
+      hint: "各省用《中国统计年鉴2026》表3-9 的人均地区生产总值（2025 年，31 个省同一把尺子），各城市用本市公报公布的那个数；没有公布的一律不列，不拿「地区生产总值 ÷ 常住人口」换算。",
       states: rank(st, perCap, { fmt: fmtCap, exact: fmtCap }), metros: rank(metros, perCap, { fmt: fmtCap, exact: fmtCap }),
     },
   ];

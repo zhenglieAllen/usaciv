@@ -172,6 +172,7 @@ class TestTheOneCityOnTheSameRuler(unittest.TestCase):
         rec = self.cfg[SAME_RULER]["electricity"]
         self.assertEqual(rec["value"], 764.67)
         self.assertEqual(rec["unit"], "亿千瓦时")
+        # ⚠️ 这一格停在 2024 年（表是《内蒙古统计年鉴2025》）——省那一层已到 2025 年。
         self.assertEqual(rec["year"], 2024)
         self.assertIn("表19-35", rec["source"])
         self.assertIn("各盟市", rec["source"])
@@ -185,21 +186,40 @@ class TestTheOneCityOnTheSameRuler(unittest.TestCase):
 
     def test_the_league_sum_matches_the_province_figure(self):
         """12 个盟市相加 8344.01 = 年鉴表9-19 内蒙古全社会 8344.00——这是它
-        与省那一层同一把尺子的证据（差 0.01 是四舍五入）。"""
+        与省那一层同一把尺子的证据（差 0.01 是四舍五入）。
+
+        ⚠️ **2026-12-25 那一轮之二：省那一层已照 2026 版年鉴更新到 2025 年**
+        （8756.97），而**本城这一格仍是 2024 年的数**（表是《内蒙古统计年鉴2025》）——
+        ⭐⭐ **两者的比值正好是自治区公报说的那一年的增长**：8756.97 ÷ 8344.00
+        ＝ 1.0493，而《2025年统计公报》写「发电量8757.0亿千瓦时，**增长4.9%**」
+        ⇒ **两个数都站得住**：这一格是上一年、但同口径的那把尺子。
+        """
         note = self.cfg[SAME_RULER]["electricity"]["note"]
         self.assertIn(LEAGUE_SUM, note)
         self.assertIn(f"{PROVINCE_FIGURE:.2f}", note)
         province = self.provinces["150000"]["electricity"]
-        self.assertEqual(province["value"], PROVINCE_FIGURE)
-        self.assertEqual(province["year"], 2024)
+        self.assertEqual(province["year"], 2025, "省那一层应当是 2025 年（2026 版年鉴）")
         self.assertIn("表9-19", province["source"])
+        self.assertEqual(self.cfg[SAME_RULER]["electricity"]["year"], 2024)
+        # 比值＝自治区公报说的那一年的增长（4.9%）
+        growth = province["value"] / PROVINCE_FIGURE
+        self.assertAlmostEqual(growth, 1.049, delta=0.001,
+            msg="⭐⭐ 省那一层的新数 ÷ 旧数，应当正好是内蒙公报说的「增长 4.9%」")
+        # 公报自己报的那个数也对得上（8757.0）
+        self.assertIn("8757.0", note)
 
     def test_a_city_cannot_generate_more_than_its_province(self):
-        """同一把尺子、同一时点：城市那个数不会大过全省那个数。"""
+        """城市那个数不会大过全省那个数。
+
+        ⚠️ 两者**差一年**了（省那一层是 2025 年，本城这一格是 2024 年）⇒ 只能
+        比大小，不能比年份——这一格的注记里写明了这个差。
+        """
         city = self.cfg[SAME_RULER]["electricity"]
         province = self.provinces["150000"]["electricity"]
-        self.assertEqual(city["year"], province["year"])
         self.assertLess(city["value"], province["value"])
+        self.assertEqual(city["year"], 2024)
+        self.assertEqual(province["year"], 2025)
+        self.assertIn("停在上一年", self.cfg[SAME_RULER]["electricity"]["note"])
 
     def test_it_leaves_the_other_ruler_group(self):
         """它用的是全国一把尺子，所以不进本市公报那一组。"""
@@ -364,13 +384,13 @@ class TestTheProvinceSideIsUntouched(unittest.TestCase):
             rec = row.get("electricity")
             if not isinstance(rec, dict):
                 continue
-            self.assertEqual(rec["year"], 2024, code)
+            self.assertEqual(rec["year"], 2025, code)
             self.assertIn("表9-19", rec["source"], code)
 
     def test_the_energy_lens_still_says_whole_society(self):
         lens = [l for l in _built("lenses.json")["lenses"] if l["id"] == "energy"][0]
         self.assertIn("全社会发电量", lens["description"])
-        self.assertEqual(lens["year"], 2024)
+        self.assertEqual(lens["year"], 2025)
 
 
 if __name__ == "__main__":

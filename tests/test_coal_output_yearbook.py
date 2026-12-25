@@ -1,4 +1,4 @@
-"""原煤产量：全国一把尺子的那一份（《中国统计年鉴2025》表9-19）。
+"""原煤产量：全国一把尺子的那一份（《中国统计年鉴2026》表9-19）。
 
 先说一件事：**表13-13「分地区主要工业产品产量」里没有原煤**。那张表分列的是
 原盐、成品糖、啤酒、卷烟、布、机制纸及纸板、硫酸、烧碱、纯碱、乙烯、化肥、
@@ -7,7 +7,7 @@
 （拉年鉴目录核过：662 张表里，分地区的能源产品只有表9-19 这一张）。
 
 所以能横比的原煤产量在**表9-19「分地区主要能源产品产量」**的「原煤」一列里
-（2024 年）：23 个省有，**31 个省同一时点、同一口径**，全国一行 47.81 亿吨。
+（2025 年）：23 个省有，**31 个省同一时点、同一口径**，全国一行 47.81 亿吨。
 
 各省公报自己报的那个数另存在 `mineral_output` 一格——但**各省报的矿种不同**
 （河北与海南是铁矿石原矿，山西等 12 个省是原煤，辽宁等 4 个省是原油，贵州是
@@ -43,44 +43,44 @@ from pipeline.core.stats import NOT_COMPARABLE
 
 ROOT = Path(__file__).resolve().parents[1]
 
-#: 《中国统计年鉴2025》表9-19 的「原煤」一列，逐行抄自原表（原表单位亿吨，
+#: 《中国统计年鉴2026》表9-19 的「原煤」一列，逐行抄自原表（原表单位亿吨，
 #: 这里换成万吨：1 亿吨 = 10000 万吨）。
 #:
-#: 最大的内蒙古 130000 万吨，最小的是湖北 100 万吨。
+#: 最大的山西 130900 万吨，最小的是湖北 100 万吨。
 TABLE = {
-    "130000": 4400,    # 河北
-    "140000": 127900,  # 山西
-    "150000": 130000,  # 内蒙古
-    "210000": 3100,    # 辽宁
-    "220000": 900,     # 吉林
-    "230000": 5400,    # 黑龙江
-    "320000": 900,     # 江苏
-    "340000": 10600,   # 安徽
-    "350000": 400,     # 福建
-    "360000": 300,     # 江西
-    "370000": 8700,    # 山东
-    "410000": 10400,   # 河南
-    "420000": 100,     # 湖北
-    "430000": 900,     # 湖南
-    "450000": 300,     # 广西
-    "510000": 2200,    # 四川
-    "520000": 14600,   # 贵州
-    "530000": 6700,    # 云南
-    "610000": 78200,   # 陕西
-    "620000": 6700,    # 甘肃
-    "630000": 800,     # 青海
-    "640000": 10400,   # 宁夏
-    "650000": 54300,   # 新疆
-}
+        "130000": 4300,  # 河北
+        "140000": 130900,  # 山西
+        "150000": 128700,  # 内蒙古
+        "210000": 3000,  # 辽宁
+        "220000": 800,  # 吉林
+        "230000": 6400,  # 黑龙江
+        "320000": 800,  # 江苏
+        "340000": 10200,  # 安徽
+        "350000": 400,  # 福建
+        "360000": 100,  # 江西
+        "370000": 8800,  # 山东
+        "410000": 10600,  # 河南
+        "420000": 100,  # 湖北
+        "430000": 900,  # 湖南
+        "450000": 300,  # 广西
+        "510000": 1900,  # 四川
+        "520000": 15400,  # 贵州
+        "530000": 7100,  # 云南
+        "610000": 80700,  # 陕西
+        "620000": 6600,  # 甘肃
+        "630000": 700,  # 青海
+        "640000": 10300,  # 宁夏
+        "650000": 55800,  # 新疆
+    }
 
 #: 表里这一格是空的八个省：它们不产原煤。
 BLANK = ("110000", "120000", "310000", "330000", "440000", "460000", "500000", "540000")
 
-#: 表里全国那一行：47.81 亿吨 = 478100 万吨。
-NATIONAL = 478100
+#: 表里全国那一行：48.49 亿吨 = 484900 万吨。
+NATIONAL = 484900
 
-SOURCE = "国家统计局《中国统计年鉴2025》表9-19 分地区主要能源产品产量（2024年）"
-URL = "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+SOURCE = "国家统计局《中国统计年鉴2026》表9-19 分地区主要能源产品产量（2025年）"
+URL = "https://www.stats.gov.cn/sj/ndsj/2026/html/C09-19.jpg"
 UNIT = "万吨"
 
 
@@ -108,7 +108,7 @@ class CoalOutputYearbookTest(unittest.TestCase):
     def test_one_ruler_for_all_of_them(self):
         for code in TABLE:
             rec = (self.by_code[code].get("metrics") or {})["coal_output"]
-            self.assertEqual(rec.get("year"), 2024, f"{code} 的年份不是 2024")
+            self.assertEqual(rec.get("year"), 2025, f"{code} 的年份不是 2024")
             self.assertEqual(rec.get("unit"), UNIT, f"{code} 的单位不是 {UNIT}")
             self.assertEqual(rec.get("source"), SOURCE, f"{code} 的来源不是那一张表")
             self.assertEqual(rec.get("url"), URL, f"{code} 的链接不是那张表")
@@ -117,18 +117,18 @@ class CoalOutputYearbookTest(unittest.TestCase):
     def test_the_sum_matches_the_national_row(self):
         """加法验抄：31 个省相加 ≈ 表里全国那一行。
 
-        表里各省给到 0.01 亿吨（50 万吨），23 个数最大能差 23×50 = 1150 万吨，
-        所以这 100 万吨的差说明 31 行都对上了。
+        表里各省给到 0.01 亿吨（100 万吨），23 个数最大能差 23×100 = 2300 万吨，
+        所以这 100 万吨的差说明 23 行都对上了。
         """
         total = sum(TABLE.values())
-        self.assertEqual(total, 478200)
+        self.assertEqual(total, 484800)
         self.assertLess(abs(total - NATIONAL), 1150, "31 个省相加与全国那一行差得太多")
 
     def test_the_national_figure_is_the_tables_own_row(self):
         rec = (self.nation.get("nation") or {}).get("records", {}).get("coal_output")
         self.assertIsNotNone(rec, "全国那一格没有「原煤产量（年鉴表9-19）」")
         self.assertEqual(rec.get("value"), NATIONAL)
-        self.assertEqual(rec.get("year"), 2024)
+        self.assertEqual(rec.get("year"), 2025)
         self.assertEqual(rec.get("source"), SOURCE)
 
     def test_the_eight_blank_provinces_are_not_zero(self):
@@ -177,16 +177,16 @@ class CoalOutputYearbookTest(unittest.TestCase):
         for code in ("140000", "130000", "360000"):
             rec = (self.by_code[code].get("metrics") or {})
             self.assertIsNotNone(rec.get("coal_output"))
-        # 山西两把都在：公报 130912.1 万吨（2025）、年鉴 127900 万吨（2024）。
+        # 山西两把都在：公报 130912.1 万吨（2025）、年鉴 130900 万吨（2025）。
         sx = (self.by_code["140000"]["metrics"])["mineral_output"]
         self.assertEqual(sx["value"], 130912.1)
-        self.assertEqual((self.by_code["140000"]["metrics"])["coal_output"]["value"], 127900)
+        self.assertEqual((self.by_code["140000"]["metrics"])["coal_output"]["value"], 130900)
 
     def test_the_jiangxi_gap_is_explained(self):
         """离群值先找解释：江西那一格与本省公报差着两倍多，注记里写着这件事。"""
         note = ((self.by_code["360000"]["metrics"])["coal_output"]).get("note") or ""
-        self.assertIn("129", note)
-        self.assertIn("300", note)
+        self.assertIn("100", note)
+        self.assertIn("77.9", note)
         self.assertIn("两把尺子都留着", note)
 
     def test_the_cities_have_no_yearbook_figure_but_say_why(self):
