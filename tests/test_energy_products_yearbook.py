@@ -261,7 +261,7 @@ class EnergyProductsYearbookTest(unittest.TestCase):
         0.02 万吨的差说明 27 行都对上了。
         """
         total = sum(COKE.values())
-        self.assertEqual(total, 50412.14)
+        self.assertAlmostEqual(total, 50412.14, places=2)
         self.assertLess(abs(total - COKE_NATIONAL), 0.27, "27 个省相加与全国那一行差得太多")
 
     def test_the_national_figures_are_the_tables_own_rows(self):
@@ -376,7 +376,7 @@ class HydroYearbookTest(unittest.TestCase):
         30 行都对上了——**也说明上海那一格是空的，不是漏抄**。
         """
         total = sum(HYDRO.values())
-        self.assertEqual(round(total, 2), 14616.63)
+        self.assertAlmostEqual(round(total, 2), 14616.63, places=2)
         self.assertLess(abs(total - HYDRO_NATIONAL), 0.15)
 
     def test_the_national_figure_is_the_tables_own_row(self):

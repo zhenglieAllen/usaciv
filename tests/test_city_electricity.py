@@ -207,6 +207,8 @@ class TestTheOneCityOnTheSameRuler(unittest.TestCase):
             msg="⭐⭐ 省那一层的新数 ÷ 旧数，应当正好是内蒙公报说的「增长 4.9%」")
         # 公报自己报的那个数也对得上（8757.0）
         self.assertIn("8757.0", note)
+        # 省那一层的新数（2026 版年鉴的 2025 年）也要写在注记里
+        self.assertIn(f"{province['value']:.2f}", note)
 
     def test_a_city_cannot_generate_more_than_its_province(self):
         """城市那个数不会大过全省那个数。
