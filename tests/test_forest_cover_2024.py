@@ -26,6 +26,12 @@
   * **前两把尺子原封不动**：第九次清查那一格没动，各省现行值那一格也没动；
   * **城市层不设这一格**（表8-21 是分省表，没有分市数据）；
   * **图层仍画第九次清查那一把**（23 个图层是用户指定的一套，不动它）。
+
+⭐ **两轮差得大的原因（2026-12-25 那一轮之五查清并写进档案）**：第九次清查的森林面积按
+《森林法实施条例》**含农田林网与四旁林木**；2024 年普查按自然资发〔2022〕5号只算
+**「三调」林地范围内**的乔木林＋竹林＋国家特别规定灌木林 ⇒ **两个覆盖率不是同一把尺子**。
+江苏 −7.67 是**口径变化**，重庆 +8.33／贵州 +13.40／陕西 +6.63 是**真实的森林增长**
+（各自的官方数比这一格还高）。这一轮也把「原因本轮没能核到」那句全部换掉了。
 """
 
 from __future__ import annotations
@@ -205,6 +211,105 @@ class ConfigTest(unittest.TestCase):
         note = self.rows["120000"]["forest_cover_2024"]["note"]
         self.assertIn("一级管控区内", note, "天津的注记里没写清那是另一个范围")
         self.assertIn("15.94", note, "天津的注记里没有那个差")
+
+
+class ReasonTest(unittest.TestCase):
+    """⭐ **两轮差得大的原因**（2026-12-25 那一轮之五）。
+
+    这一轮查的是：江苏 −7.67、重庆 +8.33、贵州 +13.40、陕西 +6.63 这四个省，
+    两轮普查为什么差得大。查出来的根因是**两轮的「森林面积」定义不同**：
+
+      * 第九次清查：《森林法实施条例》第二十四条——**含农田林网与四旁林木**；
+      * 2024 年普查：自然资发〔2022〕5号 + 普查技术规程附录 D.1.1/D.1.2——
+        只算**「三调」林地范围内**的乔木林＋竹林＋国家特别规定灌木林。
+
+    ⇒ 江苏是**口径变化**；重庆、贵州、陕西是**真实的森林增长**（各自的官方数比
+    这一格还高 ⇒ 更严的口径下仍高）。这一轮把「原因本轮没能核到」那句全换掉了。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_config("provinces")
+
+    def test_no_province_is_left_saying_the_reason_was_not_found(self):
+        """⚠ 「原因本轮没能核到」这句话不能再留在任何一格的注记里。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            self.assertNotIn("原因本轮没能核到", note, f"{code} 还留着「没核到」")
+            self.assertNotIn("原因本轮没能核到", rec.get("archive") or "", f"{code} 的档案里还留着「没核到」")
+
+    def test_the_census_caliber_is_written_as_the_official_definition(self):
+        """第九次清查那一格的口径：**按官方定义写**，不能自己缩写成「乔木林」。
+
+        官方定义（《森林法实施条例》第二十四条）里**有农田林网与四旁林木**——
+        这正是两轮差得大的根因，注记里写错，后面就没法解释那四个省了。
+        """
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_census")
+            if not isinstance(rec, dict):
+                continue
+            caliber = rec.get("caliber") or ""
+            self.assertIn("森林法实施条例", caliber, f"{code} 的口径没按官方定义写")
+            self.assertIn("农田林网", caliber, f"{code} 的口径里少了农田林网")
+            self.assertIn("村旁、路旁、水旁、宅旁", caliber, f"{code} 的口径里少了四旁林木")
+            self.assertIn("两轮不是同一把尺子", rec.get("note") or "", f"{code} 没写「两轮不是同一把尺子」")
+            self.assertLessEqual(len(rec.get("note") or ""), 800, f"{code} 的第九次清查注记太长")
+
+    def test_jiangsu_is_a_caliber_change(self):
+        """江苏 −7.67＝**口径变化**：面积与蓄积量一起掉，掉的正是四旁林木那一块。"""
+        note = self.rows["320000"]["forest_cover_2024"]["note"]
+        self.assertIn("江苏是口径变化", note, "江苏的注记里没写这是口径变化")
+        self.assertIn("155.99", note, "江苏的注记里没有清查那一轮的森林面积")
+        self.assertIn("80.16", note, "江苏的注记里没有普查的森林面积")
+        self.assertIn("4327.41", note, "江苏的注记里没有普查的森林蓄积量")
+        self.assertIn("自然资发〔2022〕5号", note, "江苏的注记里没有引用普查的口径文件")
+
+    def test_the_other_three_are_real_growth(self):
+        """重庆、贵州、陕西＝**真实的森林增长**：各自的官方数比这一格还高。"""
+        cases = {
+            "500000": ("重庆", "55.06", "3.62"),   # 自报 55.06% 比普查高 3.62
+            "520000": ("贵州", "63.30", "6.13"),   # 官方 63.30% 比普查高 6.13
+            "610000": ("陕西", "49% 以上", "6.4 亿"),  # 省林业局「十四五」发布会
+        }
+        for code, (name, official, gap) in cases.items():
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            self.assertIn(f"{name}是真实的森林增长", note, f"{name} 的注记里没写是真实增长")
+            self.assertIn(official, note, f"{name} 的注记里没有官方的互证数")
+            self.assertIn(gap, note, f"{name} 的注记里没有那个差")
+
+    def test_the_other_27_are_not_given_an_invented_reason(self):
+        """⭐ **没查的就不给原因**——其余 27 个省要写明「只互证了差得大的四个」。"""
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict) or code in ("320000", "500000", "520000", "610000"):
+                continue
+            note = rec.get("note") or ""
+            self.assertIn("只逐个互证了差得大的四个", note, f"{code} 没写明只互证了四个")
+
+    def test_the_archive_carries_the_official_sources(self):
+        """档案全文里要有文件号与逐省互证的数——不能只有结论。"""
+        archive = self.rows["320000"]["forest_cover_2024"]["archive"]
+        for token in ("自然资发〔2022〕5号", "森林法实施条例", "155.99", "80.16",
+                      "4327.41", "63.30", "55.06", "49% 以上", "三调"):
+            self.assertIn(token, archive, f"档案里没有 {token}")
+
+    def test_the_national_scope_is_written_as_the_2025_bulletin_says(self):
+        """全国 25.09%：2025 版公报的备注**排除**港澳台的是「除森林覆盖率、森林蓄积量外」
+
+        ⇒ 这两列含港澳台，与年鉴表注2 **一致** ⇒ 「数值相同」也「范围相同」。
+        ⚠ 但 2024 版备注笼统 ⇒ 引用要写明是 2025 版。
+        """
+        note = self.nation_note()
+        self.assertIn("除森林覆盖率、森林蓄积量外", note, "全国注记里没有 2025 版公报的备注")
+        self.assertIn("2025 版", note, "全国注记里没有写明引用的是 2025 版")
+        self.assertIn("2024 版", note, "全国注记里没有写明 2024 版的备注不同")
+
+    @staticmethod
+    def nation_note():
+        return load_config("nation")["forest_cover_2024"].get("note") or ""
 
 
 class NationTest(unittest.TestCase):

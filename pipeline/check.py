@@ -1136,7 +1136,7 @@ def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
     """The land cover against the official forest coverage — as a hint, not a gate.
 
     ESA's "tree cover" and the 森林覆盖率 are not the same thing (the first
-    counts every canopy, the second the surveyed 乔木林). So a gap of a few
+    counts every canopy, the second the surveyed 森林面积 per 《森林法实施条例》). So a gap of a few
     points is normal, and a bigger gap is not proof that the mapping or the
     projection is wrong — it is usually the caliber. This is reported as a
     hint: it tells a reader where the two numbers differ, it does not fail the
@@ -1180,7 +1180,7 @@ def quality_cover(r: Report, ctx: dict, provinces: list) -> None:
         f"对照了 {len(compared)} 个省，"
         f"最大偏差 {worst[1]} {worst[3]:.1f}% 对 {worst[2]:.1f}%"
     )
-    text += "（两者口径不同：ESA 计入疏林与人工林，清查口径按乔木林统计；对照的这一份 31 个省同一把尺子，可以横向比）"
+    text += "（两者口径不同：ESA 计入疏林与人工林，清查口径是乔木林＋竹林＋国家特别规定的灌木林＋农田林网与四旁林木；对照的这一份 31 个省同一把尺子，可以横向比）"
     r.note(text)
 
 
