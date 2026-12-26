@@ -349,6 +349,34 @@ _TOURISM_FULL = Rule(
 
 
 #: The mining rules, in the words the bulletins use.
+#: ⭐⭐⭐⭐⭐ **逐省的「这个指标在这一省不许读」**（2026-12-26 那一轮之十）。
+#:
+#: 「森林覆盖率（各省现行口径）」那一格收的是**各省自己报的现行值**——但有些省
+#: 公报里那个数**就是那一个 2024 普查本身**，不是另一把尺子：
+#:
+#:   * **山西**（2025 年统计公报）：「全省森林面积 [14] 357.7 万公顷，森林覆盖率
+#:     22.8%」，脚注[14] 自己写着「森林面积、森林覆盖率为2024年末数据，**来源于
+#:     2024年度全国森林草原湿地荒漠化普查成果**」；
+#:   * **福建**（2025 年统计公报）：「森林覆盖率65.85%」——省林业局 2026-02-02
+#:     向媒体披露「我省已完成全国森林草原湿地荒漠化普查各项工作，统计结果显示
+#:     全省森林覆盖率增长至65.85%」。
+#:
+#: 这两个数灌进那一格＝**同一个数抄两遍**，还让人以为有两把尺子 ⇒ 挡掉。
+#:
+#: **为什么在这里挡、而不是在配置里写 `null`**：配置里写 `null` 只是"这里没有
+#: 数"，构建时 `merge_bulletins` 还会把公报正文读出来的那个数填回去 ⇒ 挡在
+#: **读出来的那一步**才真的挡得住。宁夏不用列在这里——它公报里那句写的是
+#: 「2024年，全区森林覆盖率为12.98%」，`year_guard` 已经把它挡了（年份不是
+#: 本年）。
+#:
+#: **判据是「官方现行值是不是另一个统计产品」，不是文字**——所以这张表按省列，
+#: 不写正则：同样的句式在别的省是另一回事（山西那句的「森林面积…万公顷，」
+#: 在别的省后面跟的是别的东西）。
+BULLETIN_EXCLUDE: dict[str, tuple[str, ...]] = {
+    "140000": ("forest_cover",),   # 山西：公报那个数脚注自认来自普查成果
+    "350000": ("forest_cover",),   # 福建：省林业局披露那就是第四次普查结果
+}
+
 RULES: tuple[Rule, ...] = (
     # 高速铁路 is counted as high-speed rail, not as the province's railway length.
     #
@@ -1362,6 +1390,16 @@ def mine_bulletin(
     found = mine(text, year, rejects, scope) if text.strip() else {}
     for metric_name, candidates in mine_tables(grids, year, rejects, scope).items():
         found.setdefault(metric_name, []).extend(candidates)
+    # 逐省排除：这一省公报里的这个指标**不是该省的「现行口径」值**（山西、福建的
+    # 森林覆盖率就是那一个 2024 普查本身）⇒ 连读都不读。
+    for metric_name in BULLETIN_EXCLUDE.get(code or "", ()):
+        if found.pop(metric_name, None) is not None and rejects is not None:
+            rejects.setdefault(metric_name, []).append(
+                {
+                    "code": code,
+                    "reason": "这一省公报里的这个数就是那一个 2024 普查本身，不是另一把尺子",
+                }
+            )
     # 主导矿种每个省不同，所以按各省的矿种挑：这个省报的是煤，那原油的
     # 产量就不算它的「主要矿产品产量」。
     if "mineral_output" in found:
