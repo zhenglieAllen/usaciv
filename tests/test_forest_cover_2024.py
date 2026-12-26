@@ -420,6 +420,54 @@ class ReasonTest(unittest.TestCase):
                 continue  # 江苏/陕西/山东/西藏：各自写的是官方互证或分解，见各自的用例
             self.assertIn("官方现行", note, f"{code} 判了方向却没说是跟哪个官方数比的")
 
+    def test_shanghai_must_not_go_back_to_the_old_reason(self):
+        """⭐⭐⭐⭐⭐⭐ **上海那 5.91 个点是分母差，不是森林长了**（之十）。
+
+        官方《生态空间建设和市容环境优化「十五五」规划》注明「**指标测算分母调整为
+        国土调查控制面积8617平方公里**，森林覆盖率14.1%相当于「十四五」原口径19.8%」
+        ⇒ 上海官方现行 19.5% 的分母是**土地总面积 6833 km²**、这一格 13.59% 的分母是
+        **三调控制面积 8617 km²** ⇒ **两个数分母不同、不能相减**。
+
+        ⚠️ **旧判「19.5% 比这一格高 5.91 个点 ⇒ 连更宽的尺子都更高 ⇒ 森林在长」是错的**
+        ⇒ 这道闸门不让它回来。
+        """
+        note = self.rows["310000"]["forest_cover_2024"]["note"]
+        self.assertIn("官方自己换了口径", note,
+                      "上海的注记里没有说清官方换了分母")
+        self.assertIn("8617", note, "上海的注记里没有新分母 8617 平方公里")
+        self.assertIn("分母不同", note, "上海的注记里没有说清两个数分母不同、不能相减")
+        self.assertIn("13.57", note, "上海的注记里没有同尺的 2024 年那个数")
+        self.assertIn("14.19", note, "上海的注记里没有同尺的 2025 年那个数")
+        self.assertIn("真实增长 > 0", note, "上海的注记里没有判方向")
+        # ⚠️ 旧那句话不许回来（它把分母差读成了森林增长）
+        for banned in ("连更宽的尺子都更高", "高 5.91 个点"):
+            self.assertNotIn(banned, note, f"上海的注记里又出现了「{banned}」")
+
+    def test_fujian_must_not_go_back_to_less_than_zero(self):
+        """⭐⭐⭐⭐⭐ **福建从「真实增长 ≤ 0」翻成「> 0」**（之十）。
+
+        官方现行 65.85% **就是第四次普查的结果**（省林业局 2026-02-02 披露）⇒
+        「更宽的尺子都没更高」那个判据在福建用不了；**但官方自己给了同尺前后两个数**
+        （2021 年林草生态综合监测 → 2024 年普查：覆盖率 +0.73 个点、蓄积量 +0.89 亿 m³）
+        ⇒ **同一把尺子下确实长了 ⇒ 真实增长 > 0**。
+        """
+        note = self.rows["350000"]["forest_cover_2024"]["note"]
+        self.assertIn("真实增长 > 0", note, "福建的注记里没有判成真实增长 > 0")
+        self.assertIn("0.73", note, "福建的注记里没有官方自己给的同尺 +0.73 个点")
+        self.assertIn("就是这次普查", note, "福建的注记里没有说清官方现行值就是这次普查")
+        self.assertNotIn("真实增长 ≤ 0", note, "福建又写回「真实增长 ≤ 0」了")
+
+    def test_hubei_must_not_be_judged(self):
+        """⭐⭐⭐⭐⭐ **湖北不判方向**（之十）——官方 42.5% 配的蓄积量 5.28 亿 m³
+        与这一格 52937.60 万 m³ 分毫不差，且它是「**林地范围内**森林覆盖率」
+        （分母是林地 1.39 亿亩，不是国土面积）⇒ **同一批树的另一种算法**。
+        """
+        note = self.rows["420000"]["forest_cover_2024"]["note"]
+        self.assertIn("不判方向", note, "湖北的注记里没有写不判方向")
+        self.assertIn("5.28", note, "湖北的注记里没有官方的蓄积量 5.28 亿 m³")
+        self.assertIn("林地范围内", note, "湖北的注记里没有写清那是「林地范围内」的覆盖率")
+        self.assertNotIn("真实增长", note, "湖北又判方向了")
+
     def test_the_nineteen_now_carry_their_own_official_number(self):
         """⭐⭐⭐ **那 19 个省逐个查到的官方现行覆盖率，都要带出处写进注记**（之八）。
 

@@ -83,7 +83,7 @@ python3 -m pipeline list           # 有哪些数据源和构建步骤
 ### 测试
 
 ```bash
-python3 -m unittest discover -s tests   # 1002 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
+python3 -m unittest discover -s tests   # 1005 项：数据管线 + 界面逻辑（含 1 项调用 JS 套件）
 node --test tests/js/*.test.js           # 154 项 JavaScript 测试（需要 node，仅测试用）
 ```
 
@@ -104,7 +104,7 @@ node --test tests/js/*.test.js           # 154 项 JavaScript 测试（需要 no
 
 - 看站点：`python3 -m pipeline serve`，然后开 http://127.0.0.1:8765
   （`web/` 目录就是成品，纯静态，没有后端）。
-- 跑测试：1002 项 Python + 154 项 JavaScript，不需要联网。
+- 跑测试：1005 项 Python + 154 项 JavaScript，不需要联网。
 - 读数据：`web/data/*.json` 就是产物，每个数都带着单位、年份、来源与链接；
   `web/api/` 里有同一批数据的 API 形状。
 - 改界面：`web/` 下的 JS 是纯 ES 模块，没有构建步骤，改完刷新即可。
