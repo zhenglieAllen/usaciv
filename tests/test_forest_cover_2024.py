@@ -104,10 +104,16 @@ CENSUS = {
 
 #: 各省自己报的现行值（8 个省有）。⭐ **福建与这一格分毫不差**——那是这一轮普查
 #: 的数；天津差 15.94 是因为它报的是「一级管控区内」的覆盖率。
-LOCAL = {
-    "110000": 45.04, "120000": 28.5, "140000": 22.8, "330000": 58.58,
-    "350000": 65.85, "500000": 55.06, "640000": 11.55, "650000": 5.6,
-}
+#: ⭐⭐⭐⭐⭐ **「各省现行口径」那一格的 21 个省**（省 → (值, 年份)）。
+#:
+#: 这份表**只写在这一处**，另一个测试文件直接 import 它 ⇒ 不会出现「两份写死的表
+#: 各写各的、只改了一处」这种事（2026-12-26 那一轮之九就差点这样）。
+#: 它是 2026-12-26 那一轮之九扩充过的（8 个省 → 21 个省）：把逐省查到的官方现行
+#: 覆盖率填进这一格，**只入与 2024 普查不同源的那一把尺子**。
+try:                                    # `python3 -m unittest discover -s tests`
+    from test_forest_census import CURRENT as LOCAL
+except ImportError:                    # `python3 -m unittest tests.test_forest_census`
+    from tests.test_forest_census import CURRENT as LOCAL
 
 #: ⭐⭐⭐ **两轮的「森林蓄积量」**（万 m³）——2026-12-25 那一轮之六新读的。
 #:
@@ -207,7 +213,7 @@ class ConfigTest(unittest.TestCase):
         for code, row in self.rows.items():
             rec = (row or {}).get("forest_cover")
             if isinstance(rec, dict) and rec.get("value") is not None:
-                have[code] = rec["value"]
+                have[code] = (rec["value"], rec.get("year"))
         self.assertEqual(have, LOCAL, "各省现行值那一格不该被这一格顶掉")
         for code, value in CENSUS.items():
             self.assertEqual(
@@ -303,7 +309,7 @@ class ReasonTest(unittest.TestCase):
         """重庆、贵州、陕西＝**真实的森林增长**：各自的官方数比这一格还高。"""
         cases = {
             "500000": ("重庆", "55.06", "3.62"),   # 自报 55.06% 比普查高 3.62
-            "520000": ("贵州", "63.30", "6.13"),   # 官方 63.30% 比普查高 6.13
+            "520000": ("贵州", "57.33", "0.16"),   # 官方现行口径 57.33% 比普查高 0.16（旧口径 63.30% 不能用）
             "610000": ("陕西", "49.69", "6.46 亿"),  # 省林业局「十四五」发布会（与这一格同一把尺子）
         }
         for code, (name, official, gap) in cases.items():
@@ -353,7 +359,7 @@ class ReasonTest(unittest.TestCase):
           ⇒ 分解成 **口径 +0.17 ＋ 真实增长 +0.23**。
         """
         expect = {
-            "370000": ("133.95", "10.40", "18.7", "4430.9"),
+            "370000": ("133.95", "10.40", "18.68", "4430.85"),
             "650000": ("5.05", "4.45", "122.93", "真实增长 ≤ 0"),
             "540000": ("12.31", "12.54", "972.78", "真实增长 +0.23"),
         }
@@ -367,8 +373,11 @@ class ReasonTest(unittest.TestCase):
 
         **之七**：13 个省查到了本省官方的现行覆盖率/普查值，能当第二把尺子的只有 12 个
         （天津那个 28.5% 是「一级管控区内」的、范围不是全市 ⇒ 不能拿来比）⇒ 19 个省不判方向。
-        **之八**：把那 19 个省逐个查了各省林草局/统计局/省政府门户 ⇒ **31 个省里 29 个判了方向**，
-        **只剩天津、安徽两个不判**（各有一个具体的、说得出理由的理由）。
+        **之八**：把那 19 个省逐个查了各省林草局/统计局/省政府门户 ⇒ 31 个省里 29 个判了方向。
+        **之九**：山东的官方现行值改用公报 PDF 原值 **18.68%**，并查明它的森林面积
+        ＝乔木林 99.97%＋竹林 0.03%（**正是普查口径的构成**）⇒ 它是**这把尺子的年度监测**、
+        不是另一把尺子（公报没报蓄积量 ⇒ 归不了因）⇒ **山东也不判方向**。
+        ⇒ **28 个判方向，天津、安徽、山东三个不判**（各有一个具体的、说得出理由的理由）。
         """
         note_tj = self.rows["120000"]["forest_cover_2024"]["note"]
         self.assertIn("一级管控区内", note_tj, "天津的注记里没有说清那个官方值的范围")
@@ -387,9 +396,13 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 29, f"能判方向的不是 29 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 2, f"不判方向的不是 2 个：{sorted(no_judge)}")
-        self.assertEqual(sorted(no_judge), ["120000", "340000"], "不判方向的应是天津与安徽")
+        self.assertEqual(len(judged), 28, f"能判方向的不是 28 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 3, f"不判方向的不是 3 个：{sorted(no_judge)}")
+        self.assertEqual(sorted(no_judge), ["120000", "340000", "370000"],
+                         "不判方向的应是天津、安徽、山东")
+        note_sd = self.rows["370000"]["forest_cover_2024"]["note"]
+        self.assertIn("这把尺子的年度监测", note_sd,
+                      "山东的注记里没有说清官方那个值是同一把尺子的年度监测")
         # 判了方向的，每个都得说清是跟哪个官方数比的
         for code in judged:
             note = self.rows[code]["forest_cover_2024"]["note"]
@@ -401,9 +414,12 @@ class ReasonTest(unittest.TestCase):
         """⭐⭐⭐ **那 19 个省逐个查到的官方现行覆盖率，都要带出处写进注记**（之八）。
 
         每一省：官方值、它的出处、以及判定方向的那句，都得在注记里看得见。
+        ⚠️ **2026-12-26 那一轮之九起**：这些官方值**搬进了「森林覆盖率（各省现行口径）」
+        那一格**（`forest_cover`）⇒ **两格都要查**：那一格的 note 写出处与口径，
+        普查那一格的 note 写它是怎么用来判方向的。
         """
         cases = {
-            "130000": ("26.67", "河北日报", "真实增长 > 0"),
+            "130000": ("26.69", "中国绿色时报", "真实增长 > 0"),
             "210000": ("35.67", "省情—资源状况", "真实增长 > 0"),
             "220000": ("45.8", "有林地", "真实增长 > 0"),
             "230000": ("45.9", "生态环境状况公报", "真实增长 > 0"),
@@ -425,6 +441,19 @@ class ReasonTest(unittest.TestCase):
             note = self.rows[code]["forest_cover_2024"]["note"]
             for token in tokens:
                 self.assertIn(token, note, f"{code} 的注记里没有 {token}")
+        # 之九：这些官方值也进了「各省现行口径」那一格 ⇒ 那一格也得写清出处与口径
+        moved = {
+            "130000": "26.69", "210000": "35.67", "220000": "45.8", "230000": "45.9",
+            "310000": "19.5", "360000": "63.1", "370000": "18.7", "410000": "25.67",
+            "420000": "42.5", "430000": "54.18", "460000": "62.03", "520000": "57.33",
+            "620000": "13.06",
+        }
+        for code, value in moved.items():
+            rec = self.rows[code]["forest_cover"]
+            self.assertIsNotNone(rec.get("value"), f"{code} 的「各省现行口径」那一格还是空的")
+            self.assertTrue(rec.get("source"), f"{code} 那一格没有出处")
+            self.assertTrue(rec.get("url", "").startswith("http"), f"{code} 那一格没有链接")
+            self.assertIn(value, rec.get("note") or "", f"{code} 那一格的注记里没有官方值 {value}")
 
     def test_the_same_census_is_not_a_second_ruler(self):
         """⭐⭐⭐⭐ **「同一个普查」不能当第二把尺子**（之八查出来的三件要紧事）。
