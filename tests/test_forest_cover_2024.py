@@ -337,7 +337,7 @@ class ReasonTest(unittest.TestCase):
                 continue
             # 有官方现行值的 ⇒ 必须给出「真实增长 > 0 / ≤ 0」的判定
             if "真实增长 > 0" in note or "真实增长 ≤ 0" in note:
-                self.assertIn("官方现行覆盖率", note, f"{code} 判了方向却没说是跟哪个官方数比的")
+                self.assertIn("官方现行", note, f"{code} 判了方向却没说是跟哪个官方数比的")
             else:
                 self.assertIn("不判方向", note, f"{code} 既没判方向也没写明为什么不判")
             self.assertIn("两个方向相反的机制", note, f"{code} 的注记里没写口径的两个方向")
@@ -363,15 +363,19 @@ class ReasonTest(unittest.TestCase):
                 self.assertIn(token, note, f"{code} 的注记里没有 {token}")
 
     def test_how_many_provinces_can_be_judged_and_which_ones_cannot(self):
-        """⭐⭐⭐ **判方向的省数要数得出来**（2026-12-25 那一轮之七）。
+        """⭐⭐⭐ **判方向的省数要数得出来**（2026-12-25 那一轮之七起，2026-12-26 那一轮之八续完）。
 
-        **13 个省查到了本省官方的现行覆盖率/普查值**，但**能当第二把尺子的只有 12 个**——
-        **天津那个 28.5% 是「一级管控区内」的覆盖率、范围不是全市 ⇒ 不能拿来比** ⇒
-        天津明写「不判方向」。⇒ **19 个省不判方向**。
+        **之七**：13 个省查到了本省官方的现行覆盖率/普查值，能当第二把尺子的只有 12 个
+        （天津那个 28.5% 是「一级管控区内」的、范围不是全市 ⇒ 不能拿来比）⇒ 19 个省不判方向。
+        **之八**：把那 19 个省逐个查了各省林草局/统计局/省政府门户 ⇒ **31 个省里 29 个判了方向**，
+        **只剩天津、安徽两个不判**（各有一个具体的、说得出理由的理由）。
         """
         note_tj = self.rows["120000"]["forest_cover_2024"]["note"]
         self.assertIn("一级管控区内", note_tj, "天津的注记里没有说清那个官方值的范围")
         self.assertIn("不判方向", note_tj, "天津那个官方值的范围不是全市 ⇒ 不能拿来判方向")
+        note_ah = self.rows["340000"]["forest_cover_2024"]["note"]
+        self.assertIn("同一个普查", note_ah, "安徽的注记里没有说清官方那个数与这一格同源")
+        self.assertIn("不判方向", note_ah, "安徽官方那个数与这一格同源 ⇒ 不能拿来判方向")
 
         judged, no_judge = [], []
         for code, row in self.rows.items():
@@ -383,14 +387,67 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 12, f"能判方向的不是 12 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 19, f"不判方向的不是 19 个：{sorted(no_judge)}")
-        # 判了方向的 12 个，每个都得说清是跟哪个官方数比的
+        self.assertEqual(len(judged), 29, f"能判方向的不是 29 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 2, f"不判方向的不是 2 个：{sorted(no_judge)}")
+        self.assertEqual(sorted(no_judge), ["120000", "340000"], "不判方向的应是天津与安徽")
+        # 判了方向的，每个都得说清是跟哪个官方数比的
         for code in judged:
             note = self.rows[code]["forest_cover_2024"]["note"]
             if code in ("320000", "610000", "370000", "540000"):
                 continue  # 江苏/陕西/山东/西藏：各自写的是官方互证或分解，见各自的用例
             self.assertIn("官方现行", note, f"{code} 判了方向却没说是跟哪个官方数比的")
+
+    def test_the_nineteen_now_carry_their_own_official_number(self):
+        """⭐⭐⭐ **那 19 个省逐个查到的官方现行覆盖率，都要带出处写进注记**（之八）。
+
+        每一省：官方值、它的出处、以及判定方向的那句，都得在注记里看得见。
+        """
+        cases = {
+            "130000": ("26.67", "河北日报", "真实增长 > 0"),
+            "210000": ("35.67", "省情—资源状况", "真实增长 > 0"),
+            "220000": ("45.8", "有林地", "真实增长 > 0"),
+            "230000": ("45.9", "生态环境状况公报", "真实增长 > 0"),
+            "310000": ("19.5", "绿化和市容局", "真实增长 > 0"),
+            "360000": ("63.1", "省林业局", "真实增长 > 0"),
+            "410000": ("25.67", "森林面积 6374 万亩", "真实增长 > 0"),
+            "430000": ("54.18", "湖南简况手册", "真实增长 > 0"),
+            "460000": ("62.03", "不含三沙市", "真实增长 > 0"),
+            "620000": ("13.06", "省林草局", "真实增长 > 0"),
+            "420000": ("42.5", "政府工作报告", "真实增长 ≤ 0"),
+            "440000": ("56.91", "普查成果", "真实增长 ≤ 0"),
+            "450000": ("60.74", "国土绿化状况公报", "真实增长 ≤ 0"),
+            "510000": ("41%", "省林草局", "真实增长 ≤ 0"),
+            "530000": ("57.87", "省林草局", "真实增长 ≤ 0"),
+            "150000": ("21.98", "自治区政府网", "真实增长 ≤ 0"),
+            "630000": ("2.60", "规划指标表", "真实增长 ≤ 0"),
+        }
+        for code, tokens in cases.items():
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            for token in tokens:
+                self.assertIn(token, note, f"{code} 的注记里没有 {token}")
+
+    def test_the_same_census_is_not_a_second_ruler(self):
+        """⭐⭐⭐⭐ **「同一个普查」不能当第二把尺子**（之八查出来的三件要紧事）。
+
+        ① 有些省的官方现行值**就是这个普查本身**（分毫不差）⇒ 那不是「另一把尺子」，
+           而是官方认可这个数 ⇒ 净差全是口径变化 ⇒ 注记里必须写明「分毫不差」。
+        ② **安徽官方《安徽林情》的 28.43%，配的蓄积量 26670.27 万 m³ 与这一格分毫不差**
+           ⇒ 它与这一格是同一个普查、只是覆盖率算法不同 ⇒ 拿它判方向会判错 ⇒ 不判方向。
+        ③ **天津官方最新的全市值 13.07%**，那个页面自己写着「林地面积 14.83 万公顷、
+           森林面积 15.44 万公顷」——森林面积比林地还大 ⇒ 分子存疑 ⇒ 不能当尺子。
+        """
+        for code in ("450000", "530000", "150000", "630000", "440000"):
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            self.assertIn("分毫不差", note, f"{code} 的官方值就是这个普查 ⇒ 注记里必须写明")
+            self.assertIn("真实增长 ≤ 0", note, f"{code} 官方值与这一格分毫不差 ⇒ 真实增长 ≤ 0")
+        note_ah = self.rows["340000"]["forest_cover_2024"]["note"]
+        self.assertIn("28.43", note_ah, "安徽的注记里没有官方那个数")
+        self.assertIn("26670.27", note_ah, "安徽的注记里没有那个证明同源的蓄积量")
+        self.assertNotIn("真实增长 > 0", note_ah, "安徽官方那个数与这一格同源 ⇒ 不能判 > 0")
+        note_tj = self.rows["120000"]["forest_cover_2024"]["note"]
+        self.assertIn("13.07", note_tj, "天津的注记里没有官方那个数")
+        self.assertIn("分子存疑", note_tj, "天津官方那个页面的两个面积自相矛盾 ⇒ 必须写明")
+        self.assertNotIn("真实增长 > 0", note_tj, "天津官方那个数分子存疑 ⇒ 不能判 > 0")
 
     def test_the_wrong_judgement_must_not_come_back(self):
         """⚠️⚠️ **防回退**：上一轮（之六）那句「口径变化只会把数压低」**是错的**，不许再回来。"""
