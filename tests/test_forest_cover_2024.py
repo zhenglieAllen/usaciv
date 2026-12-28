@@ -685,6 +685,76 @@ class ReasonTest(unittest.TestCase):
             n += 1
         self.assertEqual(n, 31, "31 个省都要有这一轮")
 
+    def test_the_caliber_effect_is_three_blocks_and_official_data_cannot_choose(self):
+        """⭐⭐⭐⭐⭐ **「口径效应」是三块合成，官方数据不足以逐省定案**（之十七）。
+
+        上一轮把「两轮差」整个叫「口径效应」⇒ 这一轮重推，发现它其实是**三块**：
+        **分子口径效应 ＋ 分母口径效应 ＋ 真实增长**，而前两块的方向可以相反。
+
+        ⭐⭐⭐⭐⭐ **全国层面能闭合（全部官方数）**：
+          * 九清分子 ＝ 乔木林 17988.85 ＋ 竹林 641.16 ＋ 特灌林 3192.04 ＝ 21822.05
+            （不含港澳台）／22044.62（含港澳台 222.57）；
+          * 九清分母 D9 ＝ 22044.62 ÷ 22.96% ＝ 96013.2 万 ha ＝ 960.13 万 km²（官方国土 960 万 km²）；
+          * 三调底版（《第三次全国国土调查主要数据公报》逐字）林地 **28412.59** ＝ 乔木林地 19735.16
+            ＋ 竹林地 701.97 ＋ 灌木林地 5862.61 ＋ 其他林地 2112.84
+            ⇒ ⇒ **「三调林地比林业森林宽」第一次定量：宽 6590.54 万 ha、30.2%**；
+          * 普查分子 N24 ＝ 25.09%×D24（D24 ＝ D9 时 ＝ 24089.70）⇒ 分子增量 +2045.08 万 ha（+9.28%）
+            ⇒ ⇒ **剔除的 ＝ 4545.46 万 ha** ⇒ **「加进来」与「剔出去」两个反向机制同时存在**。
+
+        ⭐⭐⭐⭐⭐⭐ **天津这个样本把三块彻底分开，而且两组解都精确闭合**：
+          * 九清：分子 13.64、覆盖率 12.07% ⇒ **D9 ＝ 113.01 万 ha**；
+          * 三调林地 **148261.73 公顷**（乔木林地 31718.61／灌木林地 12765.56／其他林地 103777.56）、
+            普查 **12.56%**；
+          * **解①（分母不变）**：D24 ＝ 113.01 ⇒ N24 ＝ 14.19 ⇒ **+0.49 全是分子口径效应**；
+          * **解②（分子 ＝ 三调林地全量）**：N24 ＝ 14.83 ⇒ D24 ＝ **118.04** ⇒ **分子 +1.05 ＋
+            分母 −0.56 ＝ +0.49**；
+          * ⇒ ⇒ **官方只给覆盖率、不给普查的分子与分母 ⇒ 归不了因 ⇒ 这就是「天津判不了方向」的
+            机制级解释**。
+
+        ⭐⭐⭐⭐ **逐省的九清分母已全部反推出来**（＝ 森林面积9÷覆盖率9），这是「分母口径效应」的第一块砖。
+        """
+        arch0 = self.rows["110000"]["forest_cover_2024"]["archive"]
+        for tok in ("2026-12-28 那一轮之十七", "6590.54", "30.2%", "28412.59", "19735.16",
+                    "21822.05", "96013.2", "24089.70", "4545.46",
+                    "113.01", "118.04", "14.19", "+1.05", "−0.56",
+                    "分子口径效应", "分母口径效应", "真实增长"):
+            self.assertIn(tok, arch0, f"共享段里没有 {tok}")
+        # ⭐ 逐省分母反推表：31 个省都要有一个
+        n = 0
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            arch = rec.get("archive") or ""
+            self.assertIn("2026-12-28 那一轮之十七", arch, f"{code} 的档案里没有这一轮")
+            self.assertIn("万 ha", arch, f"{code} 的档案里没有逐省分母表")
+            n += 1
+        self.assertEqual(n, 31, "31 个省都要有这一轮")
+        # ⭐ 全国那三条恒等式要算得对
+        jt, bz, tg = 17988.85, 641.16, 3192.04
+        self.assertAlmostEqual(jt + bz + tg, 21822.05, places=2)
+        d9 = 22044.62 / 0.2296
+        self.assertAlmostEqual(d9, 96013.2, places=1)
+        n24 = 0.2509 * d9
+        self.assertAlmostEqual(n24, 24089.70, places=1)
+        self.assertAlmostEqual((28412.59 - 21822.05), 6590.54, places=2)
+        self.assertAlmostEqual(6590.54 - (n24 - 22044.62), 4545.46, places=1)
+        # ⭐ 天津两组自洽解都要精确闭合
+        n9_tj, d9_tj, cov9_tj, cov24_tj = 13.64, 113.01, 12.07, 12.56
+        sd_tj = 14.826                      # 三调林地 148261.73 公顷
+        # 解①：分母不变（D24 ＝ D9 ＝ 113.01）⇒ N24 ＝ 14.19 ⇒ +0.49 全是分子口径效应
+        n24_a = cov24_tj / 100 * d9_tj
+        self.assertAlmostEqual(n24_a, 14.19, places=1)
+        self.assertAlmostEqual(n24_a / d9_tj * 100 - cov9_tj, 0.49, places=1)
+        # 解②：分子 ＝ 三调林地全量 ⇒ D24 ＝ 118.04 ⇒ 分子 +1.05 ＋ 分母 −0.56 ＝ +0.49
+        d24_b = sd_tj / (cov24_tj / 100)
+        self.assertAlmostEqual(d24_b, 118.04, places=1)
+        mol = sd_tj / d9_tj * 100 - cov9_tj
+        den = cov24_tj - sd_tj / d9_tj * 100
+        self.assertAlmostEqual(mol, 1.05, places=1)
+        self.assertAlmostEqual(den, -0.56, places=1)
+        self.assertAlmostEqual(mol + den, 0.49, places=1)
+
     def test_area_and_stem_volume_must_move_together(self):
         """⭐⭐⭐⭐⭐⭐ **新规矩：判「同尺两点」时，分子与蓄积量必须同向**（之十二）。
 
