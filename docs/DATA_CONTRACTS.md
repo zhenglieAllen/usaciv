@@ -1895,6 +1895,20 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
 
 </details>
 
+### ⭐⭐⭐⭐⭐ **之二十三之三（2026-12-29）：三格森林覆盖率的「格一」「格二」也有自己的契约** —— `forest_cover`（各省现行口径）
+与 `forest_cover_census`（第九次清查）这两格**不是判定格**，它们的契约是：
+
+| 契约 | 内容 | 谁来守 |
+|---|---|---|
+| **格一不自己下判定** | 这一格只负责说清「这个数出自哪里、是什么口径、跟 2024 普查那一格是什么关系」；**判定标签只归第三格一处** | `test_the_two_older_cells_carry_no_verdict_of_their_own`、`test_the_current_ruler_cell_must_not_give_its_own_verdict` |
+| **格一必须说清与普查那格的关系** | 19 个有值的省，每一格都要写出与 2024 普查那一格的关系（同一把尺的相邻两年？更宽的另一把尺？范围不同？） | `test_the_current_ruler_cell_must_say_how_it_relates_to_the_census_cell` |
+| **格一里的每个数都要有出处** | 注记里每个百分数必须能在**本省**那几格（普查格 + 2024 格）里查到 ⇒ **别省的数据不许出现在本省的注记里** | `test_every_number_in_the_note_must_exist_in_its_own_province` |
+| **两省不得有逐字相同的长句** | ≥ 28 字的逐字相同片段 ⇒ **抄串当场露出来** | `test_the_two_provinces_must_not_share_a_sentence` |
+| **格二 31 省逐字相同** | 第九次清查那一格是全省共用的前置事实（口径官方定义、两条加法验抄、不能与两轮混比），**逐字相同**且**不含任何方向判定词** | `test_the_census_cell_is_identical_for_all_thirty_one_provinces` |
+
+⭐⭐⭐⭐⭐ **这一轮靠这套契约抓到的一处真错误**：**辽宁（210000）的格一抄串了黑龙江的数**——「省林草局那一套（2020年）是 47.3%…2024年公报作 45.26%」整句（含两个数）都是从黑龙江搬过去的；核实：47.3% ＝ **黑龙江** 2020 年底省林草局口径、45.26% ＝ **黑龙江**《2024年黑龙江省生态环境状况公报》，而**辽宁 2024 年统计公报全文未列森林覆盖率**、辽宁自己 2020 年是 **42%**（辽政办发〔2022〕4号）⇒ ⇒ **已更正**。
+⭐⭐⭐⭐ **承上一轮的教训再往前一步**：上一轮学到「**核一个省的证据要去「同一个省」的那几格找**」⇒ 这一轮发现**证据所在的那一格本身却抄串了** ⇒ ⇒ **证据所在的那一格，本身也要核**。
+
 ### poi.json (eager)
 
 ChinaCiv's three point layers: **ports, airports and railway hubs**. Built by `pipeline/build/poi.py` from
