@@ -318,7 +318,7 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(official, note, f"{name} 的注记里没有官方的互证数")
             self.assertIn(gap, note, f"{name} 的注记里没有那个差")
 
-    def test_the_other_21_now_have_a_reason_of_their_own(self):
+    def test_the_other_20_now_have_a_reason_of_their_own(self):
         """⭐⭐⭐ **2026-12-25 那一轮之七：判据换了**——上一轮说「口径只会把数压低 ⇒ 净增＝
         真实增长」，**这一轮证明那错了**：**「三调林地」这个地类比林业的「森林」这个林分宽**
         （三调技术实施细则 TD/T 1055-2019 8.5.4 把林粮间作、混合生长、村庄防风林、道路两侧
@@ -349,7 +349,7 @@ class ReasonTest(unittest.TestCase):
             if code in CONFLICT:
                 self.assertIn("矛盾格", note, f"{code} 是矛盾格却没写明")
                 continue
-            if code in ("320000", "500000", "520000", "610000"):
+            if code in ("500000", "520000", "610000"):
                 # 这四个省上一轮就各自有官方互证 ⇒ 注记里写的是它自己的结论
                 self.assertIn("两个方向相反的机制", note, f"{code} 的注记里没写口径的两个方向")
                 continue
@@ -438,12 +438,12 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 21, f"能判方向的不是 21 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 10, f"不判方向的不是 10 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 20, f"能判方向的不是 20 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 11, f"不判方向的不是 11 个：{sorted(no_judge)}")
         self.assertEqual(sorted(no_judge),
-                         ["120000", "150000", "340000", "370000", "440000", "450000",
+                         ["120000", "150000", "320000", "340000", "370000", "440000", "450000",
                           "460000", "630000", "640000", "650000"],
-                         "不判方向的应是天津、内蒙古、安徽、山东、广东、广西、海南、青海、宁夏、新疆")
+                         "不判方向的应是天津、内蒙古、江苏、安徽、山东、广东、广西、海南、青海、宁夏、新疆")
         # ⭐⭐⭐⭐⭐ 之二十二：海南改判「不判方向」——四条理由都要写进注记
         note_hn = self.rows["460000"]["forest_cover_2024"]["note"]
         for tok in ("改判「不判方向」", "六年不动", "62.1%", "3152.99", "3204.30",
@@ -542,7 +542,7 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(official, note, f"{name} 的注记里没有官方的现行值 {official}")
             self.assertIn(gap, note, f"{name} 的注记里没有那个差 {gap}")
             self.assertNotIn("真实增长 ≤ 0", note, f"{name} 又写回「真实增长 ≤ 0」了")
-        # 判定计数也跟着走：21 判 / 10 不判
+        # 判定计数也跟着走：20 判 / 11 不判（之二十三之二：江苏也改判了）
         judged, no_judge = [], []
         for code, row in self.rows.items():
             rec = (row or {}).get("forest_cover_2024")
@@ -550,8 +550,43 @@ class ReasonTest(unittest.TestCase):
                 continue
             note = rec.get("note") or ""
             (no_judge if "不判方向" in note else judged).append(code)
-        self.assertEqual(len(judged), 21, f"能判方向的不是 21 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 10, f"不判方向的不是 10 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 20, f"能判方向的不是 20 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 11, f"不判方向的不是 11 个：{sorted(no_judge)}")
+
+    def test_jiangsu_is_now_also_not_judged(self):
+        """⭐⭐⭐⭐⭐ **之二十三之二：逐省核「正文结论 vs 标签」⇒ 又抓出江苏这一处。**
+
+        江苏的注记正文一直写着「**江苏是口径变化，不是抄错**」⇒ 那个 −7.67 个点归不了因
+        ⇒ **判不了方向**；但注记里**没有任何判定标签**，而且被计数闸门算进「判方向」
+        ⇒ ⇒ 与内蒙古等四省**同型**（江苏官方公布的普查值 80.16 万 ha／7.53%／4327.41 万 m³
+        **与这一格分毫不差** ⇒ 官方现行值＝这一格本身 ⇒ 旧判据用不了 ⇒ 归不了因）
+        ⇒ ⇒ **改判「不判方向」**。
+        """
+        note = self.rows["320000"]["forest_cover_2024"]["note"]
+        self.assertIn("不判方向", note, "江苏应当改判「不判方向」")
+        self.assertIn("改判", note, "江苏的注记里没写这是改判")
+        self.assertIn("归不了因", note, "江苏的注记里没说清为什么归不了因")
+        self.assertIn("江苏是口径变化", note, "江苏的那句实质结论不能丢")
+        self.assertNotIn("真实增长 > 0", note, "江苏不该判方向")
+        self.assertNotIn("真实增长 ≤ 0", note, "江苏不该判方向")
+
+    def test_the_judged_ones_must_not_say_cannot_be_judged(self):
+        """⭐⭐⭐⭐⭐ **判了方向的省，注记里不许出现无限定词的「判不了方向」。**
+
+        这句在共用的尾巴里（⚠ 口径有两个方向相反的机制 ⇒ 净差是合成值，判不了方向），
+        它**说的是净差**；可读者读完整格时，主语是「这一格」⇒ 与前面的标签
+        「真实增长 > 0」打架 ⇒ ⇒ **统一成江苏／贵州／陕西早就有的写法：
+        「净差是合成值，**不能只凭它**判方向」**。
+        """
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            if "不判方向" in note:
+                continue          # 判不了的那 11 个，说「判不了方向」是对的
+            self.assertNotIn("判不了方向", note,
+                             f"{code} 判了方向，注记里却有一句无限定词的「判不了方向」")
 
     def test_the_next_rounds_first_job_is_written_down(self):
         """⭐⭐⭐⭐⭐ **之二十二查到一处标签矛盾，本轮没动它 ⇒ 必须写进档案，别丢。**
