@@ -318,7 +318,7 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(official, note, f"{name} 的注记里没有官方的互证数")
             self.assertIn(gap, note, f"{name} 的注记里没有那个差")
 
-    def test_the_other_25_now_have_a_reason_of_their_own(self):
+    def test_the_other_21_now_have_a_reason_of_their_own(self):
         """⭐⭐⭐ **2026-12-25 那一轮之七：判据换了**——上一轮说「口径只会把数压低 ⇒ 净增＝
         真实增长」，**这一轮证明那错了**：**「三调林地」这个地类比林业的「森林」这个林分宽**
         （三调技术实施细则 TD/T 1055-2019 8.5.4 把林粮间作、混合生长、村庄防风林、道路两侧
@@ -332,6 +332,12 @@ class ReasonTest(unittest.TestCase):
         ⇒ ⇒ **宁夏、新疆查出「官方同年报两个数」⇒ 官方现行值不唯一 ⇒ 两省从「真实增长
         ≤ 0」改判「不判方向」** ⇒ ⇒ **能判方向的从 27 个降到 25 个**（不判方向 6 个：
         天津、安徽、山东、海南、宁夏、新疆）。
+        ⭐⭐⭐⭐⭐ **2026-12-29 那一轮之二十三：内蒙古、广东、广西、青海四省的标签统一**
+        ——这四省注记的**正文**一直写着「净差是合成值、判不了方向」，**标签**却写
+        「真实增长 ≤ 0」⇒ ⇒ **「归不了因」与「真实增长 ≤ 0」是两句话**（官方现行值＝
+        这一格 ⇒ 核不出更高的另一个数 ⇒ 归不了因 ⇒ **是不判方向，不是 ≤ 0**）
+        ⇒ ⇒ **四省一起改判「不判方向」** ⇒ ⇒ **能判方向的从 25 个降到 21 个**
+        （不判方向 10 个：天津、内蒙古、安徽、山东、广东、广西、海南、青海、宁夏、新疆）。
         """
         CONFLICT = ("370000", "540000", "650000")
         for code, row in self.rows.items():
@@ -407,6 +413,10 @@ class ReasonTest(unittest.TestCase):
         海南、宁夏、新疆）**。⇒ **两省的改判是同一个病根**：**官方对同一年报了两个数**
         （宁夏 11.55% vs 12.98%、新疆含兵团 5.96% vs 不含兵团 5.60%）⇒ **「官方现行值」
         本来就不唯一**，拿它跟这一格比没有确定的对象 ⇒ ⇒ **不是方向，是判不了**。
+        ⭐⭐⭐⭐⭐ **之二十三：内蒙古、广东、广西、青海四省的标签统一**——它们不查新东西，
+        只是**把上一轮查出来的那处标签矛盾改掉**：这四省正文写「净差是合成值、判不了
+        方向」，标签却写「真实增长 ≤ 0」⇒ ⇒ **归不了因 ⇒ 是不判方向，不是 ≤ 0**
+        ⇒ ⇒ **判方向 25 → 21、不判方向 6 → 10**。
         """
         note_tj = self.rows["120000"]["forest_cover_2024"]["note"]
         self.assertIn("一级管控区内", note_tj, "天津的注记里没有说清那个官方值的范围")
@@ -428,11 +438,12 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 25, f"能判方向的不是 25 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 6, f"不判方向的不是 6 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 21, f"能判方向的不是 21 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 10, f"不判方向的不是 10 个：{sorted(no_judge)}")
         self.assertEqual(sorted(no_judge),
-                         ["120000", "340000", "370000", "460000", "640000", "650000"],
-                         "不判方向的应是天津、安徽、山东、海南、宁夏、新疆")
+                         ["120000", "150000", "340000", "370000", "440000", "450000",
+                          "460000", "630000", "640000", "650000"],
+                         "不判方向的应是天津、内蒙古、安徽、山东、广东、广西、海南、青海、宁夏、新疆")
         # ⭐⭐⭐⭐⭐ 之二十二：海南改判「不判方向」——四条理由都要写进注记
         note_hn = self.rows["460000"]["forest_cover_2024"]["note"]
         for tok in ("改判「不判方向」", "六年不动", "62.1%", "3152.99", "3204.30",
@@ -506,6 +517,41 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(must, note, f"{code} 的注记里没有 {must}")
             self.assertNotIn("真实增长 ≤ 0", note,
                              f"{code} 又写回「真实增长 ≤ 0」了——那个依据已被推翻")
+
+    def test_the_four_provinces_with_the_contradictory_label_are_now_unified(self):
+        """⭐⭐⭐⭐⭐ **之二十三：内蒙古、广东、广西、青海四省的标签统一成「不判方向」。**
+
+        这四省从上一轮起就有一处**标签与正文矛盾**：正文写着「净差是合成值、判不了
+        方向」，标签却写「真实增长 ≤ 0」。⇒ **「归不了因」与「真实增长 ≤ 0」是两句话**
+        （官方现行值＝这一格 ⇒ 核不出更高的另一个数 ⇒ 归不了因 ⇒ **是不判方向**）。
+
+        ⇒ **本轮不查新东西，只把标签改掉**（不扩广度）：四省的官方现行值都是
+        「与这一格分毫不差」⇒ 旧判据（更宽的另一把尺子）用不了 ⇒ 归不了因。
+        """
+        cases = {
+            "150000": ("内蒙古", "21.98", "−0.12"),
+            "440000": ("广东", "56.91", "+3.39"),
+            "450000": ("广西", "60.74", "+0.57"),
+            "630000": ("青海", "2.60", "−3.22"),
+        }
+        for code, (name, official, gap) in cases.items():
+            note = self.rows[code]["forest_cover_2024"]["note"]
+            self.assertIn("不判方向", note, f"{name} 应当是「不判方向」")
+            self.assertIn("改判", note, f"{name} 的注记里没写这是改判")
+            self.assertIn("归不了因", note, f"{name} 的注记里没说清为什么归不了因")
+            self.assertIn(official, note, f"{name} 的注记里没有官方的现行值 {official}")
+            self.assertIn(gap, note, f"{name} 的注记里没有那个差 {gap}")
+            self.assertNotIn("真实增长 ≤ 0", note, f"{name} 又写回「真实增长 ≤ 0」了")
+        # 判定计数也跟着走：21 判 / 10 不判
+        judged, no_judge = [], []
+        for code, row in self.rows.items():
+            rec = (row or {}).get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            (no_judge if "不判方向" in note else judged).append(code)
+        self.assertEqual(len(judged), 21, f"能判方向的不是 21 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 10, f"不判方向的不是 10 个：{sorted(no_judge)}")
 
     def test_the_next_rounds_first_job_is_written_down(self):
         """⭐⭐⭐⭐⭐ **之二十二查到一处标签矛盾，本轮没动它 ⇒ 必须写进档案，别丢。**
@@ -1542,13 +1588,13 @@ class ReasonTest(unittest.TestCase):
             "140000": ("22.83", "国有资产管理情况", "真实增长 > 0"),
             "640000": ("12.98", "2025年", "不判方向"),
             "420000": ("42.5", "42.11", "真实增长 > 0"),
-            "440000": ("56.91", "普查成果", "真实增长 ≤ 0"),
-            "450000": ("60.74", "国土绿化状况公报", "真实增长 ≤ 0"),
+            "440000": ("56.91", "普查成果", "不判方向"),
+            "450000": ("60.74", "国土绿化状况公报", "不判方向"),
             # 之十一：这三个省「官方现行值＝普查本身」⇒ 旧判据用不了 ⇒ 找到同尺的另一个点后翻成 > 0
             "510000": ("41%", "省林草局", "真实增长 > 0"),
             "530000": ("57.87", "省林草局", "真实增长 > 0"),
-            "150000": ("21.98", "自治区政府网", "真实增长 ≤ 0"),
-            "630000": ("2.60", "规划指标表", "真实增长 ≤ 0"),
+            "150000": ("21.98", "自治区政府网", "不判方向"),
+            "630000": ("2.60", "规划指标表", "不判方向"),
         }
         for code, tokens in cases.items():
             note = self.rows[code]["forest_cover_2024"]["note"]
@@ -1586,7 +1632,11 @@ class ReasonTest(unittest.TestCase):
         for code in ("450000", "150000", "630000", "440000"):
             note = self.rows[code]["forest_cover_2024"]["note"]
             self.assertIn("分毫不差", note, f"{code} 的官方值就是这个普查 ⇒ 注记里必须写明")
-            self.assertIn("真实增长 ≤ 0", note, f"{code} 官方值与这一格分毫不差 ⇒ 真实增长 ≤ 0")
+            # ⭐⭐⭐ 之二十三：官方现行值＝这一格 ⇒ 核不出更高的另一个数 ⇒ **归不了因**
+            #   ⇒ 那是「不判方向」，**不是「真实增长 ≤ 0」**（这是两句不同的话）
+            self.assertIn("不判方向", note, f"{code} 官方值与这一格分毫不差 ⇒ 归不了因 ⇒ 不判方向")
+            self.assertNotIn("真实增长 ≤ 0", note,
+                             f"{code} 又写回「真实增长 ≤ 0」了——归不了因不是那个意思")
         # ⚠️ 之十一：云南也属于「官方现行值＝普查本身」，但它找到了**同尺的另一个点**
         # （《2021中国林草资源及生态状况》55.25%）⇒ 翻成 > 0 ⇒ 不再走「分毫不差 ⇒ ≤ 0」这一条
         note_yn = self.rows["530000"]["forest_cover_2024"]["note"]
