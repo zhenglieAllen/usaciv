@@ -318,7 +318,7 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(official, note, f"{name} 的注记里没有官方的互证数")
             self.assertIn(gap, note, f"{name} 的注记里没有那个差")
 
-    def test_the_other_20_now_have_a_reason_of_their_own(self):
+    def test_the_other_19_now_have_a_reason_of_their_own(self):
         """⭐⭐⭐ **2026-12-25 那一轮之七：判据换了**——上一轮说「口径只会把数压低 ⇒ 净增＝
         真实增长」，**这一轮证明那错了**：**「三调林地」这个地类比林业的「森林」这个林分宽**
         （三调技术实施细则 TD/T 1055-2019 8.5.4 把林粮间作、混合生长、村庄防风林、道路两侧
@@ -438,11 +438,11 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 20, f"能判方向的不是 20 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 11, f"不判方向的不是 11 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 19, f"能判方向的不是 19 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 12, f"不判方向的不是 12 个：{sorted(no_judge)}")
         self.assertEqual(sorted(no_judge),
-                         ["120000", "150000", "320000", "340000", "370000", "440000", "450000",
-                          "460000", "630000", "640000", "650000"],
+                         ["120000", "150000", "320000", "330000", "340000", "370000", "440000",
+                          "450000", "460000", "630000", "640000", "650000"],
                          "不判方向的应是天津、内蒙古、江苏、安徽、山东、广东、广西、海南、青海、宁夏、新疆")
         # ⭐⭐⭐⭐⭐ 之二十二：海南改判「不判方向」——四条理由都要写进注记
         note_hn = self.rows["460000"]["forest_cover_2024"]["note"]
@@ -469,7 +469,7 @@ class ReasonTest(unittest.TestCase):
                 continue  # 江苏/陕西/山东/西藏：各自写的是官方互证或分解，见各自的用例
             self.assertIn("官方现行", note, f"{code} 判了方向却没说是跟哪个官方数比的")
 
-    def test_the_alignment_check_is_written_down_for_the_eight_provinces(self):
+    def test_the_alignment_check_is_written_down_for_the_seven_provinces(self):
         """⭐⭐⭐⭐⭐ **之二十二：八个省的对齐检验结果，每一个都要在注记里看得见。**
 
         「对齐检验」不是比一个数，是三件套：**（甲）同年对齐**（官方同年数与这一格差多少）
@@ -482,7 +482,6 @@ class ReasonTest(unittest.TestCase):
             "110000": ("777603.50", "873601.15", "3914.46", "覆盖九清年 2018"),   # 北京
             "120000": ("12.39", "12.74", "不单调"),                                # 天津
             "140000": ("1565.7", "注[8]", "3.1 个点"),                             # 山西
-            "330000": ("60.91%", "61.15%", "61.36%", "不作数"),                    # 浙江
             "350000": ("1214.9", "1240.4", "65.43%", "0.42 个点"),                 # 福建
             "500000": ("48.3%", "50.1%", "6.2 个点", "官方同尺序列直证"),          # 重庆
             "640000": ("11.55%", "12.98%", "1.43 个点", "519.4"),                  # 宁夏
@@ -542,7 +541,7 @@ class ReasonTest(unittest.TestCase):
             self.assertIn(official, note, f"{name} 的注记里没有官方的现行值 {official}")
             self.assertIn(gap, note, f"{name} 的注记里没有那个差 {gap}")
             self.assertNotIn("真实增长 ≤ 0", note, f"{name} 又写回「真实增长 ≤ 0」了")
-        # 判定计数也跟着走：20 判 / 11 不判（之二十三之二：江苏也改判了）
+        # 判定计数也跟着走：19 判 / 12 不判（之二十三之二：江苏也改判了；之二十三之十：浙江也改判了）
         judged, no_judge = [], []
         for code, row in self.rows.items():
             rec = (row or {}).get("forest_cover_2024")
@@ -550,8 +549,8 @@ class ReasonTest(unittest.TestCase):
                 continue
             note = rec.get("note") or ""
             (no_judge if "不判方向" in note else judged).append(code)
-        self.assertEqual(len(judged), 20, f"能判方向的不是 20 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 11, f"不判方向的不是 11 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 19, f"能判方向的不是 19 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 12, f"不判方向的不是 12 个：{sorted(no_judge)}")
 
     def test_jiangsu_is_now_also_not_judged(self):
         """⭐⭐⭐⭐⭐ **之二十三之二：逐省核「正文结论 vs 标签」⇒ 又抓出江苏这一处。**
