@@ -316,6 +316,65 @@ class HainanRulerTest(unittest.TestCase):
                 f" ⇒ 这一行没有自己的结论 ⇒ 读者读到最后也不知道这一省判了什么",
             )
 
+    # ── ⑧ 专属行里不得有「相邻」的重复片段（同一段被插入两遍） ──────────────
+    #: **相邻重复的最小片段长度**——同一段被「插入两遍」时，两遍是**紧挨着**的
+    #: ⇒ 判据＝**相邻两段长度 ≥ 20 字的片段逐字相同**。
+    #: ⚠ **阈值为什么是 20**：本轮量过 31 个省的专属行 ⇒ **12 字以上就没有相邻重复**
+    #: ⇒ 取 20 是留足余量、不误报。
+    DUP_MIN = 20
+
+    @staticmethod
+    def _adjacent_repeat(line: str, n: int) -> str | None:
+        """相邻重复的片段（两段紧挨着、逐字相同）；没有就返回 `None`。
+
+        ⭐⭐⭐⭐⭐ **这里踩过一个坑（第一版闸门就是这么写错的）**：第一版是
+        「找两个**长度恰好 = n** 的窗口相距 n」⇒ ⇒ **漏检**——插入的两段长度是
+        **句长**（上海那句 39 字）⇒ 周期是 39 ≠ 20 ⇒ 找不到 ⇒ **闸门看着在、
+        实际抓不到**（第一轮反向验证就是在这儿报「0 FAIL」的）。
+
+        ⇒ ⇒ **正解：找任意长度 ≥ n 的平方串**——对每个起点 i，先用 `str.find`
+        找出「前 n 字」在后面**第二次**出现的位置 j ⇒ 候选周期 p ＝ j − i ⇒
+        再验 `line[i:i+p] == line[j:j+p]`（那两段是不是逐字相同）⇒ 通过即是命中。
+        """
+        for i in range(len(line) - 2 * n + 1):
+            head = line[i:i + n]
+            j = line.find(head, i + 1)
+            while j >= 0:
+                p = j - i
+                if line[i:i + p] == line[j:j + p]:
+                    return line[i:i + p]
+                j = line.find(head, j + 1)
+        return None
+
+    def test_no_province_line_may_repeat_the_same_passage_twice(self):
+        """⭐⭐⭐⭐⭐ **上一轮那个缺陷，四道闸门全都抓不到** —— 这一道就是补它的。
+
+        **上一轮（之二十三之五）在天津那一行上抓到过一个真缺陷**：结论被
+        **重复插入了两次**（「⇒ ⇒ 维持不判方向（…）」连着两遍 ⇒ 读者读到最后一句
+        看到的是同一结论的两份拷贝）。
+
+        ⚠ **加了这个标记之后，它反而抓不到了**：那两遍若都落在**标记之前** ⇒
+        ③（标记与标签一致）、④（标记之后没有判定表述）、⑥（结论句与标记一致）、
+        ⑦（每省有结论句）**四道全都放行** ⇒ ⇒ **这一道补的就是这个盲区**。
+
+        ⚠ **这道只抓「相邻」的重复**：判据是**紧挨着的两段**逐字相同 ⇒ 非相邻的
+        重复抓不到——**而那不是漏洞**：天津那一行现在有两处「维持不判方向」，
+        **相距 730 字**（中间是「这一格的分母不是国土面积」那一整段论证）⇒
+        **那是两段独立论证各自的结论、不是重复插入** ⇒ ⇒ **抓「间隔重复」会误伤它**。
+        """
+        for code in sorted(self.rows):
+            rec = self.rows[code].get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            archive = rec.get("archive") or ""
+            line = self._own_line(code, archive)
+            dup = self._adjacent_repeat(line, self.DUP_MIN)
+            self.assertIsNone(
+                dup,
+                f"{code} 的档案专属行里有相邻重复的片段（≥{self.DUP_MIN} 字）："
+                f"「{dup}」⇒ 同一段被插入了两遍 ⇒ 读者读到最后一句看到的是两份拷贝",
+            )
+
     # ── ⑤ 第三格的判定必须能被识别（防止写出第四种写法而闸门看不见） ────────
     def test_every_province_verdict_is_machine_readable(self):
         """⭐⭐⭐⭐⭐ **判定表述的写法只有三种，闸门才认得**。
