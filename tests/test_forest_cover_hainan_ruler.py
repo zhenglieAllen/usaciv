@@ -494,6 +494,44 @@ class HainanRulerTest(unittest.TestCase):
             "闸门⑧的平方串算法抓不到「同一段被插入两遍」⇒ 闸门⑧坏了",
         )
 
+    # ── ⑫ 第三格注记内部：它自己的结论必须与它自己的标签一致 ───────────────
+    def test_the_judgement_cell_must_carry_its_own_conclusion(self):
+        """⭐⭐⭐⭐⭐ **第三格注记内部也要守「正文 vs 标签」** —— 之前只有档案专属行有闸门。
+
+        现有那套闸门只管**档案专属行**；**第三格 `note` 自己内部**的正文结论
+        与它自己的标签 ⇒ 还是**靠人读** ⇒ ⇒ 本轮把它也变成机器闸门。
+
+        ⭐⭐⭐⭐⭐ **本轮抓到的问题：标签不能只由引述决定。**
+        **海南/宁夏/新疆**三省的第三格里，「不判方向」**只出现在引述里**
+        （「⚠ 改判「不判方向」」）⇒ ⇒ 标签是从**引述**中提取的 ⇒ ⇒
+        **改那个引述就改了标签** ⇒ ⇒ 「正文 vs 标签」这条关系**没有被守住**。
+        ⇒ ⇒ 已把那三省的结论改写成**自己的话**（「判不了方向」→「**不判方向**」）。
+
+        ⇒ ⇒ 判据两件：①**第三格必须有一句自己的结论**（至少一个**不受豁免**的判定表述）；
+        ②**所有受检的判定表述都要与标签一致**（⇒ 标签不许只由引述决定）。
+        ⇒ ⇒ 豁免规则与闸门⑥**同一套**（引号里的 ＋ 前 30 字带引述／条件词的）
+        ⇒ **一份规则、两处用**（专属行与第三格）。
+        """
+        for code in sorted(self.rows):
+            rec = self.rows[code].get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            tag = self._verdict_of(note)
+            self.assertIsNotNone(tag, f"{code} 的第三格取不出判定")
+            phrases = self._conclusion_phrases(note)
+            self.assertTrue(
+                phrases,
+                f"{code} 的第三格里没有受检的结论句（判定表述都落在引述里、或压根没写）"
+                f" ⇒ 它的标签是从**引述**里提取的 ⇒ 改那个引述就改了标签",
+            )
+            for pos, _w, verdict in phrases:
+                self.assertEqual(
+                    verdict, tag,
+                    f"{code} 的第三格 @{pos} 处给出的结论是「{verdict}」，"
+                    f"与这一格自己的标签「{tag}」打架",
+                )
+
     # ── ⑤ 第三格的判定必须能被识别（防止写出第四种写法而闸门看不见） ────────
     def test_every_province_verdict_is_machine_readable(self):
         """⭐⭐⭐⭐⭐ **判定表述的写法只有三种，闸门才认得**。
