@@ -101,39 +101,102 @@ class HainanRulerTest(unittest.TestCase):
         self.assertNotIn("真实增长 > 0", note,
                          "海南第三格又写回「真实增长 > 0」了——那一段覆盖不到九清年")
 
-    # ── ③ 档案专属行的判定必须与第三格的标签一致 ───────────────────────────
+    # ── ③ 档案专属行「给出的结论」必须与第三格的标签一致 ───────────────────
+    @staticmethod
+    def _verdict_of(note: str) -> str | None:
+        """这一格的**判定标签**＝**最后一个**判定表述（结论那句）。
+
+        ⚠ **不能取第一个**：广东那一格的注记里「不判方向」出现**两次**——前面是
+        「**⚠ 改判「不判方向」**」（说改判这件事），**最后一句才是结论**
+        ⇒ 取第一个会把「标签被改错」那种情形**漏检**掉（标签改成「真实增长 > 0」时，
+        前面那句「改判「不判方向」」还在 ⇒ 取第一个仍判成「不判方向」⇒ 闸门不报）。
+        """
+        tag = None
+        for w in ("真实增长 > 0", "真实增长 ≤ 0", "不判方向"):
+            i = note.rfind(w)
+            if i >= 0 and (tag is None or i > tag[0]):
+                tag = (i, w)
+        return tag[1] if tag else None
+
     def test_the_archive_line_must_not_contradict_the_tag(self):
         """⭐⭐⭐⭐⭐ **标签与正文打架要变成机器闸门**。
 
         上一轮把海南的标签从「真实增长 > 0」改成「不判方向」时，**档案专属行里那句旧结论
         「⇒ 真实增长 > 0（高 4.95）」没有跟着改** ⇒ 同一个省的档案里，标签与正文打架。
-        ⇒ 这道闸门查**专属行里出现判定标签时，必须与该省第三格的标签一致**。
 
-        ⚠ **本轮只查海南**（不扩广度）：**内蒙古、山东、广东、广西、青海**五省的专属行
-        同样留着旧标签（见档案㉔段⑤）⇒ **下一轮改掉后再把范围扩到 31 省**。
+        ⭐⭐⭐⭐⭐ **判据为什么只查「结论」而不是整行**：**档案里允许引述被推翻的旧推论**——
+        **山东**那一行就明确写着「上一版的『14.16 → 19.14 ＝ +4.98 ⇒ 真实增长 > 0』**作废**」
+        ＋「若认可同尺就是 −0.46 个点 ⇒ 真实增长 ≤ 0」（**条件句**，后面跟的是「不判方向」）⇒
+        **那些是更正记录、必须留着** ⇒ ⇒ **只有「这一行给出的结论」（行末那一句）才必须与标签一致**。
+
+        ⚠ **上一轮本闸门只查海南**（内蒙古、山东、广东、广西、青海五省同样留着旧标签），
+        **本轮已把那五省改掉，并把范围扩到 31 省**。
         """
-        for code in ("460000",):
+        for code in sorted(self.rows):
             rec = self.rows[code].get("forest_cover_2024")
             if not isinstance(rec, dict):
                 continue
             note = rec.get("note") or ""
             archive = rec.get("archive") or ""
-            tag = "不判方向" if "不判方向" in note else (
-                "真实增长 > 0" if "真实增长 > 0" in note else None)
-            self.assertIsNotNone(tag, f"{code} 的第三格没有判定标签")
+            tag = self._verdict_of(note)
+            if tag is None:
+                continue          # 没有标签的省先不管（那是另一轮的事）
             marker = f"· {code}："
             i = archive.find(marker)
             self.assertGreater(i, 0, f"{code} 的档案里找不到它的专属行")
             j = archive.find("\n", i)
             line = archive[i:j] if j > 0 else archive[i:]
-            # 专属行里出现的方向判定标签（正面或反面都算）
-            found = [w for w in ("真实增长 > 0", "真实增长 ≤ 0") if w in line]
+            # 这一行「给出的结论」＝ **行末那 200 字**（结论必在行末；行中间的那些是
+            # 引述的、已作废的旧推论——山东那一行就明确写着「上一版的『… ⇒ 真实增长 > 0』作废」，
+            # 那些是更正记录、必须留着 ⇒ 所以只查行末，不查整行）
+            verdict = line[-200:]
+            # 结论里出现的三种说法都要看：**方向标签**（真实增长 > 0／≤ 0）与
+            # **「不判方向」**（含「维持」「仍」两种写法）——**两个方向都得查**，
+            # 否则「标签被改错」那一种情形会漏检（专属行写「不判方向」、标签被改成
+            # 「真实增长 > 0」时，专属行里根本没有「真实增长 > 0」这个字样）
+            found = [w for w in ("真实增长 > 0", "真实增长 ≤ 0") if w in verdict]
+            says_no_judge = any(w in verdict for w in ("不判方向", "维持不判方向", "仍不判方向"))
             if found:
                 self.assertEqual(
                     found, [tag],
-                    f"{code} 的档案专属行里的判定 {found} 与第三格的标签「{tag}」打架"
-                    f" ⇒ 上一轮改标签时漏改了这一行",
+                    f"{code} 的档案专属行末尾的结论里的判定 {found} 与第三格的标签「{tag}」打架"
+                    f" ⇒ 改标签时漏改了这一行",
                 )
+            elif says_no_judge:
+                self.assertEqual(
+                    tag, "不判方向",
+                    f"{code} 的档案专属行末尾写的是「不判方向」，但第三格的标签是「{tag}」"
+                    f" ⇒ 两处打架（改标签时漏改了这一行，或标签本身被改错了）",
+                )
+
+    # ── ④ 标签是「不判方向」的省，专属行必须把这个结论写出来 ───────────────
+    def test_the_archive_line_must_say_the_cannot_be_judged_verdict(self):
+        """⭐⭐⭐⭐⭐ **「不判方向」这个结论，专属行里也得写出来**。
+
+        上一轮改标签时，内蒙古、广东、广西、青海四省的专属行只留了一句
+        「⇒ 真实增长 ≤ 0（与这一格分毫不差）」——**既与标签打架，也没说清为什么**；
+        山东那一行则收在「⚠ 矛盾格：…」上，**行尾没有一句结论**。
+        ⇒ ⇒ **凡标签是「不判方向」的省，专属行里必须出现这个结论**
+        （「不判方向」／「维持不判方向」／「仍不判方向」都算）。
+        """
+        for code in sorted(self.rows):
+            rec = self.rows[code].get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note") or ""
+            if "不判方向" not in note:
+                continue
+            archive = rec.get("archive") or ""
+            marker = f"· {code}："
+            i = archive.find(marker)
+            self.assertGreater(i, 0, f"{code} 的档案里找不到它的专属行")
+            j = archive.find("\n", i)
+            line = archive[i:j] if j > 0 else archive[i:]
+            self.assertTrue(
+                any(w in line for w in ("不判方向", "维持不判方向", "仍不判方向")),
+                f"{code} 的第三格标签是「不判方向」，但档案专属行里没有写出这个结论"
+                f" ⇒ 读者读到这一行会以为这一省判了方向",
+            )
 
 
 if __name__ == "__main__":
