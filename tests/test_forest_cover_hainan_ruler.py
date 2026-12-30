@@ -210,6 +210,17 @@ class HainanRulerTest(unittest.TestCase):
     #: 判据锚定在「判定表述自己身上」，与它在行里的位置无关。
     QUOTE_WINDOW = 30
 
+    #: ⭐⭐⭐⭐⭐ **否定前缀**（之二十三之十一新增）——「**不是**真实增长」「**不是**判方向」
+    #: 这类写法里，判定词前面紧挨着否定词 ⇒ 那一句**恰恰是在说不判这个方向**
+    #: ⇒ 它**不是这一行给出的结论**（恰恰相反）⇒ 不参与一致性检查。
+    #: ⚠ **不修这一条的后果**：之二十三之十一改判十省后，江西/四川/陕西的注记与专属行
+    #: 都写着「那 +2.29 个点是口径差，**不是真实增长**」⇒ 闸门把里面的「真实增长」
+    #: 当成了这一行自己的结论 ⇒ **报告说「结论是『真实增长 > 0』」** ⇒ 假阳性。
+    NEGATION_MARKERS = ("不是", "并非", "算不上", "谈不上", "称不上")
+
+    #: **否定词的紧邻窗口**：否定前缀必须在判定词**紧邻之前**（中间只隔标点与空格）。
+    NEGATION_WINDOW = 4
+
     @staticmethod
     def _verdict_of_segment(seg: str, word: str) -> str:
         """把一段判定表述归成三类（与 `_verdict_of` 同一套规则）。"""
@@ -264,6 +275,10 @@ class HainanRulerTest(unittest.TestCase):
             pre = body[max(0, pos - cls.QUOTE_WINDOW):pos]
             if any(q in pre for q in cls.QUOTE_MARKERS):
                 continue  # 引述作废的旧推论／带条件的假设
+            # ⭐⭐⭐⭐⭐ 之二十三之十一：否定前缀豁免 ——「不是真实增长」不是结论
+            near = body[max(0, pos - cls.NEGATION_WINDOW):pos]
+            if any(q in near for q in cls.NEGATION_MARKERS):
+                continue  # 这一句恰恰是在「不判这个方向」
             out.append((pos, w, cls._verdict_of_segment(body[pos:pos + 40], w)))
         return out
 
