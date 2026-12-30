@@ -375,6 +375,53 @@ class HainanRulerTest(unittest.TestCase):
                 f"「{dup}」⇒ 同一段被插入了两遍 ⇒ 读者读到最后一句看到的是两份拷贝",
             )
 
+    # ── ⑨ 档案里的量化陈述必须与实测一致（把抄错的数钉死） ──────────────────
+    def test_the_quantified_claims_in_the_archive_must_match_the_measurement(self):
+        """⭐⭐⭐⭐⭐ **本轮栽了两次「拍脑袋的数」** —— 这一道把它们钉死。
+
+        **上一轮（之二十三之六）**把「结论离行末多少字」写成「离行末 **85～471 字**」
+        ⇒ ⇒ **那不是量出来的，是抄错的**：实测（当时那一版档案）是 **7～471 字**
+        （海南的结论离行末只有 **7 字**），而且落在「行末 200 字」窗口外的是**四省**
+        （安徽 223／山西 224／上海 225／湖北 471），**不是**档案里写的那七省。
+        **本轮**又写了「上海那句 **39 字**」⇒ ⇒ 实测是 **40 字**。
+
+        ⇒ ⇒ **教训：量出来的数要当场写进档案，别凭记忆抄** ⇒ ⇒
+        **这一道闸门把错话钉死、把对的话钉住**：档案里必须写着实测值，
+        且**不许再出现**那两个抄错的字样。
+        """
+        for code in sorted(self.rows):
+            rec = self.rows[code].get("forest_cover_2024")
+            if not isinstance(rec, dict):
+                continue
+            archive = rec.get("archive") or ""
+            self.assertIn(
+                "7～471 字", archive,
+                f"{code} 的档案里没有写实测的「7～471 字」⇒ 量化陈述与实测对不上",
+            )
+            self.assertNotIn(
+                "85～471", archive,
+                f"{code} 的档案里又出现了抄错的「85～471」——那是上一轮凭记忆抄的数",
+            )
+            self.assertIn(
+                "上海那句 **40 字**", archive,
+                f"{code} 的档案里没有写实测的「上海那句 40 字」",
+            )
+            self.assertNotIn(
+                "上海那句 **39 字**", archive,
+                f"{code} 的档案里又出现了抄错的「上海那句 39 字」",
+            )
+        # 最后一条：**直接量事实**——上海那一行的结论句到底有多长？
+        # （它必须 ≥ 20，否则「闸门只配对长度 20 的窗口就能抓到它」这句话就得重看）
+        sh = self._own_line(
+            "310000", (self.rows["310000"].get("forest_cover_2024") or {}).get("archive") or "")
+        m = re.search(r"⇒ \*\*真实增长 > 0\*\*（⚠ \*\*2026-12-27 那一轮之十一更正\*\*", sh)
+        self.assertIsNotNone(m, "上海那一行的结论句找不到了——写法变了")
+        self.assertGreaterEqual(
+            len(m.group(0)), 20,
+            f"上海那一行的结论句只有 {len(m.group(0))} 字 ⇒ 若闸门只配对「长度 20」的窗口，"
+            f"它就真能抓到它 ⇒ 那句「判据的粒度必须与缺陷的粒度对齐」就要重看",
+        )
+
     # ── ⑤ 第三格的判定必须能被识别（防止写出第四种写法而闸门看不见） ────────
     def test_every_province_verdict_is_machine_readable(self):
         """⭐⭐⭐⭐⭐ **判定表述的写法只有三种，闸门才认得**。
