@@ -449,14 +449,14 @@ class ReasonTest(unittest.TestCase):
                 no_judge.append(code)
             else:
                 judged.append(code)
-        self.assertEqual(len(judged), 9, f"能判方向的不是 9 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 22, f"不判方向的不是 22 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 10, f"能判方向的不是 10 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 21, f"不判方向的不是 21 个：{sorted(no_judge)}")
         self.assertEqual(sorted(no_judge),
                          ["120000", "150000", "220000", "230000", "310000", "320000", "330000",
                           "340000", "350000", "360000", "370000", "410000", "440000", "450000",
-                          "460000", "510000", "520000", "530000", "610000", "630000", "640000",
+                          "460000", "520000", "530000", "610000", "630000", "640000",
                           "650000"],
-                         "不判方向的应是天津、内蒙古、吉林、黑龙江、上海、江苏、浙江、安徽、福建、江西、山东、河南、广东、广西、海南、四川、贵州、云南、陕西、青海、宁夏、新疆")
+                         "不判方向的应是天津、内蒙古、吉林、黑龙江、上海、江苏、浙江、安徽、福建、江西、山东、河南、广东、广西、海南、贵州、云南、陕西、青海、宁夏、新疆")
         # ⭐⭐⭐⭐⭐ 之二十二：海南改判「不判方向」——四条理由都要写进注记
         note_hn = self.rows["460000"]["forest_cover_2024"]["note"]
         for tok in ("改判「不判方向」", "六年不动", "62.1%", "3152.99", "3204.30",
@@ -566,8 +566,8 @@ class ReasonTest(unittest.TestCase):
                 continue
             note = rec.get("note") or ""
             (no_judge if "不判方向" in note else judged).append(code)
-        self.assertEqual(len(judged), 9, f"能判方向的不是 9 个：{sorted(judged)}")
-        self.assertEqual(len(no_judge), 22, f"不判方向的不是 22 个：{sorted(no_judge)}")
+        self.assertEqual(len(judged), 10, f"能判方向的不是 10 个：{sorted(judged)}")
+        self.assertEqual(len(no_judge), 21, f"不判方向的不是 21 个：{sorted(no_judge)}")
 
     def test_jiangsu_is_now_also_not_judged(self):
         """⭐⭐⭐⭐⭐ **之二十三之二：逐省核「正文结论 vs 标签」⇒ 又抓出江苏这一处。**
@@ -1531,15 +1531,22 @@ class ReasonTest(unittest.TestCase):
         self.assertIn("同向", note_hb, "湖北的注记里没有写明面积与蓄积同向")
         self.assertIn("4.83", note_hb, "湖北的注记里没有 2022 年的蓄积量 4.83 亿 m³")
         self.assertIn("5.28", note_hb, "湖北的注记里没有官方现行值的蓄积量 5.28 亿 m³")
-        # ⚠⭐⭐⭐⭐⭐ 之二十三之十一：上一轮那三个翻案，**本轮只剩山西** ——
-        # 四川（官方自己说口径变了、分子窄 13.5%）与云南（那个 55.25% 是 2021 年、
-        # 覆盖不到九清年）都改判「不判方向」了 ⇒ 面积与蓄积同向**不足以**判方向。
+        # ⚠⭐⭐⭐⭐⭐ 之二十三之十二：上一轮那三个翻案，**现在剩两个** ——
+        # 云南（那个 55.25% 是 2021 年、覆盖不到九清年）仍是不判方向；
+        # 四川本轮**救回来了**（官方年鉴表 7-4 那把尺：分母全程 4860 万 ha ＝ 国土、
+        # 面积与蓄积同向单调升 ⇒ +1.64 个点 ⇒ 真实增长 > 0）⇒ ⇒
+        # **面积与蓄积同向＋同尺，仍不足以判方向**（四川是反例：它得先有官方同尺序列）。
         note_sx = self.rows["140000"]["forest_cover_2024"]["note"]
         self.assertIn("真实增长 > 0", note_sx, "山西面积与蓄积同向 ⇒ 它的翻案必须保留")
-        for code, name in (("510000", "四川"), ("530000", "云南")):
-            note = self.rows[code]["forest_cover_2024"]["note"]
-            self.assertIn("不判方向", note, f"{name} 本轮已改判「不判方向」")
-            self.assertNotIn("真实增长 > 0", note, f"{name} 又写回「真实增长 > 0」了")
+        note_sd2 = self.rows["530000"]["forest_cover_2024"]["note"]
+        self.assertIn("不判方向", note_sd2, "云南本轮仍是不判方向")
+        self.assertNotIn("真实增长 > 0", note_sd2, "云南又写回「真实增长 > 0」了")
+        # ⚠ 四川本轮改判「真实增长 > 0」——防回退
+        note_sc = self.rows["510000"]["forest_cover_2024"]["note"]
+        self.assertIn("真实增长 > 0", note_sc, "四川本轮已救回「真实增长 > 0」")
+        self.assertNotIn("不判方向", note_sc, "四川的注记里还留着「不判方向」")
+        for tok in ("38.83", "1887.11", "18.79", "4860", "官方同尺序列直证"):
+            self.assertIn(tok, note_sc, f"四川的注记里没有 {tok}")
 
     def test_tianjin_must_keep_the_same_ruler_sequence_and_the_two_corrections(self):
         """⭐⭐⭐⭐⭐ **天津那条「同尺序列」与两处更正**（之十四）。
@@ -1610,12 +1617,17 @@ class ReasonTest(unittest.TestCase):
         # ⚠️ 那个「同一个 20.6% 配两个森林面积」的坑要在注记里说清
         note_sx = self.rows["140000"]["forest_cover_2024"]["note"]
         self.assertIn("5542.93", note_sx, "山西的注记里没有写清那个配套数冲突（分母比国土大 15%）")
-        # ⚠⭐⭐⭐⭐⭐ 四川与云南本轮翻回「不判方向」——防回退
-        for code, name, token in (("510000", "四川", "外延缩小"), ("530000", "云南", "覆盖不到九清年")):
-            note = self.rows[code]["forest_cover_2024"]["note"]
-            self.assertIn("不判方向", note, f"{name} 本轮已改判「不判方向」")
-            self.assertIn(token, note, f"{name} 的注记里没有本轮核到的那条理由 {token}")
-            self.assertNotIn("真实增长 > 0", note, f"{name} 又写回「真实增长 > 0」了")
+        # ⚠⭐⭐⭐⭐⭐ 云南仍翻回「不判方向」——防回退
+        note_yn = self.rows["530000"]["forest_cover_2024"]["note"]
+        self.assertIn("不判方向", note_yn, "云南本轮已改判「不判方向」")
+        self.assertIn("覆盖不到九清年", note_yn, "云南的注记里没有本轮核到的那条理由")
+        self.assertNotIn("真实增长 > 0", note_yn, "云南又写回「真实增长 > 0」了")
+        # ⚠⭐⭐⭐⭐⭐ 四川本轮**救回来了**（之二十三之十二）——防回退
+        note_sc = self.rows["510000"]["forest_cover_2024"]["note"]
+        self.assertIn("真实增长 > 0", note_sc, "四川本轮救回了「真实增长 > 0」")
+        self.assertNotIn("不判方向", note_sc, "四川的注记里还留着「不判方向」")
+        for tok in ("官方同尺序列直证", "38.83", "40.47", "1966.84", "197336.78"):
+            self.assertIn(tok, note_sc, f"四川的注记里没有 {tok}")
 
     def test_the_two_corrections_must_not_come_back(self):
         """⭐⭐⭐⭐⭐ **2026-12-27 那一轮之十一的两处更正——防回退**。
@@ -1669,7 +1681,7 @@ class ReasonTest(unittest.TestCase):
             "350000": ("66.80", "811.58", "不判方向"),
             "360000": ("60.81", "旧口径", "不判方向"),
             "410000": ("25.67", "6374", "不判方向"),
-            "510000": ("35.72", "外延缩小", "不判方向"),
+            "510000": ("35.72", "外延缩小", "真实增长 > 0"),
             "520000": ("57.33", "1009.61", "不判方向"),
             "530000": ("55.25", "2117.03", "不判方向"),
             "610000": ("45.9", "49.69", "不判方向"),
@@ -1687,7 +1699,7 @@ class ReasonTest(unittest.TestCase):
             "350000": ("66.80", "811.58", "不判方向"),
             "360000": ("60.81", "旧口径", "不判方向"),
             "410000": ("25.67", "6374", "不判方向"),
-            "510000": ("35.72", "外延缩小", "不判方向"),
+            "510000": ("35.72", "外延缩小", "真实增长 > 0"),
             "520000": ("57.33", "1009.61", "不判方向"),
             "530000": ("55.25", "2117.03", "不判方向"),
             "610000": ("49.69", "45.9", "不判方向"),
