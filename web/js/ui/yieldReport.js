@@ -278,7 +278,7 @@ function reportUnemployment(rep, n, st, metros) {
   if (mRows.length) groups.push({ title: "城市", rows: mRows });
   if (groups.length) rep.breakdown = { title: "分布", note: rep.scope.note, groups };
 
-  const hint = "城市为首批 21 个城市。";
+  const hint = `城市为首批 ${metros.length} 个城市。`;
   const o = { fmt: (v) => pctRaw(v, 2), exact: (v) => pctRaw(v, 2) };
   rep.boards.modes = [
     { id: "abs", label: "最高", hint, states: rank(st, u, o), metros: rank(metros, u, o) },

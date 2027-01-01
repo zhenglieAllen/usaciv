@@ -38,6 +38,9 @@ export const UNIT_SCALE = {
   coal_output: { 吨: 1e-4, 万吨: 1, 亿吨: 1e4 },
   new_jobs: { 人: 1e-4, 万人: 1 },
   employed: { 人: 1e-4, 万人: 1 },
+  green_cover_rate: { "%": 1 },
+  green_space_rate: { "%": 1 },
+  park_green_per_capita: { 平方米: 1, 公顷: 1e4, "㎡": 1 },
 };
 
 const NEEDS_QUOTE = /[",\r\n]/;

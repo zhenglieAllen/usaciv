@@ -144,6 +144,20 @@ METRICS = (
     # 城镇调查失业率：各省公报给的是「城镇调查失业率均值」，口径一致，但
     # 不是每个省都公布（没公布的记 null）。
     "unemployment",
+    # 城市这一层才有的三个「市政·绿化」指标：住建部《中国城市建设统计年鉴2025》
+    # 表1-1-1「2025年全国城市市政公用设施水平（按城市分列）」——37 座城市同一
+    # 时点（2025 年）、同一把尺子（**城市建设统计体系**，与森林清查那一族不是
+    # 一回事），表是 Excel（文字层完整，xlrd 直读）。
+    # 口径（用年鉴自己同年另两张表逐城复算，33 城三项差 0.000%）：
+    #   建成区绿化覆盖率＝建成区绿化覆盖面积÷建成区面积；
+    #   建成区绿地率＝建成区绿地面积÷建成区面积；
+    #   人均公园绿地面积＝公园绿地面积÷（城区人口＋城区暂住人口）
+    #   ——**分母是城区人口（含暂住人口），不是全市常住人口**。
+    # **省那一层不设这三个指标**（省没有「建成区」这个概念）——见 `promote.py`
+    # 的 `PROVINCE_METRICS` 排除表。
+    "green_cover_rate",
+    "green_space_rate",
+    "park_green_per_capita",
 )
 
 
@@ -269,7 +283,16 @@ CITY_NOT_COMPARABLE = ("campus", "ecology", "culture")
 #: 这些指标**不能相加**：人均是除法，不是加法——31 个省的人均加起来没有意义。
 #: 全国那一格只能来自全国发表的数（国家统计局的全国公报），不能由各省相加
 #: 得到。`build/nation.py` 的加总兜底因此跳过这几项。
-NOT_SUMMABLE = {"gdp_per_capita", "gdp_per_capita_yearbook", "per_capita_income"}
+NOT_SUMMABLE = {
+    "gdp_per_capita",
+    "gdp_per_capita_yearbook",
+    "per_capita_income",
+    # 比率与人均不能相加：建成区绿化覆盖率、建成区绿地率都是「面积÷面积」，
+    # 人均公园绿地面积是「面积÷人口」——31 个省（或 37 座城市）加起来没有意义。
+    "green_cover_rate",
+    "green_space_rate",
+    "park_green_per_capita",
+}
 
 
 def merge_bulletins(row: dict, extra: dict) -> list[str]:
@@ -596,6 +619,9 @@ CANONICAL_UNITS = {
     "universities_yearbook": "所",
     "university_students": "万人",
     "university_students_yearbook": "万人",
+    "green_cover_rate": "%",
+    "green_space_rate": "%",
+    "park_green_per_capita": "平方米",
     "grain_output": "万吨",
     "electricity": "亿千瓦时",
     "electricity_local": "亿千瓦时",
@@ -645,6 +671,9 @@ METRIC_LABELS = {
     "universities_yearbook": "普通高等学校数（年鉴表21-15）",
     "university_students": "在校大学生（公报口径）",
     "university_students_yearbook": "本专科在校生（年鉴表21-14）",
+    "green_cover_rate": "建成区绿化覆盖率（城建年鉴表1-1-1）",
+    "green_space_rate": "建成区绿地率（城建年鉴表1-1-1）",
+    "park_green_per_capita": "人均公园绿地面积（城建年鉴表1-1-1）",
     "grain_output": "粮食产量",
     "electricity": "发电量",
     "electricity_local": "公报口径发电量",
@@ -692,6 +721,9 @@ UNIT_SCALE = {
     "rnd_spend_industrial": {"元": 1e-8, "万元": 1e-4, "亿元": 1.0, "万亿元": 1e4},
     "university_students": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
     "university_students_yearbook": {"人": 1e-4, "万人": 1.0, "亿人": 1e4},
+    "green_cover_rate": {"%": 1.0},
+    "green_space_rate": {"%": 1.0},
+    "park_green_per_capita": {"平方米": 1.0, "公顷": 1e4, "㎡": 1.0},
     # 专利：有的公报写「66.3 万件」，有的写「75338 件」，规范单位是件。
     "patents": {"件": 1.0, "万件": 1e4},
     "patents_local": {"件": 1.0, "万件": 1e4},

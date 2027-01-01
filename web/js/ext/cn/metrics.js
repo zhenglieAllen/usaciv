@@ -130,6 +130,16 @@ export const METRICS = [
   // 城镇新增就业：当年新增的人数，与「就业人员」不是一个口径，单列一个指标。
   { key: "new_jobs", label: "城镇新增就业", unit: "万人", lens: "jobs", group: "人口" },
   { key: "unemployment", label: "城镇调查失业率", unit: "%", lens: null, group: "人口" },
+  // 城市这一层才有的三个「市政·绿化」指标：住建部《中国城市建设统计年鉴2025》
+  // 表1-1-1「2025年全国城市市政公用设施水平（按城市分列）」——37 座城市同一
+  // 时点、同一把尺子（城市建设统计体系，与森林清查那一族不是一回事）。
+  // ⚠️ 「人均公园绿地面积」的分母是**城区人口（含暂住人口）**，不是全市常住
+  // 人口 ⇒ 不与本项目其它「人均」类指标同族，不进任何排名与对比组。
+  // 三个指标都**没有自己的图层**（那 23 个图层是用户指定的一套，一个不多一个
+  // 不少），只在城市档案与城市面板里出现。
+  { key: "green_cover_rate", label: "建成区绿化覆盖率（城建年鉴表1-1-1）", unit: "%", lens: null, group: "民生" },
+  { key: "green_space_rate", label: "建成区绿地率（城建年鉴表1-1-1）", unit: "%", lens: null, group: "民生" },
+  { key: "park_green_per_capita", label: "人均公园绿地面积（城建年鉴表1-1-1）", unit: "平方米", lens: null, group: "民生" },
 ];
 
 export const METRIC = new Map(METRICS.map((m) => [m.key, m]));

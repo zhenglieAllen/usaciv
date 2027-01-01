@@ -276,6 +276,7 @@ function industry(m) {
       ${statRow(c, "rnd_spend", { ic: "y-science", fallback: "🧪", max: maxOf(list, "rnd_spend") || 1 })}
       ${statRow(c, "universities", { ic: "pedia", fallback: "🎓", max: maxOf(list, "universities") || 1 })}
       ${statRow(c, "university_students", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students") || 1 })}
+      ${recOf(c, "university_students_yearbook") ? statRow(c, "university_students_yearbook", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students_yearbook") || 1, tip: tipOf("university_students_yearbook") }) : ""}
       ${statRow(c, "grain_output", { ic: "y-food", fallback: "🌾", max: maxOf(list, "grain_output") || 1 })}
     </div>
     ${perWan == null ? `<p class="muted cv-note">每万人有效发明专利：${MISSING}（缺专利数或常住人口，不估算）。</p>` : ""}
@@ -367,8 +368,12 @@ function transport(m) {
     <div class="cv-stats">
       ${statRow(c, "forest_cover", { ic: "l-forest", fallback: "🌲", max: 100, label: "森林覆盖率（本市公报口径）" })}
       ${statRow(c, "water_resources", { ic: "l-farmland", fallback: "💧", max: maxOf(list, "water_resources") || 1 })}
+      ${statRow(c, "green_cover_rate", { ic: "l-forest", fallback: "🌳", max: 100, label: "建成区绿化覆盖率", tip: noteOf(c, "green_cover_rate") })}
+      ${statRow(c, "green_space_rate", { ic: "l-forest", fallback: "🌱", max: 100, label: "建成区绿地率", tip: noteOf(c, "green_space_rate") })}
+      ${statRow(c, "park_green_per_capita", { ic: "l-forest", fallback: "🏞", max: maxOf(list, "park_green_per_capita") || 1, label: "人均公园绿地面积", tip: noteOf(c, "park_green_per_capita") })}
     </div>
-    <p class="cv-note">条形的长短是这座城市在首批 21 个城市里的相对位置（同一指标的最大值为满格），不是全国占比。</p>
+    <p class="cv-note">建成区绿化覆盖率、建成区绿地率、人均公园绿地面积出自住房和城乡建设部《中国城市建设统计年鉴2025》表1-1-1（2025 年，本项目这 ${list.length} 座城市同一把尺子、同一时点）：覆盖率＝建成区绿化覆盖面积÷建成区面积，绿地率＝建成区绿地面积÷建成区面积，人均公园绿地面积＝公园绿地面积÷（**城区人口＋城区暂住人口**）——**分母是城区人口，不是全市常住人口**，不与上面那些「人均」同族、不参与名次；北京市这三项是「该市调查面积内数据」。</p>
+    <p class="cv-note">条形的长短是这座城市在 ${list.length} 个城市里的相对位置（同一指标的最大值为满格），不是全国占比。</p>
   </section>`;
 }
 

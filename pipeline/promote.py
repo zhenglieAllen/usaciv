@@ -47,7 +47,16 @@ CITIES = CONFIG / "cities.json"
 #: 每个省的指标字段都一样：core/stats.py 的 METRICS。
 #: （`employed` 从前是排除在外面的——那时它**只有全国口径**；2026-12-25 那一轮
 #: 之二补上了《中国统计年鉴2026》表4-3 的分省值，省这一层有这一格了。）
-PROVINCE_METRICS = list(METRICS)
+PROVINCE_METRICS = [
+    m
+    for m in METRICS
+    # 城市这一层才有的三个「市政·绿化」指标：住建部《中国城市建设统计年鉴》
+    # 表1-1-1 是**按城市分列**的表（37 座城市），省那一层没有可对照的数；
+    # 而「建成区」本身就是**城市**的概念——省没有建成区。
+    # ⇒ 这一层不设这三个指标（与 `employed`、`forest_cover_2024` 同一处理：
+    #   这一层没有那张表 ⇒ 这一层不设这个指标）。
+    if m not in ("green_cover_rate", "green_space_rate", "park_green_per_capita")
+]
 
 #: 城市的指标字段：与省的一样，只是没有「城镇新增就业」「城镇调查失业率」
 #: （城市的公报不报这两个）、与「就业人员」「森林覆盖率（2024 年普查）」

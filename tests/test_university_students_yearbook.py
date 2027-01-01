@@ -23,7 +23,11 @@
   * **补齐了**：浙江、山东、湖南这 3 个省（公报不给的）现在有数了；
   * **旧的那一格原封不动**：仍是各省公报自己报的 28 个省，没有被顶掉，也
     没有被拿它排出高低——它各省口径不同，不排先后；
-  * **城市那一层不设这一格**：那张表只到省级，空着也要说清为什么。
+  * **城市那一层现在也有这一格**：分市的那张表是《中国统计年鉴2026》表25-2
+    「省会城市和计划单列市主要指标（2025年）」（36 城，苏州不在表内）——与
+    表21-14 **同一把尺**（普通本科＋职业本科＋专科）的市级切片。
+    ⚠️ 上一轮写的「城市那一层不设这一格」**不准确**（当时以为分市数据没有），
+    已更正；理由与逐市的数见 `tests/test_city_yearbook.py`。
 """
 
 from __future__ import annotations
@@ -202,18 +206,41 @@ class StudentsYearbookTest(unittest.TestCase):
             self.assertIsNotNone(rec.get("university_students"))
             self.assertIsNotNone(rec.get("university_students_yearbook"))
 
-    def test_the_cities_have_no_yearbook_figure_but_say_why(self):
-        """表21-14 只到省级；城市那一格空着，但要说得清为什么空。"""
+    def test_the_cities_have_the_yearbook_figure_from_the_city_table(self):
+        """城市那一层现在有这一格了——分市的那张表是《中国统计年鉴2026》表25-2。
+
+        ⚠️ **上一轮把「城市那一层不设这一格」写成了闸门**（当时的理由是「表21-14
+        是分省表，没有分市数据」）——那句话**不准确**：分市数据在表25-2「省会城市
+        和计划单列市主要指标（2025年）」里（36 城；苏州不在表内）。
+        **表21-14 仍然是省那一层的来源**；两张表给的是同一族（普通本科＋职业
+        本科＋专科），只是粒度不同——市那一格与省那一格可以比。
+
+        ⚠️ 这道闸门从「不许有值」改成「**必须有值、且必须是表里发表的那个数**」
+        ——按规矩，改判据不是绕过闸门，是**判断那道闸门现在还该不该管**，然后
+        把新判据钉得更紧（逐市的数写死在 `test_city_yearbook.py` 里）。
+        """
         cities = _rows(WEB_DATA / "cities.json")
+        have, missing = [], []
         for row in cities:
             code = str(row.get("fips") or row.get("id") or row.get("code") or "")
             metrics = row.get("metrics") or {}
-            self.assertIsNone(
-                (metrics.get("university_students_yearbook") or {}).get("value"),
-                f"{code} 有了不该有的分市年鉴在校生",
-            )
-            text = (row.get("gaps") or {}).get("university_students_yearbook") or ""
-            self.assertIn("表21-14", text, f"{code} 的理由里没有说清表21-14 只到省级")
+            rec = metrics.get("university_students_yearbook") or {}
+            if rec.get("value") is None:
+                missing.append(code)
+                text = (row.get("gaps") or {}).get("university_students_yearbook") or ""
+                self.assertIn("表25-2", text, f"{code} 的理由里没有说清是哪张表没有这一市")
+            else:
+                have.append(code)
+                self.assertEqual(rec.get("year"), 2025, f"{code} 的年份不是 2025 年")
+                self.assertEqual(rec.get("unit"), "万人", f"{code} 的单位不是万人")
+                self.assertIn("表25-2", rec.get("source") or "", f"{code} 的来源不是表25-2")
+                self.assertEqual(
+                    rec.get("url"),
+                    "https://www.stats.gov.cn/sj/ndsj/2026/html/C25-02.jpg",
+                    f"{code} 的链接不是表25-2 那张图",
+                )
+        self.assertEqual(len(have), 36, f"有值的城市不是 36 个：{sorted(have)}")
+        self.assertEqual(missing, ["320500"], f"没值的城市不是苏州一个：{sorted(missing)}")
 
 
 if __name__ == "__main__":
