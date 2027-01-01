@@ -77,6 +77,24 @@ def _condition_met(cond: dict, values: dict, peers: dict) -> tuple[bool, dict | 
     return False, None
 
 
+def _fill_placeholders(description: str, rule: dict, peers: dict) -> str:
+    """把描述里的 `{n}` 换成「这个指标有数的那些城市有多少座」。
+
+    ⭐ 那个数**不该手写**——手写的会自己变旧（这一族曾经写死「首批 21 个城市」，
+    而城市名册早就是 37 座）。`peers` 是同一类地区里这个指标**有值的那些**
+    （缺数的不进 peers），所以它的长度就是那个数。
+    """
+    if "{n}" not in description:
+        return description
+    metric = None
+    for cond in rule.get("conditions", []):
+        if cond.get("metric"):
+            metric = cond["metric"]
+            break
+    n = len(peers.get(metric) or []) if metric else 0
+    return description.replace("{n}", str(n))
+
+
 def evaluate(rules: list[dict], values: dict, peers: dict) -> list[dict]:
     """The rules `values` matches, most distinctive first.
 
@@ -103,7 +121,7 @@ def evaluate(rules: list[dict], values: dict, peers: dict) -> list[dict]:
                 "label": rule["label"],
                 "emoji": rule.get("emoji"),
                 "civ": rule.get("civ"),
-                "description": rule.get("description", ""),
+                "description": _fill_placeholders(rule.get("description", ""), rule, peers),
                 "priority": rule.get("priority", 0),
                 "evidence": evidence,
             }

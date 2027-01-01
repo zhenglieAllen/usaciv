@@ -69,7 +69,7 @@
       "emoji": "⚓",
       "civ": "Trade",
       "priority": 95,
-      "description": "港口货物吞吐量排在首批 21 个城市的前 20%",
+      "description": "港口货物吞吐量排在首批 {n} 个城市的前 20%",
       "conditions": [
         {
           "metric": "port_throughput",
@@ -105,7 +105,7 @@
       "emoji": "✈️",
       "civ": "Connectivity",
       "priority": 85,
-      "description": "机场旅客吞吐量排在首批 21 个城市的前 20%",
+      "description": "机场旅客吞吐量排在首批 {n} 个城市的前 20%",
       "conditions": [
         {
           "metric": "airport_passengers",
@@ -123,7 +123,7 @@
       "emoji": "🚄",
       "civ": "Connectivity",
       "priority": 80,
-      "description": "铁路营业里程排在首批 21 个城市的前 25%",
+      "description": "铁路营业里程排在首批 {n} 个城市的前 25%",
       "conditions": [
         {
           "metric": "railway_km",
@@ -201,7 +201,7 @@
       "emoji": "🎓",
       "civ": "Campus",
       "priority": 84,
-      "description": "普通高等学校数排在首批 21 个城市的前 25%",
+      "description": "普通高等学校数排在首批 {n} 个城市的前 25%",
       "conditions": [
         {
           "metric": "universities",
@@ -277,7 +277,7 @@
       "emoji": "🌾",
       "civ": "Food",
       "priority": 78,
-      "description": "粮食产量排在首批 21 个城市的前 20%",
+      "description": "粮食产量排在首批 {n} 个城市的前 20%",
       "conditions": [
         {
           "metric": "grain_output",
@@ -313,7 +313,7 @@
       "emoji": "⚡",
       "civ": "Energy",
       "priority": 82,
-      "description": "发电量排在首批 21 个城市的前 15%",
+      "description": "发电量排在首批 {n} 个城市的前 15%",
       "conditions": [
         {
           "metric": "electricity",
@@ -385,7 +385,7 @@
       "emoji": "👥",
       "civ": "Population",
       "priority": 50,
-      "description": "常住人口排在首批 21 个城市的前 15%",
+      "description": "常住人口排在首批 {n} 个城市的前 15%",
       "conditions": [
         {
           "metric": "population",
@@ -462,7 +462,7 @@
       "emoji": "💧",
       "civ": "Ecology",
       "priority": 55,
-      "description": "水资源总量排在首批 21 个城市的前 20%",
+      "description": "水资源总量排在首批 {n} 个城市的前 20%",
       "conditions": [
         {
           "metric": "water_resources",

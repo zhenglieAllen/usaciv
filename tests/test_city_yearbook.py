@@ -298,6 +298,46 @@ class CityYearbookTest(unittest.TestCase):
                        "green_space_rate", "park_green_per_capita"):
             self.assertIn(metric, city_keys, f"{metric} 没有出现在城市面板的源码里")
 
+    def test_the_specialization_descriptions_have_no_stale_city_count(self):
+        """⭐ 特色描述里那个城市数**必须与数据一致**——它曾经写死「首批 21 个城市」。
+
+        ⚠️ 那一族的数**不在前端源码里**，在 `pipeline/config/specialization.json`
+        的手写描述里（8 处）——**手写的会自己变旧**（城市名册早就是 37 座，那 8 处
+        还写着 21）⇒ ⇒ 现在描述里写的是 `{n}`，由构建时按「**这个指标有值的城市
+        有多少座**」算出来（`specialization.py` 的 `_fill_placeholders`）。
+        ⇒ 这道闸门量的是**产物里那个数对不对**。
+        """
+        cfg = json.loads((CONFIG / "specialization.json").read_text(encoding="utf-8"))
+        metric_of_rule = {}
+        for rule in cfg.get("rules", []):
+            for cond in rule.get("conditions", []):
+                if cond.get("metric"):
+                    metric_of_rule[rule.get("id")] = cond["metric"]
+                    break
+        built = json.loads((WEB_DATA / "cities.json").read_text(encoding="utf-8"))
+        rows = built["cities"] if isinstance(built, dict) and "cities" in built else built
+        if isinstance(rows, dict):
+            rows = list(rows.values())
+        counts = {}
+        for row in rows:
+            for metric, rec in (row.get("metrics") or {}).items():
+                if isinstance(rec, dict) and rec.get("value") is not None:
+                    counts[metric] = counts.get(metric, 0) + 1
+        checked = 0
+        for row in rows:
+            for label in ((row.get("specialization") or {}).get("labels") or []):
+                desc = label.get("description") or ""
+                m = re.search(r"首批\s*(\d+)\s*个城市", desc)
+                if not m:
+                    continue
+                checked += 1
+                metric = metric_of_rule.get(label.get("id"))
+                self.assertIsNotNone(metric, f"规则 {label.get('id')} 认不出是哪个指标")
+                self.assertEqual(
+                    int(m.group(1)), counts.get(metric, 0),
+                    f"「{desc}」里的城市数与实际有值的城市数（{counts.get(metric, 0)}）对不上")
+        self.assertGreater(checked, 0, "这一族的城市数一个都没核到——判据失效了")
+
     def test_the_interface_has_no_stale_city_count(self):
         """界面里写死的城市个数必须与数据一致（37）。"""
         n = len(self.cities)

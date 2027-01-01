@@ -276,7 +276,7 @@ function industry(m) {
       ${statRow(c, "rnd_spend", { ic: "y-science", fallback: "🧪", max: maxOf(list, "rnd_spend") || 1 })}
       ${statRow(c, "universities", { ic: "pedia", fallback: "🎓", max: maxOf(list, "universities") || 1 })}
       ${statRow(c, "university_students", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students") || 1 })}
-      ${recOf(c, "university_students_yearbook") ? statRow(c, "university_students_yearbook", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students_yearbook") || 1, tip: tipOf("university_students_yearbook") }) : ""}
+      ${recOf(c, "university_students_yearbook") ? statRow(c, "university_students_yearbook", { ic: "pedia", fallback: "👨‍🎓", max: maxOf(list, "university_students_yearbook") || 1, label: "普通、职业本专科在校学生数（年鉴表25-2）", tip: tipOf("university_students_yearbook") }) : ""}
       ${statRow(c, "grain_output", { ic: "y-food", fallback: "🌾", max: maxOf(list, "grain_output") || 1 })}
     </div>
     ${perWan == null ? `<p class="muted cv-note">每万人有效发明专利：${MISSING}（缺专利数或常住人口，不估算）。</p>` : ""}
