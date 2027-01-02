@@ -206,6 +206,21 @@ class CityYearbookPerCapitaTest(unittest.TestCase):
         for claim in ("2024 年", "补不齐"):
             self.assertIn(claim, text, f"理由里没有说清「{claim}」")
 
+    def test_the_cities_with_their_own_reason_still_say_the_three_claims(self) -> None:
+        """**逐城专属理由不许把那三条挤掉。**
+
+        有三座城有自己的专属理由（南昌、太原、海口），它们盖在整层理由上——
+        若专属理由只说「江西的表出了」而没说「为什么这一格还是不填」，
+        读者在南昌面板上就看不到那三条共同理由了。
+        """
+        doc = json.loads((CONFIG / "known_gaps.json").read_text(encoding="utf-8"))
+        per_city = doc.get("cities") or {}
+        for code in ("360100", "140100", "460100"):
+            text = (per_city.get(code) or {}).get(METRIC) or ""
+            self.assertTrue(text, f"{code} 的专属理由空了")
+            for claim in ("不是一把独立的新尺子", "年份不齐", "拼不成全国一把尺子"):
+                self.assertIn(claim, text, f"{code} 的专属理由把「{claim}」挤掉了")
+
     def test_the_reason_does_not_claim_the_channel_is_missing(self) -> None:
         """**没查就不给原因**——渠道是通的，理由不能说「取不到」。"""
         text = _city_reason()
