@@ -10,7 +10,7 @@
 床位那一族是因为各省「医院」的内涵不同；这一族是因为三条实证理由：
 
   * **① 与公报口径同源同数** ⇒ 摆上去只是多一行一模一样的数；
-  * **② 年份不齐** ⇒ 2026 版年鉴（2025 年数据）只有 9 个省出了，其余省
+  * **② 年份不齐** ⇒ 2026 版年鉴（2025 年数据）只有 11 个省出了，其余省
     的年鉴最新只到 2024 年 ⇒ 两种年份混在一层里比是假的；
   * **③ 拼不成全国尺子** ⇒ 每省一把尺子，且分市行加总与全省对不上（河北
     差 +1.70%）。
@@ -279,6 +279,64 @@ class CityYearbookPerCapitaTest(unittest.TestCase):
                 text,
                 f"{province} 出了 2026 版，但理由里没有提到它",
             )
+
+    def test_the_docs_say_the_same_province_count_as_the_ledger(self) -> None:
+        """**文档里那个「几个省出了 2026 版」，必须与账本是同一个数。**
+
+        这一族已经漂过两次：①账本 11 个 vs 闸门清单 10 个（上一轮抓出，加了闸门）；
+        ②账本 11 个 vs README 说 10 个 vs《数据契约》说 9 个（这一轮抓出）——
+        **闸门只盯着账本与闸门自己，文档就没人管了**。⇒ ⇒ **文档也得进来核**，
+        否则读者在 README 上读到的「10 个省」与界面上那行理由对不上。
+
+        ⚠️ 只核**这一族**（分市人均GDP 的 2026 版年鉴）那一句；文档里别处
+        出现的「9 个省」（例如入境旅游那一族）是另一件事，不许误伤。
+        """
+        text = _city_reason()
+        m = re.search(r"只有 (\d+) 个省出了", text)
+        self.assertIsNotNone(m, "理由里没有数出有几个省出了 2026 版")
+        said = int(m.group(1))
+
+        # README：「……的 2026 版有 2025 年数据：广东、……」
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        m = re.search(r"(\d+) 个省(?:\*\*)?的 2026 版有 2025 年数据", readme)
+        self.assertIsNotNone(m, "README 里没有写「几个省的 2026 版有 2025 年数据」")
+        self.assertEqual(
+            int(m.group(1)),
+            said,
+            f"README 说 {m.group(1)} 个省，账本说 {said} 个——两处对不上",
+        )
+
+        # 《数据契约》：「只有 N 个省出了」
+        contracts = (ROOT / "docs" / "DATA_CONTRACTS.md").read_text(encoding="utf-8")
+        m = re.search(r"各省年鉴的 2026 版（2025 年数据）只有 \*?\*?(\d+) 个省", contracts)
+        self.assertIsNotNone(m, "《数据契约》里没有写「几个省出了 2026 版」")
+        self.assertEqual(
+            int(m.group(1)),
+            said,
+            f"《数据契约》说 {m.group(1)} 个省，账本说 {said} 个——两处对不上",
+        )
+
+    def test_the_docs_do_not_say_the_numbers_are_still_to_be_fetched(self) -> None:
+        """**文档不许写回「待取数」**——数已经取回来了，结论是「仍然不填」。
+
+        《数据契约》那张表原来那一行写的是「渠道已通（省级年鉴分市表），**待
+        取数**」与「**取到之后可以**横向比」——两处都是这一轮之前的旧状态：
+        数已经取回来了，而且取回来之后**并不能**横向比。⇒ ⇒ 读者照着旧句
+        会以为只差把数抄上去。
+        """
+        for path in (
+            ROOT / "docs" / "DATA_CONTRACTS.md",
+            ROOT / "README.md",
+        ):
+            text = path.read_text(encoding="utf-8")
+            for wrong in ("待取数", "取到之后可以"):
+                # 用 assertFalse 而不是 assertNotIn：后者会把整个文件塞进失败
+                # 消息里（几十万字），失败时看不出问题在哪。
+                self.assertFalse(
+                    wrong in text,
+                    f"{path.name} 里还写着「{wrong}」——数已经取回来了，"
+                    f"结论是「仍然不填」",
+                )
 
     def test_the_reason_does_not_claim_the_channel_is_missing(self) -> None:
         """**没查就不给原因**——渠道是通的，理由不能说「取不到」。"""
