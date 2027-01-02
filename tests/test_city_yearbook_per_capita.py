@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -50,6 +51,24 @@ SAME_AS_BULLETIN = {
 ALIGNMENT = {
     "350000": ("福建年鉴全省行 143623", "表3-9 福建 143623", 0.0),
     "370000": ("山东年鉴全省行 102566.69", "表3-9 山东 102567", 1.0),
+}
+
+#: 出了 2026 版（收录 2025 年数据）的省。**与账本里数的那几个省必须一致**——
+#: 闸门 `test_the_province_list_in_the_reason_matches_the_gate` 盯着这件事。
+#: 出了 2026 版（收录 2025 年数据）的省：**省名 → 代码**。
+#: 键是省名，因为账本里写的是省名（「黑龙江表3-8」）；闸门要能两边对上。
+PROVINCES_WITH_2026 = {
+    "广东": "440000",
+    "山东": "370000",
+    "福建": "350000",
+    "河南": "410000",
+    "陕西": "610000",
+    "内蒙古": "150000",
+    "黑龙江": "230000",
+    "贵州": "520000",
+    "甘肃": "620000",
+    "安徽": "340000",
+    "江西": "360000",
 }
 
 
@@ -183,18 +202,13 @@ class CityYearbookPerCapitaTest(unittest.TestCase):
         province_of = {c["code"]: c["province"] for c in roster["cities"]}
         name_of = {c["code"]: c["name"] for c in roster["cities"]}
 
-        #: 所在省出了 2026 版（收录 2025 年数据）的省。
-        PROVINCES_WITH_2026 = {
-            "440000", "370000", "350000", "410000", "610000",
-            "150000", "230000", "520000", "620000", "340000",
-        }
-
         need = []
         for code, row in cities.items():
             rec = row.get("gdp_per_capita") or {}
             if rec.get("value") is None or rec.get("year") != 2025:
                 need.append(code)
-        fillable = [c for c in need if province_of.get(c) in PROVINCES_WITH_2026]
+        codes = set(PROVINCES_WITH_2026.values())
+        fillable = [c for c in need if province_of.get(c) in codes]
         self.assertLess(
             len(fillable), len(need),
             f"这 {len(need)} 座城（{', '.join(name_of.get(c, c) for c in need)}）"
@@ -241,6 +255,30 @@ class CityYearbookPerCapitaTest(unittest.TestCase):
         ):
             self.assertIn(province, text, f"理由里没有提到{province}")
             self.assertIn(claim, text, f"理由里没有说清{province}的情况")
+
+    def test_the_province_list_in_the_reason_matches_the_gate(self) -> None:
+        """**账本里数的那几个省，与闸门里数的那几个省，必须是同一批。**
+
+        这一轮就漂过一次：账本写了 11 个省（多了江西），闸门里的清单还是 10 个
+        ——两处各说各话，谁也没发现。⇒ ⇒ **两处必须互相核**。
+        """
+        text = _city_reason()
+        # 账本里的说法：「只有 N 个省出了（广东表2-27、……、江西表1-15）」
+        m = re.search(r"只有 (\d+) 个省出了", text)
+        self.assertIsNotNone(m, "理由里没有数出有几个省出了 2026 版")
+        said = int(m.group(1))
+        self.assertEqual(
+            said, len(PROVINCES_WITH_2026),
+            f"理由里说 {said} 个省出了 2026 版，闸门里数的是 "
+            f"{len(PROVINCES_WITH_2026)} 个——两处对不上",
+        )
+        # 每一个省都要在理由里被点到名。
+        for province in PROVINCES_WITH_2026:
+            self.assertIn(
+                province,
+                text,
+                f"{province} 出了 2026 版，但理由里没有提到它",
+            )
 
     def test_the_reason_does_not_claim_the_channel_is_missing(self) -> None:
         """**没查就不给原因**——渠道是通的，理由不能说「取不到」。"""
