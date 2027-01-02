@@ -221,6 +221,27 @@ class CityYearbookPerCapitaTest(unittest.TestCase):
             for claim in ("不是一把独立的新尺子", "年份不齐", "拼不成全国一把尺子"):
                 self.assertIn(claim, text, f"{code} 的专属理由把「{claim}」挤掉了")
 
+    def test_the_reason_names_each_provinces_own_situation(self) -> None:
+        """**不许把各省的情况笼统成一句「其余省只到 2024 年」**。
+
+        这一轮差点犯这个错：把「11 个省有 2026 版」写成「其余省只到 2024 年」，
+        而实际上**海南的 2026 版出了**（只是全卷没有那张表）、**浙江的书出了**
+        （只是电子表格没上线）、**青海的书里根本没有那张表**——三省的状况各
+        不相同，笼统一句就变成了假话。
+
+        ⇒ ⇒ 闸门盯着：这几个省各自的情况必须出现在理由里。
+        """
+        text = _city_reason()
+        for province, claim in (
+            ("海南", "全卷没有一张分市人均GDP表"),
+            ("浙江", "电子表格尚未上线"),
+            ("青海", "没有分市州人均GDP表"),
+            ("新疆", "2015 年"),
+            ("西藏", "没有在线年鉴"),
+        ):
+            self.assertIn(province, text, f"理由里没有提到{province}")
+            self.assertIn(claim, text, f"理由里没有说清{province}的情况")
+
     def test_the_reason_does_not_claim_the_channel_is_missing(self) -> None:
         """**没查就不给原因**——渠道是通的，理由不能说「取不到」。"""
         text = _city_reason()
