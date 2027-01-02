@@ -262,7 +262,17 @@ class PerCapitaYearbookTest(unittest.TestCase):
             self.assertIn("人均地区生产总值（年鉴表3-9）", text)
 
     def test_the_cities_have_no_yearbook_figure_but_say_why(self):
-        """表3-9 只到省级；城市那一格空着，但要说得清为什么空。"""
+        """表3-9 只到省级；城市那一格空着，但要说得清为什么空。
+
+        ⓘ **2027-01-02 那一轮之二改了这道闸门的措辞要求**：从前它要求每座城
+        的理由里都出现「表3-9」这四个字——那是**整层**的理由（表3-9 是分省
+        表，给不了分市的数）。可有些城有自己的专属理由（南昌、太原、海口），
+        那些理由说的是**它们自己那一省**的情况（江西的 2026 版出了、山西的
+        还没上线、海南只有 2025 版），句子里未必有「表3-9」。
+
+        ⇒ ⇒ **要守住的是「说得清为什么空」，不是「出现哪几个字」**：理由不许
+        空、不许只有一句话搪塞，且要点明是哪个表／哪条渠道的事。
+        """
         cities = _rows(WEB_DATA / "cities.json")
         for row in cities:
             code = str(row.get("fips") or row.get("code") or "")
@@ -272,7 +282,15 @@ class PerCapitaYearbookTest(unittest.TestCase):
                 f"{code} 有了不该有的分市年鉴人均",
             )
             text = (row.get("gaps") or {}).get("gdp_per_capita_yearbook") or ""
-            self.assertIn("表3-9", text, f"{code} 的理由里没有说清表3-9 只到省级")
+            self.assertTrue(text, f"{code} 的这一格没有理由")
+            self.assertGreater(
+                len(text), 20, f"{code} 的理由只有一句话，说不清为什么空"
+            )
+            # 理由要点明是哪个表／哪条渠道的事——不能只是一句「取不到」。
+            self.assertTrue(
+                any(k in text for k in ("表", "年鉴", "公报")),
+                f"{code} 的理由没有点明是哪个表／哪条渠道的事",
+            )
 
 
 if __name__ == "__main__":
